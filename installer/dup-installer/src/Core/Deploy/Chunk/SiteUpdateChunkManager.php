@@ -1,16 +1,16 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Chunk;
+namespace  GambWPMigrator\Installer\Core\Deploy\Chunk;
 
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbCleanup;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Chunking\ChunkingManager;
-use GambDuplicaWP\Libs\Chunking\Persistance\PersistanceAdapterInterface;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbCleanup;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Chunking\ChunkingManager;
+use GambWPMigrator\Libs\Chunking\Persistance\PersistanceAdapterInterface;
 use DUPX_S3_Funcs;
 use DUPX_UpdateEngine;
 
@@ -95,7 +95,7 @@ class SiteUpdateChunkManager extends ChunkingManager
             case SiteUpdateChunkIterator::STEP_GEN_CLEAN:
                 $s3FuncsManager->generalCleanup();
                 $s3FuncsManager->forceLogoutOfAllUsers();
-                $s3FuncsManager->GambDuplicaWPMigrationInfoSet();
+                $s3FuncsManager->GambWPMigratorMigrationInfoSet();
                 break;
             case SiteUpdateChunkIterator::STEP_NOTICE_TEST:
                 $s3FuncsManager->checkForIndexHtml();

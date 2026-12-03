@@ -3,38 +3,38 @@
 /**
  * Singlethon class that manages the various controllers of the administration of WordPress
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
-use GambDuplicaWP\Controllers\HelpPageController;
-use GambDuplicaWP\Controllers\MainPageController;
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\ImportPageController;
-use GambDuplicaWP\Controllers\ImportInstallerPageController;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Controllers\EmailSummaryPreviewPageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Controllers\HelpPageController;
+use GambWPMigrator\Controllers\MainPageController;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\ImportPageController;
+use GambWPMigrator\Controllers\ImportInstallerPageController;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Controllers\EmailSummaryPreviewPageController;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 /**
  * ControllersManager
  */
 final class ControllersManager
 {
-    const MAIN_MENU_SLUG               = 'gamb-duplica-wp';
-    const PACKAGES_SUBMENU_SLUG        = 'gamb-duplica-wp';
-    const IMPORT_SUBMENU_SLUG          = 'gamb-duplica-wp-import';
-    const SCHEDULES_SUBMENU_SLUG       = 'gamb-duplica-wp-schedules';
-    const STORAGE_SUBMENU_SLUG         = 'gamb-duplica-wp-storage';
-    const TEMPLATES_SUBMENU_SLUG       = 'gamb-duplica-wp-templates';
-    const TOOLS_SUBMENU_SLUG           = 'gamb-duplica-wp-tools';
-    const SETTINGS_SUBMENU_SLUG        = 'gamb-duplica-wp-settings';
-    const DEBUG_SUBMENU_SLUG           = 'gamb-duplica-wp-debug';
-    const IMPORT_INSTALLER_PAGE        = 'gamb-duplica-wp-import-installer';
+    const MAIN_MENU_SLUG               = 'gamb-wp-migrator';
+    const PACKAGES_SUBMENU_SLUG        = 'gamb-wp-migrator';
+    const IMPORT_SUBMENU_SLUG          = 'gamb-wp-migrator-import';
+    const SCHEDULES_SUBMENU_SLUG       = 'gamb-wp-migrator-schedules';
+    const STORAGE_SUBMENU_SLUG         = 'gamb-wp-migrator-storage';
+    const TEMPLATES_SUBMENU_SLUG       = 'gamb-wp-migrator-templates';
+    const TOOLS_SUBMENU_SLUG           = 'gamb-wp-migrator-tools';
+    const SETTINGS_SUBMENU_SLUG        = 'gamb-wp-migrator-settings';
+    const DEBUG_SUBMENU_SLUG           = 'gamb-wp-migrator-debug';
+    const IMPORT_INSTALLER_PAGE        = 'gamb-wp-migrator-import-installer';
     const QUERY_STRING_MENU_KEY_L1     = 'page';
     const QUERY_STRING_MENU_KEY_L2     = 'tab';
     const QUERY_STRING_MENU_KEY_L3     = 'subtab';
@@ -83,11 +83,11 @@ final class ControllersManager
     }
 
     /**
-     * Return true if current page is a gamb-duplica-wp page
+     * Return true if current page is a gamb-wp-migrator page
      *
      * @return boolean
      */
-    public function isGambDuplicaWPPage(): bool
+    public function isGambWPMigratorPage(): bool
     {
         foreach (self::getMenuPages() as $menuPage) {
             if (!$menuPage->isEnabled()) {
@@ -310,7 +310,7 @@ final class ControllersManager
 
         return array_filter(
             apply_filters(
-                'gamb-duplica-wp_menu_pages',
+                'gamb-wp-migrator_menu_pages',
                 $basicMenuPages
             ),
             fn($menuPage): bool => is_subclass_of($menuPage, AbstractSinglePageController::class)

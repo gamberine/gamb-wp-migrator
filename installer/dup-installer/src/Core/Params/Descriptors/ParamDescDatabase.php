@@ -3,27 +3,27 @@
 /**
  * Database params descriptions
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Descriptors;
+namespace GambWPMigrator\Installer\Core\Params\Descriptors;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Addons\ProBase\License;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamsDescriptors;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamOption;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamFormTables;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamFormPass;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Addons\ProBase\License;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamsDescriptors;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Items\ParamOption;
+use GambWPMigrator\Installer\Core\Params\Items\ParamFormTables;
+use GambWPMigrator\Installer\Core\Params\Items\ParamFormPass;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\InstState;
 
 /**
  * class where all parameters are initialized. Used by the param manager

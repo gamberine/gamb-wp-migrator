@@ -2,18 +2,18 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create\DupArchive;
+namespace GambWPMigrator\Package\Create\DupArchive;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveCreateState;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveCreateState;
 use Exception;
 
 /**
@@ -21,23 +21,23 @@ use Exception;
  */
 class PackageDupArchiveCreateState extends DupArchiveCreateState
 {
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     private $package;
 
     /**
      * Class constructor
      *
      * @param DupArchiveHeader $archiveHeader archive header
-     * @param GAMB_DUPLICA_WP_Package  $package       package
+     * @param GAMB_WP_MIGRATOR_Package  $package       package
      */
-    public function __construct(DupArchiveHeader $archiveHeader, ?GAMB_DUPLICA_WP_Package $package = null)
+    public function __construct(DupArchiveHeader $archiveHeader, ?GAMB_WP_MIGRATOR_Package $package = null)
     {
         if ($package == null) {
             throw new Exception('Package required');
         }
         $this->package = $package;
         parent::__construct($archiveHeader);
-        $global                  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->throttleDelayInUs = $global->getMicrosecLoadReduction();
     }
 
@@ -55,11 +55,11 @@ class PackageDupArchiveCreateState extends DupArchiveCreateState
     /**
      * Set Backup
      *
-     * @param GAMB_DUPLICA_WP_Package $package Backup descriptor
+     * @param GAMB_WP_MIGRATOR_Package $package Backup descriptor
      *
      * @return void
      */
-    public function setPackage(GAMB_DUPLICA_WP_Package $package)
+    public function setPackage(GAMB_WP_MIGRATOR_Package $package)
     {
         $this->package = $package;
     }
@@ -68,7 +68,7 @@ class PackageDupArchiveCreateState extends DupArchiveCreateState
      * Create new archive
      *
      * @param DupArchiveHeader $archiveHeader   archive header
-     * @param GAMB_DUPLICA_WP_Package  $package         package descriptor
+     * @param GAMB_WP_MIGRATOR_Package  $package         package descriptor
      * @param string           $archivePath     archive path
      * @param string           $basePath        base path
      * @param int<-1,max>      $timeSliceInSecs throttle
@@ -77,12 +77,12 @@ class PackageDupArchiveCreateState extends DupArchiveCreateState
      */
     public static function createNew(
         DupArchiveHeader $archiveHeader,
-        GAMB_DUPLICA_WP_Package $package,
+        GAMB_WP_MIGRATOR_Package $package,
         $archivePath,
         $basePath,
         $timeSliceInSecs
     ) {
-        GAMB_DUPLICA_WP_Log::info("CREATE ARCHIVE STATE FOR DUP ARCHIVE");
+        GAMB_WP_MIGRATOR_Log::info("CREATE ARCHIVE STATE FOR DUP ARCHIVE");
 
         $instance = new PackageDupArchiveCreateState($archiveHeader, $package);
         if (file_exists($archivePath)) {

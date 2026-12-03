@@ -1,22 +1,22 @@
 <?php
 define('ABSPATH', __DIR__ . '/runtime/');
-define('GambDuplicaWP____PATH', dirname(__DIR__));
-require GambDuplicaWP____PATH . '/src/Utils/AbstractAutoloader.php';
-require GambDuplicaWP____PATH . '/src/Utils/Autoloader.php';
-\GambDuplicaWP\Utils\Autoloader::register();
-use GambDuplicaWP\Utils\ZipArchiveExtended;
-use GambDuplicaWP\Utils\ZipIntegrityValidator;
-use GambDuplicaWP\ProjectPolicy;
+define('GambWPMigrator____PATH', dirname(__DIR__));
+require GambWPMigrator____PATH . '/src/Utils/AbstractAutoloader.php';
+require GambWPMigrator____PATH . '/src/Utils/Autoloader.php';
+\GambWPMigrator\Utils\Autoloader::register();
+use GambWPMigrator\Utils\ZipArchiveExtended;
+use GambWPMigrator\Utils\ZipIntegrityValidator;
+use GambWPMigrator\ProjectPolicy;
 $checks = 0;
 function expect($ok, $label) { global $checks; if (!$ok) { throw new RuntimeException($label); } $checks++; }
 function reject($callback, $label) { try { $callback(); } catch (RuntimeException $error) { expect(true, $label); return; } throw new RuntimeException($label); }
 class WP_Error { public $code; public function __construct($code, $message) { $this->code = $code; } }
-expect(ProjectPolicy::guardUnconfiguredServices(false, [], 'https://connect.gamb-duplica-wp.com/test') instanceof WP_Error, 'Recusar serviço não configurado.');
-expect(ProjectPolicy::guardUnconfiguredServices(false, [], 'https://gamb-duplica-wp.com/test') instanceof WP_Error, 'Recusar domínio principal não configurado.');
+expect(ProjectPolicy::guardUnconfiguredServices(false, [], 'https://connect.gamb-wp-migrator.com/test') instanceof WP_Error, 'Recusar serviço não configurado.');
+expect(ProjectPolicy::guardUnconfiguredServices(false, [], 'https://gamb-wp-migrator.com/test') instanceof WP_Error, 'Recusar domínio principal não configurado.');
 expect(ProjectPolicy::guardUnconfiguredServices(false, [], 'https://api.github.com/test') === false, 'Preservar outros serviços.');
-expect(class_exists('GAMB_DUPLICA_WP_Constants'), 'Carregar classe legada renomeada.');
-expect(class_exists('GambDuplicaWP\Addons\ProBase\License\License'), 'Carregar complemento e instalador.');
-expect(class_exists('VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable'), 'Carregar dependência prefixada.');
+expect(class_exists('GAMB_WP_MIGRATOR_Constants'), 'Carregar classe legada renomeada.');
+expect(class_exists('GambWPMigrator\Addons\ProBase\License\License'), 'Carregar complemento e instalador.');
+expect(class_exists('VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable'), 'Carregar dependência prefixada.');
 foreach (['../outside', '/etc/passwd', 'C:\\outside', 'dir/../../outside', "bad\0name"] as $name) { expect(!ZipIntegrityValidator::isSafePath($name), 'Recusar caminho inseguro.'); }
 expect(ZipIntegrityValidator::isSafePath('wp-content/themes/example/index.php'), 'Aceitar caminho relativo.');
 $dir = __DIR__ . '/runtime'; if (!is_dir($dir)) { mkdir($dir, 0777, true); }

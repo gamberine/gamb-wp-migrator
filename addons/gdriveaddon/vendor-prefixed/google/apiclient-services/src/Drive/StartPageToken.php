@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class StartPageToken extends \VendorGambDuplicaWP\Google\Model
+class StartPageToken extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -57,4 +57,4 @@ class StartPageToken extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(StartPageToken::class, 'VendorGambDuplicaWP\Google_Service_Drive_StartPageToken');
+class_alias(StartPageToken::class, 'VendorGambWPMigrator\Google_Service_Drive_StartPageToken');

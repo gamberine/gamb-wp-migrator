@@ -1,5 +1,5 @@
 <?php
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /** Validação de tamanho e CRC; o mecanismo portátil utiliza extração temporária privada. */
 final class ZipIntegrityValidator

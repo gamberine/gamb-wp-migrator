@@ -12,16 +12,16 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-require_once(GambDuplicaWP____PATH . '/classes/host/interface.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.godaddy.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.wpengine.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.cloudways.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.wordpresscom.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.liquidweb.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.pantheon.host.php');
-require_once(GambDuplicaWP____PATH . '/classes/host/class.flywheel.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/interface.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.godaddy.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.wpengine.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.cloudways.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.wordpresscom.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.liquidweb.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.pantheon.host.php');
+require_once(GambWPMigrator____PATH . '/classes/host/class.flywheel.host.php');
 
-class GAMB_DUPLICA_WP_Custom_Host_Manager
+class GAMB_WP_MIGRATOR_Custom_Host_Manager
 {
     const HOST_GODADDY      = 'godaddy';
     const HOST_WPENGINE     = 'wpengine';
@@ -35,7 +35,7 @@ class GAMB_DUPLICA_WP_Custom_Host_Manager
     protected static $instance;
     /** @var bool */
     private $initialized = false;
-    /** @var GAMB_DUPLICA_WP_Host_interface[] */
+    /** @var GAMB_WP_MIGRATOR_Host_interface[] */
     private $customHostings = [];
     /** @var string[] */
     private $activeHostings = [];
@@ -57,13 +57,13 @@ class GAMB_DUPLICA_WP_Custom_Host_Manager
      */
     private function __construct()
     {
-        $this->customHostings[GAMB_DUPLICA_WP_WPEngine_Host::getIdentifier()]     = new GAMB_DUPLICA_WP_WPEngine_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_Cloudways_Host::getIdentifier()]    = new GAMB_DUPLICA_WP_Cloudways_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_GoDaddy_Host::getIdentifier()]      = new GAMB_DUPLICA_WP_GoDaddy_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_WordpressCom_Host::getIdentifier()] = new GAMB_DUPLICA_WP_WordpressCom_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_Liquidweb_Host::getIdentifier()]    = new GAMB_DUPLICA_WP_Liquidweb_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_Pantheon_Host::getIdentifier()]     = new GAMB_DUPLICA_WP_Pantheon_Host();
-        $this->customHostings[GAMB_DUPLICA_WP_Flywheel_Host::getIdentifier()]     = new GAMB_DUPLICA_WP_Flywheel_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_WPEngine_Host::getIdentifier()]     = new GAMB_WP_MIGRATOR_WPEngine_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_Cloudways_Host::getIdentifier()]    = new GAMB_WP_MIGRATOR_Cloudways_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_GoDaddy_Host::getIdentifier()]      = new GAMB_WP_MIGRATOR_GoDaddy_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_WordpressCom_Host::getIdentifier()] = new GAMB_WP_MIGRATOR_WordpressCom_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_Liquidweb_Host::getIdentifier()]    = new GAMB_WP_MIGRATOR_Liquidweb_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_Pantheon_Host::getIdentifier()]     = new GAMB_WP_MIGRATOR_Pantheon_Host();
+        $this->customHostings[GAMB_WP_MIGRATOR_Flywheel_Host::getIdentifier()]     = new GAMB_WP_MIGRATOR_Flywheel_Host();
     }
 
     /**
@@ -77,8 +77,8 @@ class GAMB_DUPLICA_WP_Custom_Host_Manager
             return true;
         }
         foreach ($this->customHostings as $cHost) {
-            if (!($cHost instanceof GAMB_DUPLICA_WP_Host_interface)) {
-                throw new Exception('Host must implement GAMB_DUPLICA_WP_Host_interface');
+            if (!($cHost instanceof GAMB_WP_MIGRATOR_Host_interface)) {
+                throw new Exception('Host must implement GAMB_WP_MIGRATOR_Host_interface');
             }
             if ($cHost->isHosting()) {
                 $this->activeHostings[] = $cHost->getIdentifier();
@@ -154,7 +154,7 @@ class GAMB_DUPLICA_WP_Custom_Host_Manager
      *
      * @param string $identifier Host identifier
      *
-     * @return GAMB_DUPLICA_WP_Host_interface|false
+     * @return GAMB_WP_MIGRATOR_Host_interface|false
      */
     public function getHosting($identifier)
     {

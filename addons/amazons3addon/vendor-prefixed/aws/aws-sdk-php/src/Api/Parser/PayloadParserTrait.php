@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 trait PayloadParserTrait
 {
     /**

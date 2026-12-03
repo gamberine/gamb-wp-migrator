@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Plugin Name: Gamb Duplica WP
- * Plugin URI: https://github.com/gamberine/gamb-duplica-wp
+ * Plugin Name: Gamb WP Migrator
+ * Plugin URI: https://github.com/gamberine/gamb-wp-migrator
  * Description: Cópias de segurança e migração WordPress, com geração de arquivos, banco de dados e instalador de recuperação.
  * Version: 5.1.0
  * Requires at least: 5.3
@@ -11,8 +11,8 @@
  * Author: Gamb
  * Author URI: https://github.com/gamberine
  * Network: true
- * Update URI: https://github.com/gamberine/gamb-duplica-wp
- * Text Domain: gamb-duplica-wp
+ * Update URI: https://github.com/gamberine/gamb-wp-migrator
+ * Text Domain: gamb-wp-migrator
  * License: GPL-3.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  *
@@ -34,16 +34,16 @@
 
 defined('ABSPATH') || exit;
 
-define('GambDuplicaWP_USTATS_DISALLOW', true );
+define('GambWPMigrator_USTATS_DISALLOW', true );
 require_once __DIR__ . '/src/ProjectPolicy.php';
-\GambDuplicaWP\ProjectPolicy::register();
+\GambWPMigrator\ProjectPolicy::register();
 // CHECK PHP VERSION
-define('GambDuplicaWP_PRO_PHP_MINIMUM_VERSION', '8.1');
-define('GambDuplicaWP_PRO_PHP_SUGGESTED_VERSION', '8.3');
-require_once dirname(__FILE__) . "/src/Utils/GambDuplicaWPPhpVersionCheck.php";
-if (GambDuplicaWPPhpVersionCheck::check(GambDuplicaWP_PRO_PHP_MINIMUM_VERSION, GambDuplicaWP_PRO_PHP_SUGGESTED_VERSION) === false) {
+define('GambWPMigrator_PRO_PHP_MINIMUM_VERSION', '8.1');
+define('GambWPMigrator_PRO_PHP_SUGGESTED_VERSION', '8.3');
+require_once dirname(__FILE__) . "/src/Utils/GambWPMigratorPhpVersionCheck.php";
+if (GambWPMigratorPhpVersionCheck::check(GambWPMigrator_PRO_PHP_MINIMUM_VERSION, GambWPMigrator_PRO_PHP_SUGGESTED_VERSION) === false) {
     return;
 }
 $currentPluginBootFile = __FILE__;
 
-require_once dirname(__FILE__) . '/gamb-duplica-wp-main.php';
+require_once dirname(__FILE__) . '/gamb-wp-migrator-main.php';

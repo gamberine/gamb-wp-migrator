@@ -12,12 +12,12 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Addons\ProBase\License;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Package\PComponents;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Addons\ProBase\License;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Package\PComponents;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 final class DUPX_Ctrl_S0
 {

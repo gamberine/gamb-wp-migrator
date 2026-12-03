@@ -7,14 +7,14 @@
  *
  * @link http://www.php-fig.org/psr/psr-2
  *
- * @package    gamb-duplica-wp
+ * @package    gamb-wp-migrator
  * @subpackage classes/utilities
  * @copyright  (c) 2017, Snapcreek LLC
  */
 
 // Exit if accessed directly
 defined("ABSPATH") or die("");
-class GAMB_DUPLICA_WP_Validator
+class GAMB_WP_MIGRATOR_Validator
 {
     /** @var array<string,string> $patterns */
     private static $patterns                  = [

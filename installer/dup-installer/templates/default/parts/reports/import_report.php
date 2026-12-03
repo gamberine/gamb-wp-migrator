@@ -2,7 +2,7 @@
 
 /**
  *
- * @package gamb-duplica-wp/Installer
+ * @package gamb-wp-migrator/Installer
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;

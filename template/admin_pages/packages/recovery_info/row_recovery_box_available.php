@@ -1,18 +1,18 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Views\ViewHelper;
 
 /**
  * Variables
@@ -20,7 +20,7 @@ use GambDuplicaWP\Views\ViewHelper;
  * @var ControllersManager $ctrlMng
  * @var TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Package $package
+ * @var GAMB_WP_MIGRATOR_Package $package
  */
 $package        = $tplData['package'];
 $isRecoverPoint = (RecoveryPackage::getRecoverPackageId() === $package->ID);
@@ -31,9 +31,9 @@ $colorClass = ($isRecoverPoint ? 'green' : '');
     <?php ViewHelper::disasterIcon(true, $colorClass); ?>&nbsp;
     <?php
     if ($isRecoverPoint) {
-        esc_html_e('Disaster Recovery - Is Set on this Backup', 'gamb-duplica-wp');
+        esc_html_e('Disaster Recovery - Is Set on this Backup', 'gamb-wp-migrator');
     } else {
-        esc_html_e('Disaster Recovery - Is Available for this Backup', 'gamb-duplica-wp');
+        esc_html_e('Disaster Recovery - Is Available for this Backup', 'gamb-wp-migrator');
     }
     ?>
 </h3>
@@ -64,11 +64,11 @@ $colorClass = ($isRecoverPoint ? 'green' : '');
                         type="submit"
                     >
                         <span><?php ViewHelper::disasterIcon(); ?>&nbsp;
-                        <?php esc_html_e("Set Disaster Recovery", 'gamb-duplica-wp'); ?></span>&nbsp;
+                        <?php esc_html_e("Set Disaster Recovery", 'gamb-wp-migrator'); ?></span>&nbsp;
                         <i 
                             class="fa-solid fa-question-circle fa-sm dark-gray-color dup-base-color white"
-                            data-tooltip-title="<?php esc_attr_e("Activate Recovery", 'gamb-duplica-wp'); ?>"
-                            data-tooltip="<?php esc_attr_e("This action will set this Backup as the active Disaster Recovery Backup.", 'gamb-duplica-wp'); ?>"
+                            data-tooltip-title="<?php esc_attr_e("Activate Recovery", 'gamb-wp-migrator'); ?>"
+                            data-tooltip="<?php esc_attr_e("This action will set this Backup as the active Disaster Recovery Backup.", 'gamb-wp-migrator'); ?>"
                             aria-expanded="false"
                         >
                         </i>

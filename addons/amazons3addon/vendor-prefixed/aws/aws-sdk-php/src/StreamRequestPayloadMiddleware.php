@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Exception\IncalculablePayloadException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Exception\IncalculablePayloadException;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * @internal
  */

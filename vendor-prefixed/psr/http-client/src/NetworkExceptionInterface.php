@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Client;
+namespace VendorGambWPMigrator\Psr\Http\Client;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Thrown when the request cannot be completed because of network issues.
  *

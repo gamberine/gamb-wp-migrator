@@ -2,13 +2,13 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Index;
+namespace GambWPMigrator\Libs\Index;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Generator;
 
 /**

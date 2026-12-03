@@ -9,12 +9,12 @@
  * @copyright 2017 Jim Wigginton
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\BaseCurves\TwistedEdwards;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Hash;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Random;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\BaseCurves\TwistedEdwards;
+use VendorGambWPMigrator\phpseclib3\Crypt\Hash;
+use VendorGambWPMigrator\phpseclib3\Crypt\Random;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 class Ed448 extends TwistedEdwards
 {
     const HASH = 'shake256-912';
@@ -121,7 +121,7 @@ class Ed448 extends TwistedEdwards
     /**
      * Creates a random scalar multiplier
      *
-     * @return \VendorGambDuplicaWP\phpseclib3\Math\PrimeField\Integer
+     * @return \VendorGambWPMigrator\phpseclib3\Math\PrimeField\Integer
      */
     public function createRandomMultiplier()
     {
@@ -135,7 +135,7 @@ class Ed448 extends TwistedEdwards
      * A point (x,y) is represented in extended homogeneous coordinates (X, Y, Z, T),
      * with x = X/Z, y = Y/Z, x * y = T/Z.
      *
-     * @return \VendorGambDuplicaWP\phpseclib3\Math\PrimeField\Integer[]
+     * @return \VendorGambWPMigrator\phpseclib3\Math\PrimeField\Integer[]
      */
     public function convertToInternal(array $p)
     {

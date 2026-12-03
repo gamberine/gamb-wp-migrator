@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Cache;
+namespace VendorGambWPMigrator\Psr\Cache;
 
 /**
  * CacheItemPoolInterface generates CacheItemInterface objects.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -53,7 +53,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
     </li>
     <li>
         <b>Basic Auth Authentication is enabled.</b> 
-        If you have basic auth enabled, please go to "gamb-duplica-wp Pro" > "Settings" > "Packages" > "Advanced Settings" and
+        If you have basic auth enabled, please go to "gamb-wp-migrator Pro" > "Settings" > "Packages" > "Advanced Settings" and
         set the "Basic Auth" option to enabled and enter the username and password. After saving the settings restart the import process.
     </li>
     <li>

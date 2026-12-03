@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log;
+namespace VendorGambWPMigrator\Psr\Log;
 
 /**
  * This Logger can be used to avoid conditional log calls.
@@ -21,7 +21,7 @@ class NullLogger extends AbstractLogger
      *
      * @return void
      *
-     * @throws \VendorGambDuplicaWP\Psr\Log\InvalidArgumentException
+     * @throws \VendorGambWPMigrator\Psr\Log\InvalidArgumentException
      */
     public function log($level, $message, array $context = array())
     {

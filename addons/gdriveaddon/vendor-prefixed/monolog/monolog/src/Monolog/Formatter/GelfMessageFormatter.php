@@ -9,11 +9,11 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Formatter;
+namespace VendorGambWPMigrator\Monolog\Formatter;
 
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Gelf\Message;
-use VendorGambDuplicaWP\Monolog\Utils;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Gelf\Message;
+use VendorGambWPMigrator\Monolog\Utils;
 /**
  * Serializes a log message to GELF
  * @see http://docs.graylog.org/en/latest/pages/gelf.html

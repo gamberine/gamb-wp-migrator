@@ -1,6 +1,6 @@
-/*! gamb-duplica-wp iframe modal box */
+/*! gamb-wp-migrator iframe modal box */
 
-class GambDuplicaWPModalBox {
+class GambWPMigratorModalBox {
     #url;
     #modal;
     #iframe;
@@ -11,11 +11,11 @@ class GambDuplicaWPModalBox {
 
     constructor(options = {}) {
         if (!options.url && !options.htmlContent) {
-            throw 'gamb-duplica-wpModalBox: url or htmlContent option is required';
+            throw 'gamb-wp-migratorModalBox: url or htmlContent option is required';
         }
 
         if (options.url && options.htmlContent) {
-            throw 'gamb-duplica-wpModalBox: url and htmlContent options cannot be used together';
+            throw 'gamb-wp-migratorModalBox: url and htmlContent options cannot be used together';
         }
 
         if (options.url) {

@@ -1,33 +1,33 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Utils\ZipArchiveExtended;
+use GambWPMigrator\Utils\ZipArchiveExtended;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global                = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global                = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 $isZipArchiveAvailable = ZipArchiveExtended::isPhpZipAvailable();
-$isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
+$isShellZipAvailable   = (GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath() != null);
 ?>
 
 <h3 class="title">
-    <?php esc_html_e("Archive", 'gamb-duplica-wp') ?>
+    <?php esc_html_e("Archive", 'gamb-wp-migrator') ?>
 </h3>
 <hr size="1" />
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Compression", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Compression", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input 
@@ -39,7 +39,7 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
         <?php checked($global->archive_compression, false); ?> 
     >
     <label for="archive_compression_off">
-        <?php esc_html_e("Off", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Off", 'gamb-wp-migrator'); ?>
     </label> &nbsp;
     <input 
         type="radio" 
@@ -50,21 +50,21 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
         <?php checked($global->archive_compression); ?>  
     >
     <label for="archive_compression_on">
-        <?php esc_html_e("On", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("On", 'gamb-wp-migrator'); ?>
     </label>
     <?php $tipContent = __(
         'This setting controls archive compression. The setting apply to all Archive Engine formats.
         For ZipArchive this setting only works on PHP 7.0 or higher.',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ); ?>&nbsp;
     <i style="margin-right:7px;" class="fa-solid fa-question-circle fa-sm dark-gray-color"
-        data-tooltip-title="<?php esc_attr_e("Archive Compression", 'gamb-duplica-wp'); ?>"
+        data-tooltip-title="<?php esc_attr_e("Archive Compression", 'gamb-wp-migrator'); ?>"
         data-tooltip="<?php echo esc_attr($tipContent); ?>">
     </i>
 </div>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Archive Engine", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Archive Engine", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
 <div class="engine-radio">
@@ -73,11 +73,11 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
         type="radio"
         name="archive_build_mode" id="archive_build_mode3"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive; ?>"
-        <?php checked($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive); ?>
-        <?php disabled(!$global->isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive)) ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive; ?>"
+        <?php checked($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive); ?>
+        <?php disabled(!$global->isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive)) ?>
     >
-    <label for="archive_build_mode3"><?php esc_html_e("DupArchive", 'gamb-duplica-wp'); ?></label> &nbsp; &nbsp;
+    <label for="archive_build_mode3"><?php esc_html_e("DupArchive", 'gamb-wp-migrator'); ?></label> &nbsp; &nbsp;
     </div>
     <div class="engine-radio <?php echo ($isShellZipAvailable) ? '' : 'engine-radio-disabled'; ?>">
     <input
@@ -86,11 +86,11 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
         name="archive_build_mode"
         id="archive_build_mode1"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec; ?>"
-        <?php checked($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec); ?>
-        <?php disabled(!$global->isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec)) ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec; ?>"
+        <?php checked($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec); ?>
+        <?php disabled(!$global->isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec)) ?>
     >
-    <label for="archive_build_mode1"><?php esc_html_e("Shell Zip", 'gamb-duplica-wp'); ?></label>
+    <label for="archive_build_mode1"><?php esc_html_e("Shell Zip", 'gamb-wp-migrator'); ?></label>
     </div>
     <div class="engine-radio">
     <input
@@ -99,11 +99,11 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
         name="archive_build_mode"
         id="archive_build_mode2"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive; ?>"
-        <?php checked($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive); ?>
-        <?php disabled(!$global->isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive)) ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive; ?>"
+        <?php checked($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive); ?>
+        <?php disabled(!$global->isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive)) ?>
     >
-    <label for="archive_build_mode2"><?php esc_html_e("ZIP PHP", 'gamb-duplica-wp'); ?></label>
+    <label for="archive_build_mode2"><?php esc_html_e("ZIP PHP", 'gamb-wp-migrator'); ?></label>
     </div>
 
     <br style="clear:both"/>
@@ -111,15 +111,15 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
     <!-- DUPARCHIVE -->
     <div class="engine-sub-opts" id="engine-details-3" style="display:none">
     <?php
-    esc_html_e('This option creates a custom gamb-duplica-wp Archive Format (.daf) archive file.', 'gamb-duplica-wp');
+    esc_html_e('This option creates a custom gamb-wp-migrator Archive Format (.daf) archive file.', 'gamb-wp-migrator');
     echo '<br/>  ';
-    esc_html_e('This option is fully multi-threaded and recommended for large sites or throttled servers.', 'gamb-duplica-wp');
+    esc_html_e('This option is fully multi-threaded and recommended for large sites or throttled servers.', 'gamb-wp-migrator');
     echo '<br/>  ';
     printf(
-        '%s <a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-work-with-daf-files-and-the-duparchive-extraction-tool')
+        '%s <a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-work-with-daf-files-and-the-duparchive-extraction-tool')
         . '" target="_blank">%s</a> ',
-        esc_html__('For details on how to use and manually extract the DAF format please see the ', 'gamb-duplica-wp'),
-        esc_html__('online documentation.', 'gamb-duplica-wp')
+        esc_html__('For details on how to use and manually extract the DAF format please see the ', 'gamb-wp-migrator'),
+        esc_html__('online documentation.', 'gamb-wp-migrator')
     );
     ?>
     </div>
@@ -138,25 +138,25 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
     <!-- ZIP ARCHIVE -->
     <div class="engine-sub-opts" id="engine-details-2" style="display:none;">
     <div class="margin-bottom-1" >
-        <span><?php esc_html_e("Process Mode", 'gamb-duplica-wp'); ?></span>&nbsp;
+        <span><?php esc_html_e("Process Mode", 'gamb-wp-migrator'); ?></span>&nbsp;
         <select  name="ziparchive_mode" id="ziparchive_mode"  onchange="DupPro.UI.setZipArchiveMode();" class="inline-display width-medium margin-0" >
-            <option <?php selected($global->ziparchive_mode, GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded); ?>
-                value="<?php echo (int) GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded ?>">
-                <?php esc_html_e("Multi-Threaded", 'gamb-duplica-wp'); ?>
+            <option <?php selected($global->ziparchive_mode, GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded); ?>
+                value="<?php echo (int) GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded ?>">
+                <?php esc_html_e("Multi-Threaded", 'gamb-wp-migrator'); ?>
             </option>
-            <option <?php selected($global->ziparchive_mode == GAMB_DUPLICA_WP_ZipArchive_Mode::SingleThread); ?>
-                value="<?php echo (int) GAMB_DUPLICA_WP_ZipArchive_Mode::SingleThread ?>">
-                <?php esc_html_e("Single-Threaded", 'gamb-duplica-wp'); ?>
+            <option <?php selected($global->ziparchive_mode == GAMB_WP_MIGRATOR_ZipArchive_Mode::SingleThread); ?>
+                value="<?php echo (int) GAMB_WP_MIGRATOR_ZipArchive_Mode::SingleThread ?>">
+                <?php esc_html_e("Single-Threaded", 'gamb-wp-migrator'); ?>
             </option>
         </select>&nbsp;
         <i style="margin-right:7px;" class="fa-solid fa-question-circle fa-sm dark-gray-color"
-            data-tooltip-title="<?php esc_attr_e("PHP ZipArchive Mode", 'gamb-duplica-wp'); ?>"
+            data-tooltip-title="<?php esc_attr_e("PHP ZipArchive Mode", 'gamb-wp-migrator'); ?>"
             data-tooltip="<?php
             esc_attr_e(
                 'Single-Threaded mode attempts to create the entire archive in one request.  
                 Multi-Threaded mode allows the archive to be chunked over multiple requests. 
                 Multi-Threaded mode is typically slower but much more reliable especially for larger sites.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>"></i>
     </div>
@@ -169,7 +169,7 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
     </div>
 
     <div id="dpro-ziparchive-mode-mt">
-        <span><?php esc_html_e("Buffer Size", 'gamb-duplica-wp'); ?></span>&nbsp;
+        <span><?php esc_html_e("Buffer Size", 'gamb-wp-migrator'); ?></span>&nbsp;
         <input 
             maxlength="4"
             class="inline-display width-small margin-0"
@@ -178,20 +178,20 @@ $isShellZipAvailable   = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
             type="text" name="ziparchive_chunk_size_in_mb" id="ziparchive_chunk_size_in_mb"
             value="<?php echo (int) $global->ziparchive_chunk_size_in_mb; ?>"
         >
-        <?php esc_html_e('MB', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('MB', 'gamb-wp-migrator'); ?>
         <?php
         $toolTipContent = __(
             'Buffer size only applies to multi-threaded requests and indicates how large an archive will get before a close is registered. 
             Higher values are faster but can be more unstable based on the hosts max_execution_time.',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>
         <i style="margin-right:7px" class="fa-solid fa-question-circle fa-sm dark-gray-color"
-            data-tooltip-title="<?php esc_attr_e("PHP ZipArchive Buffer", 'gamb-duplica-wp'); ?>"
+            data-tooltip-title="<?php esc_attr_e("PHP ZipArchive Buffer", 'gamb-wp-migrator'); ?>"
             data-tooltip="<?php echo esc_attr($toolTipContent); ?>"
         >
         </i>
-        <div id="ziparchive_chunk_size_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ziparchive_chunk_size_error_container" class="gamb-wp-migrator-error-container"></div>
     </div>
     </div>
 </div>

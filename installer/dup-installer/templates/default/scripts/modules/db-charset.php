@@ -7,9 +7,9 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescDatabase;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescDatabase;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 $paramsManager = PrmMng::getInstance();
 ?>

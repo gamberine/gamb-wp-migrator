@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Parser;
+namespace VendorGambWPMigrator\Aws\S3\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\Aws\S3\CalculatesChecksumTrait;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3Exception;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\Aws\S3\CalculatesChecksumTrait;
+use VendorGambWPMigrator\Aws\S3\Exception\S3Exception;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * A custom s3 result mutator that validates the response checksums.
  *

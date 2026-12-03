@@ -1,30 +1,30 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $isTemplateEdit
  */
 $isTemplateEdit = $tplData['isTemplateEdit'];
-/** @var ?GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var ?GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = ($tplData['template'] ?? null);
 
-$archive_format = (GAMB_DUPLICA_WP_Global_Entity::getInstance()->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive ? 'daf' : 'zip');
+$archive_format = (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive ? 'daf' : 'zip');
 ?>
 <div class="dup-box dup-archive-filters-wrapper">
     <div class="dup-box-title" >
-        <i class="far fa-file-archive fa-sm"></i> <?php esc_html_e('Backup', 'gamb-duplica-wp') ?> 
+        <i class="far fa-file-archive fa-sm"></i> <?php esc_html_e('Backup', 'gamb-wp-migrator') ?>
         <?php if (!$isTemplateEdit) { ?>
             <sup class="dup-box-title-badge">
                 <?php echo esc_html($archive_format); ?>
@@ -34,27 +34,27 @@ $archive_format = (GAMB_DUPLICA_WP_Global_Entity::getInstance()->getBuildMode() 
         <?php $tplMng->render('parts/packages/filters/section_filters_incons'); ?>
         <button class="dup-box-arrow">
             <span class="screen-reader-text">
-                <?php esc_html_e('Toggle panel:', 'gamb-duplica-wp') ?> <?php esc_html_e('Archive Settings', 'gamb-duplica-wp') ?>
+                <?php esc_html_e('Toggle panel:', 'gamb-wp-migrator') ?> <?php esc_html_e('Archive Settings', 'gamb-wp-migrator') ?>
             </span>
         </button>
     </div>
     
     <div
         id="dup-pack-archive-panel" 
-        class="dup-box-panel <?php echo GAMB_DUPLICA_WP_UI_ViewState::getValue('dup-pack-archive-panel') ? '' : 'no-display'; ?>" 
+        class="dup-box-panel <?php echo GAMB_WP_MIGRATOR_UI_ViewState::getValue('dup-pack-archive-panel') ? '' : 'no-display'; ?>"
     >
         <div data-dpro-tabs="true">
             <ul>
                 <li class="filter-files-tab">
-                    <?php esc_html_e('Filters', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('Filters', 'gamb-wp-migrator') ?>
                 </li>
                 <?php if (is_multisite()) { ?>
                     <li class="filter-mu-tab" >
-                        <?php esc_html_e('Multisite', 'gamb-duplica-wp') ?>
+                        <?php esc_html_e('Multisite', 'gamb-wp-migrator') ?>
                     </li>
                 <?php } ?>
                 <li class="archive-setup-tab">
-                    <?php esc_html_e('Security', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('Security', 'gamb-wp-migrator') ?>
                 </li>
             </ul>
 
@@ -82,11 +82,11 @@ $archive_format = (GAMB_DUPLICA_WP_Global_Entity::getInstance()->getBuildMode() 
     </div>
 </div>
 
-<div class="gamb-duplica-wp-error-container"></div>
+<div class="gamb-wp-migrator-error-container"></div>
 <?php
-    $alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert1->title   = __('ERROR!', 'gamb-duplica-wp');
-    $alert1->message = __('You can\'t exclude all sites.', 'gamb-duplica-wp');
+    $alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert1->title   = __('ERROR!', 'gamb-wp-migrator');
+    $alert1->message = __('You can\'t exclude all sites.', 'gamb-wp-migrator');
     $alert1->initAlert();
 ?>
 <script>

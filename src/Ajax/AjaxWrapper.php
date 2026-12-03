@@ -1,17 +1,17 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Error;
 use Exception;
 
@@ -56,10 +56,10 @@ class AjaxWrapper
 
         ob_start();
         try {
-            GAMB_DUPLICA_WP_Handler::init_error_handler();
+            GAMB_WP_MIGRATOR_Handler::init_error_handler();
             $nonce = SnapUtil::sanitizeNSCharsNewline($nonce);
             if (!wp_verify_nonce($nonce, $nonceaction)) {
-                GAMB_DUPLICA_WP_Log::trace('Security issue');
+                GAMB_WP_MIGRATOR_Log::trace('Security issue');
                 throw new Exception('Security issue');
             }
 
@@ -76,13 +76,13 @@ class AjaxWrapper
             // execute ajax function
             $result['funcData'] = call_user_func($callback);
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, 'Error executing ajax callback');
+            GAMB_WP_MIGRATOR_Log::traceException($e, 'Error executing ajax callback');
             $error             = true;
             $result['message'] = $e->getMessage();
         } finally {
             $result['output'] = ob_get_clean();
             if ($errorUnespectedOutput && !empty($result['output'])) {
-                GAMB_DUPLICA_WP_Log::trace('Unexpected output: ' . substr($result['output'], 0, 250));
+                GAMB_WP_MIGRATOR_Log::trace('Unexpected output: ' . substr($result['output'], 0, 250));
                 $error = true;
             }
         }
@@ -116,10 +116,10 @@ class AjaxWrapper
     ) {
         ob_start();
         try {
-            GAMB_DUPLICA_WP_Handler::init_error_handler();
+            GAMB_WP_MIGRATOR_Handler::init_error_handler();
             $nonce = SnapUtil::sanitizeNSCharsNewline($nonce);
             if (!wp_verify_nonce($nonce, $nonceaction)) {
-                GAMB_DUPLICA_WP_Log::trace('Security issue');
+                GAMB_WP_MIGRATOR_Log::trace('Security issue');
                 throw new Exception('Security issue');
             }
 
@@ -147,13 +147,13 @@ class AjaxWrapper
                 throw new Exception('Unexpected output');
             }
 
-            \GambDuplicaWP\Libs\Snap\SnapIO::serveFileForDownload(
+            \GambWPMigrator\Libs\Snap\SnapIO::serveFileForDownload(
                 $fileInfo['path'],
                 $fileInfo['name'],
-                GambDuplicaWP_PRO_BUFFER_DOWNLOAD_SIZE
+                GambWPMigrator_PRO_BUFFER_DOWNLOAD_SIZE
             );
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, 'Error executing ajax callback file download');
+            GAMB_WP_MIGRATOR_Log::traceException($e, 'Error executing ajax callback file download');
             SnapIO::serverError500();
         } finally {
             ob_end_clean();

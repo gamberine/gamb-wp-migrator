@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 trait CacheTrait
 {
     /**

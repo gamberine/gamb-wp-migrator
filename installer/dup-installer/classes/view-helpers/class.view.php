@@ -12,11 +12,11 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Libs\Snap\SnapURL;
 
 /**
  * View functions

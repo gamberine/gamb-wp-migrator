@@ -3,15 +3,15 @@
 /**
  * Class that collects the functions of initial checks on the requirements to run the plugin
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Addons;
+namespace GambWPMigrator\Installer\Core\Addons;
 
-use GambDuplicaWP\Installer\Core\Hooks\HooksMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Hooks\HooksMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Utils\Log\Log;
 
 final class InstAddonsManager
 {
@@ -59,7 +59,7 @@ final class InstAddonsManager
                 Log::info('CAN\'T ENABLE ADDON ' . $addon->getSlug());
             }
         }
-        HooksMng::getInstance()->doAction('gamb-duplica-wp_addons_loaded');
+        HooksMng::getInstance()->doAction('gamb-wp-migrator_addons_loaded');
     }
 
     /**
@@ -138,7 +138,7 @@ final class InstAddonsManager
 
                 if (strcasecmp($elem, $info['filename']) === 0) {
                     $addonMainFile  = $checkDir . $elem . '/' . $addonElem;
-                    $addonMainClass = '\\GambDuplicaWP\\Installer\\Addons\\' . $info['filename'] . '\\' . $info['filename'];
+                    $addonMainClass = '\\GambWPMigrator\\Installer\\Addons\\' . $info['filename'] . '\\' . $info['filename'];
                     break;
                 }
             }
@@ -148,7 +148,7 @@ final class InstAddonsManager
             }
 
             try {
-                if (!is_subclass_of($addonMainClass, \GambDuplicaWP\Installer\Core\Addons\InstAbstractAddonCore::class)) {
+                if (!is_subclass_of($addonMainClass, \GambWPMigrator\Installer\Core\Addons\InstAbstractAddonCore::class)) {
                     continue;
                 }
             } catch (\Exception $e) {

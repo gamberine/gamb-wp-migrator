@@ -6,7 +6,7 @@
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Binary;
+namespace GambWPMigrator\Libs\Binary;
 
 class BinaryFormat
 {

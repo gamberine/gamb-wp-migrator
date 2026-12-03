@@ -2,19 +2,19 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
+use GambWPMigrator\Controllers\SettingsPageController;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -24,29 +24,29 @@ $settingsPackageUrl = SettingsPageController::getInstance()->getMenuLink(Setting
 <script id="hb-mysqldump-limit-result" type="text/x-handlebars-template">
     <div class="title" onclick="DupPro.Pack.toggleScanItem(this);">
         <div class="text">
-            <i class="fa fa-caret-right"></i> <?php esc_html_e('Mysqldump memory check', 'gamb-duplica-wp'); ?>
+            <i class="fa fa-caret-right"></i> <?php esc_html_e('Mysqldump memory check', 'gamb-wp-migrator'); ?>
         </div>
         <div id="data-db-status-mysqldump-limit">
             {{#if DB.Status.mysqlDumpMemoryCheck}}
-                <div class="badge badge-pass"><?php esc_html_e('Good', 'gamb-duplica-wp'); ?></div>
+                <div class="badge badge-pass"><?php esc_html_e('Good', 'gamb-wp-migrator'); ?></div>
             {{else}}
-                <div class="badge badge-warn"><?php esc_html_e('Notice', 'gamb-duplica-wp'); ?></div>
+                <div class="badge badge-warn"><?php esc_html_e('Notice', 'gamb-wp-migrator'); ?></div>
             {{/if}}
         </div>
     </div>
     {{#if DB.Status.mysqlDumpMemoryCheck}}
         <div class="info">
             <p class="green">
-                <?php esc_html_e('The database size is within the allowed mysqldump size limit.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('The database size is within the allowed mysqldump size limit.', 'gamb-wp-migrator'); ?>
             </p>
             <?php
             echo wp_kses(
                 sprintf(
                     _x(
                         'If you encounter any issues with mysqldump please change the setting SQL Mode to PHP Code. 
-                        You can do that by opening %1$sgamb-duplica-wp Pro > Settings > Backups.%2$s',
+                        You can do that by opening %1$sgamb-wp-migrator Pro > Settings > Backups.%2$s',
                         '1$s and 2$s represent opening and closing anchor tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a href="' . esc_url($settingsPackageUrl) . '" target="_blank">',
                     '</a>'
@@ -63,19 +63,19 @@ $settingsPackageUrl = SettingsPageController::getInstance()->getMenuLink(Setting
     {{else}}
         <div class="info" style="display:block;">
             <p class="red">
-                <?php esc_html_e('The database size exceeds the allowed mysqldump size limit.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('The database size exceeds the allowed mysqldump size limit.', 'gamb-wp-migrator'); ?>
             </p>
             <?php
             esc_html_e(
                 'The database size is larger than the PHP memory_limit value.
                 This can lead into issues when building a Backup, during which the system can run out of memory. 
                 To fix this issue please consider doing one of the below mentioned recommendations.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
             <hr size="1" />
             <p>
-                <b><?php esc_html_e('RECOMMENDATIONS:', 'gamb-duplica-wp'); ?></b>
+                <b><?php esc_html_e('RECOMMENDATIONS:', 'gamb-wp-migrator'); ?></b>
             </p>
             <ul class="dup-pro-simple-style-disc" >
                 <li>
@@ -83,9 +83,9 @@ $settingsPackageUrl = SettingsPageController::getInstance()->getMenuLink(Setting
                     sprintf(
                         _x(
                             'Please change the setting SQL Mode to PHP Code.
-                            You can do that by opening %1$sgamb-duplica-wp Pro > Settings > Backups.%2$s',
+                            You can do that by opening %1$sgamb-wp-migrator Pro > Settings > Backups.%2$s',
                             '%1$s and %2$s represent opening and closing anchor tags',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<a href="' . esc_url($settingsPackageUrl) . '" target="_blank">',
                         '</a>'
@@ -105,7 +105,7 @@ $settingsPackageUrl = SettingsPageController::getInstance()->getMenuLink(Setting
                             'If you want to build the backup with mysqldump, increase the PHP <b>memory_limit</b> 
                             value in your php.ini file to at least %1$s.',
                             '%1$s represents the memory limit value (e.g. 256MB)',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<b><span id="data-db-size3">{{DB.Status.requiredMysqlDumpLimit}}</span></b>'
                     ),

@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
-use GambDuplicaWP\Core\Models\UpdateFromInputInterface;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\Settings\ModelMigrateSettingsInterface;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Core\Models\UpdateFromInputInterface;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\Settings\ModelMigrateSettingsInterface;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * Secure Global Entity. Used to store settings requiring encryption.
  *
  * @todo remove this entity and put props on globals
  */
-class GAMB_DUPLICA_WP_Secure_Global_Entity extends AbstractEntitySingleton implements UpdateFromInputInterface, ModelMigrateSettingsInterface
+class GAMB_WP_MIGRATOR_Secure_Global_Entity extends AbstractEntitySingleton implements UpdateFromInputInterface, ModelMigrateSettingsInterface
 {
     /** @var string */
     public $basic_auth_password = '';
@@ -38,7 +38,7 @@ class GAMB_DUPLICA_WP_Secure_Global_Entity extends AbstractEntitySingleton imple
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_Secure_Global_Entity';
+        return 'GAMB_WP_MIGRATOR_Secure_Global_Entity';
     }
 
     /**

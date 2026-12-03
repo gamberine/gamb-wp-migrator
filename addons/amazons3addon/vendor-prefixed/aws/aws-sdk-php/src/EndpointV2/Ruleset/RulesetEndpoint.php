@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Ruleset;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Ruleset;
 
 /**
  * Represents a fully resolved endpoint that a

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,27 +9,27 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global    = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-$boxOpened = GAMB_DUPLICA_WP_UI_ViewState::getValue('dup-pack-storage-panel');
+$global    = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+$boxOpened = GAMB_WP_MIGRATOR_UI_ViewState::getValue('dup-pack-storage-panel');
 ?>
 <div class="dup-box" id="dup-pack-storage-panel-area">
     <div class="dup-box-title" id="dpro-store-title">
         <i class="fas fa-server fa-sm"></i> 
-        <?php esc_html_e('Storage', 'gamb-duplica-wp') ?> <sup id="dpro-storage-title-count" class="dup-box-title-badge"></sup>
+        <?php esc_html_e('Storage', 'gamb-wp-migrator') ?> <sup id="dpro-storage-title-count" class="dup-box-title-badge"></sup>
         <button class="dup-box-arrow">
             <span class="screen-reader-text">
-                <?php esc_html_e('Toggle panel:', 'gamb-duplica-wp') ?> <?php esc_html_e('Storage Options', 'gamb-duplica-wp') ?>
+                <?php esc_html_e('Toggle panel:', 'gamb-wp-migrator') ?> <?php esc_html_e('Storage Options', 'gamb-wp-migrator') ?>
             </span>
         </button>
     </div>          
     <div id="dup-pack-storage-panel" class="dup-box-panel <?php echo ($boxOpened ? '' : 'no-display'); ?>">
         <p>
-            <?php esc_html_e('Choose the storage location(s) where the Backup and Installer files will be saved.', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Choose the storage location(s) where the Backup and Installer files will be saved.', 'gamb-wp-migrator') ?>
         </p>
         <?php $tplMng->render(
             'parts/storage/select_list',

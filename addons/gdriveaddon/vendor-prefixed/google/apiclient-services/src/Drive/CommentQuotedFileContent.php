@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class CommentQuotedFileContent extends \VendorGambDuplicaWP\Google\Model
+class CommentQuotedFileContent extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -57,4 +57,4 @@ class CommentQuotedFileContent extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(CommentQuotedFileContent::class, 'VendorGambDuplicaWP\Google_Service_Drive_CommentQuotedFileContent');
+class_alias(CommentQuotedFileContent::class, 'VendorGambWPMigrator\Google_Service_Drive_CommentQuotedFileContent');

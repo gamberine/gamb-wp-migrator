@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var gamb-duplica-wp\Core\Controllers\PageAction[] $tplData['actions']
- * @var gamb-duplica-wp\Models\BrandEntity $brand
+ * @var gamb-wp-migrator\Core\Controllers\PageAction[] $tplData['actions']
+ * @var gamb-wp-migrator\Models\BrandEntity $brand
  */
 $brand          = $tplData['brand'];
 $brand_list_url = ControllersManager::getCurrentLink([ControllersManager::QUERY_STRING_INNER_PAGE => SettingsPageController::BRAND_INNER_PAGE_LIST]);
@@ -32,7 +32,7 @@ add_action('the_editor', function ($editorMarkup) {
 ?>
 <div class="dup-toolbar">
     <a href="<?php echo esc_url($brand_list_url); ?>" class="button secondary hollow small ">
-        <i class="far fa-image"></i> <?php esc_html_e('Brands', 'gamb-duplica-wp'); ?>
+        <i class="far fa-image"></i> <?php esc_html_e('Brands', 'gamb-wp-migrator'); ?>
     </a>
 </div>
 <hr class="dup-toolbar-divider"/>
@@ -53,7 +53,7 @@ add_action('the_editor', function ($editorMarkup) {
         }
         ?>
     </div>
-    <h2><?php esc_html_e('Preview Area:', 'gamb-duplica-wp'); ?></h2>
+    <h2><?php esc_html_e('Preview Area:', 'gamb-wp-migrator'); ?></h2>
     <div class="preview-area">
         <div class="preview-box">
             <div class="preview-header">
@@ -63,26 +63,26 @@ add_action('the_editor', function ($editorMarkup) {
                     </div>
                     <div class="preview-version">
                         <?php
-                        esc_html_e("version: ", 'gamb-duplica-wp');
-                        echo esc_html(GambDuplicaWP_PRO_VERSION);
+                        esc_html_e("version: ", 'gamb-wp-migrator');
+                        echo esc_html(GambWPMigrator_PRO_VERSION);
                         ?> <br/>
                         » <a href="javascript:void(0)">
-                            <?php esc_html_e("info", 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e("info", 'gamb-wp-migrator'); ?>
                         </a> » <a href="javascript:void(0)">
-                            <?php esc_html_e("help", 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e("help", 'gamb-wp-migrator'); ?>
                         </a> <i class="fa-solid fa-question-circle fa-sm dark-gray-color"></i>
                     </div>
                 </div>
             </div>
             <div class="preview-content">
-                <div class="preview-mode"><?php esc_html_e("Mode: Standard Install", 'gamb-duplica-wp'); ?></div>
+                <div class="preview-mode"><?php esc_html_e("Mode: Standard Install", 'gamb-wp-migrator'); ?></div>
                 <div class="preview-steps">
-                    <?php esc_html_e("Step 1 of 4: Deployment", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("Step 1 of 4: Deployment", 'gamb-wp-migrator'); ?>
                 </div>
             </div>
         </div>
         <div class="preview-notes">
-            <?php esc_html_e("Note: Be sure to validate the final results in the installer.php file.", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Note: Be sure to validate the final results in the installer.php file.", 'gamb-wp-migrator'); ?>
         </div>
     </div>
     <br style="clear:both" />
@@ -92,28 +92,28 @@ add_action('the_editor', function ($editorMarkup) {
         onclick="return DupPro.Settings.Brand.Save();"
         <?php disabled($brand->isDefault()); ?>
     >
-        <?php esc_html_e('Save Brand', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Save Brand', 'gamb-wp-migrator'); ?>
     </button>
 </form>
 
 <!-- ==========================================
 THICK-BOX DIALOGS: -->
 <?php
-    $alert1               = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert1->title        = __('Branding Guide', 'gamb-duplica-wp');
+    $alert1               = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert1->title        = __('Branding Guide', 'gamb-wp-migrator');
     $alert1->templatePath = 'parts/dialogs/contents/branding-guide';
     $alert1->width        = 650;
     $alert1->height       = 400;
     $alert1->initAlert();
 
-    $alert2          = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert2->title   = __('Brand Name', 'gamb-duplica-wp');
-    $alert2->message = __("WARNING: Brand name cannot be named like <strong>Default</strong> because is a reserved name.", 'gamb-duplica-wp');
+    $alert2          = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert2->title   = __('Brand Name', 'gamb-wp-migrator');
+    $alert2->message = __("WARNING: Brand name cannot be named like <strong>Default</strong> because is a reserved name.", 'gamb-wp-migrator');
     $alert2->initAlert();
 
-    $alert3          = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert3->title   = __('Brand Logo', 'gamb-duplica-wp');
-    $alert3->message = __("WARNING: Brand logo have a wrong URL.", 'gamb-duplica-wp');
+    $alert3          = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert3->title   = __('Brand Logo', 'gamb-wp-migrator');
+    $alert3->message = __("WARNING: Brand logo have a wrong URL.", 'gamb-wp-migrator');
     $alert3->initAlert();
 ?>
 

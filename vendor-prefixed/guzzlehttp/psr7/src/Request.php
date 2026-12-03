@@ -1,12 +1,12 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * PSR-7 request implementation.
  */

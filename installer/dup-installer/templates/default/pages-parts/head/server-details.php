@@ -1,7 +1,7 @@
 <?php
 
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 $archiveConfig = DUPX_ArchiveConfig::getInstance();
 ?>

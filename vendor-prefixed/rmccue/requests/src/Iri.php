@@ -5,13 +5,13 @@
  *
  * @package Requests\Utilities
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument;
-use VendorGambDuplicaWP\WpOrg\Requests\Ipv6;
-use VendorGambDuplicaWP\WpOrg\Requests\Port;
-use VendorGambDuplicaWP\WpOrg\Requests\Utility\InputValidator;
+use VendorGambWPMigrator\WpOrg\Requests\Exception;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument;
+use VendorGambWPMigrator\WpOrg\Requests\Ipv6;
+use VendorGambWPMigrator\WpOrg\Requests\Port;
+use VendorGambWPMigrator\WpOrg\Requests\Utility\InputValidator;
 /**
  * IRI parser/serialiser/normaliser
  *
@@ -202,7 +202,7 @@ class Iri
      *
      * @param string|Stringable|null $iri
      *
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $iri argument is not a string, Stringable or null.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $iri argument is not a string, Stringable or null.
      */
     public function __construct($iri = null)
     {
@@ -216,9 +216,9 @@ class Iri
      *
      * Returns false if $base is not absolute, otherwise an IRI.
      *
-     * @param \VendorGambDuplicaWP\WpOrg\Requests\Iri|string $base (Absolute) Base IRI
-     * @param \VendorGambDuplicaWP\WpOrg\Requests\Iri|string $relative Relative IRI
-     * @return \VendorGambDuplicaWP\WpOrg\Requests\Iri|false
+     * @param \VendorGambWPMigrator\WpOrg\Requests\Iri|string $base (Absolute) Base IRI
+     * @param \VendorGambWPMigrator\WpOrg\Requests\Iri|string $relative Relative IRI
+     * @return \VendorGambWPMigrator\WpOrg\Requests\Iri|false
      */
     public static function absolutize($base, $relative)
     {

@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GambDuplicaWP\Ajax\ServicesBrand;
-use GambDuplicaWP\Ajax\ServicesDashboard;
-use GambDuplicaWP\Ajax\ServicesImport;
-use GambDuplicaWP\Ajax\ServicesNotifications;
-use GambDuplicaWP\Ajax\ServicesPackage;
-use GambDuplicaWP\Ajax\ServicesRecovery;
-use GambDuplicaWP\Ajax\ServicesSchedule;
-use GambDuplicaWP\Ajax\ServicesSettings;
-use GambDuplicaWP\Ajax\ServicesStorage;
-use GambDuplicaWP\Ajax\ServicesTools;
+use GambWPMigrator\Ajax\ServicesBrand;
+use GambWPMigrator\Ajax\ServicesDashboard;
+use GambWPMigrator\Ajax\ServicesImport;
+use GambWPMigrator\Ajax\ServicesNotifications;
+use GambWPMigrator\Ajax\ServicesPackage;
+use GambWPMigrator\Ajax\ServicesRecovery;
+use GambWPMigrator\Ajax\ServicesSchedule;
+use GambWPMigrator\Ajax\ServicesSettings;
+use GambWPMigrator\Ajax\ServicesStorage;
+use GambWPMigrator\Ajax\ServicesTools;
 
 class AjaxServicesUtils
 {

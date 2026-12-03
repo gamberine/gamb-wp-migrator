@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Identity;
+namespace VendorGambWPMigrator\Aws\Identity;
 
 /**
  * Denotes the use of Bearer Token credentials.

@@ -3,22 +3,22 @@
 /**
  * REST point for overwrite subsites
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\RESTPoints;
+namespace GambWPMigrator\RESTPoints;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapURL;
 use Exception;
 use WP_Error;
 use WP_REST_Request;
 
-class SubsiteActions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
+class SubsiteActions extends \GambWPMigrator\Core\REST\AbstractRESTPoint
 {
     /**
      * return REST point route string
@@ -64,7 +64,7 @@ class SubsiteActions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
     {
         $nonce = $request->get_header('X-WP-Nonce') ?: $request->get_param('_wpnonce');
         if (!CapMng::can(CapMng::CAP_IMPORT, false) || !is_super_admin() || !wp_verify_nonce((string) $nonce, 'wp_rest')) {
-            return new WP_Error('rest_forbidden', esc_html__('You cannot execute this action.', 'gamb-duplica-wp'), ['status' => is_user_logged_in() ? 403 : 401]);
+            return new WP_Error('rest_forbidden', esc_html__('You cannot execute this action.', 'gamb-wp-migrator'), ['status' => is_user_logged_in() ? 403 : 401]);
         }
         return true;
     }
@@ -149,18 +149,18 @@ class SubsiteActions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
             throw new Exception('Can\'t decode data');
         }
 
-        GAMB_DUPLICA_WP_Log::trace('PARAM DATA ' . SnapLog::v2str($data));
+        GAMB_WP_MIGRATOR_Log::trace('PARAM DATA ' . SnapLog::v2str($data));
         $currentUserId = get_current_user_id();
 
         foreach ($data as $subsiteInfo) {
             if ($subsiteInfo['targetId'] > 0) {
                 self::addUserAdminAtSubsite($subsiteInfo['targetId']);
-                if (($info = \GAMB_DUPLICA_WP_MU::getSubsiteInfoById($subsiteInfo['targetId'])) == false) {
+                if (($info = \GAMB_WP_MIGRATOR_MU::getSubsiteInfoById($subsiteInfo['targetId'])) == false) {
                     throw new Exception('Already exists subsite errorL Can\'t read new subsite info ID: ' . $subsiteInfo['targetId']);
                 }
             } else {
                 $newBlogId = self::createNewSubsite($subsiteInfo['targetId'], $subsiteInfo['newSlug'], $subsiteInfo['blogName'], $currentUserId);
-                if (($info = \GAMB_DUPLICA_WP_MU::getSubsiteInfoById($newBlogId)) == false) {
+                if (($info = \GAMB_WP_MIGRATOR_MU::getSubsiteInfoById($newBlogId)) == false) {
                     throw new Exception('Create subsite error: Can\'t read new subsite info ID: ' . $newBlogId);
                 }
             }

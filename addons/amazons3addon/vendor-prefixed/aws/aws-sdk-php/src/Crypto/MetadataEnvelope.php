@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\Aws\HasDataTrait;
+use VendorGambWPMigrator\Aws\HasDataTrait;
 use ArrayAccess;
 use IteratorAggregate;
 use InvalidArgumentException;

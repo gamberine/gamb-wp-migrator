@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Server;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Ajax\ServicesPackage;
-use GambDuplicaWP\Ajax\ServicesRecovery;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Views\PackageScreen;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Server;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Ajax\ServicesPackage;
+use GambWPMigrator\Ajax\ServicesRecovery;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Views\PackageScreen;
 use Error;
 use Exception;
 
@@ -57,17 +57,17 @@ class PackagesPageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::PACKAGES_SUBMENU_SLUG;
-        $this->pageTitle    = __('Backups', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Backups', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Backups', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Backups', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_BASIC;
         $this->menuPos      = 10;
 
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'setPackagePageObject'], 10, 2);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_filter('gamb-duplica-wp_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'setPackagePageObject'], 10, 2);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_filter('gamb-wp-migrator_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
         add_filter('set_screen_option_package_screen_options', [PackageScreen::class, 'setScreenOptions'], 11, 3);
-        add_filter('gamb-duplica-wp_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
+        add_filter('gamb-wp-migrator_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
     }
 
     /**
@@ -87,14 +87,14 @@ class PackagesPageController extends AbstractMenuPageController
                 $tplData['pageTitle'] = $this->getPackageDetailTitle($packageId);
                 break;
             case self::LIST_INNER_PAGE_NEW_STEP1:
-                $tplData['pageTitle'] = __('New Backup', 'gamb-duplica-wp');
+                $tplData['pageTitle'] = __('New Backup', 'gamb-wp-migrator');
                 break;
             case self::LIST_INNER_PAGE_NEW_STEP2:
-                $tplData['pageTitle'] = __('New Backup - Scan', 'gamb-duplica-wp');
+                $tplData['pageTitle'] = __('New Backup - Scan', 'gamb-wp-migrator');
                 break;
             case self::LIST_INNER_PAGE_LIST:
             default:
-                $tplData['pageTitle']             =  __('Backups', 'gamb-duplica-wp');
+                $tplData['pageTitle']             =  __('Backups', 'gamb-wp-migrator');
                 $tplData['templateSecondaryPart'] = 'admin_pages/packages/package_create_button';
                 break;
         }
@@ -137,7 +137,7 @@ class PackagesPageController extends AbstractMenuPageController
             case self::LIST_INNER_PAGE_DETAILS:
             case self::LIST_INNER_PAGE_TRANSFER:
                 $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'id', 0);
-                if ($packageId == 0 || ($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) == false) {
+                if ($packageId == 0 || ($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) == false) {
                     TplMng::getInstance()->setGlobalValue('package', null);
                 } else {
                     TplMng::getInstance()->setGlobalValue('package', $package);
@@ -330,7 +330,7 @@ class PackagesPageController extends AbstractMenuPageController
     {
         if (($packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'packageId', -1)) === -1) {
             return [
-                'errorMessage' => __('Backup ID not found', 'gamb-duplica-wp'),
+                'errorMessage' => __('Backup ID not found', 'gamb-wp-migrator'),
             ];
         }
 
@@ -345,31 +345,31 @@ class PackagesPageController extends AbstractMenuPageController
     public function stopPackageBuild()
     {
         if (!CapMng::can(CapMng::CAP_CREATE, false)) {
-            return ['errorMessage' => __('You don\'t have permissions to stop a backup build.', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('You don\'t have permissions to stop a backup build.', 'gamb-wp-migrator')];
         }
 
         $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'stop-backup-id', -1);
         if ($packageId < 0) {
-            return ['errorMessage' => __('Invalid backup id', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('Invalid backup id', 'gamb-wp-migrator')];
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Trying to stop build of $packageId");
+        GAMB_WP_MIGRATOR_Log::trace("Trying to stop build of $packageId");
         $success = false;
-        $backup  = GAMB_DUPLICA_WP_Package::get_by_id($packageId);
+        $backup  = GAMB_WP_MIGRATOR_Package::get_by_id($packageId);
         if ($backup != null) {
-            GAMB_DUPLICA_WP_Log::trace("set $backup->ID for cancel");
+            GAMB_WP_MIGRATOR_Log::trace("set $backup->ID for cancel");
             $backup->set_for_cancel();
             $success = true;
         } else {
-            GAMB_DUPLICA_WP_Log::trace("Could not find Backup so attempting hard delete.");
-            $success = GAMB_DUPLICA_WP_Package::force_delete($packageId);
-            $success ? GAMB_DUPLICA_WP_Log::trace("Hard delete success") : GAMB_DUPLICA_WP_Log::trace("Hard delete failure");
+            GAMB_WP_MIGRATOR_Log::trace("Could not find Backup so attempting hard delete.");
+            $success = GAMB_WP_MIGRATOR_Package::force_delete($packageId);
+            $success ? GAMB_WP_MIGRATOR_Log::trace("Hard delete success") : GAMB_WP_MIGRATOR_Log::trace("Hard delete failure");
         }
 
         if ($success) {
-            return ['successMessage' => __('Backup set for cancelling.', 'gamb-duplica-wp')];
+            return ['successMessage' => __('Backup set for cancelling.', 'gamb-wp-migrator')];
         } else {
-            return ['errorMessage' => __('Couldn\'t set backup for cancelling.', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('Couldn\'t set backup for cancelling.', 'gamb-wp-migrator')];
         }
     }
 
@@ -383,9 +383,9 @@ class PackagesPageController extends AbstractMenuPageController
         $templateId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'template_id', -1);
         if (
             $templateId < 0 ||
-            GAMB_DUPLICA_WP_Package_Template_Entity::getById($templateId) === false
+            GAMB_WP_MIGRATOR_Package_Template_Entity::getById($templateId) === false
         ) {
-            GAMB_DUPLICA_WP_Log::trace("Couldn't update manual template. Invalid template id.");
+            GAMB_WP_MIGRATOR_Log::trace("Couldn't update manual template. Invalid template id.");
         }
 
         $storageIds = filter_input_array(INPUT_POST, [
@@ -396,14 +396,14 @@ class PackagesPageController extends AbstractMenuPageController
             ],
         ])['_storage_ids'];
 
-        GAMB_DUPLICA_WP_Package::set_manual_template_from_post($_REQUEST);
-        GAMB_DUPLICA_WP_Package::set_temporary_package_from_template_and_storages($templateId, $storageIds);
+        GAMB_WP_MIGRATOR_Package::set_manual_template_from_post($_REQUEST);
+        GAMB_WP_MIGRATOR_Package::set_temporary_package_from_template_and_storages($templateId, $storageIds);
 
-        GAMB_DUPLICA_WP_Global_Entity::getInstance()->setManualModeStorageIds($storageIds);
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->save()) {
-            GAMB_DUPLICA_WP_Log::trace("Manual template updated");
+        GAMB_WP_MIGRATOR_Global_Entity::getInstance()->setManualModeStorageIds($storageIds);
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->save()) {
+            GAMB_WP_MIGRATOR_Log::trace("Manual template updated");
         } else {
-            GAMB_DUPLICA_WP_Log::trace("Could not update manual template.");
+            GAMB_WP_MIGRATOR_Log::trace("Could not update manual template.");
         }
 
         return [];
@@ -416,12 +416,12 @@ class PackagesPageController extends AbstractMenuPageController
      */
     public function createFromTemp()
     {
-        if (($package = GAMB_DUPLICA_WP_Package::get_temporary_package(false)) === null) {
-            return ['errorMessage' => __('Temporary package not found', 'gamb-duplica-wp')];
+        if (($package = GAMB_WP_MIGRATOR_Package::get_temporary_package(false)) === null) {
+            return ['errorMessage' => __('Temporary package not found', 'gamb-wp-migrator')];
         }
 
         if (!$package->save()) {
-            return ['errorMessage' => __('Could not save package', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('Could not save package', 'gamb-wp-migrator')];
         }
 
         return [];
@@ -480,10 +480,10 @@ class PackagesPageController extends AbstractMenuPageController
      */
     protected function getPackageDetailTitle($packageId = 0)
     {
-        if ($packageId === 0 || ($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-            return __('Backup: Not Found', 'gamb-duplica-wp');
+        if ($packageId === 0 || ($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+            return __('Backup: Not Found', 'gamb-wp-migrator');
         } else {
-            return sprintf(__('Backup: %1$s', 'gamb-duplica-wp'), $package->getName());
+            return sprintf(__('Backup: %1$s', 'gamb-wp-migrator'), $package->getName());
         }
     }
 
@@ -498,14 +498,14 @@ class PackagesPageController extends AbstractMenuPageController
         switch ($this->getCurrentInnerPage()) {
             case self::LIST_INNER_PAGE_NEW_STEP1:
             case self::LIST_INNER_PAGE_NEW_STEP2:
-                $postfix = __('New', 'gamb-duplica-wp');
+                $postfix = __('New', 'gamb-wp-migrator');
                 break;
             case self::LIST_INNER_PAGE_LIST:
             default:
-                $postfix = __('All', 'gamb-duplica-wp');
+                $postfix = __('All', 'gamb-wp-migrator');
                 break;
         }
-        return __('Backups', 'gamb-duplica-wp') . " » " . $postfix;
+        return __('Backups', 'gamb-wp-migrator') . " » " . $postfix;
     }
 
     /**
@@ -521,7 +521,7 @@ class PackagesPageController extends AbstractMenuPageController
         switch ($innerPage) {
             case self::LIST_INNER_PAGE_DETAILS:
                 $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'id', 0);
-                if ($packageId == 0 || ($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) == false) {
+                if ($packageId == 0 || ($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) == false) {
                     TplMng::getInstance()->render(
                         'admin_pages/packages/details/no_package_found',
                         ['packageId' => $packageId]
@@ -532,7 +532,7 @@ class PackagesPageController extends AbstractMenuPageController
                 break;
             case self::LIST_INNER_PAGE_TRANSFER:
                 $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'id', 0);
-                if ($packageId == 0 || ($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) == false) {
+                if ($packageId == 0 || ($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) == false) {
                     TplMng::getInstance()->render(
                         'admin_pages/packages/details/no_package_found',
                         ['packageId' => $packageId]
@@ -542,9 +542,9 @@ class PackagesPageController extends AbstractMenuPageController
                 }
                 break;
             case self::LIST_INNER_PAGE_NEW_STEP1:
-                $requirements = GAMB_DUPLICA_WP_Server::getRequirments();
+                $requirements = GAMB_WP_MIGRATOR_Server::getRequirments();
                 if ($requirements['Success'] != true) {
-                    GAMB_DUPLICA_WP_Log::traceObject('Requirements', $requirements);
+                    GAMB_WP_MIGRATOR_Log::traceObject('Requirements', $requirements);
                 }
                 TplMng::getInstance()->render(
                     'admin_pages/packages/setup/setup_page',
@@ -553,7 +553,7 @@ class PackagesPageController extends AbstractMenuPageController
                 break;
             case self::LIST_INNER_PAGE_NEW_STEP2:
                 wp_enqueue_script('dup-pro-handlebars');
-                $package   = GAMB_DUPLICA_WP_Package::get_temporary_package();
+                $package   = GAMB_WP_MIGRATOR_Package::get_temporary_package();
                 $validator = $package->validateInputs();
                 if (!$validator->isSuccess()) {
                     TplMng::getInstance()->render(
@@ -567,7 +567,7 @@ class PackagesPageController extends AbstractMenuPageController
                 break;
             case self::LIST_INNER_PAGE_LIST:
             default:
-                if (GAMB_DUPLICA_WP_Package::getNumPackages() > 0) {
+                if (GAMB_WP_MIGRATOR_Package::getNumPackages() > 0) {
                     /**
                      * Don't blur the page if there are backups, for legacy reasons
                      *
@@ -579,7 +579,7 @@ class PackagesPageController extends AbstractMenuPageController
                 TplMng::getInstance()->render(
                     'admin_pages/packages/main',
                     [
-                        'pending_cancelled_package_ids' => GAMB_DUPLICA_WP_Package::get_pending_cancellations(),
+                        'pending_cancelled_package_ids' => GAMB_WP_MIGRATOR_Package::get_pending_cancellations(),
                     ]
                 );
                 break;
@@ -589,7 +589,7 @@ class PackagesPageController extends AbstractMenuPageController
     /**
      * Set global template data for scan step
      *
-     * @param GAMB_DUPLICA_WP_Package $package The temporary package
+     * @param GAMB_WP_MIGRATOR_Package $package The temporary package
      *
      * @return array<string, mixed> The render data
      */
@@ -612,11 +612,11 @@ class PackagesPageController extends AbstractMenuPageController
         ];
 
         if (!$package->isDbOnly() && $package->Archive->FilterOn) {
-            $filteredDirs             = GAMB_DUPLICA_WP_Archive::parseDirectoryFilter($package->Archive->FilterDirs, true);
-            $data['filteredCoreDirs'] = array_intersect($filteredDirs, GAMB_DUPLICA_WP_U::getWPCoreDirs());
+            $filteredDirs             = GAMB_WP_MIGRATOR_Archive::parseDirectoryFilter($package->Archive->FilterDirs, true);
+            $data['filteredCoreDirs'] = array_intersect($filteredDirs, GAMB_WP_MIGRATOR_U::getWPCoreDirs());
 
-            $filteredFiles             = GAMB_DUPLICA_WP_Archive::parseFileFilter($package->Archive->FilterFiles, true);
-            $data['filteredCoreFiles'] = array_intersect($filteredFiles, GAMB_DUPLICA_WP_U::getWPCoreFiles());
+            $filteredFiles             = GAMB_WP_MIGRATOR_Archive::parseFileFilter($package->Archive->FilterFiles, true);
+            $data['filteredCoreFiles'] = array_intersect($filteredFiles, GAMB_WP_MIGRATOR_U::getWPCoreFiles());
         }
 
         return $data;

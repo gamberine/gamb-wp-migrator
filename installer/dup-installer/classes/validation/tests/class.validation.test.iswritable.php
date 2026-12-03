@@ -12,11 +12,11 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
 class DUPX_Validation_test_iswritable extends DUPX_Validation_abstract_item
 {
@@ -40,7 +40,7 @@ class DUPX_Validation_test_iswritable extends DUPX_Validation_abstract_item
         $testPass            = (count($this->faildDirPerms) == 0);
 
         $prmMng = PrmMng::getInstance();
-        if ($prmMng->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) === GAMB_DUPLICA_WP_Extraction::FILTER_NONE) {
+        if ($prmMng->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) === GAMB_WP_MIGRATOR_Extraction::FILTER_NONE) {
             $abspath        = $prmMng->getValue(PrmMng::PARAM_PATH_WP_CORE_NEW);
             $this->phpPerms = [
                 [
@@ -89,7 +89,7 @@ class DUPX_Validation_test_iswritable extends DUPX_Validation_abstract_item
         $prmMng        = PrmMng::getInstance();
         $failResult    = [];
         $archiveConfig = DUPX_ArchiveConfig::getInstance();
-        $skipWpCore    = ($prmMng->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) !== GAMB_DUPLICA_WP_Extraction::FILTER_NONE);
+        $skipWpCore    = ($prmMng->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) !== GAMB_WP_MIGRATOR_Extraction::FILTER_NONE);
 
         foreach (DUPX_Package::getIndexManager()->iteratePaths(FileIndexManager::LIST_TYPE_DIRS) as $path) {
             if ($skipWpCore && SnapWP::isWpCore($path, SnapWP::PATH_RELATIVE)) {

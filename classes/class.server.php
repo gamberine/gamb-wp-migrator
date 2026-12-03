@@ -2,23 +2,23 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Addons\DropboxAddon\Models\DropboxStorage;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\LicensingController;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Addons\DropboxAddon\Models\DropboxStorage;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\LicensingController;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 /**
  * Class used to get server info
  *
- * @package gamb-duplica-wp\classes
+ * @package gamb-wp-migrator\classes
  */
-class GAMB_DUPLICA_WP_Server
+class GAMB_WP_MIGRATOR_Server
 {
     /**
      * Is URL Fopen enabled
@@ -40,13 +40,13 @@ class GAMB_DUPLICA_WP_Server
     {
         $escape_test_string     = chr(0) . chr(26) . "\r\n'\"\\";
         $escape_expected_result = "\"\\0\Z\\r\\n\\'\\\"\\\\\"";
-        $escape_actual_result   = GAMB_DUPLICA_WP_DB::escValueToQueryString($escape_test_string);
+        $escape_actual_result   = GAMB_WP_MIGRATOR_DB::escValueToQueryString($escape_test_string);
         $result                 = $escape_expected_result === $escape_actual_result;
         if (!$result) {
             $msg = "mysqli_real_escape_string test results\n" .
                 "Expected escape result: " . $escape_expected_result . "\n" .
                 "Actual escape result: " . $escape_actual_result;
-            GAMB_DUPLICA_WP_Log::trace($msg);
+            GAMB_WP_MIGRATOR_Log::trace($msg);
         }
         return $result;
     }
@@ -107,7 +107,7 @@ class GAMB_DUPLICA_WP_Server
         $dup_tests['PHP']['ALL'] = !in_array('Fail', $dup_tests['PHP']) && $allRequiredPass ? 'Pass' : 'Fail';
 
         //PERMISSIONS
-        $home_path = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home');
+        $home_path = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home');
         if (strlen($home_path) === 0) {
             $home_path = DIRECTORY_SEPARATOR;
         }
@@ -120,16 +120,16 @@ class GAMB_DUPLICA_WP_Server
 
         self::logRequirementFail($dup_tests['IO']['WPROOT'], $home_path . ' (home path) can\'t be opened.');
 
-        $dup_tests['IO']['SSDIR'] = is_writeable(GambDuplicaWP_PRO_SSDIR_PATH) ? 'Pass' : 'Fail';
-        self::logRequirementFail($dup_tests['IO']['SSDIR'], GambDuplicaWP_PRO_SSDIR_PATH . ' (gamb-duplica-wp_PRO_SSDIR_PATH) can\'t be writeable.');
+        $dup_tests['IO']['SSDIR'] = is_writeable(GambWPMigrator_PRO_SSDIR_PATH) ? 'Pass' : 'Fail';
+        self::logRequirementFail($dup_tests['IO']['SSDIR'], GambWPMigrator_PRO_SSDIR_PATH . ' (gamb-wp-migrator_PRO_SSDIR_PATH) can\'t be writeable.');
 
-        $dup_tests['IO']['SSTMP'] = is_writeable(GambDuplicaWP_PRO_SSDIR_PATH_TMP) ? 'Pass' : 'Fail';
-        self::logRequirementFail($dup_tests['IO']['SSTMP'], GambDuplicaWP_PRO_SSDIR_PATH_TMP . ' (gamb-duplica-wp_PRO_SSDIR_PATH_TMP) can\'t be writeable.');
+        $dup_tests['IO']['SSTMP'] = is_writeable(GambWPMigrator_PRO_SSDIR_PATH_TMP) ? 'Pass' : 'Fail';
+        self::logRequirementFail($dup_tests['IO']['SSTMP'], GambWPMigrator_PRO_SSDIR_PATH_TMP . ' (gamb-wp-migrator_PRO_SSDIR_PATH_TMP) can\'t be writeable.');
 
         $dup_tests['IO']['ALL'] = !in_array('Fail', $dup_tests['IO']) ? 'Pass' : 'Fail';
 
         //SERVER SUPPORT
-        $db_version                    = GAMB_DUPLICA_WP_DB::getVersion();
+        $db_version                    = GAMB_WP_MIGRATOR_DB::getVersion();
         $dup_tests['SRV']['MYSQL_VER'] = version_compare($db_version, '5.0', '>=') ? 'Pass' : 'Fail';
         self::logRequirementFail($dup_tests['SRV']['MYSQL_VER'], 'MySQL version ' . $db_version . ' is lower than 5.0.');
 
@@ -157,18 +157,18 @@ class GAMB_DUPLICA_WP_Server
      */
     public static function getFunctionalitiesCheckList(): array
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $result = [];
 
-        if ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive) {
+        if ($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive) {
             $result[] = new FunctionalityCheck(
                 FunctionalityCheck::TYPE_CLASS,
-                \GambDuplicaWP\Utils\ZipArchiveExtended::isNativeAvailable() ? \ZipArchive::class : \PclZip::class,
+                \GambWPMigrator\Utils\ZipArchiveExtended::isNativeAvailable() ? \ZipArchive::class : \PclZip::class,
                 true,
                 'https://www.php.net/manual/en/class.ziparchive.php',
                 '<i style="font-size:12px">'
-                   . '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-work-with-the-different-zip-engines" target="_blank">'
-                   . esc_html__('Overview on how to enable ZipArchive', 'gamb-duplica-wp') . '</i></a>'
+                   . '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-work-with-the-different-zip-engines" target="_blank">'
+                   . esc_html__('Overview on how to enable ZipArchive', 'gamb-wp-migrator') . '</i></a>'
             );
         }
         $result[] = new FunctionalityCheck(
@@ -245,20 +245,20 @@ class GAMB_DUPLICA_WP_Server
         }
 
         if ('Fail' == $testStatus) {
-            GAMB_DUPLICA_WP_Log::trace($errorMessage);
+            GAMB_WP_MIGRATOR_Log::trace($errorMessage);
         }
     }
 
     /**
      * Gets the system checks which are not required
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup to check
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup to check
      *
      * @return array<string,mixed> An array of system checks
      */
     public static function getChecks($package): array
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $checks = [];
 
         //-----------------------------
@@ -269,7 +269,7 @@ class GAMB_DUPLICA_WP_Server
         } else {
             $serverSoftware = SnapUtil::sanitizeTextInput(INPUT_SERVER, 'SERVER_SOFTWARE', '');
             if (strlen($serverSoftware) > 0) {
-                foreach ($GLOBALS['gamb-duplica-wp_PRO_SERVER_LIST'] as $value) {
+                foreach ($GLOBALS['gamb-wp-migrator_PRO_SERVER_LIST'] as $value) {
                     if (stristr($serverSoftware, (string) $value)) {
                         $testWebSrv = true;
                         break;
@@ -277,19 +277,19 @@ class GAMB_DUPLICA_WP_Server
                 }
             }
         }
-        self::logCheckFalse($testWebSrv, 'Any out of server software (' . implode(', ', $GLOBALS['gamb-duplica-wp_PRO_SERVER_LIST']) . ') doesn\'t exist.');
+        self::logCheckFalse($testWebSrv, 'Any out of server software (' . implode(', ', $GLOBALS['gamb-wp-migrator_PRO_SERVER_LIST']) . ') doesn\'t exist.');
 
         $testOpenBaseDir = ini_get("open_basedir");
         $testOpenBaseDir = empty($testOpenBaseDir);
         self::logCheckFalse($testOpenBaseDir, 'open_basedir is enabled.');
 
         $max_execution_time = ini_get("max_execution_time");
-        $testMaxExecTime    = ($max_execution_time > GambDuplicaWP_PRO_SCAN_TIMEOUT) || (strcmp($max_execution_time, 'Off') == 0 || $max_execution_time == 0);
+        $testMaxExecTime    = ($max_execution_time > GambWPMigrator_PRO_SCAN_TIMEOUT) || (strcmp($max_execution_time, 'Off') == 0 || $max_execution_time == 0);
 
         if (strcmp($max_execution_time, 'Off') == 0) {
             $max_execution_time_error_message = 'max_execution_time should not be' . $max_execution_time;
         } else {
-            $max_execution_time_error_message = 'max_execution_time (' . $max_execution_time . ') should not be lower than the gamb-duplica-wp_PRO_SCAN_TIMEOUT' . GambDuplicaWP_PRO_SCAN_TIMEOUT;
+            $max_execution_time_error_message = 'max_execution_time (' . $max_execution_time . ') should not be lower than the gamb-wp-migrator_PRO_SCAN_TIMEOUT' . GambWPMigrator_PRO_SCAN_TIMEOUT;
         }
         self::logCheckFalse($testMaxExecTime, $max_execution_time_error_message);
 
@@ -311,10 +311,10 @@ class GAMB_DUPLICA_WP_Server
         self::logCheckFalse($test64Bit, 'This servers PHP architecture is NOT 64-bit.  Backups over 2GB are not possible.');
 
         $testMemory = self::hasEnoughMemory();
-        self::logCheckFalse($testCURL, 'memory_limit is less than gamb-duplica-wp_PRO_MIN_MEMORY_LIMIT: ' . GambDuplicaWP_PRO_MIN_MEMORY_LIMIT);
+        self::logCheckFalse($testCURL, 'memory_limit is less than gamb-wp-migrator_PRO_MIN_MEMORY_LIMIT: ' . GambWPMigrator_PRO_MIN_MEMORY_LIMIT);
 
-        $checks['SRV']['Brand'] = GAMB_DUPLICA_WP_Package::is_active_brand_prepared();
-        $checks['SRV']['HOST']  = GAMB_DUPLICA_WP_Custom_Host_Manager::getInstance()->getActiveHostings();
+        $checks['SRV']['Brand'] = GAMB_WP_MIGRATOR_Package::is_active_brand_prepared();
+        $checks['SRV']['HOST']  = GAMB_WP_MIGRATOR_Custom_Host_Manager::getInstance()->getActiveHostings();
 
         $checks['SRV']['PHP']['websrv']        = $testWebSrv;
         $checks['SRV']['PHP']['openbase']      = $testOpenBaseDir;
@@ -330,10 +330,10 @@ class GAMB_DUPLICA_WP_Server
         if ($package->contains_storage_type(DropboxStorage::getSType())) {
             $dropbox_transfer_test = true;
             $transferMode          = DynamicGlobalEntity::getInstance()->getVal('dropbox_transfer_mode');
-            if ($transferMode == GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::cURL) {
+            if ($transferMode == GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::cURL) {
                 $dropbox_transfer_test = $testCURL;
                 self::logCheckFalse($dropbox_transfer_test, 'Dropbox transfer mode is CURL and curl_init function doesn\'t exist.');
-            } elseif ($transferMode == GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::FOpen_URL) {
+            } elseif ($transferMode == GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::FOpen_URL) {
                 $dropbox_transfer_test = $testURLFopen;
                 self::logCheckFalse($dropbox_transfer_test, 'Dropbox transfer mode is Fopen URL and Fopen URL is not enabled.');
             }
@@ -387,7 +387,7 @@ class GAMB_DUPLICA_WP_Server
         }
 
         if (false === $check) {
-            GAMB_DUPLICA_WP_Log::trace($errorMessage);
+            GAMB_WP_MIGRATOR_Log::trace($errorMessage);
         }
     }
 
@@ -403,7 +403,7 @@ class GAMB_DUPLICA_WP_Server
             return true;
         }
 
-        if (SnapUtil::convertToBytes($memory_limit) >= SnapUtil::convertToBytes(GambDuplicaWP_PRO_MIN_MEMORY_LIMIT)) {
+        if (SnapUtil::convertToBytes($memory_limit) >= SnapUtil::convertToBytes(GambWPMigrator_PRO_MIN_MEMORY_LIMIT)) {
             return true;
         }
 
@@ -411,7 +411,7 @@ class GAMB_DUPLICA_WP_Server
     }
 
     /**
-     * Check to see if gamb-duplica-wp installation files are present
+     * Check to see if gamb-wp-migrator installation files are present
      *
      * @return bool   True if any installation files are found
      */
@@ -428,7 +428,7 @@ class GAMB_DUPLICA_WP_Server
      */
     public static function getOrphanedPackageFiles(): array
     {
-        $global  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $orphans = [];
 
         $endPackagesFile = [
@@ -447,28 +447,28 @@ class GAMB_DUPLICA_WP_Server
         }
         $regexMatch = '/(' . implode('|', $endPackagesFile) . ')$/';
 
-        $numPackages = GAMB_DUPLICA_WP_Package::count_by_status();
+        $numPackages = GAMB_WP_MIGRATOR_Package::count_by_status();
         $numPerPage  = 100;
         $pages       = floor($numPackages / $numPerPage) + 1;
 
         $skipStart = ['dup_pro'];
         for ($page = 0; $page < $pages; $page++) {
             $offset       = $page * $numPerPage;
-            $pagePackages = GAMB_DUPLICA_WP_Package::get_row_by_status([], $numPerPage, $offset);
+            $pagePackages = GAMB_WP_MIGRATOR_Package::get_row_by_status([], $numPerPage, $offset);
             foreach ($pagePackages as $cPack) {
                 $skipStart[] = $cPack->name . '_' . $cPack->hash;
             }
         }
         $pagePackages      = null;
-        $fileTimeSkipInSec = (max(GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN, $global->max_package_runtime_in_min) + GAMB_DUPLICA_WP_Constants::ORPAHN_CLEANUP_DELAY_MAX_PACKAGE_RUNTIME) * 60;
+        $fileTimeSkipInSec = (max(GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN, $global->max_package_runtime_in_min) + GAMB_WP_MIGRATOR_Constants::ORPAHN_CLEANUP_DELAY_MAX_PACKAGE_RUNTIME) * 60;
 
-        if (file_exists(GambDuplicaWP_PRO_SSDIR_PATH) && ($handle = opendir(GambDuplicaWP_PRO_SSDIR_PATH)) !== false) {
+        if (file_exists(GambWPMigrator_PRO_SSDIR_PATH) && ($handle = opendir(GambWPMigrator_PRO_SSDIR_PATH)) !== false) {
             while (false !== ($fileName = readdir($handle))) {
                 if ($fileName == '.' || $fileName == '..') {
                     continue;
                 }
 
-                $fileFullPath = GambDuplicaWP_PRO_SSDIR_PATH . '/' . $fileName;
+                $fileFullPath = GambWPMigrator_PRO_SSDIR_PATH . '/' . $fileName;
 
                 if (is_dir($fileFullPath)) {
                     continue;
@@ -550,12 +550,12 @@ class GAMB_DUPLICA_WP_Server
         if ($peak) {
             $result = 'Unable to read PHP peak memory usage';
             if (function_exists('memory_get_peak_usage')) {
-                $result = GAMB_DUPLICA_WP_U::byteSize(memory_get_peak_usage(true));
+                $result = GAMB_WP_MIGRATOR_U::byteSize(memory_get_peak_usage(true));
             }
         } else {
             $result = 'Unable to read PHP memory usage';
             if (function_exists('memory_get_usage')) {
-                $result = GAMB_DUPLICA_WP_U::byteSize(memory_get_usage(true));
+                $result = GAMB_WP_MIGRATOR_U::byteSize(memory_get_usage(true));
             }
         }
         return $result;
@@ -587,73 +587,73 @@ class GAMB_DUPLICA_WP_Server
 
         //GENERAL SETTINGS
         $serverSettings[] = [
-            'title'    => __('General', 'gamb-duplica-wp'),
+            'title'    => __('General', 'gamb-wp-migrator'),
             'settings' => self::getGeneralServerSettings(),
         ];
 
         //WORDPRESS SETTINGS
         $serverSettings[] = [
-            'title'    => __('WordPress', 'gamb-duplica-wp'),
+            'title'    => __('WordPress', 'gamb-wp-migrator'),
             'settings' => self::getWordPressServerSettings(),
         ];
 
         //PHP SETTINGS
         $serverSettings[] = [
-            'title'    => __('PHP', 'gamb-duplica-wp'),
+            'title'    => __('PHP', 'gamb-wp-migrator'),
             'settings' => self::getPHPServerSettings(),
         ];
 
         //MYSQL SETTINGS
         $serverSettings[] = [
-            'title'    => __('MySQL', 'gamb-duplica-wp'),
+            'title'    => __('MySQL', 'gamb-wp-migrator'),
             'settings' => self::getMysqlServerSettings(),
         ];
 
         // Paths Info
         $serverSettings[] = [
-            'title'    => __('Paths Info', 'gamb-duplica-wp'),
+            'title'    => __('Paths Info', 'gamb-wp-migrator'),
             'settings' => self::getPathsSettings(),
         ];
 
         //URLs info
         $urlsSettings = [];
-        foreach (GAMB_DUPLICA_WP_Archive::getOriginalURLs() as $key => $url) {
+        foreach (GAMB_WP_MIGRATOR_Archive::getOriginalURLs() as $key => $url) {
             $urlsSettings[] = [
-                'label'    => __('URL ', 'gamb-duplica-wp') . $key,
+                'label'    => __('URL ', 'gamb-wp-migrator') . $key,
                 'logLabel' => 'URL ' . $key,
                 'value'    => $url,
             ];
         }
 
         $serverSettings[] = [
-            'title'    => __('URLs Info', 'gamb-duplica-wp'),
+            'title'    => __('URLs Info', 'gamb-wp-migrator'),
             'settings' => $urlsSettings,
         ];
 
         //Disk Space
-        $home_path          = GambDuplicaWP_pro_get_home_path();
+        $home_path          = GambWPMigrator_pro_get_home_path();
         $space              = SnapIO::diskTotalSpace($home_path);
         $space_free         = SnapIO::diskFreeSpace($home_path);
         $serverDiskSettings = [
             [
-                'label'           => __('Free Space', 'gamb-duplica-wp'),
+                'label'           => __('Free Space', 'gamb-wp-migrator'),
                 'logLabel'        => 'Free Space',
                 'value'           => sprintf(
-                    __('%1$s%% -- %2$s from %3$s', 'gamb-duplica-wp'),
+                    __('%1$s%% -- %2$s from %3$s', 'gamb-wp-migrator'),
                     round($space_free / $space * 100, 2),
-                    GAMB_DUPLICA_WP_U::byteSize($space_free),
-                    GAMB_DUPLICA_WP_U::byteSize($space)
+                    GAMB_WP_MIGRATOR_U::byteSize($space_free),
+                    GAMB_WP_MIGRATOR_U::byteSize($space)
                 ),
                 'valueNoteBottom' => __(
                     'Note: This value is the physical servers hard-drive allocation.
                     On shared hosts check your control panel for the "TRUE" disk space quota value.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
             ],
         ];
 
         $serverSettings[] = [
-            'title'    => __('Server Disk', 'gamb-duplica-wp'),
+            'title'    => __('Server Disk', 'gamb-wp-migrator'),
             'settings' => $serverDiskSettings,
         ];
 
@@ -674,44 +674,44 @@ class GAMB_DUPLICA_WP_Server
         } elseif (strlen($serverName) > 0 && function_exists('gethostbyname')) {
             $ip = gethostbyname($serverName);
         } else {
-            $ip = __("Can't detect", 'gamb-duplica-wp');
+            $ip = __("Can't detect", 'gamb-wp-migrator');
         }
 
         $serverSoftware = SnapUtil::sanitizeTextInput(
             INPUT_SERVER,
             'SERVER_SOFTWARE',
-            __('Unknown', 'gamb-duplica-wp')
+            __('Unknown', 'gamb-wp-migrator')
         );
 
         return [
             [
-                'label'     => __('gamb-duplica-wp Version', 'gamb-duplica-wp'),
-                'logLabel'  => 'gamb-duplica-wp Version',
-                'value'     => GambDuplicaWP_PRO_VERSION,
+                'label'     => __('gamb-wp-migrator Version', 'gamb-wp-migrator'),
+                'logLabel'  => 'gamb-wp-migrator Version',
+                'value'     => GambWPMigrator_PRO_VERSION,
                 'valueNote' => sprintf(
                     _x(
                         '- %1$sCheck WordPress Updates%2$s',
                         '%1$s and %2$s are the opening and closing anchor tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a href="' . esc_url(LicensingController::getForceUpgradeCheckURL()) . '">',
                     '</a>'
                 ),
             ],
             [
-                'label'    => __('Operating System', 'gamb-duplica-wp'),
+                'label'    => __('Operating System', 'gamb-wp-migrator'),
                 'logLabel' => 'Operating System',
                 'value'    => PHP_OS,
             ],
             [
-                'label'     => __('Timezone', 'gamb-duplica-wp'),
+                'label'     => __('Timezone', 'gamb-wp-migrator'),
                 'logLabel'  => 'Timezone',
-                'value'     => function_exists('wp_timezone_string') ? wp_timezone_string() :  __('Unknown', 'gamb-duplica-wp'),
+                'value'     => function_exists('wp_timezone_string') ? wp_timezone_string() :  __('Unknown', 'gamb-wp-migrator'),
                 'valueNote' => sprintf(
                     _x(
                         'This is a %1$sWordPress Setting%2$s',
                         '%1$s and %2$s are the opening and closing anchor tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a href="options-general.php">',
                     '</a>'
@@ -719,44 +719,44 @@ class GAMB_DUPLICA_WP_Server
             ],
 
             [
-                'label'    => __('Server Time', 'gamb-duplica-wp'),
+                'label'    => __('Server Time', 'gamb-wp-migrator'),
                 'logLabel' => 'Server Time',
                 'value'    => current_time('Y-m-d H:i:s'),
             ],
             [
-                'label'    => __('Web Server', 'gamb-duplica-wp'),
+                'label'    => __('Web Server', 'gamb-wp-migrator'),
                 'logLabel' => 'Web Server',
                 'value'    => $serverSoftware,
             ],
             [
-                'label'    => __('Loaded PHP INI', 'gamb-duplica-wp'),
+                'label'    => __('Loaded PHP INI', 'gamb-wp-migrator'),
                 'logLabel' => 'Loaded PHP INI',
                 'value'    => php_ini_loaded_file(),
             ],
             [
-                'label'    => __('Server IP', 'gamb-duplica-wp'),
+                'label'    => __('Server IP', 'gamb-wp-migrator'),
                 'logLabel' => 'Server IP',
                 'value'    => $ip,
             ],
             [
-                'label'    => __('Outbound IP', 'gamb-duplica-wp'),
+                'label'    => __('Outbound IP', 'gamb-wp-migrator'),
                 'logLabel' => 'Outbound IP',
-                'value'    => self::getOutboundIP() !== false ? self::getOutboundIP() : __("Can't detect", 'gamb-duplica-wp'),
+                'value'    => self::getOutboundIP() !== false ? self::getOutboundIP() : __("Can't detect", 'gamb-wp-migrator'),
             ],
             [
-                'label'    => __('Client IP', 'gamb-duplica-wp'),
+                'label'    => __('Client IP', 'gamb-wp-migrator'),
                 'logLabel' => 'Client IP',
                 'value'    => self::getClientIP(),
             ],
             [
-                'label'    => __('Host', 'gamb-duplica-wp'),
+                'label'    => __('Host', 'gamb-wp-migrator'),
                 'logLabel' => 'Host',
                 'value'    => parse_url(get_site_url(), PHP_URL_HOST),
             ],
             [
-                'label'    => __('gamb-duplica-wp Version', 'gamb-duplica-wp'),
-                'logLabel' => 'gamb-duplica-wp Version',
-                'value'    => GambDuplicaWP_PRO_VERSION,
+                'label'    => __('gamb-wp-migrator Version', 'gamb-wp-migrator'),
+                'logLabel' => 'gamb-wp-migrator Version',
+                'value'    => GambWPMigrator_PRO_VERSION,
             ],
         ];
     }
@@ -769,33 +769,33 @@ class GAMB_DUPLICA_WP_Server
     private static function getWordPressServerSettings()
     {
         global $wp_version;
-        $managedHosting = (GAMB_DUPLICA_WP_Custom_Host_Manager::getInstance()->isManaged() === false) ?
-            __('No managed hosting detected', 'gamb-duplica-wp') :
-            implode(', ', GAMB_DUPLICA_WP_Custom_Host_Manager::getInstance()->getActiveHostings());
+        $managedHosting = (GAMB_WP_MIGRATOR_Custom_Host_Manager::getInstance()->isManaged() === false) ?
+            __('No managed hosting detected', 'gamb-wp-migrator') :
+            implode(', ', GAMB_WP_MIGRATOR_Custom_Host_Manager::getInstance()->getActiveHostings());
 
         return [
             [
-                'label'    => __('WordPress Version', 'gamb-duplica-wp'),
+                'label'    => __('WordPress Version', 'gamb-wp-migrator'),
                 'logLabel' => 'WordPress Version',
                 'value'    => $wp_version,
             ],
             [
-                'label'    => __('Language', 'gamb-duplica-wp'),
+                'label'    => __('Language', 'gamb-wp-migrator'),
                 'logLabel' => 'Language',
                 'value'    => get_bloginfo('language'),
             ],
             [
-                'label'    => __('Charset', 'gamb-duplica-wp'),
+                'label'    => __('Charset', 'gamb-wp-migrator'),
                 'logLabel' => 'Charset',
                 'value'    => get_bloginfo('charset'),
             ],
             [
-                'label'    => __('Memory Limit', 'gamb-duplica-wp'),
+                'label'    => __('Memory Limit', 'gamb-wp-migrator'),
                 'logLabel' => 'Memory Limit',
                 'value'    => WP_MEMORY_LIMIT,
             ],
             [
-                'label'    => __('Managed hosting', 'gamb-duplica-wp'),
+                'label'    => __('Managed hosting', 'gamb-wp-migrator'),
                 'logLabel' => 'Managed hosting',
                 'value'    => $managedHosting,
             ],
@@ -811,89 +811,89 @@ class GAMB_DUPLICA_WP_Server
     {
         return [
             [
-                'label'    => __('PHP Version', 'gamb-duplica-wp'),
+                'label'    => __('PHP Version', 'gamb-wp-migrator'),
                 'logLabel' => 'PHP Version',
                 'value'    => phpversion(),
             ],
             [
-                'label'    => __('PHP SAPI', 'gamb-duplica-wp'),
+                'label'    => __('PHP SAPI', 'gamb-wp-migrator'),
                 'logLabel' => 'PHP SAPI',
                 'value'    => PHP_SAPI,
             ],
             [
-                'label'    => __('User', 'gamb-duplica-wp'),
+                'label'    => __('User', 'gamb-wp-migrator'),
                 'logLabel' => 'User',
                 'value'    => self::getCurrentUser(),
             ],
             [
-                'label'     => __('Memory Limit', 'gamb-duplica-wp'),
+                'label'     => __('Memory Limit', 'gamb-wp-migrator'),
                 'logLabel'  => 'Memory Limit',
                 'labelLink' => 'http://www.php.net/manual/en/ini.core.php#ini.memory-limit',
                 'value'     => @ini_get('memory_limit'),
             ],
             [
-                'label'    => __('Memory In Use', 'gamb-duplica-wp'),
+                'label'    => __('Memory In Use', 'gamb-wp-migrator'),
                 'logLabel' => 'Memory In Use',
                 'value'    => size_format(memory_get_usage(true)),
             ],
             [
-                'label'        => __('Max Execution Time', 'gamb-duplica-wp'),
+                'label'        => __('Max Execution Time', 'gamb-wp-migrator'),
                 'logLabel'     => 'Max Execution Time',
                 'labelLink'    => 'http://www.php.net/manual/en/info.configuration.php#ini.max-execution-time',
                 'value'        => @ini_get('max_execution_time'),
                 'valueNote'    => sprintf(
-                    _x('(default) - %1$s', '%1$s = "is dynamic" or "value is fixed" based on settings', 'gamb-duplica-wp'),
-                    set_time_limit(0) ? __('is dynamic', 'gamb-duplica-wp') : __('value is fixed', 'gamb-duplica-wp')
+                    _x('(default) - %1$s', '%1$s = "is dynamic" or "value is fixed" based on settings', 'gamb-wp-migrator'),
+                    set_time_limit(0) ? __('is dynamic', 'gamb-wp-migrator') : __('value is fixed', 'gamb-wp-migrator')
                 ),
                 'valueTooltip' =>
                 __(
                     'If the value shows dynamic then this means its possible for PHP to run longer than the default. 
                     If the value is fixed then PHP will not be allowed to run longer than the default.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
             ],
             [
-                'label'     => __('open_basedir', 'gamb-duplica-wp'),
+                'label'     => __('open_basedir', 'gamb-wp-migrator'),
                 'logLabel'  => 'open_basedir',
                 'labelLink' => 'http://php.net/manual/en/ini.core.php#ini.open-basedir',
-                'value'     => empty(@ini_get('open_basedir')) ? __('Off', 'gamb-duplica-wp') : @ini_get('open_basedir'),
+                'value'     => empty(@ini_get('open_basedir')) ? __('Off', 'gamb-wp-migrator') : @ini_get('open_basedir'),
             ],
             [
-                'label'     => __('Shell (shell_exec)', 'gamb-duplica-wp'),
+                'label'     => __('Shell (shell_exec)', 'gamb-wp-migrator'),
                 'logLabel'  => 'Shell (shell_exec)',
                 'labelLink' => 'http://us3.php.net/shell_exec',
-                'value'     => !Shell::hasDisabledFunctions('shell_exec') ? __('Is Supported', 'gamb-duplica-wp') : __('Not Supported', 'gamb-duplica-wp'),
+                'value'     => !Shell::hasDisabledFunctions('shell_exec') ? __('Is Supported', 'gamb-wp-migrator') : __('Not Supported', 'gamb-wp-migrator'),
             ],
             [
-                'label'     => __('Shell (popen)', 'gamb-duplica-wp'),
+                'label'     => __('Shell (popen)', 'gamb-wp-migrator'),
                 'logLabel'  => 'Shell (popen)',
                 'labelLink' => 'http://us3.php.net/popen',
-                'value'     => !Shell::hasDisabledFunctions('popen') ? __('Is Supported', 'gamb-duplica-wp') : __('Not Supported', 'gamb-duplica-wp'),
+                'value'     => !Shell::hasDisabledFunctions('popen') ? __('Is Supported', 'gamb-wp-migrator') : __('Not Supported', 'gamb-wp-migrator'),
             ],
             [
-                'label'     => __('Shell (exec)', 'gamb-duplica-wp'),
+                'label'     => __('Shell (exec)', 'gamb-wp-migrator'),
                 'logLabel'  => 'Shell (exec)',
                 'labelLink' => 'https://www.php.net/manual/en/function.exec.php',
-                'value'     => !Shell::hasDisabledFunctions('exec') ? __('Is Supported', 'gamb-duplica-wp') : __('Not Supported', 'gamb-duplica-wp'),
+                'value'     => !Shell::hasDisabledFunctions('exec') ? __('Is Supported', 'gamb-wp-migrator') : __('Not Supported', 'gamb-wp-migrator'),
             ],
             [
-                'label'    => __('Shell Exec Zip', 'gamb-duplica-wp'),
+                'label'    => __('Shell Exec Zip', 'gamb-wp-migrator'),
                 'logLabel' => 'Shell Exec Zip',
-                'value'    => (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null) ? __('Is Supported', 'gamb-duplica-wp') : __('Not Supported', 'gamb-duplica-wp'),
+                'value'    => (GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath() != null) ? __('Is Supported', 'gamb-wp-migrator') : __('Not Supported', 'gamb-wp-migrator'),
             ],
             [
-                'label'     => __('Suhosin Extension', 'gamb-duplica-wp'),
+                'label'     => __('Suhosin Extension', 'gamb-wp-migrator'),
                 'logLabel'  => 'Suhosin Extension',
                 'labelLink' => 'https://suhosin.org/stories/index.html',
-                'value'     => Shell::isSuhosinEnabled() ? __('Enabled', 'gamb-duplica-wp') : __('Disabled', 'gamb-duplica-wp'),
+                'value'     => Shell::isSuhosinEnabled() ? __('Enabled', 'gamb-wp-migrator') : __('Disabled', 'gamb-wp-migrator'),
             ],
             [
-                'label'    => __('Architecture', 'gamb-duplica-wp'),
+                'label'    => __('Architecture', 'gamb-wp-migrator'),
                 'logLabel' => 'Architecture',
                 'value'    => SnapUtil::getArchitectureString(),
             ],
             [
-                'label'    => __('Error Log File', 'gamb-duplica-wp'),
+                'label'    => __('Error Log File', 'gamb-wp-migrator'),
                 'logLabel' => 'Error Log File',
                 'value'    => @ini_get('error_log'),
             ],
@@ -909,32 +909,32 @@ class GAMB_DUPLICA_WP_Server
     {
         return [
             [
-                'label'    => __('Version', 'gamb-duplica-wp'),
+                'label'    => __('Version', 'gamb-wp-migrator'),
                 'logLabel' => 'Version',
-                'value'    => GAMB_DUPLICA_WP_DB::getVersion(),
+                'value'    => GAMB_WP_MIGRATOR_DB::getVersion(),
             ],
             [
-                'label'    => __('Charset', 'gamb-duplica-wp'),
+                'label'    => __('Charset', 'gamb-wp-migrator'),
                 'logLabel' => 'Charset',
                 'value'    => DB_CHARSET,
             ],
             [
-                'label'     => __('Wait Timeout', 'gamb-duplica-wp'),
+                'label'     => __('Wait Timeout', 'gamb-wp-migrator'),
                 'logLabel'  => 'Wait Timeout',
                 'labelLink' => 'http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_wait_timeout',
-                'value'     => GAMB_DUPLICA_WP_DB::getVariable('wait_timeout'),
+                'value'     => GAMB_WP_MIGRATOR_DB::getVariable('wait_timeout'),
             ],
             [
-                'label'     => __('Max Allowed Packets', 'gamb-duplica-wp'),
+                'label'     => __('Max Allowed Packets', 'gamb-wp-migrator'),
                 'logLabel'  => 'Max Allowed Packets',
                 'labelLink' => 'http://dev.mysql.com/doc/refman/5.0/en/server-system-variables.html#sysvar_max_allowed_packet',
-                'value'     => GAMB_DUPLICA_WP_DB::getVariable('max_allowed_packet'),
+                'value'     => GAMB_WP_MIGRATOR_DB::getVariable('max_allowed_packet'),
             ],
             [
-                'label'     => __('mysqldump Path', 'gamb-duplica-wp'),
+                'label'     => __('mysqldump Path', 'gamb-wp-migrator'),
                 'logLabel'  => 'mysqldump Path',
                 'labelLink' => 'http://dev.mysql.com/doc/refman/5.0/en/mysqldump.html',
-                'value'     => GAMB_DUPLICA_WP_DB::getMySqlDumpPath() !== false ? GAMB_DUPLICA_WP_DB::getMySqlDumpPath() : __('Path Not Found', 'gamb-duplica-wp'),
+                'value'     => GAMB_WP_MIGRATOR_DB::getMySqlDumpPath() !== false ? GAMB_WP_MIGRATOR_DB::getMySqlDumpPath() : __('Path Not Found', 'gamb-wp-migrator'),
             ],
         ];
     }
@@ -948,23 +948,23 @@ class GAMB_DUPLICA_WP_Server
     {
         $pathsSettings = [
             [
-                'label'    => __('Target root path', 'gamb-duplica-wp'),
+                'label'    => __('Target root path', 'gamb-wp-migrator'),
                 'logLabel' => 'Target root path',
-                'value'    => GAMB_DUPLICA_WP_Archive::getTargetRootPath(),
+                'value'    => GAMB_WP_MIGRATOR_Archive::getTargetRootPath(),
             ],
         ];
 
-        foreach (GAMB_DUPLICA_WP_Archive::getOriginalPaths() as $key => $origPath) {
+        foreach (GAMB_WP_MIGRATOR_Archive::getOriginalPaths() as $key => $origPath) {
             $pathsSettings[] = [
-                'label'    => __('Original ', 'gamb-duplica-wp') . $key,
+                'label'    => __('Original ', 'gamb-wp-migrator') . $key,
                 'logLabel' => 'Original ' . $key,
                 'value'    => $origPath,
             ];
         }
 
-        foreach (GAMB_DUPLICA_WP_Archive::getArchiveListPaths() as $key => $archivePath) {
+        foreach (GAMB_WP_MIGRATOR_Archive::getArchiveListPaths() as $key => $archivePath) {
             $pathsSettings[] = [
-                'label'    => __('Archive ', 'gamb-duplica-wp') . $key,
+                'label'    => __('Archive ', 'gamb-wp-migrator') . $key,
                 'logLabel' => 'Archive ' . $key,
                 'value'    => $archivePath,
             ];

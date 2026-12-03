@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon\Models;
+namespace GambWPMigrator\Addons\FtpAddon\Models;
 
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 use Exception;
 
 /** @property SFTPStorageAdapter $adapter */
@@ -141,7 +141,7 @@ class SFTPStorage extends AbstractStorageEntity
      */
     public static function getStypeName()
     {
-        return __('SFTP', 'gamb-duplica-wp');
+        return __('SFTP', 'gamb-wp-migrator');
     }
 
     /**
@@ -190,7 +190,7 @@ class SFTPStorage extends AbstractStorageEntity
             _x(
                 'SFTP requires the %1$sgmp extension%2$s. Please contact your hosting provider to install.',
                 '1: <a> tag, 2: </a> tag',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             '<a href="http://php.net/manual/en/book.gmp.php" target="_blank">',
             '</a>'
@@ -219,31 +219,31 @@ class SFTPStorage extends AbstractStorageEntity
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Transferring to SFTP server %1$s in folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Transferring to SFTP server %1$s in folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Transfer to SFTP server %1$s in folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Transfer to SFTP server %1$s in folder %2$s is pending', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to transfer to SFTP server %1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to transfer to SFTP server %1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could transfer to SFTP server:<br/>%1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could transfer to SFTP server:<br/>%1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Transferred Backup to SFTP server:<br/>%1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Transferred Backup to SFTP server:<br/>%1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
@@ -264,31 +264,31 @@ class SFTPStorage extends AbstractStorageEntity
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Downloading from SFTP server %1$s from folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Downloading from SFTP server %1$s from folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Download from SFTP server %1$s from folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Download from SFTP server %1$s from folder %2$s is pending', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to download from SFTP server %1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to download from SFTP server %1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could download from SFTP server:<br/>%1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could download from SFTP server:<br/>%1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Downloaded Backup from SFTP server:<br/>%1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Downloaded Backup from SFTP server:<br/>%1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
@@ -309,9 +309,9 @@ class SFTPStorage extends AbstractStorageEntity
         ob_start();
         ?>
         <div>
-            <label><?php esc_html_e('Server', 'gamb-duplica-wp'); ?>:</label>
+            <label><?php esc_html_e('Server', 'gamb-wp-migrator'); ?>:</label>
             <?php echo esc_html($this->config['server']); ?>: <?php echo intval($this->config['port']);  ?>  <br/>
-            <label><?php esc_html_e('Location', 'gamb-duplica-wp') ?>:</label>
+            <label><?php esc_html_e('Location', 'gamb-wp-migrator') ?>:</label>
             <?php
                 echo wp_kses(
                     $this->getHtmlLocationLink(),
@@ -455,13 +455,13 @@ class SFTPStorage extends AbstractStorageEntity
         $keyPassword2                 = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'sftp_private_key_password2', '');
         if (strlen($password) > 0) {
             if ($password !== $password2) {
-                $message = __('Passwords do not match', 'gamb-duplica-wp');
+                $message = __('Passwords do not match', 'gamb-wp-migrator');
                 return false;
             }
             $this->config['password'] = $password;
         } elseif (strlen($keyPassword) > 0) {
             if ($keyPassword !== $keyPassword2) {
-                $message = __('Private key Passwords do not match', 'gamb-duplica-wp');
+                $message = __('Private key Passwords do not match', 'gamb-wp-migrator');
                 return false;
             }
             $this->config['private_key_password'] = $keyPassword;
@@ -472,14 +472,14 @@ class SFTPStorage extends AbstractStorageEntity
         $errorMsg = '';
         if ($this->getAdapter()->initialize($errorMsg) === false) {
             $message = sprintf(
-                __('Failed to connect to SFTP server with message: %1$s', 'gamb-duplica-wp'),
+                __('Failed to connect to SFTP server with message: %1$s', 'gamb-wp-migrator'),
                 $errorMsg
             );
             return false;
         }
 
         $message = sprintf(
-            __('SFTP Storage Updated - Server %1$s, Folder %2$s was created.', 'gamb-duplica-wp'),
+            __('SFTP Storage Updated - Server %1$s, Folder %2$s was created.', 'gamb-wp-migrator'),
             $this->config['server'],
             $this->getStorageFolder()
         );
@@ -495,7 +495,7 @@ class SFTPStorage extends AbstractStorageEntity
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {

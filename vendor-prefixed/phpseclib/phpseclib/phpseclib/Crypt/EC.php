@@ -26,24 +26,24 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\AsymmetricKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\BaseCurves\Montgomery as MontgomeryCurve;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\BaseCurves\TwistedEdwards as TwistedEdwardsCurve;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves\Curve25519;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves\Ed25519;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves\Ed448;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\Formats\Keys\PKCS1;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\Parameters;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedAlgorithmException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedCurveException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedOperationException;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Maps\ECParameters;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\AsymmetricKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\BaseCurves\Montgomery as MontgomeryCurve;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\BaseCurves\TwistedEdwards as TwistedEdwardsCurve;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves\Curve25519;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves\Ed25519;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves\Ed448;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\Formats\Keys\PKCS1;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\Parameters;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedAlgorithmException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedCurveException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedOperationException;
+use VendorGambWPMigrator\phpseclib3\File\ASN1;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Maps\ECParameters;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Pure-PHP implementation of EC.
  *
@@ -150,7 +150,7 @@ abstract class EC extends AsymmetricKey
         } elseif (substr($curveName, 0, 10) == 'brainpoolp') {
             $curveName = 'brainpoolP' . substr($curveName, 10);
         }
-        $curve = '\VendorGambDuplicaWP\\phpseclib3\Crypt\EC\Curves\\' . $curveName;
+        $curve = '\VendorGambWPMigrator\\phpseclib3\Crypt\EC\Curves\\' . $curveName;
         if (!class_exists($curve)) {
             throw new UnsupportedCurveException('Named Curve of ' . $curveName . ' is not supported');
         }

@@ -1,26 +1,26 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
+use GambWPMigrator\Controllers\SettingsPageController;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $isTemplateEdit
  */
 $isTemplateEdit = $tplData['isTemplateEdit'];
-/** @var ?GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var ?GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = ($tplData['template'] ?? null);
 
-$dbbuild_mode       = GAMB_DUPLICA_WP_DB::getBuildMode();
+$dbbuild_mode       = GAMB_WP_MIGRATOR_DB::getBuildMode();
 $settingsPackageUrl = SettingsPageController::getInstance()->getMenuLink(SettingsPageController::L2_SLUG_PACKAGE);
 
 if ($isTemplateEdit && $template != null) {
@@ -45,20 +45,20 @@ if ($isTemplateEdit && $template != null) {
     <hr>
     <div class="db-only-message margin-bottom-1">
         <label class="lbl-larger" >
-            <?php esc_html_e("Database Only", 'gamb-duplica-wp') ?>
+            <?php esc_html_e("Database Only", 'gamb-wp-migrator') ?>
         </label>
         <div class="input">
             <?php
             esc_html_e(
                 'This advanced option excludes all files from the archive. 
                 Only the database and a copy of the installer.php will be included in the Backup file.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?><br>
             <?php
             esc_html_e(
                 'The option can be used for backing up and moving only the database.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?><br>
             <?php
@@ -66,9 +66,9 @@ if ($isTemplateEdit && $template != null) {
                 esc_html_x(
                     'When installing a database only backup please visit the %1$sdatabase only quick start%2$s',
                     '%1$s and %2$s are opening and closing anchor tags',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'database-install') . '" target="_blank">',
+                '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'database-install') . '" target="_blank">',
                 '</a>'
             );
             ?>
@@ -79,7 +79,7 @@ if ($isTemplateEdit && $template != null) {
     </div>
     <div class="dup-form-item">
         <label class="lbl-larger" >
-            <?php esc_html_e("SQL Mode", 'gamb-duplica-wp') ?>
+            <?php esc_html_e("SQL Mode", 'gamb-wp-migrator') ?>
         </label>
         <span class="input">
             <a href="<?php echo esc_url($settingsPackageUrl); ?>" target="settings">

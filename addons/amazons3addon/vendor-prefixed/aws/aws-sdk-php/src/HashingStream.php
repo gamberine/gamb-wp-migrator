@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\StreamDecoratorTrait;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\StreamDecoratorTrait;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Stream decorator that calculates a rolling hash of the stream as it is read.
  */

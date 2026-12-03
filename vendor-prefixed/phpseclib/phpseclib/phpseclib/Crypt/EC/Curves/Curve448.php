@@ -10,10 +10,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\BaseCurves\Montgomery;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\BaseCurves\Montgomery;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 class Curve448 extends Montgomery
 {
     public function __construct()

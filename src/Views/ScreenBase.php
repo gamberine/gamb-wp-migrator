@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use WP_Screen;
 
 /**
@@ -37,7 +37,7 @@ class ScreenBase
         return;
 
         /*
-        if (!ControllersManager::getInstance()->isgamb-duplica-wpPage()) {
+        if (!ControllersManager::getInstance()->isgamb-wp-migratorPage()) {
             return;
         }
 
@@ -62,37 +62,37 @@ class ScreenBase
             }
 
 
-            .tippy-box[data-theme~='gamb-duplica-wp'],
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'] {
+            .tippy-box[data-theme~='gamb-wp-migrator'],
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'] {
                 border-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp'] h3,
+            .tippy-box[data-theme~='gamb-wp-migrator'] h3,
             .tippy-box[data-theme~='duplicato-filled'] h3 {
                 background-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'] .tippy-content {
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'] .tippy-content {
                 background-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp'][data-placement^='top']>.tippy-arrow::before,
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'][data-placement^='top']>.tippy-arrow::before {
+            .tippy-box[data-theme~='gamb-wp-migrator'][data-placement^='top']>.tippy-arrow::before,
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'][data-placement^='top']>.tippy-arrow::before {
                 border-top-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp'][data-placement^='bottom']>.tippy-arrow::before,
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'][data-placement^='bottom']>.tippy-arrow::before {
+            .tippy-box[data-theme~='gamb-wp-migrator'][data-placement^='bottom']>.tippy-arrow::before,
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'][data-placement^='bottom']>.tippy-arrow::before {
                 border-bottom-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp'][data-placement^='left']>.tippy-arrow::before,
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'][data-placement^='left']>.tippy-arrow::before {
+            .tippy-box[data-theme~='gamb-wp-migrator'][data-placement^='left']>.tippy-arrow::before,
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'][data-placement^='left']>.tippy-arrow::before {
                 border-left-color: <?php echo $primaryButtonColor; ?>;
             }
 
-            .tippy-box[data-theme~='gamb-duplica-wp'][data-placement^='right']>.tippy-arrow::before,
-            .tippy-box[data-theme~='gamb-duplica-wp-filled'][data-placement^='right']>.tippy-arrow::before {
+            .tippy-box[data-theme~='gamb-wp-migrator'][data-placement^='right']>.tippy-arrow::before,
+            .tippy-box[data-theme~='gamb-wp-migrator-filled'][data-placement^='right']>.tippy-arrow::before {
                 border-right-color: <?php echo $primaryButtonColor; ?>;
             }
 

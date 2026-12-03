@@ -9,7 +9,7 @@
  * @link    http://www.php-fig.org/psr/psr-2/
  */
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class DUPX_Siteground_Host implements DUPX_Host_interface
 {

@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\DateTimeResult;
-use VendorGambDuplicaWP\Aws\Api\ListShape;
-use VendorGambDuplicaWP\Aws\Api\MapShape;
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\Api\DateTimeResult;
+use VendorGambWPMigrator\Aws\Api\ListShape;
+use VendorGambWPMigrator\Aws\Api\MapShape;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
 /**
  * @internal Implements standard XML parsing for REST-XML and Query protocols.
  */

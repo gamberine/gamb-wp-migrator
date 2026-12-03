@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity[] $storages
  */
@@ -37,7 +37,7 @@ $isStorageFull = $tplData['isStorageFull'];
             <?php
             printf(
                 wp_kses(
-                    __('To restore the <b>%s</b> backup, it is necessary to download it locally before proceeding with the restoration.', 'gamb-duplica-wp'),
+                    __('To restore the <b>%s</b> backup, it is necessary to download it locally before proceeding with the restoration.', 'gamb-wp-migrator'),
                     [
                         'b' => [],
                     ]
@@ -58,7 +58,7 @@ $isStorageFull = $tplData['isStorageFull'];
                             'The maximum number of backups for the default local storage has been reached. 
                             The oldest backup will be deleted automatically, after the download finishes. 
                             Alternatively you can delete a backup to make room for the download.',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         );
                         ?>
                     </i>
@@ -68,14 +68,14 @@ $isStorageFull = $tplData['isStorageFull'];
         <hr class="margin-top-1 margin-bottom-1" >
         <div class="dup-buttons-container">
             <button id="dup-remote-package-cancel-btn" class="button button-secondary">
-                <?php esc_html_e('Cancel', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Cancel', 'gamb-wp-migrator'); ?>
             </button>
             <button 
                 id="dup-remote-package-download-btn" 
                 class="button primary"
                 type="submit"
             >
-                <?php esc_html_e('Download', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Download', 'gamb-wp-migrator'); ?>
             </button>
         </div>
     </form>

@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\MetricsBuilder;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\MetricsBuilder;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Apply required or optional checksums to requests before sending.
  *

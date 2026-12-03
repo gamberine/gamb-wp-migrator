@@ -1,23 +1,23 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Package\Create\BuildComponents;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Package\Create\BuildComponents;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -31,24 +31,24 @@ $archiveFilterPaths      = str_replace(';', ";\n", $archiveFilterPaths);
 $archiveFilterExtensions = $tplData['archiveFilterExtensions'] ?? '';
 $licenseDisabledClass    = License::can(License::CAPABILITY_PACKAGE_COMPONENTS_PLUS) ? '' : 'disabled';
 
-$pathFiltersTooltip     = __('File filters allow you to exclude files and folders from the Backup.', 'gamb-duplica-wp') . ' ' .
-__('To enable path and extension filters check the checkbox.', 'gamb-duplica-wp') . ' ' .
-__('Enter the full path of the files and folders you want to exclude from the backup as a semicolon (;) seperated list.', 'gamb-duplica-wp');
+$pathFiltersTooltip     = __('File filters allow you to exclude files and folders from the Backup.', 'gamb-wp-migrator') . ' ' .
+__('To enable path and extension filters check the checkbox.', 'gamb-wp-migrator') . ' ' .
+__('Enter the full path of the files and folders you want to exclude from the backup as a semicolon (;) seperated list.', 'gamb-wp-migrator');
 $extensionFilterTooltip = __(
     "File extension filters allow you to exclude files with certain file extensions from the backup e.g. zip;rar;pdf etc.",
-    'gamb-duplica-wp'
-) . ' ' . __("Enter the file extensions you want to exclude from the backup as a semicolon (;) seperated list.", 'gamb-duplica-wp');
+    'gamb-wp-migrator'
+) . ' ' . __("Enter the file extensions you want to exclude from the backup as a semicolon (;) seperated list.", 'gamb-wp-migrator');
 
 $presetsTooltip = __(
     'Presets allow you to quickly include/exclude differents part of your WordPress installation in the backup.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
 ?>
 
 <div class="dup-package-components">
     <div class="component-section">
         <label class="lbl-larger" >
-            <?php esc_html_e('Presets:', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Presets:', 'gamb-wp-migrator'); ?>
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
                 title="<?php echo esc_attr($presetsTooltip); ?>"
                 aria-expanded="false"
@@ -101,7 +101,7 @@ $presetsTooltip = __(
                             esc_html_x(
                                 'The %1$s and %2$s options are not included in your license plan.',
                                 '%1$s and %2$s are the options not included in the license.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ),
                             '<b>' . esc_html(BuildComponents::getActionLabel(BuildComponents::COMP_ACTION_MEDIA)) . '</b>',
                             '<b>' . esc_html(BuildComponents::getActionLabel(BuildComponents::COMP_ACTION_CUSTOM)) . '</b>'
@@ -113,7 +113,7 @@ $presetsTooltip = __(
                             esc_html_x(
                                 'To enable advanced options please %1$supgrade your license%2$s.',
                                 '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ),
                             '<a href="' . esc_url(License::getUpsellURL()) . '" target="_blank">',
                             '</a>'
@@ -125,9 +125,9 @@ $presetsTooltip = __(
         </div>
         <hr>
         <label class="lbl-larger" >
-            <?php esc_html_e('Components:', 'gamb-duplica-wp'); ?>&nbsp;
+            <?php esc_html_e('Components:', 'gamb-wp-migrator'); ?>&nbsp;
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                data-tooltip-title="<?php esc_attr_e('Backup Components', 'gamb-duplica-wp'); ?>" 
+                data-tooltip-title="<?php esc_attr_e('Backup Components', 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php $tplMng->render('parts/packages/filters/package_components_tootip'); ?>" 
                 aria-expanded="false"></i>
         </label>
@@ -148,15 +148,15 @@ $presetsTooltip = __(
                     </li>
                 <?php } ?>
             </ul>
-            <span id="components_error_container" class="gamb-duplica-wp-error-container" ></span>
+            <span id="components_error_container" class="gamb-wp-migrator-error-container" ></span>
         </div>
     </div>
     <div class="files-filter-section">
         <hr>
         <label class="lbl-larger" >
-            <?php esc_html_e('File Filters:', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('File Filters:', 'gamb-wp-migrator'); ?>
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                title="<?php esc_attr_e('File filters allow you to exclude files and folders from the backup.', 'gamb-duplica-wp'); ?>"
+                title="<?php esc_attr_e('File filters allow you to exclude files and folders from the backup.', 'gamb-wp-migrator'); ?>"
                 aria-expanded="false"
             ></i>
         </label>
@@ -167,18 +167,18 @@ $presetsTooltip = __(
                     name="filter-on"
                     type="checkbox" <?php checked($archiveFilterOn); ?>
                     class="margin-0"
-                >&nbsp;<?php esc_html_e('Enable', 'gamb-duplica-wp'); ?>
+                >&nbsp;<?php esc_html_e('Enable', 'gamb-wp-migrator'); ?>
             </label>
         </div>
         <div class="filters <?php echo ($archiveFilterOn ? 'no-display' : ''); ?>">
             <label class="lbl-larger" >
-                <?php esc_html_e('Filters:', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Filters:', 'gamb-wp-migrator'); ?>
                 <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
                     title="<?php esc_attr_e(
                         'Use full path for directories or specific files. 
                         Use filenames without paths to filter same-named files across multiple directories. 
                         se semicolons to separate all items. Use # to comment a line.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>"
                     aria-expanded="false"
                 ></i>
@@ -192,26 +192,26 @@ $presetsTooltip = __(
                         readonly
                 ><?php echo esc_html($archiveFilterPaths); ?></textarea>
                 <small class="filter-links margin-bottom-1">
-                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_DUPLICA_WP_Archive::getOriginalPaths('home'))); ?>">
-                        [<?php esc_html_e('root path', 'gamb-duplica-wp') ?>]
+                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_WP_MIGRATOR_Archive::getOriginalPaths('home'))); ?>">
+                        [<?php esc_html_e('root path', 'gamb-wp-migrator') ?>]
                     </a>
-                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_DUPLICA_WP_Archive::getOriginalPaths('wpcontent'))); ?>">
+                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_WP_MIGRATOR_Archive::getOriginalPaths('wpcontent'))); ?>">
                         [wp-content]
                     </a>
-                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_DUPLICA_WP_Archive::getOriginalPaths('uploads'))); ?>">
+                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_WP_MIGRATOR_Archive::getOriginalPaths('uploads'))); ?>">
                         [wp-uploads]
                     </a>
-                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_DUPLICA_WP_Archive::getOriginalPaths('wpcontent')) . 'cache/'); ?>">
-                        [<?php esc_html_e('cache', 'gamb-duplica-wp') ?>]
+                    <a href="#" data-filter-path="<?php echo esc_attr(SnapIO::trailingslashit(GAMB_WP_MIGRATOR_Archive::getOriginalPaths('wpcontent')) . 'cache/'); ?>">
+                        [<?php esc_html_e('cache', 'gamb-wp-migrator') ?>]
                     </a>
-                    <a href="#" id="clear-path-filters">(<?php esc_html_e('clear', 'gamb-duplica-wp') ?>)</a>
+                    <a href="#" id="clear-path-filters">(<?php esc_html_e('clear', 'gamb-wp-migrator') ?>)</a>
                 </small>
             </div>
 
             <label class="lbl-larger" >
-                <?php esc_html_e('File Extensions', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('File Extensions', 'gamb-wp-migrator'); ?>
                 <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                    data-tooltip-title="<?php esc_attr_e('File Extensions', 'gamb-duplica-wp'); ?>" 
+                    data-tooltip-title="<?php esc_attr_e('File Extensions', 'gamb-wp-migrator'); ?>"
                     data-tooltip="<?php echo esc_attr($extensionFilterTooltip); ?>"
                     aria-expanded="false"></i>
             </label>
@@ -226,7 +226,7 @@ $presetsTooltip = __(
                 <small class="filter-links">
                     <a href="#" data-filter-exts="avi;mov;mp4;mpeg;mpg;swf;wmv;aac;m3u;mp3;mpa;wav;wma">[media]</a>
                     <a href="#" data-filter-exts="zip;rar;tar;gz;bz2;7z">[archive]</a>
-                    <a href="#" id="clear-extension-filters">(<?php esc_html_e('clear', 'gamb-duplica-wp'); ?>)</a>
+                    <a href="#" id="clear-extension-filters">(<?php esc_html_e('clear', 'gamb-wp-migrator'); ?>)</a>
                 </small>
             </div>
         </div>
@@ -239,7 +239,7 @@ $presetsTooltip = __(
         $('#package_component_db').attr('data-parsley-mincheck', '1');
         $('#package_component_db').attr('data-parsley-errors-container', '#components_error_container');
         $('#package_component_db')
-            .attr('data-parsley-required-message', '<?php echo esc_js(__("Please select at least one component.", "gamb-duplica-wp")); ?>');
+            .attr('data-parsley-required-message', '<?php echo esc_js(__("Please select at least one component.", "gamb-wp-migrator")); ?>');
 
         $('.dup-package-components .component-section input[type=checkbox]').on('change', function () {
             $('#package_component_db').parsley().validate();

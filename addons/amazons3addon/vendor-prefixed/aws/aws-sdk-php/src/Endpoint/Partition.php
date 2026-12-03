@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint;
 
 use ArrayAccess;
-use VendorGambDuplicaWP\Aws\HasDataTrait;
-use VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints\ConfigurationProvider;
-use VendorGambDuplicaWP\Aws\S3\RegionalEndpoint\ConfigurationProvider as S3ConfigurationProvider;
+use VendorGambWPMigrator\Aws\HasDataTrait;
+use VendorGambWPMigrator\Aws\Sts\RegionalEndpoints\ConfigurationProvider;
+use VendorGambWPMigrator\Aws\S3\RegionalEndpoint\ConfigurationProvider as S3ConfigurationProvider;
 use InvalidArgumentException as Iae;
 /**
  * Default implementation of an AWS partition.

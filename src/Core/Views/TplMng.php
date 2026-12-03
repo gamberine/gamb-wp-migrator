@@ -3,14 +3,14 @@
 /**
  * Template view manager
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Views;
+namespace GambWPMigrator\Core\Views;
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 final class TplMng
 {
@@ -43,7 +43,7 @@ final class TplMng
      */
     private function __construct()
     {
-        $this->mainFolder = GambDuplicaWP____PATH . '/template/';
+        $this->mainFolder = GambWPMigrator____PATH . '/template/';
     }
 
     /**
@@ -315,7 +315,7 @@ final class TplMng
      */
     public static function getDataHook($slugTpl)
     {
-        return 'gamb-duplica-wp_template_data_' . self::tplFileToHookSlug($slugTpl);
+        return 'gamb-wp-migrator_template_data_' . self::tplFileToHookSlug($slugTpl);
     }
 
     /**
@@ -327,7 +327,7 @@ final class TplMng
      */
     public static function getRenderHook($slugTpl)
     {
-        return 'gamb-duplica-wp_template_render_' . self::tplFileToHookSlug($slugTpl);
+        return 'gamb-wp-migrator_template_render_' . self::tplFileToHookSlug($slugTpl);
     }
 
     /**
@@ -339,7 +339,7 @@ final class TplMng
      */
     protected function getFileTemplate($slugTpl)
     {
-        $fullPath = apply_filters('gamb-duplica-wp_template_file', $this->mainFolder . $slugTpl . '.php', $slugTpl);
+        $fullPath = apply_filters('gamb-wp-migrator_template_file', $this->mainFolder . $slugTpl . '.php', $slugTpl);
 
         if (file_exists($fullPath)) {
             return $fullPath;

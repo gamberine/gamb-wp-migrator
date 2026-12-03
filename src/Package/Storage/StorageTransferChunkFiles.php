@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Storage;
+namespace GambWPMigrator\Package\Storage;
 
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GambDuplicaWP\Libs\Chunking\ChunkingManager;
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
-use GambDuplicaWP\Libs\Chunking\Iterators\TimeoutFileCopyIterator;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\Local\LocalStorageAdapter;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GambWPMigrator\Libs\Chunking\ChunkingManager;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GambWPMigrator\Libs\Chunking\Iterators\TimeoutFileCopyIterator;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\Local\LocalStorageAdapter;
 use Exception;
 
 /**
@@ -28,9 +28,9 @@ class StorageTransferChunkFiles extends ChunkingManager
     protected $chunkTimeout = 0;
     /** @var AbstractStorageAdapter */
     protected $adapter;
-    /** @var GAMB_DUPLICA_WP_Package_Upload_Info */
+    /** @var GAMB_WP_MIGRATOR_Package_Upload_Info */
     protected $uploadInfo;
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     protected $package;
     /** @var bool */
     protected $download = false;
@@ -52,13 +52,13 @@ class StorageTransferChunkFiles extends ChunkingManager
         }
         $this->adapter = $extraData['adapter'];
 
-        if (!$extraData['upload_info'] instanceof GAMB_DUPLICA_WP_Package_Upload_Info) {
-            throw new Exception('Upload info must be an instance of GAMB_DUPLICA_WP_Package_Upload_Info');
+        if (!$extraData['upload_info'] instanceof GAMB_WP_MIGRATOR_Package_Upload_Info) {
+            throw new Exception('Upload info must be an instance of GAMB_WP_MIGRATOR_Package_Upload_Info');
         }
         $this->uploadInfo = $extraData['upload_info'];
 
-        if (!$extraData['package'] instanceof GAMB_DUPLICA_WP_Package) {
-            throw new Exception('Package must be an instance of GAMB_DUPLICA_WP_Package');
+        if (!$extraData['package'] instanceof GAMB_WP_MIGRATOR_Package) {
+            throw new Exception('Package must be an instance of GAMB_WP_MIGRATOR_Package');
         }
         $this->package = $extraData['package'];
 
@@ -102,8 +102,8 @@ class StorageTransferChunkFiles extends ChunkingManager
     protected function uploadAction($current)
     {
         if (is_file($current['from'])) {
-            GAMB_DUPLICA_WP_Log::infoTrace('Copying file: ' . $current['from']);
-            GAMB_DUPLICA_WP_Log::infoTrace('Offset: ' . $current['offset'] . ' of: ' . filesize($current['from']));
+            GAMB_WP_MIGRATOR_Log::infoTrace('Copying file: ' . $current['from']);
+            GAMB_WP_MIGRATOR_Log::infoTrace('Offset: ' . $current['offset'] . ' of: ' . filesize($current['from']));
 
             $result = $this->adapter->copyToStorage(
                 $current['from'],
@@ -138,8 +138,8 @@ class StorageTransferChunkFiles extends ChunkingManager
     protected function downloadAction($current)
     {
         if ($this->adapter->isFile($current['from'])) {
-            GAMB_DUPLICA_WP_Log::infoTrace('Copying file: ' . $current['from'] . ' to: ' . $current['to']);
-            GAMB_DUPLICA_WP_Log::infoTrace('Offset: ' . $current['offset'] . ' of: ' . $this->adapter->fileSize($current['from']));
+            GAMB_WP_MIGRATOR_Log::infoTrace('Copying file: ' . $current['from'] . ' to: ' . $current['to']);
+            GAMB_WP_MIGRATOR_Log::infoTrace('Offset: ' . $current['offset'] . ' of: ' . $this->adapter->fileSize($current['from']));
 
             $result = $this->adapter->copyFromStorage(
                 $current['from'],

@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Credentials;
+namespace VendorGambWPMigrator\Google\Auth\Credentials;
 
-use VendorGambDuplicaWP\Google\Auth\CredentialsLoader;
-use VendorGambDuplicaWP\Google\Auth\GetQuotaProjectInterface;
-use VendorGambDuplicaWP\Google\Auth\OAuth2;
+use VendorGambWPMigrator\Google\Auth\CredentialsLoader;
+use VendorGambWPMigrator\Google\Auth\GetQuotaProjectInterface;
+use VendorGambWPMigrator\Google\Auth\OAuth2;
 /**
  * Authenticates requests using User Refresh credentials.
  *

@@ -3,11 +3,11 @@
 /**
  * Class that collects the functions of initial checks on the requirements to run the plugin
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Addons;
+namespace GambWPMigrator\Core\Addons;
 
 final class AddonsManager
 {
@@ -39,7 +39,7 @@ final class AddonsManager
     private function __construct()
     {
         $this->addons = self::getAddonListFromFolder();
-        $checkString  = pack("H*", \GambDuplicaWP\Core\Bootstrap::getAddsHash());
+        $checkString  = pack("H*", \GambWPMigrator\Core\Bootstrap::getAddsHash());
         $this->check  = json_decode($checkString);
     }
 
@@ -60,7 +60,7 @@ final class AddonsManager
             }
         }
 
-        do_action('gamb-duplica-wp_addons_loaded');
+        do_action('gamb-wp-migrator_addons_loaded');
     }
 
     /**
@@ -115,7 +115,7 @@ final class AddonsManager
      */
     public static function getAddonsPath()
     {
-        return GambDuplicaWP____PATH . '/addons';
+        return GambWPMigrator____PATH . '/addons';
     }
 
     /**
@@ -162,7 +162,7 @@ final class AddonsManager
 
                 if (strcasecmp($elem, $info['filename']) === 0) {
                     $addonMainFile  = $checkDir . $elem . '/' . $addonElem;
-                    $addonMainClass = '\\GambDuplicaWP\\Addons\\' . $info['filename'] . '\\' . $info['filename'];
+                    $addonMainClass = '\\GambWPMigrator\\Addons\\' . $info['filename'] . '\\' . $info['filename'];
                     break;
                 }
             }
@@ -173,17 +173,17 @@ final class AddonsManager
 
             try {
                 if (!is_subclass_of($addonMainClass, AbstractAddonCore::class)) {
-                    \GAMB_DUPLICA_WP_Log::trace(
+                    \GAMB_WP_MIGRATOR_Log::trace(
                         'Addon main file ' . $addonMainFile . ' don\'t contain a main class ' .
                         $addonMainClass . 'that extend AbstractAddonCore'
                     );
                     continue;
                 }
             } catch (\Exception $e) {
-                \GAMB_DUPLICA_WP_Log::trace('Addon file ' . $addonMainFile . ' exists but not countain addon main core class, Exception: ' . $e->getMessage());
+                \GAMB_WP_MIGRATOR_Log::trace('Addon file ' . $addonMainFile . ' exists but not countain addon main core class, Exception: ' . $e->getMessage());
                 continue;
             } catch (\Error $e) {
-                \GAMB_DUPLICA_WP_Log::trace('Addon file ' . $addonMainFile . ' exists but generate an error, Exception: ' . $e->getMessage());
+                \GAMB_WP_MIGRATOR_Log::trace('Addon file ' . $addonMainFile . ' exists but generate an error, Exception: ' . $e->getMessage());
                 continue;
             }
 

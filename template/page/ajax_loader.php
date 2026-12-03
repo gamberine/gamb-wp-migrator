@@ -1,9 +1,9 @@
 <?php
 
 /**
- * gamb-duplica-wp page header
+ * gamb-wp-migrator page header
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -12,8 +12,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -21,8 +21,8 @@ defined("ABSPATH") or die("");
 <div id="dup-ajax-loader" class="dup-styles" >
     <div id="dup-ajax-loader-img-wrapper" >
         <img 
-            src="<?php echo esc_url(GambDuplicaWP_PRO_PLUGIN_URL . 'assets/img/gamb-duplica-wp-logo-icon.svg'); ?>"
-            alt="<?php esc_html_e('wait ...', 'gamb-duplica-wp'); ?>"
+            src="<?php echo esc_url(GambWPMigrator_PRO_PLUGIN_URL . 'assets/img/gamb-wp-migrator-logo-icon.svg'); ?>"
+            alt="<?php esc_html_e('wait ...', 'gamb-wp-migrator'); ?>"
         >
     </div>
 </div>

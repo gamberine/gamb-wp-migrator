@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Arn\ArnInterface;
-use VendorGambDuplicaWP\Aws\Arn\S3\OutpostsArnInterface;
-use VendorGambDuplicaWP\Aws\Endpoint\PartitionEndpointProvider;
-use VendorGambDuplicaWP\Aws\Exception\InvalidRegionException;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Arn\ArnInterface;
+use VendorGambWPMigrator\Aws\Arn\S3\OutpostsArnInterface;
+use VendorGambWPMigrator\Aws\Endpoint\PartitionEndpointProvider;
+use VendorGambWPMigrator\Aws\Exception\InvalidRegionException;
 /**
  * @internal
  */
@@ -36,7 +36,7 @@ trait EndpointRegionHelperTrait
     }
     private function isMatchingSigningRegion($arnRegion, $clientRegion, $service, PartitionEndpointProvider $provider)
     {
-        $arnRegion = \VendorGambDuplicaWP\Aws\strip_fips_pseudo_regions(strtolower($arnRegion));
+        $arnRegion = \VendorGambWPMigrator\Aws\strip_fips_pseudo_regions(strtolower($arnRegion));
         $clientRegion = strtolower($clientRegion);
         if ($arnRegion === $clientRegion) {
             return \true;
@@ -55,7 +55,7 @@ trait EndpointRegionHelperTrait
             } else {
                 $region = $arn->getRegion();
             }
-            if (\VendorGambDuplicaWP\Aws\is_fips_pseudo_region($region)) {
+            if (\VendorGambWPMigrator\Aws\is_fips_pseudo_region($region)) {
                 throw new InvalidRegionException('Fips is currently not supported with S3 Outposts access' . ' points. Please provide a non-fips region or do not supply an' . ' access point ARN.');
             }
         }

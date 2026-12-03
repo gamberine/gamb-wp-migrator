@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Promise;
+namespace VendorGambWPMigrator\GuzzleHttp\Promise;
 
 final class Is
 {

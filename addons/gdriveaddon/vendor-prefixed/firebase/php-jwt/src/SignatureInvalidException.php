@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Firebase\JWT;
+namespace VendorGambWPMigrator\Firebase\JWT;
 
 class SignatureInvalidException extends \UnexpectedValueException
 {

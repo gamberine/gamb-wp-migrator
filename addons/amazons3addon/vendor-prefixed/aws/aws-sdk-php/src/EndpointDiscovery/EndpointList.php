@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointDiscovery;
+namespace VendorGambWPMigrator\Aws\EndpointDiscovery;
 
 class EndpointList
 {

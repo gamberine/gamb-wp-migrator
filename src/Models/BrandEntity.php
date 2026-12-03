@@ -2,22 +2,22 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models;
+namespace GambWPMigrator\Models;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\Models\AbstractEntityList;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\Models\AbstractEntityList;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use ReflectionObject;
 
 /**
  * Brand entity
- * GAMB_DUPLICA_WP_Brand_Entity
+ * GAMB_WP_MIGRATOR_Brand_Entity
  */
 class BrandEntity extends AbstractEntityList
 {
@@ -31,7 +31,7 @@ class BrandEntity extends AbstractEntityList
     /** @var bool */
     public $editable = true;
     /** @var string */
-    public $logo = '<i class="fa fa-bolt fa-sm"></i> gamb-duplica-wp Pro';
+    public $logo = '<i class="fa fa-bolt fa-sm"></i> gamb-wp-migrator Pro';
     /** @var string[] */
     public $attachments = [];
     /** @var bool */
@@ -50,7 +50,7 @@ class BrandEntity extends AbstractEntityList
      */
     public function __construct()
     {
-        $this->name = __('New Brand', 'gamb-duplica-wp');
+        $this->name = __('New Brand', 'gamb-wp-migrator');
     }
 
     /**
@@ -60,7 +60,7 @@ class BrandEntity extends AbstractEntityList
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_Brand_Entity';
+        return 'GAMB_WP_MIGRATOR_Brand_Entity';
     }
 
     /**
@@ -120,13 +120,13 @@ class BrandEntity extends AbstractEntityList
      */
     public function getModeText()
     {
-        $txt = __('Unknown', 'gamb-duplica-wp');
+        $txt = __('Unknown', 'gamb-wp-migrator');
         switch ($this->brandMode) {
             case self::MODE_KEEP_PLUGIN:
-                $txt = __('Keep Plugin', 'gamb-duplica-wp');
+                $txt = __('Keep Plugin', 'gamb-wp-migrator');
                 break;
             case self::MODE_REMOVE_PLUGIN:
-                $txt = __('Remove Plugin', 'gamb-duplica-wp');
+                $txt = __('Remove Plugin', 'gamb-wp-migrator');
                 break;
         }
 
@@ -200,9 +200,9 @@ class BrandEntity extends AbstractEntityList
     public static function getDefaultBrand()
     {
         $brand              = new self();
-        $brand->name        = __('Default', 'gamb-duplica-wp');
-        $brand->notes       = __('The default content used when a brand is not defined', 'gamb-duplica-wp');
-        $brand->logo        = sprintf(__('%s gamb-duplica-wp Pro', 'gamb-duplica-wp'), '<i class="fa fa-bolt fa-sm"></i>');
+        $brand->name        = __('Default', 'gamb-wp-migrator');
+        $brand->notes       = __('The default content used when a brand is not defined', 'gamb-wp-migrator');
+        $brand->logo        = sprintf(__('%s gamb-wp-migrator Pro', 'gamb-wp-migrator'), '<i class="fa fa-bolt fa-sm"></i>');
         $brand->editable    = false;
         $brand->attachments = [];
 
@@ -249,7 +249,7 @@ class BrandEntity extends AbstractEntityList
             }
 
             if (copy($sourceFile, $targetFile) === false) {
-                GAMB_DUPLICA_WP_Log::error("Error copying {$sourceFile} to {$targetFile}", '', false);
+                GAMB_WP_MIGRATOR_Log::error("Error copying {$sourceFile} to {$targetFile}", '', false);
             } else {
                 $copied = true;
             }
@@ -282,6 +282,6 @@ class BrandEntity extends AbstractEntityList
      */
     protected static function getAttachmentFolder()
     {
-        return GambDuplicaWP____PATH . "/installer/dup-installer/assets/images/brand";
+        return GambWPMigrator____PATH . "/installer/dup-installer/assets/images/brand";
     }
 }

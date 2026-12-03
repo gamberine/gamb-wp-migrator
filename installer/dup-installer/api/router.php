@@ -4,14 +4,14 @@ if (!defined('DUPXABSPATH')) {
     define('DUPXABSPATH', __DIR__);
 }
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Bootstrap;
 
 define('DUPX_VERSION', '4.5.21');
 define('DUPX_INIT', str_replace('\\', '/', dirname(__DIR__)));
 define('DUPX_ROOT', preg_match('/^[\\\\\/]?$/', dirname(DUPX_INIT)) ? '/' : dirname(DUPX_INIT));
 
 require_once(DUPX_INIT . '/src/Utils/Autoloader.php');
-GambDuplicaWP\Installer\Utils\Autoloader::register();
+GambWPMigrator\Installer\Utils\Autoloader::register();
 /**
  * init constants and include
  */

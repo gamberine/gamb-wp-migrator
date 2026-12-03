@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class User extends \VendorGambDuplicaWP\Google\Model
+class User extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -129,4 +129,4 @@ class User extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(User::class, 'VendorGambDuplicaWP\Google_Service_Drive_User');
+class_alias(User::class, 'VendorGambWPMigrator\Google_Service_Drive_User');

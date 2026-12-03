@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax\FileTransfer;
+namespace GambWPMigrator\Ajax\FileTransfer;
 
-use GAMB_DUPLICA_WP_Log;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
-use GambDuplicaWP\Utils\HTTP\DynamicChunkRequests;
+use GAMB_WP_MIGRATOR_Log;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
+use GambWPMigrator\Utils\HTTP\DynamicChunkRequests;
 use Exception;
 
 class ImportUpload
@@ -75,9 +75,9 @@ class ImportUpload
         }
         $this->mode = $mode;
 
-        add_filter('gamb-duplica-wp_pro_remote_download_data', [RemoteDownloadCustom::class, 'dropboxRemoteUrlFilter']);
-        add_filter('gamb-duplica-wp_pro_remote_download_data', [RemoteDownloadCustom::class, 'gDriveRemoteUrlFilter']);
-        add_filter('gamb-duplica-wp_pro_remote_download_data', [RemoteDownloadCustom::class, 'oneDriveRemoteUrlFilter']);
+        add_filter('gamb-wp-migrator_pro_remote_download_data', [RemoteDownloadCustom::class, 'dropboxRemoteUrlFilter']);
+        add_filter('gamb-wp-migrator_pro_remote_download_data', [RemoteDownloadCustom::class, 'gDriveRemoteUrlFilter']);
+        add_filter('gamb-wp-migrator_pro_remote_download_data', [RemoteDownloadCustom::class, 'oneDriveRemoteUrlFilter']);
     }
 
     /**
@@ -87,9 +87,9 @@ class ImportUpload
      */
     public function exec()
     {
-        if (!file_exists(GambDuplicaWP_PRO_PATH_IMPORTS)) {
-            SnapIO::mkdir(GambDuplicaWP_PRO_PATH_IMPORTS, 0755, true);
-            SnapIO::createSilenceIndex(GambDuplicaWP_PRO_PATH_IMPORTS);
+        if (!file_exists(GambWPMigrator_PRO_PATH_IMPORTS)) {
+            SnapIO::mkdir(GambWPMigrator_PRO_PATH_IMPORTS, 0755, true);
+            SnapIO::createSilenceIndex(GambWPMigrator_PRO_PATH_IMPORTS);
         }
 
         switch ($this->mode) {
@@ -117,7 +117,7 @@ class ImportUpload
         //phpcs:disable WordPress.Security.ValidatedSanitizedInput, WordPress.Security.NonceVerification
         $archiveName = isset($_FILES["file"]["name"]) ? SnapUtil::sanitizeNSCharsNewlineTabs($_FILES["file"]["name"]) : null;
         if (!preg_match('/^.*\.(zip|daf)$/', $archiveName)) {
-            throw new Exception(__("Invalid archive file name. Please use the valid archive file!", 'gamb-duplica-wp'));
+            throw new Exception(__("Invalid archive file name. Please use the valid archive file!", 'gamb-wp-migrator'));
         }
         $archiveNameTemp = isset($_FILES["file"]["tmp_name"]) ? SnapUtil::sanitizeNSCharsNewlineTabs($_FILES["file"]["tmp_name"]) : null;
         //phpcs:enable
@@ -125,7 +125,7 @@ class ImportUpload
         $currentChunk = filter_input(INPUT_POST, 'chunk', FILTER_VALIDATE_INT, ['options' => ['default' => false]]);
         $numChunks    = filter_input(INPUT_POST, 'chunks', FILTER_VALIDATE_INT, ['options' => ['default' => false]]);
 
-        $this->archivePath = GambDuplicaWP_PRO_PATH_IMPORTS . '/' . $archiveName;
+        $this->archivePath = GambWPMigrator_PRO_PATH_IMPORTS . '/' . $archiveName;
 
         if ($numChunks !== false) {
             //CHUNK MODE
@@ -149,7 +149,7 @@ class ImportUpload
         } else {
             // DIRECT MODE
             if (move_uploaded_file($archiveNameTemp, $this->archivePath) === false) {
-                throw new Exception(esc_html__('Can\'t rename file part to file', 'gamb-duplica-wp'));
+                throw new Exception(esc_html__('Can\'t rename file part to file', 'gamb-wp-migrator'));
             }
             $this->setCompleteData();
         }
@@ -178,7 +178,7 @@ class ImportUpload
         if (!$this->remoteChunk->getExtraData('startedDownload')) {
             $downloadData = [];
             try {
-                $downloadData = apply_filters('gamb-duplica-wp_pro_remote_download_data', [
+                $downloadData = apply_filters('gamb-wp-migrator_pro_remote_download_data', [
                     'url'         => $startingRemoteURL,
                     'archiveName' => basename(SnapURL::parseUrl($startingRemoteURL, PHP_URL_PATH)),
                     'chunkTime'   => DynamicChunkRequests::DEFAULT_CHUNK_TIME,
@@ -194,7 +194,7 @@ class ImportUpload
             }
 
             if (!preg_match('/^.*\.(zip|daf)$/', $downloadData['archiveName'])) {
-                throw new Exception(__("Invalid archive file name. Please use the valid archive file!", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid archive file name. Please use the valid archive file!", 'gamb-wp-migrator'));
             }
 
             $this->remoteChunk->setDownloadUrl($downloadData['url']);
@@ -205,13 +205,13 @@ class ImportUpload
             $this->remoteChunk->setExtraData('maxRetrials', $downloadData['maxRetrials']);
             $this->remoteChunk->setExtraData('startedDownload', true);
 
-            $this->archivePath = GambDuplicaWP_PRO_PATH_IMPORTS . '/' . $downloadData['archiveName'];
+            $this->archivePath = GambWPMigrator_PRO_PATH_IMPORTS . '/' . $downloadData['archiveName'];
             $archivePart       = $this->getArchivePart();
             if (file_exists($archivePart)) {
                 unlink($archivePart);
             }
         } else {
-            $this->archivePath = GambDuplicaWP_PRO_PATH_IMPORTS . '/' . $this->remoteChunk->getExtraData('archiveName');
+            $this->archivePath = GambWPMigrator_PRO_PATH_IMPORTS . '/' . $this->remoteChunk->getExtraData('archiveName');
             $archivePart       = $this->getArchivePart();
 
             if (!file_exists($archivePart)) {
@@ -225,7 +225,7 @@ class ImportUpload
 
         $startTime = microtime(true);
         do {
-            $tmpFile = tempnam(GambDuplicaWP_PRO_PATH_IMPORTS, 'tmp_p2p_part_');
+            $tmpFile = tempnam(GambWPMigrator_PRO_PATH_IMPORTS, 'tmp_p2p_part_');
 
             $options = [];
             if (session_id() == "") {
@@ -233,8 +233,8 @@ class ImportUpload
             }
 
             //phpcs:disable WordPress.Security.ValidatedSanitizedInput
-            if (isset($_SESSION["gamb-duplica-wp_pro_import_from_link_cookies"])) {
-                $options['cookies'] = $_SESSION["gamb-duplica-wp_pro_import_from_link_cookies"];
+            if (isset($_SESSION["gamb-wp-migrator_pro_import_from_link_cookies"])) {
+                $options['cookies'] = $_SESSION["gamb-wp-migrator_pro_import_from_link_cookies"];
             }
             //phpcs:enable
             $options['filename']   = $tmpFile;
@@ -263,7 +263,7 @@ class ImportUpload
 
             SnapIO::appendFileToFile($tmpFile, $archivePart);
             // Preserve cookies for use in the next request
-            $_SESSION["gamb-duplica-wp_pro_import_from_link_cookies"] = property_exists($response, 'cookies') ? $response->cookies : null;
+            $_SESSION["gamb-wp-migrator_pro_import_from_link_cookies"] = property_exists($response, 'cookies') ? $response->cookies : null;
             $this->remoteChunk->setExtraData('retrials', 0); // Reset retrials
             $deltaTime = microtime(true) - $startTime;
         } while (!$this->remoteChunk->isComplete() && $deltaTime < self::P2P_TIMEOUT);
@@ -334,10 +334,10 @@ class ImportUpload
         } catch (Exception $e) {
             $this->isImportable      = false;
             $this->installerPageLink = '';
-            $this->htmlDetails       = sprintf(esc_html__('Problem on import, message: %s', 'gamb-duplica-wp'), $e->getMessage());
+            $this->htmlDetails       = sprintf(esc_html__('Problem on import, message: %s', 'gamb-wp-migrator'), $e->getMessage());
             $this->created           =  '';
             $this->invalidMessage    = $e->getMessage();
-            GAMB_DUPLICA_WP_Log::trace("Set complete data rerror\n" . SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::trace("Set complete data rerror\n" . SnapLog::getTextException($e));
         }
     }
 }

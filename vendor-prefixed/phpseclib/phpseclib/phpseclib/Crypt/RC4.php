@@ -39,9 +39,9 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\StreamCipher;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\StreamCipher;
 /**
  * Pure-PHP implementation of RC4.
  *
@@ -50,17 +50,17 @@ use VendorGambDuplicaWP\phpseclib3\Crypt\Common\StreamCipher;
 class RC4 extends StreamCipher
 {
     /**
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\RC4::_crypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\RC4::_crypt()
      */
     const ENCRYPT = 0;
     /**
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\RC4::_crypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\RC4::_crypt()
      */
     const DECRYPT = 1;
     /**
      * Key Length (in bytes)
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\RC4::setKeyLength()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\RC4::setKeyLength()
      * @var int
      */
     protected $key_length = 128;
@@ -68,7 +68,7 @@ class RC4 extends StreamCipher
     /**
      * The mcrypt specific name of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
      * @var string
      */
     protected $cipher_name_mcrypt = 'arcfour';
@@ -91,7 +91,7 @@ class RC4 extends StreamCipher
      *
      * This is mainly just a wrapper to set things up for \phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::__construct()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::__construct()
      * @param int $engine
      * @return bool
      */
@@ -145,7 +145,7 @@ class RC4 extends StreamCipher
     /**
      * Encrypts a message.
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
      * @see self::crypt()
      * @param string $plaintext
      * @return string $ciphertext
@@ -163,7 +163,7 @@ class RC4 extends StreamCipher
      * $this->decrypt($this->encrypt($plaintext)) == $this->encrypt($this->encrypt($plaintext)).
      * At least if the continuous buffer is disabled.
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
      * @see self::crypt()
      * @param string $ciphertext
      * @return string $plaintext
@@ -196,7 +196,7 @@ class RC4 extends StreamCipher
     /**
      * Setup the key (expansion)
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
      */
     protected function setupKey()
     {

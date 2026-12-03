@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -9,13 +9,13 @@ defined("ABSPATH") or die("");
 
 ?>
 <p>
-    <?php esc_html_e('The brandable area allows for a loose set of html and custom styling.  Below is a general guide.', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('The brandable area allows for a loose set of html and custom styling.  Below is a general guide.', 'gamb-wp-migrator'); ?>
 </p>
 <p>
-    - <b><?php esc_html_e('Embed Image:', 'gamb-duplica-wp'); ?></b><br/> &lt;img src="/wp-content/uploads/image.png /&gt;<br/><br/>
-    - <b><?php esc_html_e('Text Only:', 'gamb-duplica-wp'); ?></b><br/> <?php esc_html_e('My Installer Name', 'gamb-duplica-wp'); ?><br/><br/>
-    - <b><?php esc_html_e('Text & Font-Awesome:', 'gamb-duplica-wp'); ?></b><br/> &lt;i class="fa fa-cube"&gt;&lt;/i&gt;
-    <?php esc_html_e('My Company', 'gamb-duplica-wp'); ?>
+    - <b><?php esc_html_e('Embed Image:', 'gamb-wp-migrator'); ?></b><br/> &lt;img src="/wp-content/uploads/image.png /&gt;<br/><br/>
+    - <b><?php esc_html_e('Text Only:', 'gamb-wp-migrator'); ?></b><br/> <?php esc_html_e('My Installer Name', 'gamb-wp-migrator'); ?><br/><br/>
+    - <b><?php esc_html_e('Text & Font-Awesome:', 'gamb-wp-migrator'); ?></b><br/> &lt;i class="fa fa-cube"&gt;&lt;/i&gt;
+    <?php esc_html_e('My Company', 'gamb-wp-migrator'); ?>
 </p>
 <p>
 <small>
@@ -25,7 +25,7 @@ wp_kses(
         _x(
             'Note: %1$sFont-Awesome 4.7%2$s is the referenced library',
             '1: opening anchor tag, 2: closing anchor tag',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
         "<a href='http://fontawesome.io/icons/' target='_blank'>",
         "</a>"

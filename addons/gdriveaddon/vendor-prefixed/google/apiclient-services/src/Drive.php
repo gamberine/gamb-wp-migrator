@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service;
+namespace VendorGambWPMigrator\Google\Service;
 
-use VendorGambDuplicaWP\Google\Client;
+use VendorGambWPMigrator\Google\Client;
 /**
  * Service definition for Drive (v3).
  *
@@ -31,7 +31,7 @@ use VendorGambDuplicaWP\Google\Client;
  *
  * @author Google, Inc.
  */
-class Drive extends \VendorGambDuplicaWP\Google\Service
+class Drive extends \VendorGambWPMigrator\Google\Service
 {
     /** See, edit, create, and delete all of your Google Drive files. */
     const DRIVE = "https://www.googleapis.com/auth/drive";
@@ -93,4 +93,4 @@ class Drive extends \VendorGambDuplicaWP\Google\Service
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(Drive::class, 'VendorGambDuplicaWP\Google_Service_Drive');
+class_alias(Drive::class, 'VendorGambWPMigrator\Google_Service_Drive');

@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\DateTimeResult;
-use VendorGambDuplicaWP\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\DateTimeResult;
+use VendorGambWPMigrator\Aws\Api\Shape;
 /**
  * @internal Implements standard JSON parsing.
  */

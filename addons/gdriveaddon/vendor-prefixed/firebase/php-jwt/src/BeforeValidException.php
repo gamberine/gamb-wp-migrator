@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Firebase\JWT;
+namespace VendorGambWPMigrator\Firebase\JWT;
 
 class BeforeValidException extends \UnexpectedValueException implements JWTExceptionWithPayloadInterface
 {

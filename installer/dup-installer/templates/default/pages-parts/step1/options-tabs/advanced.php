@@ -7,8 +7,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapOS;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapOS;
 
 $paramsManager = PrmMng::getInstance();
 $archiveConfig = DUPX_ArchiveConfig::getInstance();

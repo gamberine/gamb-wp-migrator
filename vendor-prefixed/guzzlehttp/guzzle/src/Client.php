@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\GuzzleHttp\Cookie\CookieJar;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\GuzzleException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\InvalidArgumentException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise as P;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\GuzzleHttp\Cookie\CookieJar;
+use VendorGambWPMigrator\GuzzleHttp\Exception\GuzzleException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\InvalidArgumentException;
+use VendorGambWPMigrator\GuzzleHttp\Promise as P;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * @final
  */
-class Client implements ClientInterface, \VendorGambDuplicaWP\Psr\Http\Client\ClientInterface
+class Client implements ClientInterface, \VendorGambWPMigrator\Psr\Http\Client\ClientInterface
 {
     use ClientTrait;
     /**

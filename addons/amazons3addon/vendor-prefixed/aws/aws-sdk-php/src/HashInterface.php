@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
 /**
  * Interface that allows implementing various incremental hashes.

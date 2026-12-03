@@ -4,9 +4,9 @@
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Package;
+namespace GambWPMigrator\Installer\Package;
 
-use GambDuplicaWP\Installer\Addons\ProBase\AbstractLicense;
+use GambWPMigrator\Installer\Addons\ProBase\AbstractLicense;
 
 class ArchiveDescriptor
 {

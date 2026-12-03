@@ -15,12 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Utils;
 /**
  * Tools for using the IAM API.
  *

@@ -2,27 +2,27 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\ProBase\License;
+namespace GambWPMigrator\Addons\ProBase\License;
 
-use GambDuplicaWP\Addons\ProBase\Vendor\EDD\EDD_SL_Plugin_Updater;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Addons\ProBase\DrmHandler;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Installer\Addons\ProBase\AbstractLicense;
-use GambDuplicaWP\Utils\ExpireOptions;
+use GambWPMigrator\Addons\ProBase\Vendor\EDD\EDD_SL_Plugin_Updater;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Addons\ProBase\DrmHandler;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Installer\Addons\ProBase\AbstractLicense;
+use GambWPMigrator\Utils\ExpireOptions;
 
 final class License extends AbstractLicense
 {
     /**
      * GENERAL SETTINGS
      */
-    const EDD_DUPPRO_STORE_URL            = 'https://gamb-duplica-wp.com';
-    const EDD_DUPPRO_ITEM_NAME            = 'gamb-duplica-wp Pro';
+    const EDD_DUPPRO_STORE_URL            = 'https://gamb-wp-migrator.com';
+    const EDD_DUPPRO_ITEM_NAME            = 'gamb-wp-migrator Pro';
     const FRONTEND_CHECK_DELAY            = 61; // Seconds, different fromgeneral frontend check to unsync
     const FRONTEND_CHECK_DELAY_OPTION_KEY = 'license_check';
 
@@ -204,7 +204,7 @@ final class License extends AbstractLicense
         }
 
         $dpro_edd_opts = [
-            'version'     => GambDuplicaWP_PRO_VERSION,
+            'version'     => GambWPMigrator_PRO_VERSION,
             'license'     => self::getLicenseKey(),
             'item_name'   => self::EDD_DUPPRO_ITEM_NAME,
             'author'      => 'Snap Creek Software',
@@ -213,7 +213,7 @@ final class License extends AbstractLicense
 
         self::$edd_updater = new EDD_SL_Plugin_Updater(
             self::EDD_DUPPRO_STORE_URL,
-            GambDuplicaWP____FILE,
+            GambWPMigrator____FILE,
             $dpro_edd_opts
         );
     }
@@ -239,7 +239,7 @@ final class License extends AbstractLicense
      */
     public static function getUpsellURL()
     {
-        return GambDuplicaWP_PRO_BLOG_URL . 'my-account/';
+        return GambWPMigrator_PRO_BLOG_URL . 'my-account/';
     }
 
     /**
@@ -253,9 +253,9 @@ final class License extends AbstractLicense
             !CapMng::can(CapMng::CAP_LICENSE, false) ||
             empty(self::getLicenseKey())
         ) {
-            return GambDuplicaWP_PRO_BLOG_URL . 'my-account/';
+            return GambWPMigrator_PRO_BLOG_URL . 'my-account/';
         } else {
-            return GambDuplicaWP_PRO_BLOG_URL . 'checkout?edd_license_key=' . self::getLicenseKey();
+            return GambWPMigrator_PRO_BLOG_URL . 'checkout?edd_license_key=' . self::getLicenseKey();
         }
     }
 
@@ -267,23 +267,23 @@ final class License extends AbstractLicense
     public static function getNoActivationLeftMessage()
     {
         if (self::isUnlimited()) {
-            $result  = sprintf(__('%1$s site licenses are granted in batches of 500.', 'gamb-duplica-wp'), License::getLicenseToString());
+            $result  = sprintf(__('%1$s site licenses are granted in batches of 500.', 'gamb-wp-migrator'), License::getLicenseToString());
             $result .= ' ';
             $result .= sprintf(
                 _x(
                     'Please submit a %1$sticket request%2$s and we will grant you another batch.',
                     '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a href="' . GambDuplicaWP_PRO_BLOG_URL . 'my-account/support/" target="_blank">',
+                '<a href="' . GambWPMigrator_PRO_BLOG_URL . 'my-account/support/" target="_blank">',
                 '</a>'
             );
             $result .= '<br>';
-            return $result . __('This process helps to ensure that licenses are not stolen or abused for users.', 'gamb-duplica-wp');
+            return $result . __('This process helps to ensure that licenses are not stolen or abused for users.', 'gamb-wp-migrator');
         } else {
             return __(
-                'Use the link above to login to your gamb-duplica-wp.com dashboard to manage your licenses or upgrade to a higher license.',
-                'gamb-duplica-wp'
+                'Use the link above to login to your gamb-wp-migrator.com dashboard to manage your licenses or upgrade to a higher license.',
+                'gamb-wp-migrator'
             );
         }
     }

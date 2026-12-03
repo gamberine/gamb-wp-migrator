@@ -1,20 +1,20 @@
 <?php
 
-namespace GambDuplicaWP\Core;
+namespace GambWPMigrator\Core;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapWP;
 use Exception;
 
 /**
- * gamb-duplica-wp Capabilites
+ * gamb-wp-migrator Capabilites
  */
 class CapMng
 {
-    const OPTION_KEY         = 'gamb-duplica-wp_pro_capabilities';
-    const CAP_PREFIX         = 'gamb-duplica-wp_pro_';
+    const OPTION_KEY         = 'gamb-wp-migrator_pro_capabilities';
+    const CAP_PREFIX         = 'gamb-wp-migrator_pro_';
     const CAP_BASIC          = self::CAP_PREFIX . 'basic';
     const CAP_CREATE         = self::CAP_PREFIX . 'create';
     const CAP_SCHEDULE       = self::CAP_PREFIX . 'schedule';
@@ -373,7 +373,7 @@ class CapMng
             $this->capabilities = self::getDefaultCaps();
             return $this->save();
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace('Capabilites hard reset failed');
+            GAMB_WP_MIGRATOR_Log::trace('Capabilites hard reset failed');
         }
 
         return false;
@@ -425,8 +425,8 @@ class CapMng
             }
         } catch (Exception $e) {
             if ($thow) {
-                GAMB_DUPLICA_WP_Log::trace('SECUTIRY ISSUE: USER ID ' . get_current_user_id() . ' cap: ' . $cap);
-                GAMB_DUPLICA_WP_Log::trace(SnapLog::getTextException($e));
+                GAMB_WP_MIGRATOR_Log::trace('SECUTIRY ISSUE: USER ID ' . get_current_user_id() . ' cap: ' . $cap);
+                GAMB_WP_MIGRATOR_Log::trace(SnapLog::getTextException($e));
                 throw new Exception('Security issue.');
             } else {
                 return false;
@@ -455,7 +455,7 @@ class CapMng
         while ($currentInfo !== null) {
             if (constant($currentInfo['disConstName']) === true) {
                 if ($thow) {
-                    GAMB_DUPLICA_WP_Log::trace('SECUTIRY ISSUE HARDCODED cap: ' . $cap);
+                    GAMB_WP_MIGRATOR_Log::trace('SECUTIRY ISSUE HARDCODED cap: ' . $cap);
                     throw new Exception('Security issue.');
                 } else {
                     return false;
@@ -558,87 +558,87 @@ class CapMng
         return [
             self::CAP_BASIC          => [
                 'parent'       => '',
-                'label'        => __('Backup Read', 'gamb-duplica-wp'),
+                'label'        => __('Backup Read', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to read the list of Backups and their characteristics.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ) . ' ' . __(
-                    'Without this capability, gamb-duplica-wp is not visible. This is the basis of all the other capabilities listed below.',
-                    'gamb-duplica-wp'
+                    'Without this capability, gamb-wp-migrator is not visible. This is the basis of all the other capabilities listed below.',
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_BASIC',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_BASIC',
             ],
             self::CAP_CREATE         => [
                 'parent'       => self::CAP_BASIC,
-                'label'        => __('Backup Create', 'gamb-duplica-wp'),
+                'label'        => __('Backup Create', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to create and delete Backups.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_CREATE',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_CREATE',
             ],
             self::CAP_SCHEDULE       => [
                 'parent'       => self::CAP_CREATE,
-                'label'        => __('Manage Schedules', 'gamb-duplica-wp'),
+                'label'        => __('Manage Schedules', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to manage Backup Schedules.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_SCHEDULE',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_SCHEDULE',
             ],
             self::CAP_STORAGE        => [
                 'parent'       => self::CAP_CREATE,
-                'label'        => __('Manage Storage', 'gamb-duplica-wp'),
+                'label'        => __('Manage Storage', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to create and modify storage. Those with the "Backup Create" capability can select existing storage but cannot edit it',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_STORAGE',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_STORAGE',
             ],
             self::CAP_BACKUP_RESTORE => [
                 'parent'       => self::CAP_BASIC,
-                'label'        => __('Restore Backup', 'gamb-duplica-wp'),
+                'label'        => __('Restore Backup', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to set up and execute a recovery point',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_BACKUP_RESTORE',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_BACKUP_RESTORE',
             ],
             self::CAP_IMPORT         => [
                 'parent'       => self::CAP_BACKUP_RESTORE,
-                'label'        => __('Backup Import', 'gamb-duplica-wp'),
+                'label'        => __('Backup Import', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to import a Backup and overwrite the current site.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_IMPORT',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_IMPORT',
             ],
             self::CAP_EXPORT         => [
                 'parent'       => self::CAP_BASIC,
-                'label'        => __('Backup Export', 'gamb-duplica-wp'),
+                'label'        => __('Backup Export', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to download existing Backup.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_EXPORT',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_EXPORT',
             ],
             self::CAP_SETTINGS       => [
                 'parent'       => self::CAP_BASIC,
-                'label'        => __('Manage Settings', 'gamb-duplica-wp'),
+                'label'        => __('Manage Settings', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to change settings.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_SETTINGS',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_SETTINGS',
             ],
             self::CAP_LICENSE        => [
                 'parent'       => self::CAP_SETTINGS,
-                'label'        => __('License Settings', 'gamb-duplica-wp'),
+                'label'        => __('License Settings', 'gamb-wp-migrator'),
                 'desc'         => __(
                     'The capability to change the license settings.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                'disConstName' => 'GambDuplicaWP_DISABLE_CAP_LICENSE',
+                'disConstName' => 'GambWPMigrator_DISABLE_CAP_LICENSE',
             ],
         ];
     }

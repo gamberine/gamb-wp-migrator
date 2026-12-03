@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy;
+namespace GambWPMigrator\Installer\Core\Deploy;
 
-use GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;

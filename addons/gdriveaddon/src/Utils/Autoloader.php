@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Addons\GDriveAddon\Utils;
+namespace GambWPMigrator\Addons\GDriveAddon\Utils;
 
-use GambDuplicaWP\Addons\GDriveAddon\GDriveAddon;
-use GambDuplicaWP\Utils\AbstractAutoloader;
+use GambWPMigrator\Addons\GDriveAddon\GDriveAddon;
+use GambWPMigrator\Utils\AbstractAutoloader;
 
 class Autoloader extends AbstractAutoloader
 {

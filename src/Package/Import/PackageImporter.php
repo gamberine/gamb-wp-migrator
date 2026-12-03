@@ -13,40 +13,40 @@
  * @license    https://opensource.org/licenses/GPL-3.0 GNU Public License
  */
 
-namespace GambDuplicaWP\Package\Import;
+namespace GambWPMigrator\Package\Import;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Constants;
-use GAMB_DUPLICA_WP_Custom_Host_Manager;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_MU;
-use GAMB_DUPLICA_WP_Secure_Global_Entity;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\ImportPageController;
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Installer\Bootstrap\BootstrapRunner;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Installer\Package\InstallerDescriptors;
-use GambDuplicaWP\Installer\Package\LegacyInstallerDescriptors;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\MuPlugin\MuGenerator;
-use GambDuplicaWP\MuPlugin\MuBootstrap;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Utils\PHPExecCheck;
-use GambDuplicaWP\Utils\UsageStatistics\PluginData;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
-use GambDuplicaWP\Views\ScreenBase;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Constants;
+use GAMB_WP_MIGRATOR_Custom_Host_Manager;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_MU;
+use GAMB_WP_MIGRATOR_Secure_Global_Entity;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\ImportPageController;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Installer\Bootstrap\BootstrapRunner;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Installer\Package\InstallerDescriptors;
+use GambWPMigrator\Installer\Package\LegacyInstallerDescriptors;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\MuPlugin\MuGenerator;
+use GambWPMigrator\MuPlugin\MuBootstrap;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Utils\PHPExecCheck;
+use GambWPMigrator\Utils\UsageStatistics\PluginData;
+use GambWPMigrator\Utils\ZipArchiveExtended;
+use GambWPMigrator\Views\ScreenBase;
 use Exception;
 use ZipArchive;
 
@@ -58,7 +58,7 @@ class PackageImporter
 
     const IMPORT_LITE_MAX_VERSION = '2.0.0';
 
-    const PATH_MODE_BACKUP  = 'gamb-duplica-wp';
+    const PATH_MODE_BACKUP  = 'gamb-wp-migrator';
     const PATH_MODE_HOME    = 'home';
     const PATH_MODE_BRIDGE  = 'bridge';
     const PATH_MODE_CLASSIC = 'classic';
@@ -152,11 +152,11 @@ class PackageImporter
      */
     protected function getFileContentFromArchive($relativePath, $skipToDupFolder = false)
     {
-        GAMB_DUPLICA_WP_Log::trace('IMPORTER: GET CONTENT FILE FROM ARCHIVE ' . $relativePath . ' SKIP TO DUP FOLDER ' . SnapLog::v2str($skipToDupFolder));
+        GAMB_WP_MIGRATOR_Log::trace('IMPORTER: GET CONTENT FILE FROM ARCHIVE ' . $relativePath . ' SKIP TO DUP FOLDER ' . SnapLog::v2str($skipToDupFolder));
         switch ($this->ext) {
             case 'zip':
                 if (!ZipArchiveExtended::isPhpZipAvailable()) {
-                    throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-duplica-wp'));
+                    throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-wp-migrator'));
                 }
 
                 $zip = ZipArchiveExtended::createHandle();
@@ -258,12 +258,12 @@ class PackageImporter
                 return true;
             case 'daf':
                 if (($result = DupArchive::isEncryptionAvaliable()) == false) {
-                    $errorMessage  = __('PHP configuration is preventing extraction of the encrypted DupArchive.', 'gamb-duplica-wp') . '<br>';
+                    $errorMessage  = __('PHP configuration is preventing extraction of the encrypted DupArchive.', 'gamb-wp-migrator') . '<br>';
                     $errorMessage .= sprintf(
                         _x(
                             'To enable encryption extraction, contact your host and make sure they have enabled the %1$sOpenSSL PHP module%2$s.',
                             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<a href="https://www.php.net/manual/en/book.openssl.php" target="_blank">',
                         '</a>'
@@ -310,12 +310,12 @@ class PackageImporter
                 if (!$isEncrypt) {
                     $result = true;
                 } else {
-                    GAMB_DUPLICA_WP_Log::trace('Zip archive password check requested.');
+                    GAMB_WP_MIGRATOR_Log::trace('Zip archive password check requested.');
                     $zip->setPassword($password);
                     if ($result = $zip->getFromIndex($stats['index'])) {
-                        GAMB_DUPLICA_WP_Log::trace('ZIP ARCHIVE PASSWORD OK ');
+                        GAMB_WP_MIGRATOR_Log::trace('ZIP ARCHIVE PASSWORD OK ');
                     } else {
-                        GAMB_DUPLICA_WP_Log::trace('ZIP ARCHIVE PASSWORD FAIL ');
+                        GAMB_WP_MIGRATOR_Log::trace('ZIP ARCHIVE PASSWORD FAIL ');
                     }
                 }
                 $zip->close();
@@ -323,9 +323,9 @@ class PackageImporter
             case 'daf':
                 // DUP ARCHIVE
                 if (($result = DupArchive::checkPassword($this->archive, $password)) == false) {
-                    GAMB_DUPLICA_WP_Log::trace('DUP ARCHIVE PASSWORD OK ');
+                    GAMB_WP_MIGRATOR_Log::trace('DUP ARCHIVE PASSWORD OK ');
                 } else {
-                    GAMB_DUPLICA_WP_Log::trace('DUP ARCHIVE PASSWORD FAIL ');
+                    GAMB_WP_MIGRATOR_Log::trace('DUP ARCHIVE PASSWORD FAIL ');
                 }
                 break;
             default:
@@ -335,7 +335,7 @@ class PackageImporter
         if ($result) {
             $this->archivePwd = $password;
         } else {
-            $this->notValidMessage = __('Invalid password', 'gamb-duplica-wp');
+            $this->notValidMessage = __('Invalid password', 'gamb-wp-migrator');
             $this->isValid         = false;
         }
 
@@ -377,7 +377,7 @@ class PackageImporter
         try {
             $this->renameArchiveWithOriginalName();
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace("Couldn't rename archive with original name: " . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Couldn't rename archive with original name: " . $ex->getMessage());
             $this->notValidMessage = $ex->getMessage();
             $this->isValid         = false;
             return false;
@@ -425,7 +425,7 @@ class PackageImporter
 
         if ($tryLegacy) {
             try {
-                GAMB_DUPLICA_WP_Log::trace('Try to load info from legacy archive');
+                GAMB_WP_MIGRATOR_Log::trace('Try to load info from legacy archive');
                 $dscMng        = new LegacyInstallerDescriptors($this->packageHash, $this->date);
                 $this->info    = $this->getObjectFromJson(
                     'dup-installer/' . $dscMng->getOldName(InstallerDescriptors::TYPE_ARCHIVE_CONFIG),
@@ -433,7 +433,7 @@ class PackageImporter
                 );
                 $this->isValid = true;
             } catch (Exception $ex) {
-                GAMB_DUPLICA_WP_Log::trace("Couldn't initialize the info object: " . $ex->getMessage());
+                GAMB_WP_MIGRATOR_Log::trace("Couldn't initialize the info object: " . $ex->getMessage());
                 $this->notValidMessage = $ex->getMessage();
                 $this->isValid         = false;
                 return false;
@@ -457,7 +457,7 @@ class PackageImporter
         $installerBackupName = '';
         switch ($this->ext) {
             case "zip":
-                if (($fileStat = ZipArchiveExtended::searchRegex($this->archive, GambDuplicaWP_PRO_INSTALLER_REGEX_PATTERN, $this->archivePwd)) === false) {
+                if (($fileStat = ZipArchiveExtended::searchRegex($this->archive, GambWPMigrator_PRO_INSTALLER_REGEX_PATTERN, $this->archivePwd)) === false) {
                     throw new Exception('Can\'t find installer-backup.php in archive ' . $this->archive);
                 }
                 $installerBackupName = basename($fileStat['name']);
@@ -468,7 +468,7 @@ class PackageImporter
                     (
                         $fileStat = DupArchive::seachRegexInArchive(
                             $this->archive,
-                            GambDuplicaWP_PRO_INSTALLER_REGEX_PATTERN,
+                            GambWPMigrator_PRO_INSTALLER_REGEX_PATTERN,
                             $this->archivePwd,
                             $offset
                         )
@@ -559,7 +559,7 @@ class PackageImporter
     public static function isImportPath($path)
     {
         $result = preg_match(
-            '/[\/]' . preg_quote(GambDuplicaWP_PRO_SSDIR_NAME, '/') . '[\/]' . preg_quote(GambDuplicaWP_PRO_IMPORTS_DIR_NAME, '/') . '[\/]/',
+            '/[\/]' . preg_quote(GambWPMigrator_PRO_SSDIR_NAME, '/') . '[\/]' . preg_quote(GambWPMigrator_PRO_IMPORTS_DIR_NAME, '/') . '[\/]/',
             $path
         );
         return ($result === 1);
@@ -573,15 +573,15 @@ class PackageImporter
      */
     public static function cleanFolder($removeArchive = false): bool
     {
-        if (!file_exists(GambDuplicaWP_PRO_PATH_IMPORTS)) {
-            if (!wp_mkdir_p(GambDuplicaWP_PRO_PATH_IMPORTS)) {
-                throw new Exception('Can\'t create ' . GambDuplicaWP_PRO_PATH_IMPORTS);
+        if (!file_exists(GambWPMigrator_PRO_PATH_IMPORTS)) {
+            if (!wp_mkdir_p(GambWPMigrator_PRO_PATH_IMPORTS)) {
+                throw new Exception('Can\'t create ' . GambWPMigrator_PRO_PATH_IMPORTS);
             }
-            SnapIO::createSilenceIndex(GambDuplicaWP_PRO_PATH_IMPORTS);
+            SnapIO::createSilenceIndex(GambWPMigrator_PRO_PATH_IMPORTS);
         }
 
         SnapIO::regexGlobCallback(
-            GambDuplicaWP_PRO_PATH_IMPORTS,
+            GambWPMigrator_PRO_PATH_IMPORTS,
             function ($path) {
                 if (time() - filemtime($path) < (30 * MINUTE_IN_SECONDS)) {
                     // In case the archive is password protected and has been renamed, it should not be deleted immediately
@@ -594,7 +594,7 @@ class PackageImporter
                 return SnapIO::rrmdir($path);
             },
             [
-                'regexFile'   => ($removeArchive ? false : GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN),
+                'regexFile'   => ($removeArchive ? false : GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN),
                 'regexFolder' => false,
                 'invert'      => true,
             ]
@@ -610,10 +610,10 @@ class PackageImporter
     protected static function getNotExecPhpErrorMessage()
     {
         return __(
-            'gamb-duplica-wp cannot launch Import because on this Server it isn\'t possible to determine installer path:',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator cannot launch Import because on this Server it isn\'t possible to determine installer path:',
+            'gamb-wp-migrator'
         ) . '<br>' .
-        ' - ' . GambDuplicaWP_PRO_PATH_IMPORTS . '<br>' .
+        ' - ' . GambWPMigrator_PRO_PATH_IMPORTS . '<br>' .
         ' - ' . SnapWP::getHomePath();
     }
 
@@ -632,7 +632,7 @@ class PackageImporter
                 throw new Exception(static::getNotExecPhpErrorMessage());
             case self::PATH_MODE_BRIDGE:
                 if (MuGenerator::create() === false) {
-                    throw new Exception(__('Isn\'t possible to create mu-plugin for bridge install', 'gamb-duplica-wp'));
+                    throw new Exception(__('Isn\'t possible to create mu-plugin for bridge install', 'gamb-wp-migrator'));
                 }
                 break;
         }
@@ -676,7 +676,7 @@ class PackageImporter
             return self::PATH_MODE_CLASSIC;
         }
 
-        if (!GambDuplicaWP_FORCE_IMPORT_BRIDGE_MODE) { // @phpstan-ignore-line
+        if (!GambWPMigrator_FORCE_IMPORT_BRIDGE_MODE) { // @phpstan-ignore-line
             if (self::isPathBackupAvailable()) {
                 return self::PATH_MODE_BACKUP;
             }
@@ -702,8 +702,8 @@ class PackageImporter
     {
         static $pathBackupAvabiale = null;
         if ($pathBackupAvabiale === null) {
-            $path               = GambDuplicaWP_PRO_PATH_IMPORTS;
-            $url                = GambDuplicaWP_PRO_URL_IMPORTS;
+            $path               = GambWPMigrator_PRO_PATH_IMPORTS;
+            $url                = GambWPMigrator_PRO_URL_IMPORTS;
             $phpCheck           = new PHPExecCheck($path, $url);
             $pathBackupAvabiale = ($phpCheck->check() == PHPExecCheck::PHP_OK);
         }
@@ -746,12 +746,12 @@ class PackageImporter
     {
         switch ($this->getPathMode()) {
             case self::PATH_MODE_BACKUP:
-                return GambDuplicaWP_PRO_PATH_IMPORTS;
+                return GambWPMigrator_PRO_PATH_IMPORTS;
             case self::PATH_MODE_HOME:
             case self::PATH_MODE_CLASSIC:
                 return SnapWP::getHomePath();
             case self::PATH_MODE_BRIDGE:
-                return GambDuplicaWP_PRO_PATH_IMPORTS;
+                return GambWPMigrator_PRO_PATH_IMPORTS;
             case self::PATH_MODE_CUSTOM: // this mode work only on extended recovery class
             case self::PATH_MODE_NONE:
             default:
@@ -768,7 +768,7 @@ class PackageImporter
     {
         switch ($this->getPathMode()) {
             case self::PATH_MODE_BACKUP:
-                return GambDuplicaWP_PRO_URL_IMPORTS;
+                return GambWPMigrator_PRO_URL_IMPORTS;
             case self::PATH_MODE_HOME:
             case self::PATH_MODE_CLASSIC:
                 return get_home_url();
@@ -855,7 +855,7 @@ class PackageImporter
                     'archive'        => $this->archive,
                     'inst_path'      => $this->getInstallerFolderPath() . '/' . $this->getInstallerName(),
                     'inst_main_path' => '',
-                    'inst_main_url'  => GambDuplicaWP_PRO_URL_IMPORTS . '/' . $dupInstallerFolder,
+                    'inst_main_url'  => GambWPMigrator_PRO_URL_IMPORTS . '/' . $dupInstallerFolder,
                     'dup_folder'     => $dupInstallerFolder,
                     'brchk'          => MuBootstrap::getBridgeHash(),
                 ];
@@ -880,7 +880,7 @@ class PackageImporter
     {
         global $wpdb;
         global $wp_version;
-        $globalEntity = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $globalEntity = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
         if (RecoveryPackage::getRecoverPackageId() !== false) {
             $recoverPackage     = RecoveryPackage::getRecoverPackage();
@@ -916,11 +916,11 @@ class PackageImporter
             PrmMng::PARAM_CPNL_CAN_SELECTED           => ['value' => false],
             PrmMng::PARAM_DB_VIEW_MODE                => ['value' => 'basic'],
             PrmMng::PARAM_URL_NEW                     => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalUrls('home'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalUrls('home'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_NEW                    => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('home'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('home'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_DB_HOST                     => [
@@ -943,7 +943,7 @@ class PackageImporter
             PrmMng::PARAM_DB_COLLATE                  => ['value' => DB_COLLATE],
             PrmMng::PARAM_OVERWRITE_SITE_DATA         => [
                 'value' => [
-                    'dupVersion'          => GambDuplicaWP_PRO_VERSION,
+                    'dupVersion'          => GambWPMigrator_PRO_VERSION,
                     'wpVersion'           => $wp_version,
                     'dbhost'              => DB_HOST,
                     'dbname'              => DB_NAME,
@@ -953,15 +953,15 @@ class PackageImporter
                     'restUrl'             => function_exists('get_rest_url') ? get_rest_url() : '',
                     'restNonce'           => wp_create_nonce('wp_rest'),
                     'restAuthUser'        => $globalEntity->basic_auth_enabled ? $globalEntity->basic_auth_user :  '',
-                    'restAuthPassword'    => $globalEntity->basic_auth_enabled ? GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance()->basic_auth_password : '',
+                    'restAuthPassword'    => $globalEntity->basic_auth_enabled ? GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance()->basic_auth_password : '',
                     'ustatIdentifier'     => PluginData::getInstance()->getIdentifier(),
                     'isMultisite'         => is_multisite(),
                     'subdomain'           => (defined('SUBDOMAIN_INSTALL') && SUBDOMAIN_INSTALL),
-                    'subsites'            => GAMB_DUPLICA_WP_MU::getSubsites(),
+                    'subsites'            => GAMB_WP_MIGRATOR_MU::getSubsites(),
                     'nextSubsiteIdAI'     => SnapWP::getNextSubsiteIdAI(),
                     'adminUsers'          => SnapWP::getAdminUserLists(),
-                    'paths'               => GAMB_DUPLICA_WP_Archive::getOriginalPaths(),
-                    'urls'                => GAMB_DUPLICA_WP_Archive::getOriginalUrls(),
+                    'paths'               => GAMB_WP_MIGRATOR_Archive::getOriginalPaths(),
+                    'urls'                => GAMB_WP_MIGRATOR_Archive::getOriginalUrls(),
                     'dupLicense'          => License::getType(),
                     'loggedUser'          => [
                         'id'         => $currentUser->ID, // legacy value for old Backups versions
@@ -978,14 +978,14 @@ class PackageImporter
         ];
 
         // if is manage hosting overwrite url and paths
-        if (GAMB_DUPLICA_WP_Custom_Host_Manager::getInstance()->isManaged()) {
+        if (GAMB_WP_MIGRATOR_Custom_Host_Manager::getInstance()->isManaged()) {
             $urlPathParams = [
                 PrmMng::PARAM_SITE_URL           => [
                     'value'      => site_url(),
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_PATH_WP_CORE_NEW   => [
-                    'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('abs'),
+                    'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('abs'),
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_URL_CONTENT_NEW    => [
@@ -993,7 +993,7 @@ class PackageImporter
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_PATH_CONTENT_NEW   => [
-                    'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('wpcontent'),
+                    'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('wpcontent'),
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_URL_UPLOADS_NEW    => [
@@ -1001,7 +1001,7 @@ class PackageImporter
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_PATH_UPLOADS_NEW   => [
-                    'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('uploads'),
+                    'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('uploads'),
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_URL_PLUGINS_NEW    => [
@@ -1009,7 +1009,7 @@ class PackageImporter
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_PATH_PLUGINS_NEW   => [
-                    'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('plugins'),
+                    'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('plugins'),
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_URL_MUPLUGINS_NEW  => [
@@ -1017,7 +1017,7 @@ class PackageImporter
                     'formStatus' => 'st_infoonly',
                 ],
                 PrmMng::PARAM_PATH_MUPLUGINS_NEW => [
-                    'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('muplugins'),
+                    'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('muplugins'),
                     'formStatus' => 'st_infoonly',
                 ],
             ];
@@ -1048,7 +1048,7 @@ class PackageImporter
             throw new Exception('Is impossibile exec the installer file');
         }
 
-        $overwriteFile = $installerPath . '/' . GambDuplicaWP_PRO_LOCAL_OVERWRITE_PARAMS . '_' . $this->packageHash . '.json';
+        $overwriteFile = $installerPath . '/' . GambWPMigrator_PRO_LOCAL_OVERWRITE_PARAMS . '_' . $this->packageHash . '.json';
 
         $params = $this->getOverwriteParams();
 
@@ -1069,15 +1069,15 @@ class PackageImporter
     public function isImportable(&$failMessage = null): bool
     {
         if (!$this->isValid) {
-            $failMessage  = __('The imported Backup is invalid. Please create another Backup and retry the import.', 'gamb-duplica-wp') . "<br>\n";
-            $failMessage .= sprintf(__('Error: %s', 'gamb-duplica-wp'), $this->notValidMessage);
+            $failMessage  = __('The imported Backup is invalid. Please create another Backup and retry the import.', 'gamb-wp-migrator') . "<br>\n";
+            $failMessage .= sprintf(__('Error: %s', 'gamb-wp-migrator'), $this->notValidMessage);
 
             if (!$this->loadInfo()) {
                 $failMessage .= "<br><br>";
                 $failMessage .= __(
-                    'This error can be caused by importing a backup made with a new version of gamb-duplica-wp Pro to an 
+                    'This error can be caused by importing a backup made with a new version of gamb-wp-migrator Pro to an
                     older version of the plugin. Please update the plugin to the latest version and try again.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             }
 
@@ -1086,23 +1086,23 @@ class PackageImporter
                     _x(
                         'For more information see %1$s[this FAQ item]%2$s',
                         '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-handle-import-install-upload-launch-issues" target="_blank">',
+                    '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-handle-import-install-upload-launch-issues" target="_blank">',
                     '</a>'
                 );
             }
             return false;
         }
 
-        if (apply_filters('gamb-duplica-wp_import_restore_backup_only', false) === true) {
+        if (apply_filters('gamb-wp-migrator_import_restore_backup_only', false) === true) {
             if (
-                trailingslashit($this->getHomeUrl()) != trailingslashit(GAMB_DUPLICA_WP_archive::getOriginalUrls('home')) ||
-                trailingslashit($this->getHomePath()) != trailingslashit(GAMB_DUPLICA_WP_archive::getOriginalPaths('home'))
+                trailingslashit($this->getHomeUrl()) != trailingslashit(GAMB_WP_MIGRATOR_archive::getOriginalUrls('home')) ||
+                trailingslashit($this->getHomePath()) != trailingslashit(GAMB_WP_MIGRATOR_archive::getOriginalPaths('home'))
             ) {
                 $failMessage = __(
                     'In this server is possible to import only Backups created on the same server. Migration option isn\'t avaiable.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 return false;
             }
@@ -1116,8 +1116,8 @@ class PackageImporter
         if (version_compare($this->getDupVersion(), self::IMPORT_ENABLE_MIN_VERSION, '<')) {
             $failMessage  = sprintf(
                 __(
-                    'Backup is incompatible or too old. Only Backups created with gamb-duplica-wp Pro v%s or higher can be imported.',
-                    'gamb-duplica-wp'
+                    'Backup is incompatible or too old. Only Backups created with gamb-wp-migrator Pro v%s or higher can be imported.',
+                    'gamb-wp-migrator'
                 ),
                 self::IMPORT_ENABLE_MIN_VERSION
             );
@@ -1126,9 +1126,9 @@ class PackageImporter
                 _x(
                     'If you want to install this Backup then please use the "classic installer.php" overwrite method %1$sexplained here%2$s.',
                     '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a target="_blank" href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'classic-install">',
+                '<a target="_blank" href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'classic-install">',
                 '</a>'
             );
             return false;
@@ -1139,7 +1139,7 @@ class PackageImporter
                 __(
                     'Due to security blocks on hosting the bridge installation mode is the only one available. 
                     This mode is possible only with Backups created with PRO version %s or later.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 self::IMPORT_BRIDGE_MIN_VERSION
             );
@@ -1147,7 +1147,7 @@ class PackageImporter
         }
 
         if (!$this->packageHasRequiredInstallerFiles()) {
-            $failMessage = __('The Backup lacks some of the installer files.', 'gamb-duplica-wp');
+            $failMessage = __('The Backup lacks some of the installer files.', 'gamb-wp-migrator');
             return false;
         }
 
@@ -1168,8 +1168,8 @@ class PackageImporter
             $warnMessage  = sprintf(
                 __(
                     'This Backup is importable but the installation type "import subsite in multisite" isn\'t available 
-                    because it was created with a version of gamb-duplica-wp prior to %s',
-                    'gamb-duplica-wp'
+                    because it was created with a version of gamb-wp-migrator prior to %s',
+                    'gamb-wp-migrator'
                 ),
                 self::IMPORT_SUB_SITE_IN_MULTISITE_MIN_VERSION
             );
@@ -1177,7 +1177,7 @@ class PackageImporter
             $warnMessage .= sprintf(
                 __(
                     'To use this type of installation use a Backup created with version %s +',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 self::IMPORT_SUB_SITE_IN_MULTISITE_MIN_VERSION
             );
@@ -1197,7 +1197,7 @@ class PackageImporter
     protected function packageZipRequiredPathsCheck($paths)
     {
         if (!ZipArchiveExtended::isPhpZipAvailable()) {
-            throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-duplica-wp'));
+            throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-wp-migrator'));
         }
 
         $zip = ZipArchiveExtended::createHandle();
@@ -1277,7 +1277,7 @@ class PackageImporter
                     throw new Exception('Invalid archive extension "' . $this->ext . '"');
             }
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($ex->getMessage());
             throw $ex;
         }
 
@@ -1487,7 +1487,7 @@ class PackageImporter
         if ($this->isLite()) {
             return $this->info->dbInfo->tablesSizeOnDisk;
         } else {
-            return GAMB_DUPLICA_WP_U::byteSize($this->info->dbInfo->tablesSizeOnDisk);
+            return GAMB_WP_MIGRATOR_U::byteSize($this->info->dbInfo->tablesSizeOnDisk);
         }
     }
 
@@ -1541,16 +1541,16 @@ class PackageImporter
     protected static function getFoldersToCheck(): array
     {
         $result = [];
-        if (is_readable(GambDuplicaWP_PRO_PATH_IMPORTS) && is_dir(GambDuplicaWP_PRO_PATH_IMPORTS)) {
-            $result[] = GambDuplicaWP_PRO_PATH_IMPORTS;
+        if (is_readable(GambWPMigrator_PRO_PATH_IMPORTS) && is_dir(GambWPMigrator_PRO_PATH_IMPORTS)) {
+            $result[] = GambWPMigrator_PRO_PATH_IMPORTS;
         }
 
-        $home = GambDuplicaWP_pro_get_home_path();
+        $home = GambWPMigrator_pro_get_home_path();
         if (is_readable($home) && is_dir($home)) {
             $result[] = $home;
         }
 
-        $customPath = GAMB_DUPLICA_WP_Global_Entity::getInstance()->import_custom_path;
+        $customPath = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->import_custom_path;
         if (strlen($customPath) > 0 && is_dir($customPath) && is_readable($customPath)) {
             $result[] = $customPath;
         }
@@ -1632,7 +1632,7 @@ class PackageImporter
             try {
                 $objects[] = new self($archivePath);
             } catch (Exception $e) {
-                GAMB_DUPLICA_WP_Log::traceObject('Can\'t read Backup and continue', $e);
+                GAMB_WP_MIGRATOR_Log::traceObject('Can\'t read Backup and continue', $e);
             }
         }
 
@@ -1648,11 +1648,11 @@ class PackageImporter
      */
     public static function getNameHashFromArchiveName($path)
     {
-        return preg_replace(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, '$1', basename($path));
+        return preg_replace(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, '$1', basename($path));
     }
 
     /**
-     * true f current Backup is from gamb-duplica-wp LITE
+     * true f current Backup is from gamb-wp-migrator LITE
      *
      * @return bool
      */
@@ -1668,22 +1668,22 @@ class PackageImporter
      */
     public static function purgeOldImports()
     {
-        if (!file_exists(GambDuplicaWP_PRO_PATH_IMPORTS)) {
+        if (!file_exists(GambWPMigrator_PRO_PATH_IMPORTS)) {
             return;
         }
 
-        if (($files = scandir(GambDuplicaWP_PRO_PATH_IMPORTS)) == false) {
-            GAMB_DUPLICA_WP_Log::trace("Couldn't get list of files in " . GambDuplicaWP_PRO_PATH_IMPORTS);
+        if (($files = scandir(GambWPMigrator_PRO_PATH_IMPORTS)) == false) {
+            GAMB_WP_MIGRATOR_Log::trace("Couldn't get list of files in " . GambWPMigrator_PRO_PATH_IMPORTS);
             return;
         }
 
         foreach ($files as $file) {
-            $filepath = GambDuplicaWP_PRO_PATH_IMPORTS . "/{$file}";
-            GAMB_DUPLICA_WP_Log::trace("checking {$filepath}");
+            $filepath = GambWPMigrator_PRO_PATH_IMPORTS . "/{$file}";
+            GAMB_WP_MIGRATOR_Log::trace("checking {$filepath}");
             if (!is_file($filepath) || $file == 'index.php') {
                 continue;
             }
-            if (filemtime($filepath) <= time() - GAMB_DUPLICA_WP_Constants::IMPORTS_CLEANUP_SECS) {
+            if (filemtime($filepath) <= time() - GAMB_WP_MIGRATOR_Constants::IMPORTS_CLEANUP_SECS) {
                 @unlink($filepath);
             }
         }

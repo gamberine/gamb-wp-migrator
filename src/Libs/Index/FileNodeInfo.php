@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Index;
+namespace GambWPMigrator\Libs\Index;
 
-use GambDuplicaWP\Libs\Binary\AbstractBinaryEncodable;
-use GambDuplicaWP\Libs\Binary\BinaryFormat;
+use GambWPMigrator\Libs\Binary\AbstractBinaryEncodable;
+use GambWPMigrator\Libs\Binary\BinaryFormat;
 
 class FileNodeInfo extends AbstractBinaryEncodable
 {
@@ -100,7 +100,7 @@ class FileNodeInfo extends AbstractBinaryEncodable
     private function includeHash(): bool
     {
         // @phpstan-ignore booleanNot.alwaysTrue
-        if (!GambDuplicaWP_PRO_INDEX_INCLUDE_HASH) {
+        if (!GambWPMigrator_PRO_INDEX_INCLUDE_HASH) {
             return false;
         }
 

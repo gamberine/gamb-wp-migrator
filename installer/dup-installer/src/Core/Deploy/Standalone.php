@@ -1,11 +1,11 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy;
+namespace GambWPMigrator\Installer\Core\Deploy;
 
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescUsers;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapDB;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescUsers;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapDB;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;

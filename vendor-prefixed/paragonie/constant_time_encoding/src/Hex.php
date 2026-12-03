@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\ParagonIE\ConstantTime;
+namespace VendorGambWPMigrator\ParagonIE\ConstantTime;
 
 use RangeException;
 use TypeError;
@@ -29,7 +29,7 @@ use TypeError;
  */
 /**
  * Class Hex
- * @package VendorGambDuplicaWP\ParagonIE\ConstantTime
+ * @package VendorGambWPMigrator\ParagonIE\ConstantTime
  */
 abstract class Hex implements EncoderInterface
 {

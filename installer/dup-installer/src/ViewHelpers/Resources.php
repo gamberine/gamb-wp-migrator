@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\ViewHelpers;
+namespace GambWPMigrator\Installer\ViewHelpers;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\InstState;
 
 class Resources
 {

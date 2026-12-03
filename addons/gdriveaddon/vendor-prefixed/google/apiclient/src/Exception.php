@@ -15,7 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google;
+namespace VendorGambWPMigrator\Google;
 
 use Exception as BaseException;
 class Exception extends BaseException

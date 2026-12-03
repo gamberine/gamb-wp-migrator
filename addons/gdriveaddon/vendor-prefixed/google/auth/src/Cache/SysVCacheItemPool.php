@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Cache;
+namespace VendorGambWPMigrator\Google\Auth\Cache;
 
-use VendorGambDuplicaWP\Psr\Cache\CacheItemInterface;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 /**
  * SystemV shared memory based CacheItemPool implementation.
  *

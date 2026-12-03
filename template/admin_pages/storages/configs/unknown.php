@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\UnknownStorage;
+use GambWPMigrator\Models\Storages\UnknownStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var UnknownStorage $storage
  */
@@ -26,7 +26,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
 <tr valign="top">
     <th scope="row">
         <label>
-            <?php esc_html_e("Unknown Storage Type", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Unknown Storage Type", 'gamb-wp-migrator'); ?>
         </label>
     </th>
     <td>

@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 $importSiteInfo = PrmMng::getInstance()->getValue(PrmMng::PARAM_FROM_SITE_IMPORT_INFO);
 

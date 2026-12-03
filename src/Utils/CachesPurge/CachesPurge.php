@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Utils\CachesPurge;
+namespace GambWPMigrator\Utils\CachesPurge;
 
 class CachesPurge
 {

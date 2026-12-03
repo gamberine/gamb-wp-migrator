@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Items;
+namespace GambWPMigrator\Installer\Core\Params\Items;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 /**
  * this class handles the entire block selection block.
@@ -38,7 +38,7 @@ class ParamFormPlugins extends ParamForm
      */
     protected function pluginSelectHtml()
     {
-        $pluginsManager = \GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager::getInstance();
+        $pluginsManager = \GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager::getInstance();
         $plugns_list    = $pluginsManager->getPlugins();
 
         $attrs                       = [
@@ -93,7 +93,7 @@ class ParamFormPlugins extends ParamForm
      */
     protected function pluginsSelector()
     {
-        $pluginsManager = \GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager::getInstance();
+        $pluginsManager = \GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager::getInstance();
         $plugns_list    = $pluginsManager->getPlugins();
         $paramsManager  = PrmMng::getInstance();
         $subsiteId      = $paramsManager->getValue(PrmMng::PARAM_SUBSITE_ID);
@@ -105,7 +105,7 @@ class ParamFormPlugins extends ParamForm
                 if ($safe_mode > 0) {
                     echo
                     '<div class="s3-warn">'
-                        . '<i class="fas fa-exclamation-triangle"></i> Safe Mode Enabled: <i>Only gamb-duplica-wp Pro will be enabled during install.</i>'
+                        . '<i class="fas fa-exclamation-triangle"></i> Safe Mode Enabled: <i>Only gamb-wp-migrator Pro will be enabled during install.</i>'
                     . '</div>';
                 }
                 ?>
@@ -127,7 +127,7 @@ class ParamFormPlugins extends ParamForm
                     ?>
                     <li class="<?php echo \DUPX_U::esc_attr($status); ?>" data-filter-target="orig-<?php echo \DUPX_U::esc_attr($status); ?>" >
                         <a href="#">
-                            <?php echo \DUPX_U::esc_html(\GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginItem::getStatusLabel($status)); ?>
+                            <?php echo \DUPX_U::esc_html(\GambWPMigrator\Installer\Core\Deploy\Plugins\PluginItem::getStatusLabel($status)); ?>
                             <span class="count"> (<?php echo $count; ?>)</span>
                         </a>
                     </li>
@@ -164,7 +164,7 @@ class ParamFormPlugins extends ParamForm
     /**
      * Render plugin item
      *
-     * @param \gamb-duplica-wp\Installer\Core\Deploy\Plugins\PluginItem $pluginObj plugin object
+     * @param \gamb-wp-migrator\Installer\Core\Deploy\Plugins\PluginItem $pluginObj plugin object
      * @param int                                                  $subsiteId selected subsite id
      *
      * @return void

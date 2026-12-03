@@ -1,11 +1,11 @@
 <?php
 
-use GambDuplicaWP\Views\UserUIOptions;
+use GambWPMigrator\Views\UserUIOptions;
 
 /**
  * List table class
  */
-class GAMB_DUPLICA_WP_Package_Pagination extends WP_List_Table
+class GAMB_WP_MIGRATOR_Package_Pagination extends WP_List_Table
 {
     /**
      * Get num items per page

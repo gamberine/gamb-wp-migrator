@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var \wpdb $wpdb
  */
@@ -31,39 +31,39 @@ global $wpdb;
 $toolTipPrefixFilterContent = sprintf(
     __(
         'By enabling this option all tables that do not start with the prefix <b>"%s"</b> are excluded from the Backup.',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ),
     esc_html($wpdb->prefix)
 ) . ' ' .
 __(
     'This option is useful for multiple WordPress installs in the same database or if several applications are installed in the same database.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
 
 $toolTipSubsiteFilterContent =
-    __('Enabling this option excludes all tables associated with deleted sites from the Backup.', 'gamb-duplica-wp') . '<br><br>' .
+    __('Enabling this option excludes all tables associated with deleted sites from the Backup.', 'gamb-wp-migrator') . '<br><br>' .
     __(
         'When deleting a site in a multisite; WordPress deletes the tables of items related to the core, however it is not assumed that the tables of third party plugins are removed.', // phpcs:ignore Generic.Files.LineLength
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ) . ' ' .
-    __('With a multisite with a large number of deleted sites the database may be full of unused tables.', 'gamb-duplica-wp') . ' ' .
-    __('With this option only the tables of currently existing sites will be included in the backup.', 'gamb-duplica-wp');
+    __('With a multisite with a large number of deleted sites the database may be full of unused tables.', 'gamb-wp-migrator') . ' ' .
+    __('With this option only the tables of currently existing sites will be included in the backup.', 'gamb-wp-migrator');
 
 $toolTipTablesFilters = __(
     "Checked tables will be <b>excluded</b> from the database script. 
     Excluding certain tables can cause your site or plugins to not work correctly after install!",
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 ) . '<br><br>' .
 __(
     "Use caution when excluding tables! It is highly recommended to not exclude WordPress core tables in red with an *, 
     unless you know the impact.",
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
 ?>
 <label class="lbl-larger" >
-    <?php esc_html_e('Database Filters:', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('Database Filters:', 'gamb-wp-migrator'); ?>
     <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-        title="<?php esc_attr_e('Database filters allow you to exclude table from the backup.', 'gamb-duplica-wp'); ?>"
+        title="<?php esc_attr_e('Database filters allow you to exclude table from the backup.', 'gamb-wp-migrator'); ?>"
         aria-expanded="false"
     ></i>
 </label>
@@ -74,13 +74,13 @@ __(
             id="dbfilter-on" 
             name="dbfilter-on" <?php checked($dbFilterOn); ?> 
             class="margin-0"
-        >&nbsp;<?php esc_html_e('Enable', 'gamb-duplica-wp'); ?>
+        >&nbsp;<?php esc_html_e('Enable', 'gamb-wp-migrator'); ?>
     </label>
 </div>
 
 <div class="db-filter-section" >
     <label class="lbl-larger" >
-        <?php esc_html_e("Table Prefixes:", 'gamb-duplica-wp') ?>
+        <?php esc_html_e("Table Prefixes:", 'gamb-wp-migrator') ?>
         <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
             title="<?php echo esc_attr($toolTipPrefixFilterContent); ?>"
             aria-expanded="false"
@@ -97,7 +97,7 @@ __(
                 <?php disabled(!$dbFilterOn); ?> 
                 data-prefix-value="<?php echo esc_attr($wpdb->prefix); ?>" />
             <?php
-                esc_html_e('Filter tables without current WordPress prefix', 'gamb-duplica-wp');
+                esc_html_e('Filter tables without current WordPress prefix', 'gamb-wp-migrator');
                 echo isset($wpdb->prefix) ?  '&nbsp;<i>(' . esc_html($wpdb->prefix) . ')</i>&nbsp;' : '';
             ?>
         </label>
@@ -106,9 +106,9 @@ __(
 
     <?php if (is_multisite()) { ?>
         <label class="lbl-larger" > 
-            <?php esc_html_e("Subsites:", 'gamb-duplica-wp') ?>
+            <?php esc_html_e("Subsites:", 'gamb-wp-migrator') ?>
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                data-tooltip-title="<?php esc_attr_e("Multisite-Subsite Filters", 'gamb-duplica-wp'); ?>"
+                data-tooltip-title="<?php esc_attr_e("Multisite-Subsite Filters", 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php echo esc_attr($toolTipSubsiteFilterContent); ?>">
             </i>
         </label>
@@ -122,13 +122,13 @@ __(
                     <?php checked($dbPrefixSubFilter); ?>
                     <?php disabled(!$dbFilterOn); ?>
                 > 
-                <?php esc_html_e("Filter/Hide Tables of Deleted Multisite-Subsites", 'gamb-duplica-wp') ?>
+                <?php esc_html_e("Filter/Hide Tables of Deleted Multisite-Subsites", 'gamb-wp-migrator') ?>
             </label>
         </div>
     <?php } ?>
 
     <label class="lbl-larger" > 
-        <?php esc_html_e("Exclude Tables:", 'gamb-duplica-wp') ?>
+        <?php esc_html_e("Exclude Tables:", 'gamb-wp-migrator') ?>
         <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
             data-tooltip="<?php echo esc_attr($toolTipTablesFilters); ?>">
         </i>
@@ -136,10 +136,10 @@ __(
     <div id="dup-db-filter-items" >
         <div class="dup-db-filter-buttons" >
             <span id="dbnone" class="link-style gray dup-db-filter-none">
-                <i class="fa-regular fa-square-minus fa-lg"  title="<?php esc_html_e('Unfilter All Tables', 'gamb-duplica-wp'); ?>"></i>
+                <i class="fa-regular fa-square-minus fa-lg"  title="<?php esc_html_e('Unfilter All Tables', 'gamb-wp-migrator'); ?>"></i>
             </span>&nbsp;
             <span id="dball" class="link-style gray dup-db-filter-all">
-                <i class="fa-regular fa-square-check fa-lg" title="<?php esc_html_e('Filter All Tables', 'gamb-duplica-wp'); ?>"></i>
+                <i class="fa-regular fa-square-check fa-lg" title="<?php esc_html_e('Filter All Tables', 'gamb-wp-migrator'); ?>"></i>
             </span>
         </div>
         <div id="dup-db-tables-exclude-wrapper" >
@@ -147,7 +147,7 @@ __(
                 <input type="hidden" id="dup-db-tables-lists" name="dbtables-list" value="" >
                 <?php
                 $substesIds = SnapWP::getSitesIds();
-                foreach (GAMB_DUPLICA_WP_DB::getTablesList() as $table) {
+                foreach (GAMB_WP_MIGRATOR_DB::getTablesList() as $table) {
                     $info    = SnapWP::getTableInfoByName($table, $wpdb->prefix);
                     $classes = ['table-item'];
 

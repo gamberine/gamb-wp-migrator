@@ -9,11 +9,11 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
-use VendorGambDuplicaWP\Monolog\Formatter\LineFormatter;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
-use VendorGambDuplicaWP\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Formatter\LineFormatter;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Logger;
 /**
  * Sends the message to a Redis Pub/Sub channel using PUBLISH
  *
@@ -37,7 +37,7 @@ class RedisPubSubHandler extends AbstractProcessingHandler
      */
     public function __construct($redis, string $key, $level = Logger::DEBUG, bool $bubble = \true)
     {
-        if (!($redis instanceof \VendorGambDuplicaWP\Predis\Client || $redis instanceof \Redis)) {
+        if (!($redis instanceof \VendorGambWPMigrator\Predis\Client || $redis instanceof \Redis)) {
             throw new \InvalidArgumentException('Predis\Client or Redis instance required');
         }
         $this->redisClient = $redis;

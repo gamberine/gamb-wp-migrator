@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class DriveFileContentHints extends \VendorGambDuplicaWP\Google\Model
+class DriveFileContentHints extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -55,4 +55,4 @@ class DriveFileContentHints extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(DriveFileContentHints::class, 'VendorGambDuplicaWP\Google_Service_Drive_DriveFileContentHints');
+class_alias(DriveFileContentHints::class, 'VendorGambWPMigrator\Google_Service_Drive_DriveFileContentHints');

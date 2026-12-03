@@ -12,7 +12,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\Log;
 
 /**
  * Validation abstract item

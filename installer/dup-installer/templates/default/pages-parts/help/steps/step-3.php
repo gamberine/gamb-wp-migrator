@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -57,7 +57,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
                 <td class="col-opt">Cleanup</td>
                 <td>
                     <sup class="hlp-pro-lbl">Pro</sup>
-                    The checkbox labeled "Remove schedules &amp; storage endpoints" will empty the gamb-duplica-wp schedule and storage settings.
+                    The checkbox labeled "Remove schedules &amp; storage endpoints" will empty the gamb-wp-migrator schedule and storage settings.
                     It is recommended that this remain enabled so that you do not have unwanted schedules and storage options.
                 </td>
             </tr>
@@ -117,7 +117,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
             <tr>
                 <td class="col-opt">Serialized<br/> Max Size</td>
                 <td>
-                    Large serialized objects can cause a fatal error when gamb-duplica-wp attempts to transform them. <br>
+                    Large serialized objects can cause a fatal error when gamb-wp-migrator attempts to transform them. <br>
                     If a fatal error is generated, lower this limit. <br>
                     If a warning of this type appears in the final report: <br>
                     <code>

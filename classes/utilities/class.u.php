@@ -15,10 +15,10 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
-class GAMB_DUPLICA_WP_U
+class GAMB_WP_MIGRATOR_U
 {
     /**
      * return absolute path for the directories that are core directories
@@ -29,12 +29,12 @@ class GAMB_DUPLICA_WP_U
      */
     public static function getWPCoreDirs($original = false)
     {
-        $corePaths   = GAMB_DUPLICA_WP_Archive::getArchiveListPaths();
+        $corePaths   = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths();
         $corePaths[] = $corePaths['abs'] . '/wp-admin';
         $corePaths[] = $corePaths['abs'] . '/wp-includes';
 
         if ($original) {
-            $origPaths   = GAMB_DUPLICA_WP_Archive::getOriginalPaths();
+            $origPaths   = GAMB_WP_MIGRATOR_Archive::getOriginalPaths();
             $origPaths[] = $origPaths['abs'] . '/wp-admin';
             $origPaths[] = $origPaths['abs'] . '/wp-includes';
 
@@ -51,7 +51,7 @@ class GAMB_DUPLICA_WP_U
      */
     public static function getWPCoreFiles()
     {
-        return [GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpconfig') . '/wp-config.php'];
+        return [GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpconfig') . '/wp-config.php'];
     }
 
     /**
@@ -159,7 +159,7 @@ class GAMB_DUPLICA_WP_U
             esc_html_x(
                 '%.3f sec.',
                 'sec. stands for seconds',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             abs($end - $start)
         );
@@ -200,7 +200,7 @@ class GAMB_DUPLICA_WP_U
         header("Pragma: public");
 
         if (readfile($filepath) === false) {
-            $msg = sprintf(__('Couldn\'t read %s', 'gamb-duplica-wp'), $filepath);
+            $msg = sprintf(__('Couldn\'t read %s', 'gamb-wp-migrator'), $filepath);
             throw new Exception($msg);
         }
         ob_end_flush();
@@ -279,8 +279,8 @@ class GAMB_DUPLICA_WP_U
     public static function checkAjax()
     {
         if (!wp_doing_ajax()) {
-            $errorMsg = esc_html__('You do not have called from AJAX to access this page.', 'gamb-duplica-wp');
-            GAMB_DUPLICA_WP_Log::trace($errorMsg);
+            $errorMsg = esc_html__('You do not have called from AJAX to access this page.', 'gamb-wp-migrator');
+            GAMB_WP_MIGRATOR_Log::trace($errorMsg);
             SnapUtil::errorLog($errorMsg);
             wp_die(esc_html($errorMsg));
         }
@@ -434,7 +434,7 @@ class GAMB_DUPLICA_WP_U
             }
         } elseif (is_array($data)) {
             foreach ($data as $key => $str) {
-                $data[$key] = GAMB_DUPLICA_WP_U::valType($str);
+                $data[$key] = GAMB_WP_MIGRATOR_U::valType($str);
             }
         }
         return $data;

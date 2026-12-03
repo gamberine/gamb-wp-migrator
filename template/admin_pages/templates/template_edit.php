@@ -1,27 +1,27 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Views\TplMng;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
 $blur = $tplData['blur'];
-/** @var GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = $tplData['template'];
 
 $templates_tab_url = ControllersManager::getMenuLink(
@@ -60,9 +60,9 @@ $brandBaseEditUrl = ControllersManager::getMenuLink(
     ]
 );
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
-if (($package_templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAll()) === false) {
+if (($package_templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAll()) === false) {
     $package_templates = [];
 }
 $package_template_count = count($package_templates);
@@ -71,14 +71,14 @@ $package_template_count = count($package_templates);
 // with schedules since filtering creates incomplete multisite
 $displayMultisiteTab = (is_multisite() && License::can(License::CAPABILITY_MULTISITE_PLUS));
 
-$view_state     = GAMB_DUPLICA_WP_UI_ViewState::getArray();
-$ui_css_archive = (GAMB_DUPLICA_WP_UI_ViewState::getValue('dup-template-archive-panel') ? 'display:block' : 'display:none');
-$ui_css_install = (GAMB_DUPLICA_WP_UI_ViewState::getValue('dup-template-install-panel') ? 'display:block' : 'display:none');
+$view_state     = GAMB_WP_MIGRATOR_UI_ViewState::getArray();
+$ui_css_archive = (GAMB_WP_MIGRATOR_UI_ViewState::getValue('dup-template-archive-panel') ? 'display:block' : 'display:none');
+$ui_css_install = (GAMB_WP_MIGRATOR_UI_ViewState::getValue('dup-template-install-panel') ? 'display:block' : 'display:none');
 
 $installer_cpnldbaction = $template->installer_opts_cpnl_db_action;
-$upload_dir             = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('uploads');
-$content_path           = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent');
-$archive_format         = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive ? 'daf' : 'zip');
+$upload_dir             = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('uploads');
+$content_path           = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent');
+$archive_format         = ($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive ? 'daf' : 'zip');
 ?>
 
 <?php $tplMng->render('admin_pages/templates/parts/template_edit_toolbar'); ?>
@@ -98,17 +98,17 @@ $archive_format         = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Bu
 
         <div>
             <label class="inline-display" >
-                <?php esc_html_e("Recovery Status", 'gamb-duplica-wp'); ?>:
+                <?php esc_html_e("Recovery Status", 'gamb-wp-migrator'); ?>:
             </label>&nbsp;
             <?php $template->recoveableHtmlInfo(); ?> <br/><br/>
         </div>
 
         <label class="lbl-larger" for="template-name">
-            <?php esc_html_e("Template Name", 'gamb-duplica-wp'); ?>:
+            <?php esc_html_e("Template Name", 'gamb-wp-migrator'); ?>:
         </label>
         <input type="text" id="template-name" name="name" data-parsley-errors-container="#template_name_error_container"
             data-parsley-required="true" value="<?php echo esc_attr($template->name); ?>" autocomplete="off" maxlength="125">
-        <div id="template_name_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="template_name_error_container" class="gamb-wp-migrator-error-container"></div>
 
         <?php
         TplMng::getInstance()->render(
@@ -155,7 +155,7 @@ $archive_format         = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Bu
         class="button primary small dup-save-template-btn"
         type="submit"
     >
-        <?php esc_html_e('Save Template', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Save Template', 'gamb-wp-migrator'); ?>
     </button>
 </form>
 
@@ -163,9 +163,9 @@ $archive_format         = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Bu
 
 
 <?php
-$alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert1->title   = __('Transfer Error', 'gamb-duplica-wp');
-$alert1->message = __('You can\'t exclude all sites!', 'gamb-duplica-wp');
+$alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert1->title   = __('Transfer Error', 'gamb-wp-migrator');
+$alert1->message = __('You can\'t exclude all sites!', 'gamb-wp-migrator');
 $alert1->initAlert();
 ?>
 

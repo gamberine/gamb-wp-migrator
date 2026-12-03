@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint\UseDualstackEndpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint\UseDualstackEndpoint;
 
 interface ConfigurationInterface
 {

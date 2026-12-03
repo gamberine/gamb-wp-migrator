@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\Exception\InvalidArnException;
-use VendorGambDuplicaWP\Aws\Arn\S3\AccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Aws\Arn\Exception\InvalidArnException;
+use VendorGambWPMigrator\Aws\Arn\S3\AccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * Extracts a region, bucket, key, and and if a URI is in path-style
  */

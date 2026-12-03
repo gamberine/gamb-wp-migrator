@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -53,7 +53,7 @@ $statusClass = $testResult == DUPX_Validation_test_db_user_perms::LV_PASS ? 'gre
 
 <div class="sub-title">DETAILS</div>
 <p>
-    This test checks the privileges of the current database user.  In order to successfully use gamb-duplica-wp Pro all of the privileges should pass.
+    This test checks the privileges of the current database user.  In order to successfully use gamb-wp-migrator Pro all of the privileges should pass.
     In the event the checks below   fail, contact your hosting provider to make sure the database user has the correct permissions listed below.
     <br/><br/>
 

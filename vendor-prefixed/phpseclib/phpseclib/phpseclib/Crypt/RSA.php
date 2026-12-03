@@ -50,15 +50,15 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\AsymmetricKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Exception\InconsistentSetupException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedAlgorithmException;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\AsymmetricKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Exception\InconsistentSetupException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedAlgorithmException;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Pure-PHP PKCS#1 compliant implementation of RSA.
  *

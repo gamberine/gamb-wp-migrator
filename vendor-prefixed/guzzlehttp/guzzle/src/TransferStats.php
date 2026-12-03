@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * Represents data at the point after it was transferred either successfully
  * or after a network error.

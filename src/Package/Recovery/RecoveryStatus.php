@@ -1,18 +1,18 @@
 <?php
 
-namespace GambDuplicaWP\Package\Recovery;
+namespace GambWPMigrator\Package\Recovery;
 
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
 use Exception;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 /**
  * Class RecoveryStatus
@@ -34,19 +34,19 @@ class RecoveryStatus
         BuildComponents::COMP_UPLOADS,
     ];
 
-    /** @var GAMB_DUPLICA_WP_Package|GAMB_DUPLICA_WP_Package_Template_Entity|GAMB_DUPLICA_WP_Schedule_Entity */
+    /** @var GAMB_WP_MIGRATOR_Package|GAMB_WP_MIGRATOR_Package_Template_Entity|GAMB_WP_MIGRATOR_Schedule_Entity */
     protected $object;
     /** @var string */
     protected $objectType = '';
     /** @var ?array{dbonly:bool,filterDirs:string[],filterTables:string[],filterSubsites:int[],components:string[]} */
     protected $filteredData;
-    /** @var false|GAMB_DUPLICA_WP_Package_Template_Entity */
+    /** @var false|GAMB_WP_MIGRATOR_Package_Template_Entity */
     private $activeTemplate = false;
 
     /**
      * Class constructor
      *
-     * @param GAMB_DUPLICA_WP_Package|GAMB_DUPLICA_WP_Package_Template_Entity|GAMB_DUPLICA_WP_Schedule_Entity $object entity object
+     * @param GAMB_WP_MIGRATOR_Package|GAMB_WP_MIGRATOR_Package_Template_Entity|GAMB_WP_MIGRATOR_Schedule_Entity $object entity object
      */
     public function __construct($object)
     {
@@ -54,12 +54,12 @@ class RecoveryStatus
             throw new Exception("Input must be of type object");
         }
 
-        if ($object instanceof GAMB_DUPLICA_WP_Package) {
+        if ($object instanceof GAMB_WP_MIGRATOR_Package) {
             $this->objectType = self::TYPE_PACKAGE;
-        } elseif ($object instanceof GAMB_DUPLICA_WP_Schedule_Entity) {
+        } elseif ($object instanceof GAMB_WP_MIGRATOR_Schedule_Entity) {
             $this->objectType     = self::TYPE_SCHEDULE;
-            $this->activeTemplate = GAMB_DUPLICA_WP_Package_Template_Entity::getById($object->template_id);
-        } elseif ($object instanceof GAMB_DUPLICA_WP_Package_Template_Entity) {
+            $this->activeTemplate = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($object->template_id);
+        } elseif ($object instanceof GAMB_WP_MIGRATOR_Package_Template_Entity) {
             $this->objectType     = self::TYPE_TEMPLATE;
             $this->activeTemplate = $object;
         } else {
@@ -84,7 +84,7 @@ class RecoveryStatus
     /**
      * Retgurn recovery status object
      *
-     * @return GAMB_DUPLICA_WP_Package|GAMB_DUPLICA_WP_Package_Template_Entity|GAMB_DUPLICA_WP_Schedule_Entity
+     * @return GAMB_WP_MIGRATOR_Package|GAMB_WP_MIGRATOR_Package_Template_Entity|GAMB_WP_MIGRATOR_Schedule_Entity
      */
     public function getObject()
     {
@@ -118,7 +118,7 @@ class RecoveryStatus
     public function isRecoveable()
     {
         if (
-            ($this->object instanceof GAMB_DUPLICA_WP_Package) &&
+            ($this->object instanceof GAMB_WP_MIGRATOR_Package) &&
             version_compare($this->object->getVersion(), PackageImporter::IMPORT_ENABLE_MIN_VERSION, '<')
         ) {
             return false;
@@ -145,9 +145,9 @@ class RecoveryStatus
     {
         $isEnabled = false;
 
-        if ($this->object instanceof GAMB_DUPLICA_WP_Package) {
-            $isEnabled = ($this->object->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive) !== false);
-        } elseif ($this->object instanceof GAMB_DUPLICA_WP_Schedule_Entity) {
+        if ($this->object instanceof GAMB_WP_MIGRATOR_Package) {
+            $isEnabled = ($this->object->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive) !== false);
+        } elseif ($this->object instanceof GAMB_WP_MIGRATOR_Schedule_Entity) {
             if (in_array(StoragesUtil::getDefaultStorageId(), $this->object->storage_ids)) {
                 $isEnabled = true;
             } else {
@@ -161,7 +161,7 @@ class RecoveryStatus
                     }
                 }
             }
-        } elseif ($this->object instanceof GAMB_DUPLICA_WP_Package_Template_Entity) {
+        } elseif ($this->object instanceof GAMB_WP_MIGRATOR_Package_Template_Entity) {
             $isEnabled = true;
         }
 
@@ -245,13 +245,13 @@ class RecoveryStatus
 
 
             switch (get_class($this->object)) {
-                case GAMB_DUPLICA_WP_Package::class:
+                case GAMB_WP_MIGRATOR_Package::class:
                     $dbOnly     = $this->object->isDBOnly();
                     $components = $this->object->components;
 
                     if (filter_var($this->object->Archive->FilterOn, FILTER_VALIDATE_BOOLEAN) && strlen($this->object->Archive->FilterDirs) > 0) {
                         $filterDirs = explode(';', $this->object->Archive->FilterDirs);
-                        $filterDirs = array_intersect($filterDirs, GAMB_DUPLICA_WP_U::getWPCoreDirs());
+                        $filterDirs = array_intersect($filterDirs, GAMB_WP_MIGRATOR_U::getWPCoreDirs());
                     }
 
                     if (
@@ -263,8 +263,8 @@ class RecoveryStatus
 
                     $filterSusites = $this->object->Multisite->FilterSites;
                     break;
-                case GAMB_DUPLICA_WP_Schedule_Entity::class:
-                case GAMB_DUPLICA_WP_Package_Template_Entity::class:
+                case GAMB_WP_MIGRATOR_Schedule_Entity::class:
+                case GAMB_WP_MIGRATOR_Package_Template_Entity::class:
                     if ($this->activeTemplate === false) {
                         break;
                     }
@@ -279,7 +279,7 @@ class RecoveryStatus
                         strlen($this->activeTemplate->archive_filter_dirs) > 0
                     ) {
                         $filterDirs = explode(';', $this->activeTemplate->archive_filter_dirs);
-                        $filterDirs = array_intersect($filterDirs, GAMB_DUPLICA_WP_U::getWPCoreDirs());
+                        $filterDirs = array_intersect($filterDirs, GAMB_WP_MIGRATOR_U::getWPCoreDirs());
                     }
 
                     if (

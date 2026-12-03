@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\Psr\Http\Message\MessageInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\MessageInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Formats log messages using variable substitutions for requests, responses,
  * and other transactional data.

@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\AmazonS3Storage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\AmazonS3Storage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AmazonS3Storage $storage
  */
@@ -51,11 +51,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 esc_html_x(
                     'Amazon S3 Setup Guide: %1$sStep-by-Step%2$s and %3$sUser Bucket Policy%4$s.',
                     '1,3 represents <a> tag, 2,4 represents </a> tag',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'amazon-s3-step-by-step') . '">',
+                '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'amazon-s3-step-by-step') . '">',
                 '</a>',
-                '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'amazon-s3-policy-setup') . '" target="_blank">',
+                '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'amazon-s3-policy-setup') . '" target="_blank">',
                 '</a>'
             );
             ?>
@@ -63,14 +63,14 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for=""><?php esc_html_e("Authorization", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for=""><?php esc_html_e("Authorization", 'gamb-wp-migrator'); ?></label></th>
     <td class="dup-s3-auth-account">
         <h3>
-            <?php esc_html_e('Amazon Account', 'gamb-duplica-wp'); ?><br/>
+            <?php esc_html_e('Amazon Account', 'gamb-wp-migrator'); ?><br/>
         </h3>
         <table class="dup-form-sub-area">
             <tr>
-                <th scope="row"><label for="s3_access_key_amazon"><?php esc_html_e("Access Key", 'gamb-duplica-wp'); ?>:</label></th>
+                <th scope="row"><label for="s3_access_key_amazon"><?php esc_html_e("Access Key", 'gamb-wp-migrator'); ?>:</label></th>
                 <td>
                     <input 
                         id="s3_access_key_amazon" 
@@ -81,12 +81,12 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                         autocomplete="off" 
                         value="<?php echo esc_attr($accessKey); ?>"
                     >
-                    <div id="s3_access_key_amazon_error_container" class="gamb-duplica-wp-error-container"></div>
+                    <div id="s3_access_key_amazon_error_container" class="gamb-wp-migrator-error-container"></div>
                 </td>
             </tr>
             <tr>
                 <th scope="row">
-                    <label for="s3_secret_key_amazon"><?php esc_html_e("Secret Key", 'gamb-duplica-wp'); ?>:</label>
+                    <label for="s3_secret_key_amazon"><?php esc_html_e("Secret Key", 'gamb-wp-migrator'); ?>:</label>
                 </th>
 
                 <td>
@@ -100,7 +100,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                         autocomplete="off"
                         value=""
                     >
-                    <div id="s3_secret_key_amazon_error_container" class="gamb-duplica-wp-error-container"></div>
+                    <div id="s3_secret_key_amazon_error_container" class="gamb-wp-migrator-error-container"></div>
                 </td>
             </tr>
         </table>
@@ -111,7 +111,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     <td>
         <table class="dup-form-sub-area dup-s3-auth-provider">
             <tr>
-                <th><label for="s3_region_amazon"><?php esc_html_e("Region", 'gamb-duplica-wp'); ?>:</label></th>
+                <th><label for="s3_region_amazon"><?php esc_html_e("Region", 'gamb-wp-migrator'); ?>:</label></th>
                 <td>
                     <select id="s3_region_amazon" name="s3_region" class="margin-0 width-large">
                         <?php
@@ -130,23 +130,23 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 </td>
             </tr>
             <tr>
-                <th><label for="s3_storage_class_amazon"><?php esc_html_e("Storage Class", 'gamb-duplica-wp'); ?>:</label></th>
+                <th><label for="s3_storage_class_amazon"><?php esc_html_e("Storage Class", 'gamb-wp-migrator'); ?>:</label></th>
                 <td>
                     <select id="s3_storage_class_amazon" name="s3_storage_class" class="margin-0 width-large">
                         <option <?php selected($storageClass == 'REDUCED_REDUNDANCY'); ?> value="REDUCED_REDUNDANCY">
-                            <?php esc_html_e("Reduced Redundancy", 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e("Reduced Redundancy", 'gamb-wp-migrator'); ?>
                         </option>
                         <option <?php selected($storageClass == 'STANDARD'); ?> value="STANDARD">
-                            <?php esc_html_e("Standard", 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e("Standard", 'gamb-wp-migrator'); ?>
                         </option>
                         <option <?php selected($storageClass == 'STANDARD_IA'); ?> value="STANDARD_IA">
-                            <?php esc_html_e("Standard IA", 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e("Standard IA", 'gamb-wp-migrator'); ?>
                         </option>
                     </select>
                 </td>
             </tr>
             <tr>
-                <th><label for="_s3_storage_folder_amazon"><?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?>:</label></th>
+                <th><label for="_s3_storage_folder_amazon"><?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?>:</label></th>
                 <td>
                     <input 
                         id="_s3_storage_folder_amazon" 
@@ -158,8 +158,8 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     <p>
                         <i>
                             <?php esc_html_e(
-                                "Folder where backups will be stored. This should be unique for each web-site using gamb-duplica-wp.",
-                                'gamb-duplica-wp'
+                                "Folder where backups will be stored. This should be unique for each web-site using gamb-wp-migrator.",
+                                'gamb-wp-migrator'
                             ); ?>
                         </i>
                     </p>
@@ -170,16 +170,16 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="s3_bucket_amazon"><?php esc_html_e("Bucket", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="s3_bucket_amazon"><?php esc_html_e("Bucket", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input id="s3_bucket_amazon" name="s3_bucket" type="text" value="<?php echo esc_attr($bucket); ?>">
         </div>
-        <p><i><?php esc_html_e("S3 Bucket where you want to save the backups.", 'gamb-duplica-wp'); ?></i></p>
+        <p><i><?php esc_html_e("S3 Bucket where you want to save the backups.", 'gamb-wp-migrator'); ?></i></p>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="s3_max_files_amazon"><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="s3_max_files_amazon"><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -196,11 +196,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-min="0"
             >
             <label for="s3_max_files_amazon">
-                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?><br/>
+                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?><br/>
             </label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="s3_max_files_amazon_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="s3_max_files_amazon_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php $tplMng->render('admin_pages/storages/parts/provider_foot'); ?>

@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
 /**
  * Serializes requests for the REST-JSON protocol.
  * @internal

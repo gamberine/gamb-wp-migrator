@@ -15,13 +15,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\HttpHandler;
+namespace VendorGambWPMigrator\Google\Auth\HttpHandler;
 
-use VendorGambDuplicaWP\GuzzleHttp\BodySummarizer;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\HandlerStack;
-use VendorGambDuplicaWP\GuzzleHttp\Middleware;
+use VendorGambWPMigrator\GuzzleHttp\BodySummarizer;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\HandlerStack;
+use VendorGambWPMigrator\GuzzleHttp\Middleware;
 class HttpHandlerFactory
 {
     /**
@@ -45,9 +45,9 @@ class HttpHandlerFactory
             $client = new Client(['handler' => $stack]);
         }
         $version = null;
-        if (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+        if (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
             $version = ClientInterface::MAJOR_VERSION;
-        } elseif (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::VERSION')) {
+        } elseif (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::VERSION')) {
             $version = (int) substr(ClientInterface::VERSION, 0, 1);
         }
         switch ($version) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,19 +9,19 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 $blur             = $tplData['blur'];
 $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES_SUBMENU_SLUG);
 ?>
 <form 
-    id="form-gamb-duplica-wp" 
+    id="form-gamb-wp-migrator"
     class="<?php echo ($blur ? 'dup-mock-blur' : ''); ?>  scan-result" 
     method="post" 
     action="<?php echo esc_attr($package_list_url); ?>"
@@ -31,7 +31,7 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
         <!--  PROGRESS BAR -->
         <div class="dup-progress-bar-area">
             <div class="dup-pro-title" >
-                <?php esc_html_e('Scanning Site', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Scanning Site', 'gamb-wp-migrator'); ?>
             </div>
             <div class="dup-pro-meter-wrapper" >
                 <div class="dup-pro-meter green dup-pro-fullsize">
@@ -39,19 +39,19 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
                 </div>
                 <span class="text"></span>
             </div>
-            <b><?php esc_html_e('Please Wait...', 'gamb-duplica-wp'); ?></b><br/><br/>
-            <i><?php esc_html_e('Keep this window open during the scan process.', 'gamb-duplica-wp'); ?></i><br/>
-            <i><?php esc_html_e('This can take several minutes.', 'gamb-duplica-wp'); ?></i><br/>
+            <b><?php esc_html_e('Please Wait...', 'gamb-wp-migrator'); ?></b><br/><br/>
+            <i><?php esc_html_e('Keep this window open during the scan process.', 'gamb-wp-migrator'); ?></i><br/>
+            <i><?php esc_html_e('This can take several minutes.', 'gamb-wp-migrator'); ?></i><br/>
         </div>
 
         <!--  SCAN DETAILS REPORT -->
         <div id="dup-msg-success" style="display:none">
             <div style="text-align:center">
                 <div class="dup-hdr-success">
-                    <i class="far fa-check-square fa-nr"></i> <?php esc_html_e('Scan Complete', 'gamb-duplica-wp'); ?>
+                    <i class="far fa-check-square fa-nr"></i> <?php esc_html_e('Scan Complete', 'gamb-wp-migrator'); ?>
                 </div>
                 <div id="dup-msg-success-subtitle">
-                    <?php esc_html_e("Process Time:", 'gamb-duplica-wp'); ?> <span id="data-rpt-scantime"></span>
+                    <?php esc_html_e("Process Time:", 'gamb-wp-migrator'); ?> <span id="data-rpt-scantime"></span>
                 </div>
             </div>
             <div class="details">
@@ -64,12 +64,12 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
 
         <!--  ERROR MESSAGE -->
         <div id="dup-msg-error" style="display:none">
-            <div class="dup-hdr-error"><i class="fa fa-exclamation-circle"></i> <?php esc_html_e('Scan Error', 'gamb-duplica-wp'); ?></div>
-            <i><?php esc_html_e('Please try again!', 'gamb-duplica-wp'); ?></i><br/>
+            <div class="dup-hdr-error"><i class="fa fa-exclamation-circle"></i> <?php esc_html_e('Scan Error', 'gamb-wp-migrator'); ?></div>
+            <i><?php esc_html_e('Please try again!', 'gamb-wp-migrator'); ?></i><br/>
             <div style="text-align:left">
-                <b><?php esc_html_e("Server Status:", 'gamb-duplica-wp'); ?></b> &nbsp;
+                <b><?php esc_html_e("Server Status:", 'gamb-wp-migrator'); ?></b> &nbsp;
                 <div id="dup-msg-error-response-status" style="display:inline-block"></div><br/>
-                <b><?php esc_html_e("Error Message:", 'gamb-duplica-wp'); ?></b>
+                <b><?php esc_html_e("Error Message:", 'gamb-wp-migrator'); ?></b>
                 <div id="dup-msg-error-response-text"></div>
             </div>
         </div>
@@ -78,19 +78,19 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
     <!-- WARNING CONTINUE -->
     <div id="dpro-scan-warning-continue">
         <div class="msg2">
-            <?php esc_html_e("Scan checks are not required to pass, however they could cause issues on some systems.", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Scan checks are not required to pass, however they could cause issues on some systems.", 'gamb-wp-migrator'); ?>
             <br/>
-            <?php esc_html_e("Please review the details for each section by clicking on the detail title.", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Please review the details for each section by clicking on the detail title.", 'gamb-wp-migrator'); ?>
         </div>
     </div>
 
     <div id="dpro-confirm-area">
-        <?php esc_html_e('Do you want to continue?', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Do you want to continue?', 'gamb-wp-migrator'); ?>
         <br/>
-        <?php esc_html_e('At least one or more checkboxes were checked in "Quick Filters".', 'gamb-duplica-wp') ?>
+        <?php esc_html_e('At least one or more checkboxes were checked in "Quick Filters".', 'gamb-wp-migrator') ?>
         <br/>
         <i style="font-weight:normal">
-            <?php esc_html_e('To apply a "Quick Filter" click the "Add Filters & Rescan" button', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('To apply a "Quick Filter" click the "Add Filters & Rescan" button', 'gamb-wp-migrator') ?>
         </i><br/>
         <input 
             type="checkbox" 
@@ -98,18 +98,18 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
             onclick="jQuery('#dup-build-button').removeAttr('disabled');"
             class="margin-bottom-0"
         >
-        <?php esc_html_e('Yes. Continue without applying any file filters.', 'gamb-duplica-wp') ?>
+        <?php esc_html_e('Yes. Continue without applying any file filters.', 'gamb-wp-migrator') ?>
     </div>
     <div class="dup-button-footer" style="display:none">
         <input
             type="button"
             class="button hollow secondary small dup-go-back-to-new1"
-            value="&#9664; <?php esc_html_e("Back", 'gamb-duplica-wp') ?>"
+            value="&#9664; <?php esc_html_e("Back", 'gamb-wp-migrator') ?>"
         >
         <input 
             type="button" 
             class="button hollow secondary small"
-            value="<?php esc_attr_e("Rescan", 'gamb-duplica-wp') ?>" 
+            value="<?php esc_attr_e("Rescan", 'gamb-wp-migrator') ?>"
             onclick="DupPro.Pack.reRunScanner()"
         >
         <input 
@@ -117,7 +117,7 @@ $package_list_url = ControllersManager::getMenuLink(ControllersManager::PACKAGES
             onclick="DupPro.Pack.startBuild();" 
             class="button primary small" 
             id="dup-build-button" 
-            value='<?php esc_attr_e("Create Backup", 'gamb-duplica-wp') ?> &#9654'
+            value='<?php esc_attr_e("Create Backup", 'gamb-wp-migrator') ?> &#9654'
         >
     </div>
 </form>

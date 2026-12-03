@@ -4,7 +4,7 @@
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Package;
+namespace GambWPMigrator\Installer\Package;
 
 /**
  * The database descriptor is used to store the database meta data

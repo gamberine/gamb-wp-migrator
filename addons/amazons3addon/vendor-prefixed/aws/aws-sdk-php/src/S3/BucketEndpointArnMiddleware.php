@@ -1,23 +1,23 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Arn\AccessPointArnInterface;
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\Aws\Arn\ObjectLambdaAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\Exception\InvalidArnException;
-use VendorGambDuplicaWP\Aws\Arn\AccessPointArn as BaseAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\OutpostsAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\MultiRegionAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\OutpostsArnInterface;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Endpoint\PartitionEndpointProvider;
-use VendorGambDuplicaWP\Aws\Exception\InvalidRegionException;
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3Exception;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Arn\AccessPointArnInterface;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\Aws\Arn\ObjectLambdaAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\Exception\InvalidArnException;
+use VendorGambWPMigrator\Aws\Arn\AccessPointArn as BaseAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\OutpostsAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\MultiRegionAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\OutpostsArnInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Endpoint\PartitionEndpointProvider;
+use VendorGambWPMigrator\Aws\Exception\InvalidRegionException;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\S3\Exception\S3Exception;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Checks for access point ARN in members targeting BucketName, modifying
  * endpoint as appropriate
@@ -155,7 +155,7 @@ class BucketEndpointArnMiddleware
         } else {
             $region = $this->region;
         }
-        $region = \VendorGambDuplicaWP\Aws\strip_fips_pseudo_regions($region);
+        $region = \VendorGambWPMigrator\Aws\strip_fips_pseudo_regions($region);
         $host .= '.' . $region . '.' . $this->getPartitionSuffix($arn, $this->partitionProvider);
         return $host;
     }
@@ -164,7 +164,7 @@ class BucketEndpointArnMiddleware
      * if successful
      *
      * @param $arn
-     * @return \VendorGambDuplicaWP\Aws\Endpoint\Partition
+     * @return \VendorGambWPMigrator\Aws\Endpoint\Partition
      */
     private function validateArn($arn)
     {
@@ -206,7 +206,7 @@ class BucketEndpointArnMiddleware
             $clientPart = $this->partitionProvider->getPartition($this->region, 's3');
             // If client partition not found, try removing pseudo-region qualifiers
             if (!$clientPart->isRegionMatch($this->region, 's3')) {
-                $clientPart = $this->partitionProvider->getPartition(\VendorGambDuplicaWP\Aws\strip_fips_pseudo_regions($this->region), 's3');
+                $clientPart = $this->partitionProvider->getPartition(\VendorGambWPMigrator\Aws\strip_fips_pseudo_regions($this->region), 's3');
             }
             if (!$arn instanceof MultiRegionAccessPointArn) {
                 // Verify that the partition matches for supplied partition and region

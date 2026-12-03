@@ -2,13 +2,13 @@
 
 /**
  *
- * @package gamb-duplica-wp/Installer
+ * @package gamb-wp-migrator/Installer
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 $paramsManager = PrmMng::getInstance();
 ?>

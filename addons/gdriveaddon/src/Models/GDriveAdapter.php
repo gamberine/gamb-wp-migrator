@@ -2,22 +2,22 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\GDriveAddon\Models;
+namespace GambWPMigrator\Addons\GDriveAddon\Models;
 
-use GambDuplicaWP\Addons\GDriveAddon\Utils\GoogleClient;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Utils\OAuth\TokenEntity;
+use GambWPMigrator\Addons\GDriveAddon\Utils\GoogleClient;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Utils\OAuth\TokenEntity;
 use Exception;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Google\Http\MediaFileUpload;
-use VendorGambDuplicaWP\Google\Service\Drive;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Response;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Google\Http\MediaFileUpload;
+use VendorGambWPMigrator\Google\Service\Drive;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Response;
 
 /**
  * @method GDriveStoragePathInfo getPathInfo(string $path)
@@ -123,11 +123,11 @@ class GDriveAdapter extends AbstractStorageAdapter
     public function initialize(&$errorMsg = ''): bool
     {
         if (! $this->token->isValid()) {
-            $errorMsg = __('Invalid token supplied for google drive', 'gamb-duplica-wp');
+            $errorMsg = __('Invalid token supplied for google drive', 'gamb-wp-migrator');
             return false;
         }
         if (! $this->exists('/') && ! $this->createDir('/')) {
-            $errorMsg = __('Unable to create root directory on google drive', 'gamb-duplica-wp');
+            $errorMsg = __('Unable to create root directory on google drive', 'gamb-wp-migrator');
             return false;
         }
         if (empty($this->storagePathId)) {
@@ -135,7 +135,7 @@ class GDriveAdapter extends AbstractStorageAdapter
             if ($storage->exists) {
                 $this->storagePathId = $storage->id;
             } else {
-                $errorMsg = __('Unable to fetch root directory info from Google Drive', 'gamb-duplica-wp');
+                $errorMsg = __('Unable to fetch root directory info from Google Drive', 'gamb-wp-migrator');
                 return false;
             }
         }
@@ -241,7 +241,7 @@ class GDriveAdapter extends AbstractStorageAdapter
             try {
                 $file = $this->drive->files->create($file, ['fields' => 'id']);
             } catch (\Exception $e) {
-                \GAMB_DUPLICA_WP_Log::traceObject('[GDriveAdapter] Unable to create directory: ' . $e->getMessage(), $e);
+                \GAMB_WP_MIGRATOR_Log::traceObject('[GDriveAdapter] Unable to create directory: ' . $e->getMessage(), $e);
                 return false;
             }
             $parent = $file->getId();
@@ -479,7 +479,7 @@ class GDriveAdapter extends AbstractStorageAdapter
 
         $source = fopen($sourceFile, 'rb');
         if (! $source) {
-            \GAMB_DUPLICA_WP_Log::info(sprintf('[GDriveAdapter] Unable to open source file %s', $sourceFile));
+            \GAMB_WP_MIGRATOR_Log::info(sprintf('[GDriveAdapter] Unable to open source file %s', $sourceFile));
             return false;
         }
 
@@ -500,7 +500,7 @@ class GDriveAdapter extends AbstractStorageAdapter
         }
 
         if (! $target) {
-            \GAMB_DUPLICA_WP_Log::info(sprintf('[GDriveAdapter] Unable to get target path info for %s', $targetPath));
+            \GAMB_WP_MIGRATOR_Log::info(sprintf('[GDriveAdapter] Unable to get target path info for %s', $targetPath));
             return false;
         }
 
@@ -535,16 +535,16 @@ class GDriveAdapter extends AbstractStorageAdapter
                 $this->forceSet($media, 'progress', $offset);
                 $this->forceSet($media, 'resumeUri', $resumeUri);
             } catch (\Exception $e) {
-                \GAMB_DUPLICA_WP_Log::info('[GDriveAdapter] Unable to set resume uri: ' . $e->getMessage());
+                \GAMB_WP_MIGRATOR_Log::info('[GDriveAdapter] Unable to set resume uri: ' . $e->getMessage());
                 return false;
             }
-            \GAMB_DUPLICA_WP_Log::trace(sprintf('[GDriveAdapter] Resuming upload for %s from offset %s timeout %d', $sourceFile, $offset, $timeout));
+            \GAMB_WP_MIGRATOR_Log::trace(sprintf('[GDriveAdapter] Resuming upload for %s from offset %s timeout %d', $sourceFile, $offset, $timeout));
         }
 
         do {
             $chunk = fread($source, $chunkSize);
             if (! $chunk) {
-                \GAMB_DUPLICA_WP_Log::trace(sprintf('[GDriveAdapter] Unable to read chunk from %s', $sourceFile));
+                \GAMB_WP_MIGRATOR_Log::trace(sprintf('[GDriveAdapter] Unable to read chunk from %s', $sourceFile));
                 $status = true; // we can't set it to false, because drive sdk returns false when chunk upload is successful.
                 break;
             }
@@ -552,8 +552,8 @@ class GDriveAdapter extends AbstractStorageAdapter
                 $status = $media->nextChunk($chunk);
             } catch (\Exception $e) {
                 // upload failed.
-                \GAMB_DUPLICA_WP_Log::info("Failed to upload to Google Drive, " . $e->getMessage());
-                \GAMB_DUPLICA_WP_Log::traceException($e);
+                \GAMB_WP_MIGRATOR_Log::info("Failed to upload to Google Drive, " . $e->getMessage());
+                \GAMB_WP_MIGRATOR_Log::traceException($e);
                 if (! isset($uploadSession['resume_uri'])) {
                     // if we don't have a resume uri, we can't resume the upload. This happens when the first chunk fails.
                     return false;
@@ -562,7 +562,7 @@ class GDriveAdapter extends AbstractStorageAdapter
                     // We try to salvage the upload and update information from Google.
                     $media->resume($uploadSession['resume_uri']);
                     $uploadSession['resume_uri'] = $media->getResumeUri();
-                    \GAMB_DUPLICA_WP_Log::info("Progress retrieved " . $media->getProgress() . " bytes uploaded: " . ($media->getProgress() - $offset));
+                    \GAMB_WP_MIGRATOR_Log::info("Progress retrieved " . $media->getProgress() . " bytes uploaded: " . ($media->getProgress() - $offset));
                     return $media->getProgress() - $offset;
                 } catch (\Exception $e) {
                     return false;
@@ -573,7 +573,7 @@ class GDriveAdapter extends AbstractStorageAdapter
             $extraData[$sessionKey]      = $uploadSession;
 
             $message = '[GDriveAdapter] Uploaded %d/%d bytes, requested [%d, %d] of %s';
-            \GAMB_DUPLICA_WP_Log::trace(sprintf($message, $media->getProgress(), $filesize, $offset, $chunkSize, $sourceFile));
+            \GAMB_WP_MIGRATOR_Log::trace(sprintf($message, $media->getProgress(), $filesize, $offset, $chunkSize, $sourceFile));
             if ($length > 0) {
                 /**
                  * @todo Review the code because chunkSize should be normalized lenght so there should
@@ -588,7 +588,7 @@ class GDriveAdapter extends AbstractStorageAdapter
         if (feof($source)) {
             // if we reached the end of the file, we can delete the cached resume uri
             unset($extraData[$sessionKey]);
-            \GAMB_DUPLICA_WP_Log::trace(sprintf('[GDriveAdapter] File %s copied successfully to %s', $sourceFile, $storageFile));
+            \GAMB_WP_MIGRATOR_Log::trace(sprintf('[GDriveAdapter] File %s copied successfully to %s', $sourceFile, $storageFile));
         }
 
         $client->setDefer(false);
@@ -885,7 +885,7 @@ class GDriveAdapter extends AbstractStorageAdapter
 
             if ($timeout > 0) {
                 $baseUri = $originalHttpClient->getConfig('base_uri');
-                $client->setHttpClient(new \VendorGambDuplicaWP\GuzzleHttp\Client([
+                $client->setHttpClient(new \VendorGambWPMigrator\GuzzleHttp\Client([
                     'base_uri'    => $baseUri,
                     'http_errors' => \false,
                 ]));
@@ -945,7 +945,7 @@ class GDriveAdapter extends AbstractStorageAdapter
 
             return $bytesWritten;
         } catch (\Exception $e) {
-            \GAMB_DUPLICA_WP_Log::trace('[GDriveAdapter] Unable to get file content: ' . $e->getMessage());
+            \GAMB_WP_MIGRATOR_Log::trace('[GDriveAdapter] Unable to get file content: ' . $e->getMessage());
             return false;
         } finally {
             if ($originalHttpClient !== null) {

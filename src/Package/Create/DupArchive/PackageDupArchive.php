@@ -2,29 +2,29 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create\DupArchive;
+namespace GambWPMigrator\Package\Create\DupArchive;
 
-use GAMB_DUPLICA_WP_Constants;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_NoDirListException;
-use GAMB_DUPLICA_WP_NoFileListException;
-use GAMB_DUPLICA_WP_NoScanFileException;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_Server;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveEngine;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveExpandState;
-use GambDuplicaWP\Libs\Snap\Snap32BitSizeLimitException;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Package\Create\BuildProgress;
+use GAMB_WP_MIGRATOR_Constants;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_NoDirListException;
+use GAMB_WP_MIGRATOR_NoFileListException;
+use GAMB_WP_MIGRATOR_NoScanFileException;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_Server;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Libs\DupArchive\DupArchiveEngine;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveExpandState;
+use GambWPMigrator\Libs\Snap\Snap32BitSizeLimitException;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Package\Create\BuildProgress;
 use Exception;
 
 /**
@@ -38,18 +38,18 @@ class PackageDupArchive
     /**
      *  Creates the zip file and adds the SQL file to the archive
      *
-     * @param GAMB_DUPLICA_WP_Package $package       Package descriptor
+     * @param GAMB_WP_MIGRATOR_Package $package       Package descriptor
      * @param BuildProgress   $buildProgress Build progress object
      *
      * @return boolean
      */
-    public static function create(GAMB_DUPLICA_WP_Package $package, BuildProgress $buildProgress)
+    public static function create(GAMB_WP_MIGRATOR_Package $package, BuildProgress $buildProgress)
     {
         try {
             $archive = $package->Archive;
-            if ($buildProgress->retries > GAMB_DUPLICA_WP_Constants::MAX_BUILD_RETRIES) {
-                $error_msg = __('Backup build appears stuck so marking Backup as failed. Is the Max Worker Time set too high?.', 'gamb-duplica-wp');
-                GAMB_DUPLICA_WP_Log::error(__('Build Failure', 'gamb-duplica-wp'), $error_msg, false);
+            if ($buildProgress->retries > GAMB_WP_MIGRATOR_Constants::MAX_BUILD_RETRIES) {
+                $error_msg = __('Backup build appears stuck so marking Backup as failed. Is the Max Worker Time set too high?.', 'gamb-wp-migrator');
+                GAMB_WP_MIGRATOR_Log::error(__('Build Failure', 'gamb-wp-migrator'), $error_msg, false);
                 $buildProgress->failed = true;
                 return true;
             } else {
@@ -58,7 +58,7 @@ class PackageDupArchive
                 $package->update();
             }
 
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $done   = false;
 
             DupArchiveEngine::init(new Logger(), $archive->getTargetRootPath());
@@ -70,53 +70,53 @@ class PackageDupArchive
             $filterExts  = empty($archive->FilterExts)  ? 'not set' : $archive->FilterExts;
             $filterOn    = ($archive->FilterOn) ? 'ON' : 'OFF';
 
-            $scanFilepath            = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/{$package->getNameHash()}_scan.json";
+            $scanFilepath            = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/{$package->getNameHash()}_scan.json";
             $skipArchiveFinalization = false;
             try {
                 $scanReport = $package->getScanReportFromJson($scanFilepath, true);
-            } catch (GAMB_DUPLICA_WP_NoScanFileException $ex) {
-                GAMB_DUPLICA_WP_Log::trace("**** scan file $scanFilepath doesn't exist!!");
-                GAMB_DUPLICA_WP_Log::error($ex->getMessage(), '', false);
+            } catch (GAMB_WP_MIGRATOR_NoScanFileException $ex) {
+                GAMB_WP_MIGRATOR_Log::trace("**** scan file $scanFilepath doesn't exist!!");
+                GAMB_WP_MIGRATOR_Log::error($ex->getMessage(), '', false);
                 $buildProgress->failed = true;
                 return true;
-            } catch (GAMB_DUPLICA_WP_NoFileListException $ex) {
-                GAMB_DUPLICA_WP_Log::trace("**** list of files doesn't exist!!");
-                GAMB_DUPLICA_WP_Log::error($ex->getMessage(), '', false);
+            } catch (GAMB_WP_MIGRATOR_NoFileListException $ex) {
+                GAMB_WP_MIGRATOR_Log::trace("**** list of files doesn't exist!!");
+                GAMB_WP_MIGRATOR_Log::error($ex->getMessage(), '', false);
                 $buildProgress->failed = true;
                 return true;
-            } catch (GAMB_DUPLICA_WP_NoDirListException $ex) {
-                GAMB_DUPLICA_WP_Log::trace("**** list of directories doesn't exist!!");
-                GAMB_DUPLICA_WP_Log::error($ex->getMessage(), '', false);
+            } catch (GAMB_WP_MIGRATOR_NoDirListException $ex) {
+                GAMB_WP_MIGRATOR_Log::trace("**** list of directories doesn't exist!!");
+                GAMB_WP_MIGRATOR_Log::error($ex->getMessage(), '', false);
                 $buildProgress->failed = true;
                 return true;
             }
 
             if ($buildProgress->archive_started == false) {
-                GAMB_DUPLICA_WP_Log::info("\n********************************************************************************");
-                GAMB_DUPLICA_WP_Log::info("ARCHIVE Type=DUP Mode=DupArchive");
-                GAMB_DUPLICA_WP_Log::info("********************************************************************************");
-                GAMB_DUPLICA_WP_Log::info("ARCHIVE DIR:  " . $compressDir);
-                GAMB_DUPLICA_WP_Log::info("ARCHIVE FILE: " . basename($archivePath));
-                GAMB_DUPLICA_WP_Log::info("FILTERS: *{$filterOn}*");
-                GAMB_DUPLICA_WP_Log::info("DIRS:  {$filterDirs}");
-                GAMB_DUPLICA_WP_Log::info("EXTS:  {$filterExts}");
-                GAMB_DUPLICA_WP_Log::info("FILES:  {$filterFiles}");
-                GAMB_DUPLICA_WP_Log::info("----------------------------------------");
-                GAMB_DUPLICA_WP_Log::info("COMPRESSING");
-                GAMB_DUPLICA_WP_Log::info("SIZE:\t" . $scanReport->ARC->Size);
-                GAMB_DUPLICA_WP_Log::info(
+                GAMB_WP_MIGRATOR_Log::info("\n********************************************************************************");
+                GAMB_WP_MIGRATOR_Log::info("ARCHIVE Type=DUP Mode=DupArchive");
+                GAMB_WP_MIGRATOR_Log::info("********************************************************************************");
+                GAMB_WP_MIGRATOR_Log::info("ARCHIVE DIR:  " . $compressDir);
+                GAMB_WP_MIGRATOR_Log::info("ARCHIVE FILE: " . basename($archivePath));
+                GAMB_WP_MIGRATOR_Log::info("FILTERS: *{$filterOn}*");
+                GAMB_WP_MIGRATOR_Log::info("DIRS:  {$filterDirs}");
+                GAMB_WP_MIGRATOR_Log::info("EXTS:  {$filterExts}");
+                GAMB_WP_MIGRATOR_Log::info("FILES:  {$filterFiles}");
+                GAMB_WP_MIGRATOR_Log::info("----------------------------------------");
+                GAMB_WP_MIGRATOR_Log::info("COMPRESSING");
+                GAMB_WP_MIGRATOR_Log::info("SIZE:\t" . $scanReport->ARC->Size);
+                GAMB_WP_MIGRATOR_Log::info(
                     "STATS:\tDirs " . $scanReport->ARC->DirCount .
                     " | Files " . $scanReport->ARC->FileCount .
                     " | Total " . $scanReport->ARC->FullCount
                 );
                 if (($scanReport->ARC->DirCount == '') || ($scanReport->ARC->FileCount == '') || ($scanReport->ARC->FullCount == '')) {
-                    GAMB_DUPLICA_WP_Log::error('Invalid Scan Report Detected', 'Invalid Scan Report Detected', false);
+                    GAMB_WP_MIGRATOR_Log::error('Invalid Scan Report Detected', 'Invalid Scan Report Detected', false);
                     $buildProgress->failed = true;
                     return true;
                 }
 
                 $buildProgress->archive_started    = true;
-                $buildProgress->archive_start_time = GAMB_DUPLICA_WP_U::getMicrotime();
+                $buildProgress->archive_start_time = GAMB_WP_MIGRATOR_U::getMicrotime();
                 $buildProgress->retries            = 0;
                 $package->Update();
             }
@@ -137,7 +137,7 @@ class PackageDupArchive
                         self::WORKER_TIME_IN_SEC
                     );
                 } else {
-                    /*GAMB_DUPLICA_WP_Log::traceObject('Resumed build_progress', $package->build_progress);*/
+                    /*GAMB_WP_MIGRATOR_Log::traceObject('Resumed build_progress', $package->build_progress);*/
                     $createState = $package->build_progress->dupCreate;
                 }
 
@@ -155,10 +155,10 @@ class PackageDupArchive
                     }
 
                     $totalFileCount = count($scanReport->ARC->Files);
-                    GAMB_DUPLICA_WP_Log::trace("Total file count " . $totalFileCount);
+                    GAMB_WP_MIGRATOR_Log::trace("Total file count " . $totalFileCount);
                     $status = SnapUtil::getWorkPercent(
-                        GAMB_DUPLICA_WP_PackageStatus::ARCSTART,
-                        GAMB_DUPLICA_WP_PackageStatus::ARCVALIDATION,
+                        GAMB_WP_MIGRATOR_PackageStatus::ARCSTART,
+                        GAMB_WP_MIGRATOR_PackageStatus::ARCVALIDATION,
                         $totalFileCount,
                         $createState->currentFileIndex
                     );
@@ -167,11 +167,11 @@ class PackageDupArchive
                     $createState->save();
                     $package->set_status($status);
 
-                    GAMB_DUPLICA_WP_Log::traceObject('Stored build_progress', $package->build_progress);
+                    GAMB_WP_MIGRATOR_Log::traceObject('Stored build_progress', $package->build_progress);
                     if ($createState->working == false) {
                     // Want it to do the final cleanup work in an entirely new thread so return immediately
                         $skipArchiveFinalization = true;
-                        GAMB_DUPLICA_WP_Log::trace("Done build phase.");
+                        GAMB_WP_MIGRATOR_Log::trace("Done build phase.");
                     }
                 }
             } catch (Snap32BitSizeLimitException $exception) {
@@ -181,18 +181,18 @@ class PackageDupArchive
                     _x(
                         'Backup build failure due to building a large Backup on 32 bit PHP. Please see %1$sTech docs%2$s for instructions on how to resolve.',
                         '1 and 2 are opening and closing anchor tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-file-io-related-build-issues') . '" target="_blank">',
+                    '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-file-io-related-build-issues') . '" target="_blank">',
                     '</a>'
                 );
                 $global->addTextFix($err, $fix);
                 $buildProgress->failed = true;
                 return true;
             } catch (Exception $ex) {
-                $message = __('Problem adding items to archive.', 'gamb-duplica-wp') . ' ' . $ex->getMessage() . "\n" . $ex->getTraceAsString();
-                GAMB_DUPLICA_WP_Log::error(__('Problems adding items to archive.', 'gamb-duplica-wp'), $message, false);
-                GAMB_DUPLICA_WP_Log::traceObject($message . " EXCEPTION:", $ex);
+                $message = __('Problem adding items to archive.', 'gamb-wp-migrator') . ' ' . $ex->getMessage() . "\n" . $ex->getTraceAsString();
+                GAMB_WP_MIGRATOR_Log::error(__('Problems adding items to archive.', 'gamb-wp-migrator'), $message, false);
+                GAMB_WP_MIGRATOR_Log::traceObject($message . " EXCEPTION:", $ex);
                 $buildProgress->failed = true;
                 return true;
             }
@@ -210,7 +210,7 @@ class PackageDupArchive
                     $expandState->archivePath            = $archivePath;
                     $expandState->working                = true;
                     $expandState->timeSliceInSecs        = self::WORKER_TIME_IN_SEC;
-                    $expandState->basePath               = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/validate';
+                    $expandState->basePath               = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/validate';
                     $expandState->validateOnly           = true;
                     $expandState->validatiOnType         = DupArchiveExpandState::VALIDATION_STANDARD;
                     $expandState->working                = true;
@@ -241,41 +241,41 @@ class PackageDupArchive
                             $expandState->save();
                         }
 
-                        GAMB_DUPLICA_WP_Log::traceObject('Resumed validation expand state', $expandState);
+                        GAMB_WP_MIGRATOR_Log::traceObject('Resumed validation expand state', $expandState);
                         DupArchiveEngine::expandArchive($expandState);
                         $totalFileCount = count($scanReport->ARC->Files);
                         $archiveSize    = (int) filesize($expandState->archivePath);
                         $status         = SnapUtil::getWorkPercent(
-                            GAMB_DUPLICA_WP_PackageStatus::ARCVALIDATION,
-                            GAMB_DUPLICA_WP_PackageStatus::ARCDONE,
+                            GAMB_WP_MIGRATOR_PackageStatus::ARCVALIDATION,
+                            GAMB_WP_MIGRATOR_PackageStatus::ARCDONE,
                             $archiveSize,
                             $expandState->archiveOffset
                         );
 
                         $package->set_status($status);
                     } catch (Exception $ex) {
-                        GAMB_DUPLICA_WP_Log::traceError('Exception:' . $ex->getMessage() . ':' . $ex->getTraceAsString());
+                        GAMB_WP_MIGRATOR_Log::traceError('Exception:' . $ex->getMessage() . ':' . $ex->getTraceAsString());
                         $buildProgress->failed = true;
                         return true;
                     }
 
                     if ($expandState->isCriticalFailurePresent()) {
                         // Fail immediately if critical failure present - even if havent completed processing the entire archive.
-                        GAMB_DUPLICA_WP_Log::error(__('Build Failure', 'gamb-duplica-wp'), $expandState->getFailureSummary(), false);
+                        GAMB_WP_MIGRATOR_Log::error(__('Build Failure', 'gamb-wp-migrator'), $expandState->getFailureSummary(), false);
                         $buildProgress->failed = true;
                         return true;
                     } elseif (!$expandState->working) {
                         $buildProgress->archive_built = true;
                         $buildProgress->retries       = 0;
                         $package->update();
-                        $timerAllEnd     = GAMB_DUPLICA_WP_U::getMicrotime();
-                        $timerAllSum     = GAMB_DUPLICA_WP_U::elapsedTime($timerAllEnd, $buildProgress->archive_start_time);
+                        $timerAllEnd     = GAMB_WP_MIGRATOR_U::getMicrotime();
+                        $timerAllSum     = GAMB_WP_MIGRATOR_U::elapsedTime($timerAllEnd, $buildProgress->archive_start_time);
                         $archiveFileSize = (int) filesize($archivePath);
-                        GAMB_DUPLICA_WP_Log::info("COMPRESSED SIZE: " . GAMB_DUPLICA_WP_U::byteSize($archiveFileSize));
-                        GAMB_DUPLICA_WP_Log::info("ARCHIVE RUNTIME: {$timerAllSum}");
-                        GAMB_DUPLICA_WP_Log::info("MEMORY STACK: " . GAMB_DUPLICA_WP_Server::getPHPMemory());
-                        GAMB_DUPLICA_WP_Log::info("CREATE WARNINGS: " . $createState->getFailureSummary(false, true));
-                        GAMB_DUPLICA_WP_Log::info("VALIDATION WARNINGS: " . $expandState->getFailureSummary(false, true));
+                        GAMB_WP_MIGRATOR_Log::info("COMPRESSED SIZE: " . GAMB_WP_MIGRATOR_U::byteSize($archiveFileSize));
+                        GAMB_WP_MIGRATOR_Log::info("ARCHIVE RUNTIME: {$timerAllSum}");
+                        GAMB_WP_MIGRATOR_Log::info("MEMORY STACK: " . GAMB_WP_MIGRATOR_Server::getPHPMemory());
+                        GAMB_WP_MIGRATOR_Log::info("CREATE WARNINGS: " . $createState->getFailureSummary(false, true));
+                        GAMB_WP_MIGRATOR_Log::info("VALIDATION WARNINGS: " . $expandState->getFailureSummary(false, true));
                         $archive->file_count = max(0, (
                             $expandState->fileWriteCount +
                             $expandState->directoryWriteCount -
@@ -284,8 +284,8 @@ class PackageDupArchive
                         ));
                         $package->update();
                         $done = true;
-                        if ($status == GAMB_DUPLICA_WP_PackageStatus::ARCDONE) {
-                                do_action('gamb-duplica-wp_pro_package_after_set_status', $package, GAMB_DUPLICA_WP_PackageStatus::ARCDONE);
+                        if ($status == GAMB_WP_MIGRATOR_PackageStatus::ARCDONE) {
+                                do_action('gamb-wp-migrator_pro_package_after_set_status', $package, GAMB_WP_MIGRATOR_PackageStatus::ARCDONE);
                         }
                     } else {
                         $expandState->save();
@@ -294,7 +294,7 @@ class PackageDupArchive
             }
         } catch (Exception $ex) {
             // Have to have a catchall since the main system that calls this function is not prepared to handle exceptions
-            GAMB_DUPLICA_WP_Log::traceError('Top level create Exception:' . $ex->getMessage() . ':' . $ex->getTraceAsString());
+            GAMB_WP_MIGRATOR_Log::traceError('Top level create Exception:' . $ex->getMessage() . ':' . $ex->getTraceAsString());
             $buildProgress->failed = true;
             return true;
         }

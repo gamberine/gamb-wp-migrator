@@ -1,31 +1,31 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global             = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global             = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 $maxDefaultPackages = StoragesUtil::getDefaultStorage()->getMaxPackages();
 $toolTipContent     = sprintf(
     esc_attr__(
         'The number of Backups to keep is set at [%d]. To change this setting go to 
-        gamb-duplica-wp Pro > Storage > Default > Max Backups and change the value, otherwise this note can be ignored.',
-        'gamb-duplica-wp'
+        gamb-wp-migrator Pro > Storage > Default > Max Backups and change the value, otherwise this note can be ignored.',
+        'gamb-wp-migrator'
     ),
     $maxDefaultPackages
 );
@@ -35,10 +35,10 @@ $toolTipContent     = sprintf(
         <th colspan="11">
             <div class="dup-pack-status-info">
                 <?php if ($maxDefaultPackages < $tplData['totalElements'] && $maxDefaultPackages != 0) { ?>
-                    <?php echo esc_html__("Note: max backups retention enabled", 'gamb-duplica-wp'); ?>
+                    <?php echo esc_html__("Note: max backups retention enabled", 'gamb-wp-migrator'); ?>
                     <i 
                         class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                        data-tooltip-title="<?php esc_attr_e("Storage Backups", 'gamb-duplica-wp'); ?>" 
+                        data-tooltip-title="<?php esc_attr_e("Storage Backups", 'gamb-wp-migrator'); ?>"
                         data-tooltip="<?php echo esc_attr($toolTipContent); ?>"
                     >
                     </i>

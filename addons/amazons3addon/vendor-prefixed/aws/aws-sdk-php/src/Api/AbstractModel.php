@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api;
+namespace VendorGambWPMigrator\Aws\Api;
 
 /**
  * Base class that is used by most API shapes

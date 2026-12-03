@@ -1,36 +1,36 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Addons\ProBase\License;
-use GambDuplicaWP\Installer\Core\Deploy\Chunk\SiteUpdateChunkManager;
-use GambDuplicaWP\Installer\Core\Deploy\CleanUp;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbCleanup;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbReplace;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbUtils;
-use GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\Deploy\Standalone;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\ReplaceEngine\ReplaceMng;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapString;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformerSrc;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Installer\Addons\ProBase\License;
+use GambWPMigrator\Installer\Core\Deploy\Chunk\SiteUpdateChunkManager;
+use GambWPMigrator\Installer\Core\Deploy\CleanUp;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbCleanup;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbReplace;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbUtils;
+use GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\Deploy\Standalone;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\ReplaceEngine\ReplaceMng;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapString;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformerSrc;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * Step 3 functions
@@ -41,8 +41,8 @@ final class DUPX_S3_Funcs
     const MODE_NORMAL           = 1;
     const MODE_CHUNK            = 2;
     const MODE_SKIP             = 3;
-    const FIRST_LOGIN_OPTION    = 'gamb-duplica-wp_pro_first_login_after_install';
-    const MIGRATION_DATA_OPTION = 'gamb-duplica-wp_pro_migration_data';
+    const FIRST_LOGIN_OPTION    = 'gamb-wp-migrator_pro_first_login_after_install';
+    const MIGRATION_DATA_OPTION = 'gamb-wp-migrator_pro_migration_data';
 
     /** @var ?self */
     protected static $instance;
@@ -140,11 +140,11 @@ final class DUPX_S3_Funcs
                     DbCleanup::cleanupPackages();
                     $this->configFilesUpdate();
                     $this->forceLogoutOfAllUsers();
-                    $this->GambDuplicaWPMigrationInfoSet();
+                    $this->GambWPMigratorMigrationInfoSet();
                     $this->noticeTest();
                 } elseif (InstState::isImportFromBackendMode() || InstState::isRecoveryMode()) {
                     $this->forceLogoutOfAllUsers();
-                    $this->GambDuplicaWPMigrationInfoSet();
+                    $this->GambWPMigratorMigrationInfoSet();
                 }
                 $this->cleanupFiles();
                 $this->setFilePermsission();
@@ -406,7 +406,7 @@ final class DUPX_S3_Funcs
         $date = @date('h:i:s');
         $log  = "\n\n" .
             "********************************************************************************\n" .
-            "gamb-duplica-wp PRO INSTALL-LOG\n" .
+            "gamb-wp-migrator PRO INSTALL-LOG\n" .
             "STEP-3 START @ " . $date . "\n" .
             "NOTICE: Do NOT post to public sites or forums\n" .
             "********************************************************************************\n" .
@@ -563,14 +563,14 @@ final class DUPX_S3_Funcs
             $optionTable   = mysqli_real_escape_string($this->dbh, DUPX_DB_Functions::getOptionsTableName());
             $license_check = DUPX_DB::mysqli_query(
                 $this->dbh,
-                "SELECT COUNT(1) AS count FROM `" . $optionTable . "` WHERE `option_name` LIKE 'gamb-duplica-wp_pro_license_key' "
+                "SELECT COUNT(1) AS count FROM `" . $optionTable . "` WHERE `option_name` LIKE 'gamb-wp-migrator_pro_license_key' "
             );
             $license_row   = mysqli_fetch_row($license_check);
             $license_count = is_null($license_row) ? 0 : $license_row[0];
             if ($license_count > 0) {
                 DUPX_DB::mysqli_query(
                     $this->dbh,
-                    "UPDATE `" . $optionTable . "` SET `option_value` = '' WHERE `option_name` LIKE 'gamb-duplica-wp_pro_license_key'"
+                    "UPDATE `" . $optionTable . "` SET `option_value` = '' WHERE `option_name` LIKE 'gamb-wp-migrator_pro_license_key'"
                 );
             }
         }
@@ -786,7 +786,7 @@ final class DUPX_S3_Funcs
             }
             $configTransformer = new WPConfigTransformer($wpConfigFile);
             $this->wpConfigUpdate($configTransformer);
-            GAMB_DUPLICA_WP_Extraction::setPermsFromParams($wpConfigFile);
+            GAMB_WP_MIGRATOR_Extraction::setPermsFromParams($wpConfigFile);
         } else {
             $msg  = "WP-CONFIG NOTICE: <b>wp-config.php not found.</b><br><br>";
             $msg .= "No action on the wp-config was possible.<br>";
@@ -1211,7 +1211,7 @@ LONGMSG;
         DbUtils::updateWpOption($this->dbh, 'home', $urlNew, $prefix);
         Log::info('UPATE SITE URL ' . Log::v2str($siteUrl), Log::LV_DETAILED);
         DbUtils::updateWpOption($this->dbh, 'siteurl', $siteUrl, $prefix);
-        DbUtils::updateWpOption($this->dbh, 'gamb-duplica-wp_pro_exe_safe_mode', $paramsManager->getValue(PrmMng::PARAM_SAFE_MODE));
+        DbUtils::updateWpOption($this->dbh, 'gamb-wp-migrator_pro_exe_safe_mode', $paramsManager->getValue(PrmMng::PARAM_SAFE_MODE));
     }
 
     /**
@@ -1303,7 +1303,7 @@ LONGMSG;
      *
      * @return bool true if success
      */
-    public function GambDuplicaWPMigrationInfoSet(): bool
+    public function GambWPMigratorMigrationInfoSet(): bool
     {
         Log::info('MIGRATION INFO SET');
         // make sure dbConnection is initialized
@@ -1364,13 +1364,13 @@ LONGMSG;
 
             DUPX_DB::mysqli_query(
                 $this->dbh,
-                "DELETE FROM `" . $entitiesTable . "` WHERE `type` = 'GAMB_DUPLICA_WP_Storage_Entity' AND `id` != " . $archiveConfig->defaultStorageId
+                "DELETE FROM `" . $entitiesTable . "` WHERE `type` = 'GAMB_WP_MIGRATOR_Storage_Entity' AND `id` != " . $archiveConfig->defaultStorageId
             );
             Log::info(" - REMOVED " . mysqli_affected_rows($this->dbh) . " storage items");
 
             DUPX_DB::mysqli_query(
                 $this->dbh,
-                "DELETE FROM `" . $entitiesTable . "` WHERE `type` = 'GAMB_DUPLICA_WP_Schedule_Entity'"
+                "DELETE FROM `" . $entitiesTable . "` WHERE `type` = 'GAMB_WP_MIGRATOR_Schedule_Entity'"
             );
             Log::info(" - REMOVED " . mysqli_affected_rows($this->dbh) . " schedule items");
         }
@@ -1619,7 +1619,7 @@ LONGMSG;
     public function setFilePermsission()
     {
         self::logSectionHeader('SET PARAMS PERMISSION', __FUNCTION__, __LINE__);
-        GAMB_DUPLICA_WP_Extraction::setFolderPermissionAfterExtraction();
+        GAMB_WP_MIGRATOR_Extraction::setFolderPermissionAfterExtraction();
     }
 
     /**

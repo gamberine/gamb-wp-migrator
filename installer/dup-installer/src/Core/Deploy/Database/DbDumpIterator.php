@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Database;
+namespace  GambWPMigrator\Installer\Core\Deploy\Database;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use DUPX_Package;
 use Iterator;
 

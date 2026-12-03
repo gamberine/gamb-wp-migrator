@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\TimestampShape;
-use VendorGambDuplicaWP\Aws\Exception\InvalidJsonException;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\TimestampShape;
+use VendorGambWPMigrator\Aws\Exception\InvalidJsonException;
 /**
  * Formats the JSON body of a JSON-REST or JSON-RPC operation.
  * @internal

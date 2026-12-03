@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class WasabiStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class WasabiStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Wasabi', 'gamb-duplica-wp');
+        return __('Wasabi', 'gamb-wp-migrator');
     }
 
     /**
@@ -37,7 +37,7 @@ class WasabiStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/wasabi.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/wasabi.svg';
     }
 
     /**
@@ -67,7 +67,7 @@ class WasabiStorage extends AmazonS3CompatibleStorage
      */
     protected function getLocationLabel()
     {
-        return __('Bucket List', 'gamb-duplica-wp');
+        return __('Bucket List', 'gamb-wp-migrator');
     }
 
     /**
@@ -79,11 +79,11 @@ class WasabiStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Wasabi Academy', 'gamb-duplica-wp'),
+                'label' => __('Wasabi Academy', 'gamb-wp-migrator'),
                 'url'   => 'https://docs.wasabi.com/',
             ],
             [
-                'label' => __('S3 Compatible API', 'gamb-duplica-wp'),
+                'label' => __('S3 Compatible API', 'gamb-wp-migrator'),
                 'url'   => 'https://docs.wasabi.com/docs/wasabi-api',
             ],
         ];

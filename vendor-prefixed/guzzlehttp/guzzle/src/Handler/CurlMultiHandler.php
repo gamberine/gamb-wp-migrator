@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Handler;
+namespace VendorGambWPMigrator\GuzzleHttp\Handler;
 
 use Closure;
-use VendorGambDuplicaWP\GuzzleHttp\Promise as P;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise as P;
+use VendorGambWPMigrator\GuzzleHttp\Promise\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Returns an asynchronous response using curl_multi_* functions.
  *

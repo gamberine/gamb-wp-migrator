@@ -1,25 +1,25 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity[] $storages
  */
 $storages = $tplData['storages'];
 ?>
 <p>
-    <?php esc_html_e('Select the remote storage from which to download the Backup:', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('Select the remote storage from which to download the Backup:', 'gamb-wp-migrator'); ?>
 </p>
 <div class="dup-remote-storage-options">
     <?php

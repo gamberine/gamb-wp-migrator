@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class GoogleCloudStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class GoogleCloudStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Google Cloud Storage', 'gamb-duplica-wp');
+        return __('Google Cloud Storage', 'gamb-wp-migrator');
     }
 
     /**
@@ -47,7 +47,7 @@ class GoogleCloudStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/google-cloud.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/google-cloud.svg';
     }
 
     /**
@@ -59,7 +59,7 @@ class GoogleCloudStorage extends AmazonS3CompatibleStorage
     {
         return __(
             "Make sure to change the 'Access Control' to 'Fine Grained' for this setting to work.",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
     }
 
@@ -72,7 +72,7 @@ class GoogleCloudStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Interoperability with S3 API', 'gamb-duplica-wp'),
+                'label' => __('Interoperability with S3 API', 'gamb-wp-migrator'),
                 'url'   => 'https://cloud.google.com/storage/docs/interoperability',
             ],
         ];

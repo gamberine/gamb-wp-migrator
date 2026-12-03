@@ -12,9 +12,9 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Libs\Shell\Shell;
 
 class DUPX_Constants
 {
@@ -23,8 +23,8 @@ class DUPX_Constants
     const CHUNK_DBINSTALL_TIMEOUT_TIME             = 5;
     const CHUNK_MAX_TIMEOUT_TIME                   = 5;
     const DEFAULT_MAX_STRLEN_SERIALIZED_CHECK_IN_M = 4; // 0 no limit
-    const DUP_SITE_URL                             = 'https://gamb-duplica-wp.com/';
-    const FAQ_URL                                  = 'https://gamb-duplica-wp.com/knowledge-base/';
+    const DUP_SITE_URL                             = 'https://gamb-wp-migrator.com/';
+    const FAQ_URL                                  = 'https://gamb-wp-migrator.com/knowledge-base/';
     const MIN_NEW_PASSWORD_LEN                     = 6;
     const BACKUP_RENAME_PREFIX                     = 'dp___bk_';
 
@@ -55,8 +55,8 @@ class DUPX_Constants
         $GLOBALS['DEBUG_JS']     = false;
 
         //CONSTANTS
-        if (!defined("GambDuplicaWP_PRO_SSDIR_NAME")) {
-            define("GambDuplicaWP_PRO_SSDIR_NAME", 'wp-snapshots-dup-pro');  //This should match gamb-duplica-wp_PRO_SSDIR_NAME in gamb-duplica-wp.php
+        if (!defined("GambWPMigrator_PRO_SSDIR_NAME")) {
+            define("GambWPMigrator_PRO_SSDIR_NAME", 'wp-snapshots-dup-pro');  //This should match gamb-wp-migrator_PRO_SSDIR_NAME in gamb-wp-migrator.php
         }
 
         //GLOBALS

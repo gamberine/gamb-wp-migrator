@@ -1,31 +1,31 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
 /** @var PageAction */
 $resetAction = $tplData['actions'][SettingsPageController::ACTION_RESET_SETTINGS];
 
 ?>
-<?php do_action('gamb-duplica-wp_settings_general_before'); ?>
+<?php do_action('gamb-wp-migrator_settings_general_before'); ?>
 
 <form id="dup-settings-form" action="<?php echo esc_url(ControllersManager::getCurrentLink()); ?>" method="post" data-parsley-validate>
     <?php $tplData['actions'][SettingsPageController::ACTION_GENERAL_SAVE]->getActionNonceFileds(); ?>
@@ -42,20 +42,20 @@ $resetAction = $tplData['actions'][SettingsPageController::ACTION_RESET_SETTINGS
         <input 
             type="submit" name="submit" id="submit" 
             class="button primary small" 
-            value="<?php esc_attr_e('Save Settings', 'gamb-duplica-wp') ?>"
+            value="<?php esc_attr_e('Save Settings', 'gamb-wp-migrator') ?>"
         >
     </p>
 </form>
 
 <?php
-$resetSettingsDialog                 = new GAMB_DUPLICA_WP_UI_Dialog();
-$resetSettingsDialog->title          = __('Reset Settings?', 'gamb-duplica-wp');
-$resetSettingsDialog->message        = __('Are you sure you want to reset settings to defaults?', 'gamb-duplica-wp');
-$resetSettingsDialog->progressText   = __('Resetting settings, Please Wait...', 'gamb-duplica-wp');
+$resetSettingsDialog                 = new GAMB_WP_MIGRATOR_UI_Dialog();
+$resetSettingsDialog->title          = __('Reset Settings?', 'gamb-wp-migrator');
+$resetSettingsDialog->message        = __('Are you sure you want to reset settings to defaults?', 'gamb-wp-migrator');
+$resetSettingsDialog->progressText   = __('Resetting settings, Please Wait...', 'gamb-wp-migrator');
 $resetSettingsDialog->jsCallback     = 'DupPro.Pack.ResetAll()';
 $resetSettingsDialog->progressOn     = false;
-$resetSettingsDialog->okText         = __('Yes', 'gamb-duplica-wp');
-$resetSettingsDialog->cancelText     = __('No', 'gamb-duplica-wp');
+$resetSettingsDialog->okText         = __('Yes', 'gamb-wp-migrator');
+$resetSettingsDialog->cancelText     = __('No', 'gamb-wp-migrator');
 $resetSettingsDialog->closeOnConfirm = true;
 $resetSettingsDialog->initConfirm();
 ?>
@@ -64,8 +64,8 @@ $resetSettingsDialog->initConfirm();
     jQuery(document).ready(function($) {
         // which: 0=installer, 1=archive, 2=sql file, 3=log
         DupPro.Pack.DownloadTraceLog = function() {
-            var actionLocation = ajaxurl + '?action=gamb-duplica-wp_pro_get_trace_log&nonce=' 
-            + '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_get_trace_log')); ?>';
+            var actionLocation = ajaxurl + '?action=gamb-wp-migrator_pro_get_trace_log&nonce='
+            + '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_trace_log')); ?>';
             location.href = actionLocation;
         };
 

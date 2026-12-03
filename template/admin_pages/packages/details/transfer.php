@@ -1,49 +1,49 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
 
 $blur = $tplData['blur'];
-/** @var GAMB_DUPLICA_WP_Package */
+/** @var GAMB_WP_MIGRATOR_Package */
 $package      = $tplData['package'];
 $storage_list = AbstractStorageEntity::getAll(0, 0, [StoragesUtil::class, 'sortByPriority']);
 
 $newStorageEditUrl = StoragePageController::getEditUrl();
 
-$transfer_occurring = (($package->Status >= GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) && ($package->Status < GAMB_DUPLICA_WP_PackageStatus::COMPLETE));
+$transfer_occurring = (($package->Status >= GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) && ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::COMPLETE));
 
-$view_state          = GAMB_DUPLICA_WP_UI_ViewState::getArray();
+$view_state          = GAMB_WP_MIGRATOR_UI_ViewState::getArray();
 $ui_css_transfer_log = (isset($view_state['dup-transfer-transfer-log']) && $view_state['dup-transfer-transfer-log']) ? 'display:block' : 'display:none';
 
 $installer_name = $package->Installer->getInstallerName();
-$archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-duplica-wp');
+$archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-wp-migrator');
 
 ?>
 <div class="transfer-panel <?php echo ($blur ? 'dup-mock-blur' : ''); ?>">
     <div class="transfer-hdr">
         <h2 class="title">
-            <i class="fas fa-exchange-alt"></i> <?php esc_html_e('Manual Transfer', 'gamb-duplica-wp'); ?>
+            <i class="fas fa-exchange-alt"></i> <?php esc_html_e('Manual Transfer', 'gamb-wp-migrator'); ?>
             <button id="dup-trans-ovr" type="button" class="dup-btn-borderless"
-                    title="<?php esc_html_e('Show file details', 'gamb-duplica-wp'); ?>"
+                    title="<?php esc_html_e('Show file details', 'gamb-wp-migrator'); ?>"
                     onclick="DupPro.Pack.Transfer.toggleOverview()">
-                <i class="fas fa-chevron-left fa-fw fa-sm"></i> <?php esc_html_e('Details', 'gamb-duplica-wp') ?>
+                <i class="fas fa-chevron-left fa-fw fa-sm"></i> <?php esc_html_e('Details', 'gamb-wp-migrator') ?>
             </button>
         </h2>
         <hr/>
@@ -52,19 +52,19 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
     <!-- ===================
     OVERVIEW -->
     <div id="step1-ovr">
-        <h3><?php esc_html_e('File Overview', 'gamb-duplica-wp'); ?></h3>
+        <h3><?php esc_html_e('File Overview', 'gamb-wp-migrator'); ?></h3>
         <small>
-            <?php esc_html_e('These files will be transferred to the selected storage locations. Links are sensitive. Keep them safe!', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('These files will be transferred to the selected storage locations. Links are sensitive. Keep them safe!', 'gamb-wp-migrator'); ?>
         </small>
         <label>
             <i class="far fa-file-archive fa-fw"></i>
-            <b><?php esc_html_e('Backup File', 'gamb-duplica-wp'); ?></b>
-            <?php echo '&nbsp;(' . esc_html(GAMB_DUPLICA_WP_U::byteSize($package->Archive->Size)) . ')'; ?><br/>
+            <b><?php esc_html_e('Backup File', 'gamb-wp-migrator'); ?></b>
+            <?php echo '&nbsp;(' . esc_html(GAMB_WP_MIGRATOR_U::byteSize($package->Archive->Size)) . ')'; ?><br/>
             <div class="horizontal-input-row">
                 <input class="margin-right-1" type="text" value="<?php echo esc_attr($archive_name) ?>" readonly="readonly" />
                 <span onclick="jQuery(this).parent().find('input').select();">
                     <span class="copy-button" data-dup-copy-value="<?php echo esc_attr($archive_name); ?>">
-                        <i class='far fa-copy dup-cursor-pointer'></i> <?php esc_html_e('Copy Name', 'gamb-duplica-wp'); ?>
+                        <i class='far fa-copy dup-cursor-pointer'></i> <?php esc_html_e('Copy Name', 'gamb-wp-migrator'); ?>
                     </span>
                 </span>
             </div>
@@ -72,13 +72,13 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
 
         <label>
             <i class="fa fa-bolt fa-fw"></i>
-            <b><?php esc_html_e('Backup Installer', 'gamb-duplica-wp'); ?></b>
-            <?php echo '&nbsp;(' . esc_html(GAMB_DUPLICA_WP_U::byteSize($package->Installer->Size)) . ')'; ?><br/>
+            <b><?php esc_html_e('Backup Installer', 'gamb-wp-migrator'); ?></b>
+            <?php echo '&nbsp;(' . esc_html(GAMB_WP_MIGRATOR_U::byteSize($package->Installer->Size)) . ')'; ?><br/>
             <div class="horizontal-input-row">
                 <input class="margin-right-1" type="text" value="<?php echo esc_attr($installer_name) ?>" readonly="readonly" />
                 <span onclick="jQuery(this).parent().find('input').select();">
                     <span class="copy-button" data-dup-copy-value="<?php echo esc_attr($installer_name); ?>">
-                        <i class='far fa-copy dup-cursor-pointer'></i> <?php esc_html_e('Copy Name', 'gamb-duplica-wp'); ?>
+                        <i class='far fa-copy dup-cursor-pointer'></i> <?php esc_html_e('Copy Name', 'gamb-wp-migrator'); ?>
                     </span>
                 </span>
             </div>
@@ -89,11 +89,11 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
     STEP 1 -->
     <div id="step2-section">
         <div style="margin:0px 0 0px 0">
-            <h3><?php esc_html_e('Step 1: Choose Location', 'gamb-duplica-wp') ?></h3>
+            <h3><?php esc_html_e('Step 1: Choose Location', 'gamb-wp-migrator') ?></h3>
             <input style="display:none" type="radio" name="location" id="location-storage" checked="checked" onclick="DupPro.Pack.Transfer.ToggleLocation()" />
-            <label style="display:none" for="location-storage"><?php esc_html_e('Storage', 'gamb-duplica-wp'); ?></label>
+            <label style="display:none" for="location-storage"><?php esc_html_e('Storage', 'gamb-wp-migrator'); ?></label>
             <input style="display:none" type="radio" name="location" id="location-quick" onclick="DupPro.Pack.Transfer.ToggleLocation()" />
-            <label style="display:none" for="location-quick"><?php esc_html_e('Quick FTP Connect', 'gamb-duplica-wp'); ?></label>
+            <label style="display:none" for="location-quick"><?php esc_html_e('Quick FTP Connect', 'gamb-wp-migrator'); ?></label>
         </div>
 
         <!-- STEP 1: STORAGE -->
@@ -109,21 +109,21 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
     STEP 2 -->
     <div id="step3-section">
         <h3>
-            <?php esc_html_e('Step 2: Transfer Files', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Step 2: Transfer Files', 'gamb-wp-migrator') ?>
             <button style="<?php echo ($transfer_occurring ? 'none' : 'default'); ?>"
                       id="dup-pro-transfer-btn" type="button"
                       class="button primary small"
                       onclick="DupPro.Pack.Transfer.StartTransfer();">
-                <?php esc_attr_e('Start Transfer', 'gamb-duplica-wp') ?> &nbsp; <i class="fas fa-upload"></i>
+                <?php esc_attr_e('Start Transfer', 'gamb-wp-migrator') ?> &nbsp; <i class="fas fa-upload"></i>
 
             </button>
         </h3>
         
         <div style="width:700px; text-align: center; margin-left: auto; margin-right: auto" class="dpro-active-status-area">
             <div style="display:none; font-size:20px; font-weight:bold" id="dpro-progress-bar-percent"></div>
-            <div style="font-size:14px" id="dpro-progress-bar-text"><?php esc_html_e('Processing', 'gamb-duplica-wp') ?></div>
+            <div style="font-size:14px" id="dpro-progress-bar-text"><?php esc_html_e('Processing', 'gamb-wp-migrator') ?></div>
             <div id="dpro-progress-bar-percent-help">
-                <small><?php esc_html_e('Full Backup percentage shown on Backups screen', 'gamb-duplica-wp'); ?></small>
+                <small><?php esc_html_e('Full Backup percentage shown on Backups screen', 'gamb-wp-migrator'); ?></small>
             </div>
         </div>
 
@@ -137,7 +137,7 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
                 </div>
                 <button disabled id="dup-pro-stop-transfer-btn" type="button" class="button primary dpro-btn-stop" value=""
                         onclick="DupPro.Pack.Transfer.StopBuild();">
-                    <i class="fa fa-times fa-sm"></i> &nbsp; <?php esc_html_e('Stop Transfer', 'gamb-duplica-wp'); ?>
+                    <i class="fa fa-times fa-sm"></i> &nbsp; <?php esc_html_e('Stop Transfer', 'gamb-wp-migrator'); ?>
                 </button>
             </div>
         </div>
@@ -148,10 +148,10 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
     <div class="dup-box">
         <div class="dup-box-title">
             <i class="fas fa-file-contract fa-fw fa-sm"></i>
-            <?php esc_html_e('Transfer Log', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Transfer Log', 'gamb-wp-migrator') ?>
             <button class="dup-box-arrow">
                 <span class="screen-reader-text">
-                    <?php esc_html_e('Toggle panel:', 'gamb-duplica-wp') ?> <?php esc_html_e('Transfer Log', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('Toggle panel:', 'gamb-wp-migrator') ?> <?php esc_html_e('Transfer Log', 'gamb-wp-migrator') ?>
                 </span>
             </button>
         </div>
@@ -159,11 +159,11 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
             <table class="widefat package-tbl dup-table-list small">
                 <thead>
                     <tr>
-                        <th style='width:150px'><?php esc_html_e('Started', 'gamb-duplica-wp') ?></th>
-                        <th style='width:150px'><?php esc_html_e('Stopped', 'gamb-duplica-wp') ?></th>
-                        <th style="white-space: nowrap"><?php esc_html_e('Status', 'gamb-duplica-wp') ?></th>
-                        <th style="white-space: nowrap"><?php esc_html_e('Type', 'gamb-duplica-wp') ?></th>
-                        <th style="width: 60%; white-space: nowrap"><?php esc_html_e('Description', 'gamb-duplica-wp') ?></th>
+                        <th style='width:150px'><?php esc_html_e('Started', 'gamb-wp-migrator') ?></th>
+                        <th style='width:150px'><?php esc_html_e('Stopped', 'gamb-wp-migrator') ?></th>
+                        <th style="white-space: nowrap"><?php esc_html_e('Status', 'gamb-wp-migrator') ?></th>
+                        <th style="white-space: nowrap"><?php esc_html_e('Type', 'gamb-wp-migrator') ?></th>
+                        <th style="width: 60%; white-space: nowrap"><?php esc_html_e('Description', 'gamb-wp-migrator') ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -180,33 +180,33 @@ $archive_name   = $package->Archive->File ?? __('Unable to locate file', 'gamb-d
 </div>
 
 <?php
-$alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert1->title   = __('Storage Warning!', 'gamb-duplica-wp');
-$alert1->message = __('At least one storage location must be selected.', 'gamb-duplica-wp');
+$alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert1->title   = __('Storage Warning!', 'gamb-wp-migrator');
+$alert1->message = __('At least one storage location must be selected.', 'gamb-wp-migrator');
 $alert1->initAlert();
 
-$alert2          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert2->title   = __('Transfer Failure!', 'gamb-duplica-wp');
-$alert2->message = __('Transfer failure when calling gamb-duplica-wp_pro_manual_transfer_storage.', 'gamb-duplica-wp');
+$alert2          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert2->title   = __('Transfer Failure!', 'gamb-wp-migrator');
+$alert2->message = __('Transfer failure when calling gamb-wp-migrator_pro_manual_transfer_storage.', 'gamb-wp-migrator');
 $alert2->initAlert();
 
-$alert3          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert3->title   = __('Build Error', 'gamb-duplica-wp');
-$alert3->message = __('Failed to stop build', 'gamb-duplica-wp');
+$alert3          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert3->title   = __('Build Error', 'gamb-wp-migrator');
+$alert3->message = __('Failed to stop build', 'gamb-wp-migrator');
 $alert3->initAlert();
 
-$alert4          = new GAMB_DUPLICA_WP_UI_Dialog();
+$alert4          = new GAMB_WP_MIGRATOR_UI_Dialog();
 $alert4->title   = $alert3->title;
-$alert4->message = __('Failed to stop build due to AJAX error.', 'gamb-duplica-wp');
+$alert4->message = __('Failed to stop build due to AJAX error.', 'gamb-wp-migrator');
 $alert4->initAlert();
 
-$alert5          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert5->title   = __('INFO!', 'gamb-duplica-wp');
+$alert5          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert5->title   = __('INFO!', 'gamb-wp-migrator');
 $alert5->message = '';  // javascript inserted message
 $alert5->initAlert();
 
-$alert6          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert6->title   = __('INFO!', 'gamb-duplica-wp');
+$alert6          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert6->title   = __('INFO!', 'gamb-wp-migrator');
 $alert6->message = '';  // javascript inserted message
 $alert6->initAlert();
 ?>
@@ -247,15 +247,15 @@ $alert6->initAlert();
 
                 transferRequestedTimestamp = DupPro.Pack.Transfer.GetTimeStamp();
 
-                $("#dpro-progress-bar-text").text("<?php echo esc_html__('Initiating transfer. Please wait.', 'gamb-duplica-wp') ?>");
+                $("#dpro-progress-bar-text").text("<?php echo esc_html__('Initiating transfer. Please wait.', 'gamb-wp-migrator') ?>");
                 $("#dpro-progress-bar-percent").text('');
                 DupPro.Pack.Transfer.SetUIState(true);
 
                 var data = {
-                    action: 'gamb-duplica-wp_pro_manual_transfer_storage',
+                    action: 'gamb-wp-migrator_pro_manual_transfer_storage',
                     package_id: <?php echo (int) $package->ID; ?>,
                     storage_ids: selected_storage_ids,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_manual_transfer_storage')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_manual_transfer_storage')); ?>'
                 }
 
                 $.ajax({
@@ -290,11 +290,11 @@ $alert6->initAlert();
         DupPro.Pack.Transfer.StopBuild = function () {
             $("#dup-pro-stop-transfer-btn").prop("disabled", true);
             
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 {
-                    action: 'gamb-duplica-wp_pro_package_stop_build',
+                    action: 'gamb-wp-migrator_pro_package_stop_build',
                     package_id: activePackageId,
-                    nonce: '<?php echo esc_js(wp_create_nonce("gamb-duplica-wp_pro_package_stop_build")); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce("gamb-wp-migrator_pro_package_stop_build")); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     if (!funcData.success) {
@@ -302,7 +302,7 @@ $alert6->initAlert();
                         $("#dup-pro-stop-transfer-btn").prop("disabled", false);
                     }
                     DupPro.addAdminMessage(
-                        "<?php esc_html_e('Backups transfer cancellation was initiated.', 'gamb-duplica-wp'); ?>",
+                        "<?php esc_html_e('Backups transfer cancellation was initiated.', 'gamb-wp-migrator'); ?>",
                         'notice',
                         {hideDelay: 3000}
                     );
@@ -342,11 +342,11 @@ $alert6->initAlert();
         /*  METHOD: Retreive Backup state */
         DupPro.Pack.Transfer.GetPackageState = function () {
             var package_id = <?php echo (int) $package->ID; ?>;
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 {
-                    action: 'gamb-duplica-wp_pro_packages_details_transfer_get_package_vm',
+                    action: 'gamb-wp-migrator_pro_packages_details_transfer_get_package_vm',
                     package_id: package_id,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_packages_details_transfer_get_package_vm')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_packages_details_transfer_get_package_vm')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     var vm = funcData.vm;
@@ -431,13 +431,13 @@ $alert6->initAlert();
                 </tr>`;
 
                 $("#dup-transfer-transfer-log table tbody").append(row_html);
-                $('#dup-pack-details-trans-log-count').html('<?php esc_html_e('Log Items:', 'GambDuplicaWP') ?> ' + (i + 1) );
+                $('#dup-pack-details-trans-log-count').html('<?php esc_html_e('Log Items:', 'GambWPMigrator') ?> ' + (i + 1) );
             }
 
             if (i == 0)
             {
                 var row_html = '<tr><td colspan="5" style="text-align:center">' + 
-                    '<?php esc_html_e('- No transactions found for this Backup -', 'GambDuplicaWP'); ?></td></tr>';
+                    '<?php esc_html_e('- No transactions found for this Backup -', 'GambWPMigrator'); ?></td></tr>';
                 $("#dup-transfer-transfer-log table tbody").append(row_html);
             }
         };

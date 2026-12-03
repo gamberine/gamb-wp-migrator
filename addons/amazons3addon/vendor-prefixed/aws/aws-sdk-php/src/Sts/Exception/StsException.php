@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Sts\Exception;
+namespace VendorGambWPMigrator\Aws\Sts\Exception;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
 /**
  * AWS Security Token Service exception.
  */

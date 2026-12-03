@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -32,7 +32,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 <p>
     The minimum supported database server is MySQL Server 5.0 or the 
     <a href="https://mariadb.com/kb/en/mariadb/mariadb-vs-mysql-compatibility/" target="_blank">MariaDB equivalent</a>.
-    Versions prior to MySQL 5.0 are over 10 years old and will not be compatible with gamb-duplica-wp Pro.  
+    Versions prior to MySQL 5.0 are over 10 years old and will not be compatible with gamb-wp-migrator Pro.
     If your host is using a legacy version, please ask them
     to upgrade the MySQL database engine to a more recent version.
 </p>

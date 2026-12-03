@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Promise;
+namespace VendorGambWPMigrator\GuzzleHttp\Promise;
 
 /**
  * A promise represents the eventual result of an asynchronous operation.

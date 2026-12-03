@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\ListShape;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\ListShape;
 /**
  * @internal
  */

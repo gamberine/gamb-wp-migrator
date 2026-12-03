@@ -10,10 +10,10 @@
  * @package SC\DUPX\U
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Descriptors;
+namespace GambWPMigrator\Installer\Core\Params\Descriptors;
 
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
 
 interface DescriptorInterface
 {

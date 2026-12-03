@@ -18,11 +18,11 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\File;
+namespace VendorGambWPMigrator\phpseclib3\File;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Element;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Element;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Pure-PHP ASN.1 Parser
  *

@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package;
+namespace GambWPMigrator\Package;
 
-use GAMB_DUPLICA_WP_Archive_Build_Mode;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
+use GAMB_WP_MIGRATOR_Archive_Build_Mode;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Utils\ZipArchiveExtended;
 use Exception;
 
 class SettingsUtils
@@ -27,33 +27,33 @@ class SettingsUtils
     public static function isArchiveEncryptionAvailable(&$unavaliableMessage = ''): bool
     {
         try {
-            $global   = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global   = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $guideMsg = sprintf(
                 _x(
                     'For more details please see the %1$suser guide%2$s',
                     '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'packages-new-step-1-setup" target="_blank">',
+                '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'packages-new-step-1-setup" target="_blank">',
                 '</a>'
             );
 
             switch ($global->archive_build_mode) {
-                case GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec:
+                case GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec:
                     break;
-                case GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive:
+                case GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive:
                     if (ZipArchiveExtended::isEncryptionAvaliable() == false) {
                         $settingsLink = ControllersManager::getInstance()->getMenuLink(
                             ControllersManager::SETTINGS_SUBMENU_SLUG,
                             SettingsPageController::L2_SLUG_PACKAGE
                         );
 
-                        $msg = __('To enable this feature consider the following options:', 'gamb-duplica-wp');
+                        $msg = __('To enable this feature consider the following options:', 'gamb-wp-migrator');
                         ob_start();
                         ?>
                         <ul class="dup-tabs-opts-help">
                             <li>
-                                <?php esc_html_e('Upgrade this server to PHP 7.2+ anz Libzip 1.2+ for ZIP encryption support. ', 'gamb-duplica-wp'); ?>
+                                <?php esc_html_e('Upgrade this server to PHP 7.2+ anz Libzip 1.2+ for ZIP encryption support. ', 'gamb-wp-migrator'); ?>
                             </li>
                             <li>
                                 <?php
@@ -61,7 +61,7 @@ class SettingsUtils
                                         esc_html_x(
                                             'Change the %1$sArchive Engine%2$s settings to DupArchive.',
                                             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                                            'gamb-duplica-wp'
+                                            'gamb-wp-migrator'
                                         ),
                                         '<a href="' . esc_url($settingsLink) . '" target="_blank">',
                                         '</a>'
@@ -74,13 +74,13 @@ class SettingsUtils
                         throw new Exception($msg . $guideMsg);
                     }
                     break;
-                case GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive:
+                case GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive:
                     if (DupArchive::isEncryptionAvaliable() == false) {
                         $msg = sprintf(
                             _x(
                                 'To enable encryption on the DupArchive format, contact your host and make sure they have enabled the %1$sOpenSSL module%2$s.',
                                 '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ),
                             '<a href="https://www.php.net/manual/en/book.openssl.php" target="_blank">',
                             '</a>'
@@ -88,7 +88,7 @@ class SettingsUtils
                         throw new Exception($msg . '<br>' . $guideMsg);
                     }
                     break;
-                case GAMB_DUPLICA_WP_Archive_Build_Mode::Unconfigured:
+                case GAMB_WP_MIGRATOR_Archive_Build_Mode::Unconfigured:
                 default:
                     throw new Exception('Invalid build mode');
             }

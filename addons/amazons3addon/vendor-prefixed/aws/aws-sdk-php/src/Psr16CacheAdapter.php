@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
+use VendorGambWPMigrator\Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
 class Psr16CacheAdapter implements CacheInterface
 {
     /** @var SimpleCacheInterface */

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
 /**
  * Tree visitor used to compile JMESPath expressions into native PHP code.

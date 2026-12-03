@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Spatie\Dropbox;
+namespace VendorGambWPMigrator\Spatie\Dropbox;
 
-use VendorGambDuplicaWP\GuzzleHttp\Exception\ClientException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\ClientException;
 interface RefreshableTokenProvider extends TokenProvider
 {
     /**

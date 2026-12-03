@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
 /**
  * Dispatches to named JMESPath functions using a single function that has the

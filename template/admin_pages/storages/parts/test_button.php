@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
@@ -24,7 +24,7 @@ $buttonDisabled = ($storage->getId() < 0 || $storage->isValid() == false);
 <table class="form-table">    
     <tr>
         <th scope="row">
-            <label for=""><?php esc_html_e("Validation", 'gamb-duplica-wp'); ?></label>
+            <label for=""><?php esc_html_e("Validation", 'gamb-wp-migrator'); ?></label>
         </th>
         <td>
             <button 
@@ -34,24 +34,24 @@ $buttonDisabled = ($storage->getId() < 0 || $storage->isValid() == false);
                 onclick="DupPro.Storage.Test(); return false;"
                 <?php disabled($buttonDisabled); ?>
             >
-                <i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'gamb-duplica-wp'); ?>
+                <i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'gamb-wp-migrator'); ?>
             </button>
             <p>
-                <i><?php esc_html_e("Test creating and deleting a small file on storage.", 'gamb-duplica-wp'); ?></i>
+                <i><?php esc_html_e("Test creating and deleting a small file on storage.", 'gamb-wp-migrator'); ?></i>
             </p>
         </td>
     </tr>
 </table>
 <?php
 
-$alertStorageStatus          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alertStorageStatus->title   = __('Storage Status', 'gamb-duplica-wp');
+$alertStorageStatus          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alertStorageStatus->title   = __('Storage Status', 'gamb-wp-migrator');
 $alertStorageStatus->height  = 185;
 $alertStorageStatus->message = 'testings'; // javascript inserted message
 $alertStorageStatus->initAlert();
 
-$alertStorageStatusLong               = new GAMB_DUPLICA_WP_UI_Dialog();
-$alertStorageStatusLong->title        = __('Storage Status', 'gamb-duplica-wp');
+$alertStorageStatusLong               = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alertStorageStatusLong->title        = __('Storage Status', 'gamb-wp-migrator');
 $alertStorageStatusLong->width        = 800;
 $alertStorageStatusLong->height       = 520;
 $alertStorageStatusLong->showTextArea = true;
@@ -68,13 +68,13 @@ $alertStorageStatusLong->initAlert();
         DupPro.Storage.Test = function ()
         {
             var $test_button = $('#button_file_test');
-            $test_button.html('<i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Attempting to test storage', 'GambDuplicaWP'); ?>');
+            $test_button.html('<i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Attempting to test storage', 'GambWPMigrator'); ?>');
 
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 {
-                    action: 'gamb-duplica-wp_pro_storage_test',
+                    action: 'gamb-wp-migrator_pro_storage_test',
                     storage_id: <?php echo (int) $storage->getId(); ?>,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_storage_test')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_storage_test')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     console.log('Func data',funcData);
@@ -103,13 +103,13 @@ $alertStorageStatusLong->initAlert();
                             <?php $alertStorageStatusLong->updateMessage("alertMsg"); ?>
                         }
                     }
-                    $test_button.html('<i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'GambDuplicaWP'); ?>');
+                    $test_button.html('<i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'GambWPMigrator'); ?>');
                     return '';
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
-                    $test_button.html('<i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'GambDuplicaWP'); ?>');
+                    $test_button.html('<i class="fas fa-cloud-upload-alt fa-sm"></i> <?php esc_html_e('Test Storage', 'GambWPMigrator'); ?>');
                     <?php $alertStorageStatus->showAlert(); ?>
-                    let alertMsg = "<i class='fas fa-exclamation-triangle'></i> <?php esc_html_e('AJAX error while testing storage', 'gamb-duplica-wp'); ?>";
+                    let alertMsg = "<i class='fas fa-exclamation-triangle'></i> <?php esc_html_e('AJAX error while testing storage', 'gamb-wp-migrator'); ?>";
                     <?php $alertStorageStatus->updateMessage("alertMsg"); ?>
                     console.log(parsedData);
                     return '';

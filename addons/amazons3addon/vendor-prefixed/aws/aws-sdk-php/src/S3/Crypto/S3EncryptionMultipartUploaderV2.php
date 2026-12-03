@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\AbstractCryptoClientV2;
-use VendorGambDuplicaWP\Aws\Crypto\EncryptionTraitV2;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataEnvelope;
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\CipherBuilderTrait;
-use VendorGambDuplicaWP\Aws\S3\MultipartUploader;
-use VendorGambDuplicaWP\Aws\S3\S3ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Aws\Crypto\AbstractCryptoClientV2;
+use VendorGambWPMigrator\Aws\Crypto\EncryptionTraitV2;
+use VendorGambWPMigrator\Aws\Crypto\MetadataEnvelope;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\CipherBuilderTrait;
+use VendorGambWPMigrator\Aws\S3\MultipartUploader;
+use VendorGambWPMigrator\Aws\S3\S3ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
 /**
  * Encapsulates the execution of a multipart upload of an encrypted object to S3.
  *

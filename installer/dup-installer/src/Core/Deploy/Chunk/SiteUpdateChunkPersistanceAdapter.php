@@ -1,17 +1,17 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Chunk;
+namespace  GambWPMigrator\Installer\Core\Deploy\Chunk;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\Log\LogHandler;
-use GambDuplicaWP\Libs\Chunking\Persistance\FileJsonPersistanceAdapter;
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\LogHandler;
+use GambWPMigrator\Libs\Chunking\Persistance\FileJsonPersistanceAdapter;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
 use DUPX_S3_Funcs;
 
 class SiteUpdateChunkPersistanceAdapter extends FileJsonPersistanceAdapter

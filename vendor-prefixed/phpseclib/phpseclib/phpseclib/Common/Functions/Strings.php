@@ -10,13 +10,13 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Common\Functions;
+namespace VendorGambWPMigrator\phpseclib3\Common\Functions;
 
-use VendorGambDuplicaWP\ParagonIE\ConstantTime\Base64;
-use VendorGambDuplicaWP\ParagonIE\ConstantTime\Base64UrlSafe;
-use VendorGambDuplicaWP\ParagonIE\ConstantTime\Hex;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
-use VendorGambDuplicaWP\phpseclib3\Math\Common\FiniteField;
+use VendorGambWPMigrator\ParagonIE\ConstantTime\Base64;
+use VendorGambWPMigrator\ParagonIE\ConstantTime\Base64UrlSafe;
+use VendorGambWPMigrator\ParagonIE\ConstantTime\Hex;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Math\Common\FiniteField;
 /**
  * Common String Functions
  *

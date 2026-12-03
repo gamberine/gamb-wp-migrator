@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
 class StoragePathInfo
 {

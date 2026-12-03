@@ -2,18 +2,18 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon\Models;
+namespace GambWPMigrator\Addons\FtpAddon\Models;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
 use Exception;
 
 class FTPStorage extends AbstractStorageEntity
@@ -61,7 +61,7 @@ class FTPStorage extends AbstractStorageEntity
         }
 
         if ($this->config['use_curl'] || static::isCurlOnly()) {
-            $global        = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global        = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $this->adapter = new FTPCurlStorageAdapter(
                 $this->config['server'],
                 $this->config['port'],
@@ -73,7 +73,7 @@ class FTPStorage extends AbstractStorageEntity
                 $this->config['passive_mode'],
                 0,
                 !$global->ssl_disableverify,
-                $global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH
+                $global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH
             );
         } else {
             $this->adapter = new FTPStorageAdapter(
@@ -177,7 +177,7 @@ class FTPStorage extends AbstractStorageEntity
      */
     public static function getStypeName()
     {
-        return __('FTP', 'gamb-duplica-wp');
+        return __('FTP', 'gamb-wp-migrator');
     }
 
     /**
@@ -208,7 +208,7 @@ class FTPStorage extends AbstractStorageEntity
      */
     public static function isSupported()
     {
-        return apply_filters('gamb-duplica-wp_pro_ftp_connect_exists', function_exists('ftp_connect') || SnapUtil::isCurlEnabled(false));
+        return apply_filters('gamb-wp-migrator_pro_ftp_connect_exists', function_exists('ftp_connect') || SnapUtil::isCurlEnabled(false));
     }
 
     /**
@@ -235,7 +235,7 @@ class FTPStorage extends AbstractStorageEntity
         return sprintf(
             esc_html__(
                 'FTP Storage requires FTP module enabled. Please install the FTP module as described in the %s.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             '<a href="https://secure.php.net/manual/en/ftp.installation.php" target="_blank">https://secure.php.net/manual/en/ftp.installation.php</a>'
         );
@@ -296,31 +296,31 @@ class FTPStorage extends AbstractStorageEntity
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Transferring to FTP server %1$s in folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Transferring to FTP server %1$s in folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Transfer to FTP server %1$s in folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Transfer to FTP server %1$s in folder %2$s is pending', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to transfer to FTP server %1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to transfer to FTP server %1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could transfer to FTP server:<br/>%1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could transfer to FTP server:<br/>%1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Transferred Backup to FTP server:<br/>%1$s in folder %2$s', "gamb-duplica-wp"),
+                    __('Transferred Backup to FTP server:<br/>%1$s in folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
@@ -341,31 +341,31 @@ class FTPStorage extends AbstractStorageEntity
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Downloading from FTP server %1$s from folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Downloading from FTP server %1$s from folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Download from FTP server %1$s from folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Download from FTP server %1$s from folder %2$s is pending', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to download from FTP server %1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to download from FTP server %1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could download from FTP server:<br/>%1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could download from FTP server:<br/>%1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Downloaded from FTP server:<br/>%1$s from folder %2$s', "gamb-duplica-wp"),
+                    __('Downloaded from FTP server:<br/>%1$s from folder %2$s', "gamb-wp-migrator"),
                     $this->config['server'],
                     $this->getStorageFolder()
                 );
@@ -386,9 +386,9 @@ class FTPStorage extends AbstractStorageEntity
         ob_start();
         ?>
         <div>
-            <label><?php esc_html_e('Server', 'gamb-duplica-wp'); ?>:</label>
+            <label><?php esc_html_e('Server', 'gamb-wp-migrator'); ?>:</label>
             <?php echo esc_html($this->config['server']); ?>: <?php echo intval($this->config['port']);  ?>  <br/>
-            <label><?php esc_html_e('Location', 'gamb-duplica-wp') ?>:</label>
+            <label><?php esc_html_e('Location', 'gamb-wp-migrator') ?>:</label>
             <?php
                 echo wp_kses(
                     $this->getHtmlLocationLink(),
@@ -478,7 +478,7 @@ class FTPStorage extends AbstractStorageEntity
         $password2                    = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'ftp_password2', '');
         if (strlen($password) > 0) {
             if ($password !== $password2) {
-                $message = __('Passwords do not match', 'gamb-duplica-wp');
+                $message = __('Passwords do not match', 'gamb-wp-migrator');
                 return false;
             }
             $this->config['password'] = $password;
@@ -492,14 +492,14 @@ class FTPStorage extends AbstractStorageEntity
         $errorMsg = '';
         if ($this->getAdapter()->initialize($errorMsg) === false) {
             $message = sprintf(
-                __('Failed to connect to FTP server with message: %1$s', 'gamb-duplica-wp'),
+                __('Failed to connect to FTP server with message: %1$s', 'gamb-wp-migrator'),
                 $errorMsg
             );
             return false;
         }
 
         $message = sprintf(
-            __('FTP Storage Updated - Server %1$s, Folder %2$s was created.', 'gamb-duplica-wp'),
+            __('FTP Storage Updated - Server %1$s, Folder %2$s was created.', 'gamb-wp-migrator'),
             $this->config['server'],
             $this->getStorageFolder()
         );
@@ -515,7 +515,7 @@ class FTPStorage extends AbstractStorageEntity
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {

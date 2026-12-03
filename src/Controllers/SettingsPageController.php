@@ -3,30 +3,30 @@
 /**
  * Settings page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GAMB_DUPLICA_WP_Constants;
-use GAMB_DUPLICA_WP_DB;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Secure_Global_Entity;
-use GAMB_DUPLICA_WP_Server_Load_Reduction;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Controllers\SubMenuItem;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\BrandEntity;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Utils\Logging\TraceLogMng;
-use GambDuplicaWP\Utils\Settings\MigrateSettings;
+use GAMB_WP_MIGRATOR_Constants;
+use GAMB_WP_MIGRATOR_DB;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Secure_Global_Entity;
+use GAMB_WP_MIGRATOR_Server_Load_Reduction;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Controllers\SubMenuItem;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\BrandEntity;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Utils\Logging\TraceLogMng;
+use GambWPMigrator\Utils\Settings\MigrateSettings;
 use Exception;
 
 class SettingsPageController extends AbstractMenuPageController
@@ -74,15 +74,15 @@ class SettingsPageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::SETTINGS_SUBMENU_SLUG;
-        $this->pageTitle    = __('Settings', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Settings', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Settings', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Settings', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_SETTINGS;
         $this->menuPos      = 60;
 
-        add_filter('gamb-duplica-wp_sub_menu_items_' . $this->pageSlug, [$this, 'getBasicSubMenus']);
-        add_filter('gamb-duplica-wp_sub_level_default_tab_' . $this->pageSlug, [$this, 'getSubMenuDefaults'], 10, 2);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_filter('gamb-duplica-wp_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
+        add_filter('gamb-wp-migrator_sub_menu_items_' . $this->pageSlug, [$this, 'getBasicSubMenus']);
+        add_filter('gamb-wp-migrator_sub_level_default_tab_' . $this->pageSlug, [$this, 'getSubMenuDefaults'], 10, 2);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_filter('gamb-wp-migrator_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
     }
 
     /**
@@ -94,14 +94,14 @@ class SettingsPageController extends AbstractMenuPageController
      */
     public function getBasicSubMenus($subMenus)
     {
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL, __('General', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_PACKAGE, __('Backups', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_PACKAGE_BRAND, __('Installer Branding', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_SCHEDULE, __('Schedules', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_STORAGE, __('Storage', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_IMPORT, __('Import', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL_MIGRATE, __('Import/Export Settings', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_CAPABILITIES, __('Access', 'gamb-duplica-wp'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL, __('General', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_PACKAGE, __('Backups', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_PACKAGE_BRAND, __('Installer Branding', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_SCHEDULE, __('Schedules', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_STORAGE, __('Storage', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_IMPORT, __('Import', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL_MIGRATE, __('Import/Export Settings', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_CAPABILITIES, __('Access', 'gamb-wp-migrator'));
 
         return $subMenus;
     }
@@ -300,7 +300,7 @@ class SettingsPageController extends AbstractMenuPageController
                         } else {
                             $brand = BrandEntity::getById($brandId);
                         }
-                        GAMB_DUPLICA_WP_Log::trace("IS DEFAULT: " . $brand->isDefault());
+                        GAMB_WP_MIGRATOR_Log::trace("IS DEFAULT: " . $brand->isDefault());
                         TplMng::getInstance()->render(
                             'admin_pages/settings/brand/brand_edit',
                             ['brand' => $brand]
@@ -341,7 +341,7 @@ class SettingsPageController extends AbstractMenuPageController
     public function saveGeneral(): array
     {
         $result = ['saveSuccess' => false];
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
         $global->uninstall_settings = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'uninstall_settings');
         $global->uninstall_packages = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'uninstall_packages');
@@ -349,7 +349,7 @@ class SettingsPageController extends AbstractMenuPageController
         $cryptSettingChanged = (SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'crypt') != $global->isEncryptionEnabled());
 
         if ($cryptSettingChanged) {
-            do_action('gamb-duplica-wp_before_update_crypt_setting');
+            do_action('gamb-wp-migrator_before_update_crypt_setting');
         }
 
         $global->setEncryption(SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'crypt'));
@@ -376,14 +376,14 @@ class SettingsPageController extends AbstractMenuPageController
         TraceLogMng::getInstance()->setMaxTotalSize($maxSizeMB * MB_IN_BYTES);
 
         if (($result['saveSuccess'] = $global->save()) == false) {
-            $result['errorMessage'] = __('Can\'t update general settings', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t update general settings', 'gamb-wp-migrator');
             return $result;
         } else {
-            $result['successMessage'] = __("General settings updated.", 'gamb-duplica-wp');
+            $result['successMessage'] = __("General settings updated.", 'gamb-wp-migrator');
         }
 
         if ($cryptSettingChanged) {
-            do_action('gamb-duplica-wp_after_update_crypt_setting');
+            do_action('gamb-wp-migrator_after_update_crypt_setting');
         }
 
         return $result;
@@ -428,10 +428,10 @@ class SettingsPageController extends AbstractMenuPageController
 
         if (CapMng::getInstance()->update($capabilities) == false) {
             $result['saveSuccess']  = false;
-            $result['errorMessage'] = __('Can\'t update capabilities.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t update capabilities.', 'gamb-wp-migrator');
             return $result;
         } else {
-            $result['successMessage'] = __('Capabilities updated.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Capabilities updated.', 'gamb-wp-migrator');
             $result['saveSuccess']    = true;
         }
 
@@ -455,9 +455,9 @@ class SettingsPageController extends AbstractMenuPageController
 
         if (CapMng::getInstance()->update($capabilities) == false) {
             $result['saveSuccess']  = false;
-            $result['errorMessage'] = __('Can\'t update capabilities.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t update capabilities.', 'gamb-wp-migrator');
         } else {
-            $result['successMessage'] = __('Capabilities updated.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Capabilities updated.', 'gamb-wp-migrator');
             $result['saveSuccess']    = true;
         }
 
@@ -473,7 +473,7 @@ class SettingsPageController extends AbstractMenuPageController
     {
         $result = ['saveSuccess' => false];
 
-        $global                       = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                       = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $global->storage_htaccess_off = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, '_storage_htaccess_off');
         $global->max_storage_retries  = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'max_storage_retries', 10);
         $global->ssl_useservercerts   = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'ssl_useservercerts');
@@ -483,19 +483,19 @@ class SettingsPageController extends AbstractMenuPageController
         $global->setPurgeBackupRecords(SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'purge_backup_records', 0));
 
         if (($result['saveSuccess'] = $global->save()) == false) {
-            $result['errorMessage'] = __('Can\'t update storage settings.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t update storage settings.', 'gamb-wp-migrator');
         } else {
-            $result['successMessage'] = __('Storage settings updated.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Storage settings updated.', 'gamb-wp-migrator');
         }
 
         if ($result['saveSuccess']) {
-            do_action('gamb-duplica-wp_update_global_storage_settings');
+            do_action('gamb-wp-migrator_update_global_storage_settings');
 
             $dGlobal = DynamicGlobalEntity::getInstance();
             if (($result['saveSuccess'] = $dGlobal->save()) == false) {
-                $result['errorMessage'] = __('Can\'t update storage settings.', 'gamb-duplica-wp');
+                $result['errorMessage'] = __('Can\'t update storage settings.', 'gamb-wp-migrator');
             } else {
-                $result['successMessage'] = __('Storage settings updated.', 'gamb-duplica-wp');
+                $result['successMessage'] = __('Storage settings updated.', 'gamb-wp-migrator');
             }
         }
 
@@ -509,14 +509,14 @@ class SettingsPageController extends AbstractMenuPageController
      */
     public function saveSchedule()
     {
-        $global                             = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                             = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $global->send_email_on_build_mode   = (int)$_REQUEST['send_email_on_build_mode'];
         $global->notification_email_address = stripslashes($_REQUEST['notification_email_address']);
 
         if ($global->save()) {
-            $result['successMessage'] = __('Schedule settings updated.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Schedule settings updated.', 'gamb-wp-migrator');
         } else {
-            $result['errorMessage'] = __('Can\'t update schedule settings.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t update schedule settings.', 'gamb-wp-migrator');
         }
 
         return $result;
@@ -540,23 +540,23 @@ class SettingsPageController extends AbstractMenuPageController
         ]);
 
         if (empty($inputData['import-opts'])) {
-            return ['errorMessage' => __('No import options selected.', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('No import options selected.', 'gamb-wp-migrator')];
         }
 
         if (!isset($_FILES['import-file']['tmp_name'])) {
-            return ['errorMessage' => __('No file uploaded.', 'gamb-duplica-wp')];
+            return ['errorMessage' => __('No file uploaded.', 'gamb-wp-migrator')];
         }
 
         $filePath = SnapUtil::sanitizeNSCharsNewlineTabs($_FILES["import-file"]["tmp_name"]);
         try {
             if (MigrateSettings::import($filePath, $inputData['import-opts']) == false) {
-                return ['errorMessage' => __('Couldn\'t import settings.', 'gamb-duplica-wp')];
+                return ['errorMessage' => __('Couldn\'t import settings.', 'gamb-wp-migrator')];
             }
         } catch (Exception $ex) {
-            return ['errorMessage' => sprintf(__('Couldn\'t import settings. Error: %s', 'gamb-duplica-wp'), $ex->getMessage())];
+            return ['errorMessage' => sprintf(__('Couldn\'t import settings. Error: %s', 'gamb-wp-migrator'), $ex->getMessage())];
         }
 
-        return ['successMessage' => __('Settings imported.', 'gamb-duplica-wp')];
+        return ['successMessage' => __('Settings imported.', 'gamb-wp-migrator')];
     }
 
     /**
@@ -576,10 +576,10 @@ class SettingsPageController extends AbstractMenuPageController
         $result = [];
         $brand->setFromInput(SnapUtil::INPUT_REQUEST);
         if ($brand->save()) {
-            $result['successMessage'] = __('Brand saved.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Brand saved.', 'gamb-wp-migrator');
             $result['actionBrandId']  = $brand->getId();
         } else {
-            $result['errorMessage'] = __('Couldn\'t save brand.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Couldn\'t save brand.', 'gamb-wp-migrator');
         }
 
         return $result;
@@ -593,7 +593,7 @@ class SettingsPageController extends AbstractMenuPageController
     public function brandDelete()
     {
         if (!isset($_REQUEST['selected_id'])) {
-            return ['errorMessage' => __("No Brand selected.", 'gamb-duplica-wp')];
+            return ['errorMessage' => __("No Brand selected.", 'gamb-wp-migrator')];
         }
 
         $brandIds = filter_var_array($_REQUEST, [
@@ -605,14 +605,14 @@ class SettingsPageController extends AbstractMenuPageController
         ])['selected_id'];
 
         if ($brandIds === false) {
-            return ['errorMessage' => __("No Brand selected.", 'gamb-duplica-wp')];
+            return ['errorMessage' => __("No Brand selected.", 'gamb-wp-migrator')];
         }
 
         foreach ($brandIds as $id) {
             BrandEntity::deleteById($id);
         }
 
-        return ['successMessage' => __("Brand deleted.", 'gamb-duplica-wp')];
+        return ['successMessage' => __("Brand deleted.", 'gamb-wp-migrator')];
     }
 
     /**
@@ -624,12 +624,12 @@ class SettingsPageController extends AbstractMenuPageController
     {
         $result = ['saveSuccess' => false];
 
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($global->resetUserSettings() && $global->save()) {
-            $result['successMessage'] = __('Settings reset to defaults successfully', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Settings reset to defaults successfully', 'gamb-wp-migrator');
             $result['saveSuccess']    = true;
         } else {
-            $result['errorMessage'] = __('Failed to reset settings.', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Failed to reset settings.', 'gamb-wp-migrator');
             $result['saveSuccess']  = false;
         }
 
@@ -651,20 +651,20 @@ class SettingsPageController extends AbstractMenuPageController
                 $this->updateLoggingModeOptions();
                 $result = [
                     'saveSuccess'    => true,
-                    'successMessage' => __("Trace settings have been turned off.", 'gamb-duplica-wp'),
+                    'successMessage' => __("Trace settings have been turned off.", 'gamb-wp-migrator'),
                 ];
                 break;
             case 'on':
                 $this->updateLoggingModeOptions();
                 $result = [
                     'saveSuccess'    => true,
-                    'successMessage' => __("Trace settings have been turned on.", 'gamb-duplica-wp'),
+                    'successMessage' => __("Trace settings have been turned on.", 'gamb-wp-migrator'),
                 ];
                 break;
             default:
                 $result = [
                     'saveSuccess'  => false,
-                    'errorMessage' => __("Trace mode not valid.", 'gamb-duplica-wp'),
+                    'errorMessage' => __("Trace mode not valid.", 'gamb-wp-migrator'),
                 ];
                 break;
         }
@@ -681,26 +681,26 @@ class SettingsPageController extends AbstractMenuPageController
     {
         switch (SnapUtil::sanitizeStrictInput(SnapUtil::INPUT_REQUEST, '_logging_mode')) {
             case 'off':
-                update_option('gamb-duplica-wp_pro_trace_log_enabled', false, true);
-                update_option('gamb-duplica-wp_pro_send_trace_to_error_log', false);
+                update_option('gamb-wp-migrator_pro_trace_log_enabled', false, true);
+                update_option('gamb-wp-migrator_pro_send_trace_to_error_log', false);
                 break;
             case 'on':
-                if ((bool) get_option('gamb-duplica-wp_pro_trace_log_enabled') == false) {
-                    GAMB_DUPLICA_WP_Log::deleteTraceLog();
+                if ((bool) get_option('gamb-wp-migrator_pro_trace_log_enabled') == false) {
+                    GAMB_WP_MIGRATOR_Log::deleteTraceLog();
                 }
-                update_option('gamb-duplica-wp_pro_trace_log_enabled', true, true);
-                update_option('gamb-duplica-wp_pro_send_trace_to_error_log', false);
+                update_option('gamb-wp-migrator_pro_trace_log_enabled', true, true);
+                update_option('gamb-wp-migrator_pro_send_trace_to_error_log', false);
                 break;
             case 'enhanced':
                 if (
-                    ((bool) get_option('gamb-duplica-wp_pro_trace_log_enabled') == false) ||
-                    ((bool) get_option('gamb-duplica-wp_pro_send_trace_to_error_log') == false)
+                    ((bool) get_option('gamb-wp-migrator_pro_trace_log_enabled') == false) ||
+                    ((bool) get_option('gamb-wp-migrator_pro_send_trace_to_error_log') == false)
                 ) {
-                    GAMB_DUPLICA_WP_Log::deleteTraceLog();
+                    GAMB_WP_MIGRATOR_Log::deleteTraceLog();
                 }
 
-                update_option('gamb-duplica-wp_pro_trace_log_enabled', true, true);
-                update_option('gamb-duplica-wp_pro_send_trace_to_error_log', true);
+                update_option('gamb-wp-migrator_pro_trace_log_enabled', true, true);
+                update_option('gamb-wp-migrator_pro_send_trace_to_error_log', true);
                 break;
             default:
                 break;
@@ -717,10 +717,10 @@ class SettingsPageController extends AbstractMenuPageController
     public function savePackage(): array
     {
         $result          = ['saveSuccess' => false];
-        $global          = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $sglobal         = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
-        $packageBuild    = GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN;
-        $defaultTransfer = GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_TRANSFER_TIME_IN_MIN;
+        $global          = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $sglobal         = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
+        $packageBuild    = GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN;
+        $defaultTransfer = GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_TRANSFER_TIME_IN_MIN;
 
         $global->setDbMode();
         $global->setArchiveMode();
@@ -730,21 +730,21 @@ class SettingsPageController extends AbstractMenuPageController
         $global->max_package_runtime_in_min       = SnapUtil::sanitizeIntInput(
             INPUT_POST,
             'max_package_runtime_in_min',
-            GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN
+            GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN
         );
         $global->server_load_reduction            = SnapUtil::sanitizeIntInput(
             INPUT_POST,
             'server_load_reduction',
-            GAMB_DUPLICA_WP_Server_Load_Reduction::None
+            GAMB_WP_MIGRATOR_Server_Load_Reduction::None
         );
 
         switch (SnapUtil::sanitizeDefaultInput(INPUT_POST, 'installer_name_mode')) {
-            case GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH:
-                $global->installer_name_mode = GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH;
+            case GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH:
+                $global->installer_name_mode = GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH;
                 break;
-            case GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_SIMPLE:
+            case GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_SIMPLE:
             default:
-                $global->installer_name_mode = GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_SIMPLE;
+                $global->installer_name_mode = GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_SIMPLE;
                 break;
         }
 
@@ -768,17 +768,17 @@ class SettingsPageController extends AbstractMenuPageController
         $global->php_max_worker_time_in_sec = SnapUtil::sanitizeIntInput(
             SnapUtil::INPUT_REQUEST,
             'php_max_worker_time_in_sec',
-            GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_WORKER_TIME
+            GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_WORKER_TIME
         );
 
         // CLEANUP
         $global->setCleanupFields();
 
         if (($result['saveSuccess'] = $global->save()) == false) {
-            $result['errorMessage'] = __('Can\'t Save Backup Settings', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t Save Backup Settings', 'gamb-wp-migrator');
             return $result;
         } else {
-            $result['successMessage'] = __("Backup Settings Saved.", 'gamb-duplica-wp');
+            $result['successMessage'] = __("Backup Settings Saved.", 'gamb-wp-migrator');
         }
 
         $sglobal->setFromInput(SnapUtil::INPUT_REQUEST);
@@ -795,14 +795,14 @@ class SettingsPageController extends AbstractMenuPageController
     public function saveImportSettngs(): array
     {
         $result = ['saveSuccess' => false];
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
         $global->import_chunk_size  = filter_input(
             INPUT_POST,
             'import_chunk_size',
             FILTER_VALIDATE_INT,
             [
-                'options' => ['default' => GambDuplicaWP_PRO_DEFAULT_CHUNK_UPLOAD_SIZE],
+                'options' => ['default' => GambWPMigrator_PRO_DEFAULT_CHUNK_UPLOAD_SIZE],
             ]
         );
         $global->import_custom_path = filter_input(
@@ -837,7 +837,7 @@ class SettingsPageController extends AbstractMenuPageController
         ) {
             $result['errorMessage']     = __(
                 'The custom path isn\'t a valid directory. Check that it exists or that access to it is not restricted by PHP\'s open_basedir setting.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             $global->import_custom_path = '';
             $result['saveSuccess']      = false;
@@ -852,9 +852,9 @@ class SettingsPageController extends AbstractMenuPageController
         }
 
         if (($result['saveSuccess'] = $global->save()) == false) {
-            $result['errorMessage'] = __('Can\'t save settings data', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Can\'t save settings data', 'gamb-wp-migrator');
         } else {
-            $result['successMessage'] = __('Settings updated.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Settings updated.', 'gamb-wp-migrator');
         }
 
         return $result;
@@ -876,7 +876,7 @@ class SettingsPageController extends AbstractMenuPageController
             <span class="dup-feature-found success-color">
                 <?php echo esc_html($mysqlDumpPath) ?> &nbsp;
                 <small>
-                    <i class="fa fa-check-circle"></i>&nbsp;<i><?php esc_html_e("Successfully Found", 'gamb-duplica-wp'); ?></i>
+                    <i class="fa fa-check-circle"></i>&nbsp;<i><?php esc_html_e("Successfully Found", 'gamb-wp-migrator'); ?></i>
                 </small>
             </span>
             <?php
@@ -923,34 +923,34 @@ class SettingsPageController extends AbstractMenuPageController
      */
     public static function getMySqlDumpPathProblems($path = '', $is_custom = false)
     {
-        $available = GAMB_DUPLICA_WP_DB::getMySqlDumpPath();
+        $available = GAMB_WP_MIGRATOR_DB::getMySqlDumpPath();
         $default   = false;
         if ($available) {
             if ($is_custom) {
-                if (!GAMB_DUPLICA_WP_U::isExecutable($path)) {
+                if (!GAMB_WP_MIGRATOR_U::isExecutable($path)) {
                     printf(
                         esc_html_x(
                             'The mysqldump program at custom path exists but is not executable. Please check file permission 
                             to resolve this problem. Please check this %1$sFAQ page%2$s for possible solution.',
                             '%1$s and %2$s are html anchor tags or link',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-dependency-checks') . '" target="_blank">',
+                        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-dependency-checks') . '" target="_blank">',
                         '</a>'
                     );
                 } else {
                     $default = true;
                 }
             } else {
-                if (!GAMB_DUPLICA_WP_U::isExecutable($available)) {
+                if (!GAMB_WP_MIGRATOR_U::isExecutable($available)) {
                     printf(
                         esc_html_x(
                             'The mysqldump program at its default location exists but is not executable. 
                             Please check file permission to resolve this problem. Please check this %1$sFAQ page%2$s for possible solution.',
                             '%1$s and %2$s are html anchor tags or link',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-dependency-checks') . '" target="_blank">',
+                        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-dependency-checks') . '" target="_blank">',
                         '</a>'
                     );
                 } else {
@@ -966,16 +966,16 @@ class SettingsPageController extends AbstractMenuPageController
                         Also you can leave custom path empty to force automatic settings. If the problem persist 
                         contact your server admin for the correct path. For a list of approved providers that support mysqldump %1$sclick here%2$s.',
                         '%1$s and %2$s are html anchor tags or links',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'what-host-providers-are-recommended-for-gamb-duplica-wp/') . '" target="_blank">',
+                    '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'what-host-providers-are-recommended-for-gamb-wp-migrator/') . '" target="_blank">',
                     '</a>'
                 );
             } else {
                 esc_html_e(
                     'The mysqldump program was not found at its default location. 
                     To use mysqldump, ask your host to install it or for a custom mysqldump path.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             }
         }
@@ -987,9 +987,9 @@ class SettingsPageController extends AbstractMenuPageController
                     Please enter a valid path where mysqldump can run. If the problem persist contact your 
                     server admin for the correct path. For a list of approved providers that support mysqldump %1$sclick here%2$s.',
                     '%1$s and %2$s are html anchor tags or links',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'what-host-providers-are-recommended-for-gamb-duplica-wp/') . '" target="_blank">',
+                '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'what-host-providers-are-recommended-for-gamb-wp-migrator/') . '" target="_blank">',
                 '</a>'
             );
         }

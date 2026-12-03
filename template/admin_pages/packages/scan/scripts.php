@@ -1,38 +1,38 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Ajax\ServicesPackage;
-use GambDuplicaWP\Controllers\PackagesPageController;
+use GambWPMigrator\Ajax\ServicesPackage;
+use GambWPMigrator\Controllers\PackagesPageController;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$alert2           = new GAMB_DUPLICA_WP_UI_Dialog();
+$alert2           = new GAMB_WP_MIGRATOR_UI_Dialog();
 $alert2->height   = 485;
 $alert2->width    = 650;
-$alert2->title    = __('Copy Quick Filter Paths', 'gamb-duplica-wp');
+$alert2->title    = __('Copy Quick Filter Paths', 'gamb-wp-migrator');
 $alert2->boxClass = 'arc-paths-dlg';
 $alert2->message  = "";
 $alert2->initAlert();
 
-$alert3          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert3->title   = __('WARNING!', 'gamb-duplica-wp');
-$alert3->message = __('Manual copy of selected text required on this browser.', 'gamb-duplica-wp');
+$alert3          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert3->title   = __('WARNING!', 'gamb-wp-migrator');
+$alert3->message = __('Manual copy of selected text required on this browser.', 'gamb-wp-migrator');
 $alert3->initAlert();
 
-$alert4          = new GAMB_DUPLICA_WP_UI_Dialog();
+$alert4          = new GAMB_WP_MIGRATOR_UI_Dialog();
 $alert4->title   = $alert3->title;
-$alert4->message = __('Error applying filters.  Please go back to Step 1 to add filter manually!', 'gamb-duplica-wp');
+$alert4->message = __('Error applying filters.  Please go back to Step 1 to add filter manually!', 'gamb-wp-migrator');
 $alert4->initAlert();
 
 $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], false);
@@ -43,7 +43,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
         var large_tree = $('#hb-files-large-jstree').length ? $('#hb-files-large-jstree') : null;
 
         Handlebars.registerHelper('stripWPRoot', function(path) {
-            return  path.replace('<?php echo esc_js(GambDuplicaWP_pro_get_home_path()) ?>', '');
+            return  path.replace('<?php echo esc_js(GambWPMigrator_pro_get_home_path()) ?>', '');
         });
 
         Handlebars.registerHelper('ifAllOr', function (v1, v2, v3, options) {
@@ -87,7 +87,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                         {
                             disabled : true,
                             checked : false, 
-                            title : "<?php esc_html_e('Directory applied filter set.', 'gamb-duplica-wp');?>"
+                            title : "<?php esc_html_e('Directory applied filter set.', 'gamb-wp-migrator');?>"
                         }
                     );
                 })
@@ -96,12 +96,12 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
 
         DupPro.Pack.FilterButton = {
             loading : function (btn) {
-                $(btn).html('<i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Initializing Please Wait...', 'GambDuplicaWP');?>');
+                $(btn).html('<i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Initializing Please Wait...', 'GambWPMigrator');?>');
                 $(btn).prop('disabled' , true);
                 $('#dup-build-button').prop('disable' , true);
             },
             reset : function (btn) {
-                $(btn).html('<i class="fa fa-filter fa-sm"></i> <?php esc_html_e("Add Filters &amp; Rescan", "gamb-duplica-wp");?>');
+                $(btn).html('<i class="fa fa-filter fa-sm"></i> <?php esc_html_e("Add Filters &amp; Rescan", "gamb-wp-migrator");?>');
                 $(btn).prop('disabled' , true);
                 $('#dup-build-button').prop('disable' , false);
             }
@@ -118,11 +118,11 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             var $files = $('#dup-archive-paths textarea.path-files');
             (dirFilters.length > 0)
                ? $dirs.text(dirFilters.join(";\n"))
-               : $dirs.text("<?php esc_html_e('No directories have been selected!', 'gamb-duplica-wp');?>");
+               : $dirs.text("<?php esc_html_e('No directories have been selected!', 'gamb-wp-migrator');?>");
 
             (fileFilters.length > 0)
                ? $files.text(fileFilters.join(";\n"))
-               : $files.text("<?php esc_html_e('No files have been selected!', 'gamb-duplica-wp');?>");
+               : $files.text("<?php esc_html_e('No files have been selected!', 'gamb-wp-migrator');?>");
 
             $('.arc-paths-dlg').html($('#dup-archive-paths').html());
             <?php $alert2->showAlert(); ?>
@@ -159,7 +159,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
              try {
                document.execCommand('copy');
                $(btn).css({color: '#fff', backgroundColor: 'green'});
-               $(btn).text("<?php esc_html_e('Copied to Clipboard!', 'gamb-duplica-wp');?>");
+               $(btn).text("<?php esc_html_e('Copied to Clipboard!', 'gamb-wp-migrator');?>");
              } catch(err) {
                <?php $alert3->showAlert(); ?>
              }
@@ -215,8 +215,8 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             DupPro.Pack.FilterButton.loading(filterButton);
         
             var data = {
-                action: 'gamb-duplica-wp_add_quick_filters',
-                nonce: <?php echo json_encode(wp_create_nonce('gamb-duplica-wp_add_quick_filters')); ?>,
+                action: 'gamb-wp-migrator_add_quick_filters',
+                nonce: <?php echo json_encode(wp_create_nonce('gamb-wp-migrator_add_quick_filters')); ?>,
                 dir_paths : dirFilters.join(";"),
                 file_paths : fileFilters.join(";")
             };
@@ -249,7 +249,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             if (node.type.startsWith('folder')) {
                 items = {
                     selectAll: { 
-                        label: "<?php esc_html_e('Select all childs files and folders', 'gamb-duplica-wp'); ?>",
+                        label: "<?php esc_html_e('Select all childs files and folders', 'gamb-wp-migrator'); ?>",
                         action: function (obj) {
                             $(obj.reference).parent().find('> .jstree-children .warning-node > .jstree-anchor:not(.jstree-checked) .jstree-checkbox')
                                 .each(function ()  {
@@ -261,7 +261,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                         }
                     },
                     selectAllFiles: { 
-                        label: "<?php esc_html_e('Select only all childs files', 'gamb-duplica-wp'); ?>",
+                        label: "<?php esc_html_e('Select only all childs files', 'gamb-wp-migrator'); ?>",
                         action: function (obj) {
                             $(obj.reference).parent().find('> .jstree-children .file-node.warning-node > .jstree-anchor:not(.jstree-checked) .jstree-checkbox')
                                 .each(function ()  {
@@ -273,7 +273,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                         }
                     },
                     unselectAll: { 
-                        label: "<?php esc_html_e('Unselect all childs elements', 'gamb-duplica-wp'); ?>",
+                        label: "<?php esc_html_e('Unselect all childs elements', 'gamb-wp-migrator'); ?>",
                         action: function (obj) {
                             $(obj.reference).parent().find('> .jstree-children .jstree-node > .jstree-anchor.jstree-checked .jstree-checkbox').trigger('click');
                         }
@@ -289,8 +289,8 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             }
             
             return {
-                'nonce' : <?php echo json_encode(wp_create_nonce('gamb-duplica-wp_pro_get_folder_children')); ?>,
-                'action' : 'gamb-duplica-wp_pro_get_folder_children',
+                'nonce' : <?php echo json_encode(wp_create_nonce('gamb-wp-migrator_pro_get_folder_children')); ?>,
+                'action' : 'gamb-wp-migrator_pro_get_folder_children',
                 'folder' : folder,
                 'exclude' : excludeList
             };
@@ -312,7 +312,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                             '</div>' + 
                             '</div>');
                 }
-                sectionContainer.find('.tree-loader span').text("<?php echo esc_js(__('Loading ', 'gamb-duplica-wp')) ?>" + parent.original.fullPath);
+                sectionContainer.find('.tree-loader span').text("<?php echo esc_js(__('Loading ', 'gamb-wp-migrator')) ?>" + parent.original.fullPath);
             } else {
                 DupPro.Pack.fullLoadNodes = null;
                 if (sectionContainer) {
@@ -366,7 +366,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                     .removeClass('isLoaded')
                     .removeClass('dup-tree-hide-all')
                     .addClass('dup-tree-show-all')
-                    .text("<?php echo esc_js(__('show all', 'gamb-duplica-wp')); ?>")
+                    .text("<?php echo esc_js(__('show all', 'gamb-wp-migrator')); ?>")
                     .off()
                     .click(function () {   
                         var sectionContainer = $(this).closest('.dup-tree-section').find('> .container');
@@ -377,7 +377,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                         if (cObj.hasClass('dup-tree-show-all')) {
                             cObj.removeClass('dup-tree-show-all')
                                 .addClass('dup-tree-hide-all')
-                                .text("<?php echo esc_js(__('show warning only', 'gamb-duplica-wp')) ?>");
+                                .text("<?php echo esc_js(__('show warning only', 'gamb-wp-migrator')) ?>");
                             if (!cObj.hasClass('isLoaded')) {
                                 cObj.addClass('isLoaded');
                                 DupPro.Pack.fullLoadNodes = [];
@@ -403,7 +403,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                             }
                         } else {
                             cObj.removeClass('dup-tree-hide-all').addClass('dup-tree-show-all')
-                                .text("<?php echo esc_js(__('show all', 'gamb-duplica-wp')); ?>");
+                                .text("<?php echo esc_js(__('show all', 'gamb-wp-migrator')); ?>");
                             domTree.find(".root-node .jstree-node:not(.warning-node):not(.warning-childs)").each(function () {
                                 // don't use the tree functions show_node and hide_node are too slow.
                                 $(this).addClass('jstree-hidden');
@@ -532,7 +532,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                 DupPro.Pack.initTree(
                         large_tree ,
                         data.ARC.FilterInfo.TreeSize ,
-                        $("#hb-files-large-result .gamb-duplica-wp-quick-filter-btn")
+                        $("#hb-files-large-result .gamb-wp-migrator-quick-filter-btn")
                         );
             }
 
@@ -609,18 +609,18 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             $('#mysqldump-limit-result').html(html);
             }
 
-            GambDuplicaWPTooltip.reload();
+            GambWPMigratorTooltip.reload();
         };
         
         DupPro.Pack.fullLoadButtonInit();
 
-        $("#form-gamb-duplica-wp").on('change', "#hb-files-large-result input[type='checkbox'], #hb-addon-sites-result input[type='checkbox']", function() {       
+        $("#form-gamb-wp-migrator").on('change', "#hb-files-large-result input[type='checkbox'], #hb-addon-sites-result input[type='checkbox']", function() {
             if ($("#hb-addon-sites-result input[type='checkbox']:checked").length) {
                 var addon_disabled_prop = false;
             } else {
                 var addon_disabled_prop = true;
             }
-            $("#hb-addon-sites-result .gamb-duplica-wp-quick-filter-btn").prop("disabled", addon_disabled_prop);         
+            $("#hb-addon-sites-result .gamb-wp-migrator-quick-filter-btn").prop("disabled", addon_disabled_prop);
         });
     });
 
@@ -635,20 +635,20 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
         }
 
         let errorMessage     = <?php echo json_encode($messageText); ?>;
-        let scanTimeoutInSec = <?php echo json_encode(GAMB_DUPLICA_WP_Global_Entity::getInstance()->php_max_worker_time_in_sec); ?>;
+        let scanTimeoutInSec = <?php echo json_encode(GAMB_WP_MIGRATOR_Global_Entity::getInstance()->php_max_worker_time_in_sec); ?>;
         let scanTimeout      = (scanTimeoutInSec + 10) * 1000; // Add 10 seconds to the backend timeout
 
         DupPro.Pack.runScanner = function (callbackOnSuccess, firstChunk = false) {
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 {
-                    action: 'gamb-duplica-wp_pro_package_scan',
+                    action: 'gamb-wp-migrator_pro_package_scan',
                     firstChunk: firstChunk,
-                    nonce: <?php echo json_encode(wp_create_nonce('gamb-duplica-wp_pro_package_scan')); ?>
+                    nonce: <?php echo json_encode(wp_create_nonce('gamb-wp-migrator_pro_package_scan')); ?>
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     var status = funcData.Status || 3;
                     var message = funcData.Message ||
-                        "Unable to read JSON from service. <br/> See: /wp-admin/admin-ajax.php?action=gamb-duplica-wp_pro_package_scan";
+                        "Unable to read JSON from service. <br/> See: /wp-admin/admin-ajax.php?action=gamb-wp-migrator_pro_package_scan";
 
                     if (status == DupPro.Pack.WebServiceStatus.MoreToScan) {
                         console.log('Continue with next scan chunk...');
@@ -718,7 +718,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                             esc_html_e(
                                 "WARNING! Logo images no longer can be found inside brand. Please edit this brand and place new images.
                                 After that you can build your Backup with this brand.",
-                                "gamb-duplica-wp"
+                                "gamb-wp-migrator"
                             ); ?>`
                         );
                 }
@@ -741,8 +741,8 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                 //****************
                 //DATABASE
                 var html = "";
-                var DB_TableRowMax = <?php echo (int) GambDuplicaWP_PRO_SCAN_DB_TBL_ROWS; ?>;
-                var DB_TableSizeMax = <?php echo (int) GambDuplicaWP_PRO_SCAN_DB_TBL_SIZE; ?>;
+                var DB_TableRowMax = <?php echo (int) GambWPMigrator_PRO_SCAN_DB_TBL_ROWS; ?>;
+                var DB_TableSizeMax = <?php echo (int) GambWPMigrator_PRO_SCAN_DB_TBL_SIZE; ?>;
                 if (data.DB.DBExcluded && data.DB.Status.Success) {
                     $('#data-db-size1').text(data.DB.Size || errMsg);
                 } else if (data.DB.Status.Success) {
@@ -752,7 +752,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                     $('#data-db-tablecount').text(data.DB.TableCount || errMsg);
                     //Table Details
                     if (data.DB.TableList == undefined || data.DB.TableList.length == 0) {
-                        html = '<?php esc_html_e("Unable to report on any tables", 'GambDuplicaWP') ?>';
+                        html = '<?php esc_html_e("Unable to report on any tables", 'GambWPMigrator') ?>';
                     } else {
                         $.each(data.DB.TableList, function (i) {
                             html += '<b>' + i + '</b><br/>';
@@ -761,16 +761,16 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                                 switch (key) {
                                     case 'Case':
                                         color = (val == 1) ? 'maroon' : 'black';
-                                        html += '<td style="color:' + color + '"><?php echo esc_js(__('Uppercase:', 'GambDuplicaWP')) ?> ' + val + '</td>';
+                                        html += '<td style="color:' + color + '"><?php echo esc_js(__('Uppercase:', 'GambWPMigrator')) ?> ' + val + '</td>';
                                         break;
                                     case 'Rows':
                                         color = (val > DB_TableRowMax) ? 'red' : 'black';
-                                        html += '<td style="color:' + color + '"><?php echo esc_js(__('Rows:', 'GambDuplicaWP')) ?> ' + val + '</td>';
+                                        html += '<td style="color:' + color + '"><?php echo esc_js(__('Rows:', 'GambWPMigrator')) ?> ' + val + '</td>';
                                         break;
                                     case 'USize':
                                         color = (parseInt(val) > DB_TableSizeMax) ? 'red' : 'black';
                                         html += '<td style="color:' + color + '">';
-                                        html += '<?php echo esc_js(__('Size:', 'GambDuplicaWP')) ?> ' + data.DB.TableList[i]['Size'];
+                                        html += '<?php echo esc_js(__('Size:', 'GambWPMigrator')) ?> ' + data.DB.TableList[i]['Size'];
                                         html += '</td>';
                                         break;
                                 }
@@ -780,7 +780,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                     }
                     $('#data-db-tablelist').html(html);
                 } else {
-                    html = '<?php esc_html_e("Unable to report on database stats", 'GambDuplicaWP') ?>';
+                    html = '<?php esc_html_e("Unable to report on database stats", 'GambWPMigrator') ?>';
                     $('#dup-scan-db').html(html);
                 }
 
@@ -831,7 +831,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             $('#dup-build-button').prop('disabled', true);
 
             if ($('#dpro-confirm-check').is(":checked")) {
-                $('#form-gamb-duplica-wp').submit();
+                $('#form-gamb-wp-migrator').submit();
             }
 
             var sizeChecks = $('#hb-files-large-jstree').length ? $('#hb-files-large-jstree').jstree(true).get_checked() : 0;
@@ -840,7 +840,7 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
             if (sizeChecks.length > 0 || addonChecks.length > 0 || utf8Checks.length > 0) {
                 $('#dpro-confirm-area').show();
             } else {
-                $('#form-gamb-duplica-wp').submit();
+                $('#form-gamb-wp-migrator').submit();
             }
         }
 
@@ -898,8 +898,8 @@ $messageText = $tplMng->render('admin_pages/packages/scan/error_message', [], fa
                 '#data-db-status-size1': data.DB.DBExcluded && data.DB.Status.Success ? data.DB.Status.Excluded : data.DB.Status.Size,
             }
 
-            const GoodText = "<?php esc_html_e('Good', 'gamb-duplica-wp'); ?>";
-            const WarnText = "<?php esc_html_e('Notice', 'gamb-duplica-wp'); ?>";
+            const GoodText = "<?php esc_html_e('Good', 'gamb-wp-migrator'); ?>";
+            const WarnText = "<?php esc_html_e('Notice', 'gamb-wp-migrator'); ?>";
 
             for (let selector in testSelectorMappings) {
                 if (testSelectorMappings[selector]) {

@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Utils\Tests\WP;
+namespace GambWPMigrator\Installer\Utils\Tests\WP;
 
-use GambDuplicaWP\Installer\Utils\Autoloader;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Installer\Utils\Tests\MessageCustomizer;
+use GambWPMigrator\Installer\Utils\Autoloader;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Utils\Tests\MessageCustomizer;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 use Exception;
@@ -111,7 +111,7 @@ TestsErrorHandler::setShutdownCallabck(function ($errors): void {
             $longMessage = '';
         }
         $longMessage .= TestsErrorHandler::errorToString($error) . "\n-----\n\n";
-        $longMessage .= "For solutions to these issues see the online FAQs \nhttps://gamb-duplica-wp.com/knowledge-base \n\n";
+        $longMessage .= "For solutions to these issues see the online FAQs \nhttps://gamb-wp-migrator.com/knowledge-base \n\n";
 
         MessageCustomizer::applyAllNoticeCustomizations($shortMessage, $longMessage, $noticeId);
         $data = [

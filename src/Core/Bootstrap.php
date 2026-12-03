@@ -1,44 +1,44 @@
 <?php
 
 /**
- * Interface that collects the functions of initial gamb-duplica-wp Bootstrap
+ * Interface that collects the functions of initial gamb-wp-migrator Bootstrap
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core;
+namespace GambWPMigrator\Core;
 
-use GAMB_DUPLICA_WP_Constants;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Core\MigrationMng;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Runner;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Ajax\AjaxServicesUtils;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Addons\AddonsManager;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Views\Notifications;
-use GambDuplicaWP\Core\REST\RESTManager;
-use GambDuplicaWP\Core\Upgrade\UpgradePlugin;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Package\Import\PackageImporter;
-use GambDuplicaWP\Utils\CronUtils;
-use GambDuplicaWP\Utils\Email\EmailSummaryBootstrap;
-use GambDuplicaWP\Utils\ExpireOptions;
-use GambDuplicaWP\Utils\Translations;
-use GambDuplicaWP\Utils\UsageStatistics\StatsBootstrap;
-use GambDuplicaWP\Views\AdminNotices;
-use GambDuplicaWP\Views\DashboardWidget;
-use GambDuplicaWP\Views\PackageScreen;
-use GambDuplicaWP\Views\ScreenBase;
-use GambDuplicaWP\Views\ViewHelper;
+use GAMB_WP_MIGRATOR_Constants;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Core\MigrationMng;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Runner;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Ajax\AjaxServicesUtils;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Addons\AddonsManager;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Views\Notifications;
+use GambWPMigrator\Core\REST\RESTManager;
+use GambWPMigrator\Core\Upgrade\UpgradePlugin;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Package\Import\PackageImporter;
+use GambWPMigrator\Utils\CronUtils;
+use GambWPMigrator\Utils\Email\EmailSummaryBootstrap;
+use GambWPMigrator\Utils\ExpireOptions;
+use GambWPMigrator\Utils\Translations;
+use GambWPMigrator\Utils\UsageStatistics\StatsBootstrap;
+use GambWPMigrator\Views\AdminNotices;
+use GambWPMigrator\Views\DashboardWidget;
+use GambWPMigrator\Views\PackageScreen;
+use GambWPMigrator\Views\ScreenBase;
+use GambWPMigrator\Views\ViewHelper;
 use Error;
 use Exception;
 
@@ -61,7 +61,7 @@ class Bootstrap
     {
         self::$addsHash = $addsHash;
 
-        register_activation_hook(GambDuplicaWP____FILE, [UpgradePlugin::class, 'onActivationAction']);
+        register_activation_hook(GambWPMigrator____FILE, [UpgradePlugin::class, 'onActivationAction']);
         Unistall::registreHooks();
 
         CapMng::getInstance(); // init capabilties
@@ -88,9 +88,9 @@ class Bootstrap
         add_action('init', [self::class, 'renameInstallerFile'], 20);
         add_action('init', function (): void {
             load_plugin_textdomain(
-                GAMB_DUPLICA_WP_Constants::PLUGIN_SLUG,
+                GAMB_WP_MIGRATOR_Constants::PLUGIN_SLUG,
                 false,
-                dirname(plugin_basename(GambDuplicaWP____FILE)) . '/lang/'
+                dirname(plugin_basename(GambWPMigrator____FILE)) . '/lang/'
             );
         });
 
@@ -99,8 +99,8 @@ class Bootstrap
         EmailSummaryBootstrap::init();
 
         // These are necessary for cron job for cleanup of installer files
-        add_action(GAMB_DUPLICA_WP_Global_Entity::CLEANUP_HOOK, [GAMB_DUPLICA_WP_Global_Entity::class, 'cleanupCronJob']);
-        add_filter('cron_schedules', [GAMB_DUPLICA_WP_Global_Entity::class, 'customCleanupCronInterval']);
+        add_action(GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_HOOK, [GAMB_WP_MIGRATOR_Global_Entity::class, 'cleanupCronJob']);
+        add_filter('cron_schedules', [GAMB_WP_MIGRATOR_Global_Entity::class, 'customCleanupCronInterval']);
     }
 
     /**
@@ -114,7 +114,7 @@ class Bootstrap
             return;
         }
 
-        if (ControllersManager::getInstance()->isGambDuplicaWPPage()) {
+        if (ControllersManager::getInstance()->isGambWPMigratorPage()) {
             add_filter('admin_footer_text', [self::class, 'adminFooterText'], 1);
             add_filter('update_footer', [self::class, 'adminFooterVersion'], 99999);
         }
@@ -128,7 +128,7 @@ class Bootstrap
         add_action('admin_footer', [self::class, 'adminFooter']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueueGlobalScripts']);
 
-        add_action('wp_ajax_GAMB_DUPLICA_WP_UI_ViewState_SaveByPost', ['\GAMB_DUPLICA_WP_UI_ViewState', 'saveByPost']);
+        add_action('wp_ajax_GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost', ['\GAMB_WP_MIGRATOR_UI_ViewState', 'saveByPost']);
 
         if (is_multisite()) {
             add_action('network_admin_menu', [self::class, 'menu']);
@@ -152,16 +152,16 @@ class Bootstrap
         $exception = null;
         try {
             // Only start the Backup runner and tracing once it's been confirmed that everything has been installed
-            if (get_option(UpgradePlugin::DUP_VERSION_OPT_KEY) != GambDuplicaWP_PRO_VERSION) {
+            if (get_option(UpgradePlugin::DUP_VERSION_OPT_KEY) != GambWPMigrator_PRO_VERSION) {
                 return;
             }
 
             if (
                 !is_admin() &&
                 ExpireOptions::getUpdate(
-                    GambDuplicaWP_PRO_FRONTEND_TRANSIENT,
+                    GambWPMigrator_PRO_FRONTEND_TRANSIENT,
                     true,
-                    GambDuplicaWP_PRO_FRONTEND_ACTION_DELAY
+                    GambWPMigrator_PRO_FRONTEND_ACTION_DELAY
                 ) !== false
             ) {
                 return;
@@ -174,17 +174,17 @@ class Bootstrap
 
             if (
                 ExpireOptions::getUpdate(
-                    GambDuplicaWP_TMP_CLEANUP_CHECK_KEY,
+                    GambWPMigrator_TMP_CLEANUP_CHECK_KEY,
                     true,
-                    GambDuplicaWP_TMP_CLEANUP_CHECK_DELAY
+                    GambWPMigrator_TMP_CLEANUP_CHECK_DELAY
                 ) === false &&
-                GAMB_DUPLICA_WP_Package::isPackageRunning() === false
+                GAMB_WP_MIGRATOR_Package::isPackageRunning() === false
             ) {
-                GAMB_DUPLICA_WP_Package::safe_tmp_cleanup();
+                GAMB_WP_MIGRATOR_Package::safe_tmp_cleanup();
             }
 
             self::dailyActions();
-            GAMB_DUPLICA_WP_Package_Runner::init();
+            GAMB_WP_MIGRATOR_Package_Runner::init();
         } catch (Exception | Error $e) {
             $exception = $e;
         }
@@ -192,7 +192,7 @@ class Bootstrap
         if (!is_null($exception)) {
             $msg = "Initial checks error " . $exception->getMessage() . "\n" . SnapLog::getTextException($exception);
             SnapUtil::errorLog($msg);
-            \GAMB_DUPLICA_WP_Log::trace($msg);
+            \GAMB_WP_MIGRATOR_Log::trace($msg);
         }
     }
 
@@ -205,11 +205,11 @@ class Bootstrap
     {
         $exception = null;
         try {
-            if (ExpireOptions::getUpdate(GambDuplicaWP_PRO_INSTALLER_RENAME_KEY, true, GambDuplicaWP_PRO_INSTALLER_RENAME_DELAY) !== false) {
+            if (ExpireOptions::getUpdate(GambWPMigrator_PRO_INSTALLER_RENAME_KEY, true, GambWPMigrator_PRO_INSTALLER_RENAME_DELAY) !== false) {
                 return;
             }
 
-            MigrationMng::renameInstallersPhpFiles(GambDuplicaWP_PRO_INSTALLER_RENAME_DELAY);
+            MigrationMng::renameInstallersPhpFiles(GambWPMigrator_PRO_INSTALLER_RENAME_DELAY);
         } catch (Exception | Error $e) {
             $exception = $e;
         }
@@ -217,7 +217,7 @@ class Bootstrap
         if (!is_null($exception)) {
             $msg = "Installer rename error " . $exception->getMessage() . "\n" . SnapLog::getTextException($exception);
             SnapUtil::errorLog($msg);
-            \GAMB_DUPLICA_WP_Log::trace($msg);
+            \GAMB_WP_MIGRATOR_Log::trace($msg);
         }
     }
 
@@ -241,12 +241,12 @@ class Bootstrap
         self::startInitSettings();
 
         // custom host init
-        \GAMB_DUPLICA_WP_Custom_Host_Manager::getInstance()->init();
+        \GAMB_WP_MIGRATOR_Custom_Host_Manager::getInstance()->init();
 
         self::registerJsCss();
         self::registerTranslations();
 
-        $global = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($global->unhook_third_party_js || $global->unhook_third_party_css) {
             add_action('admin_enqueue_scripts', [self::class, 'unhookThirdPartyAssets'], 99999, 1);
         }
@@ -255,13 +255,13 @@ class Bootstrap
         add_filter('admin_body_class', [ViewHelper::class, 'addBodyClass'], 100, 1);
         add_action('admin_head', [ScreenBase::class, 'getCustomCss']);
 
-        if (GambDuplicaWP_CAPABILITIES_RESET) { // @phpstan-ignore-line
+        if (GambWPMigrator_CAPABILITIES_RESET) { // @phpstan-ignore-line
             CapMng::getInstance()->hardReset();
         }
     }
 
     /**
-     * Daily gamb-duplica-wp actions
+     * Daily gamb-wp-migrator actions
      *
      * @return void
      */
@@ -278,11 +278,11 @@ class Bootstrap
         }
 
         try {
-            GAMB_DUPLICA_WP_Log::trace("Doing daily actions");
+            GAMB_WP_MIGRATOR_Log::trace("Doing daily actions");
             PackageImporter::purgeOldImports();
-            do_action('gamb-duplica-wp_pro_daily_actions');
+            do_action('gamb-wp-migrator_pro_daily_actions');
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("DAILY BOOTSTRAP ACTIONS ERROR\n" . SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::trace("DAILY BOOTSTRAP ACTIONS ERROR\n" . SnapLog::getTextException($e));
         }
     }
 
@@ -293,7 +293,7 @@ class Bootstrap
      */
     public static function isDebug()
     {
-        return defined('GambDuplicaWP_DEBUG') && GambDuplicaWP_DEBUG; // @phpstan-ignore-line
+        return defined('GambWPMigrator_DEBUG') && GambWPMigrator_DEBUG; // @phpstan-ignore-line
     }
 
     /**
@@ -320,80 +320,80 @@ class Bootstrap
         $min = self::getMinPrefix();
 
         wp_register_style(
-            'gamb-duplica-wp-font-awesome',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/css/font-awesome/css/all.min.css',
+            'gamb-wp-migrator-font-awesome',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/css/font-awesome/css/all.min.css',
             [],
             '6.4.2'
         );
         wp_register_style(
             'formstone',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/formstone/bundle.css',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/formstone/bundle.css',
             [],
             'v1.4.16-1'
         );
         wp_register_style(
             'jstree',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/jstree/themes/snap/style.css',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/jstree/themes/snap/style.css',
             [],
             '3.8.1'
         );
         wp_register_style(
             'dup-pro-select2',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/select2/css/select2.min.css',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/select2/css/select2.min.css',
             [],
-            GambDuplicaWP_PRO_VERSION
+            GambWPMigrator_PRO_VERSION
         );
         wp_register_style(
-            'gamb-duplica-wp-main',
-            GambDuplicaWP_PRO_PLUGIN_URL . "assets/css/gamb-duplica-wp{$min}.css",
+            'gamb-wp-migrator-main',
+            GambWPMigrator_PRO_PLUGIN_URL . "assets/css/gamb-wp-migrator{$min}.css",
             [
-                'gamb-duplica-wp-font-awesome',
+                'gamb-wp-migrator-font-awesome',
                 'jstree',
                 'formstone',
                 'dup-pro-select2',
             ],
-            GambDuplicaWP_PRO_VERSION
+            GambWPMigrator_PRO_VERSION
         );
         wp_register_style(
             'dup-plugin-global-style',
-            GambDuplicaWP_PRO_PLUGIN_URL . "assets/css/gamb-duplica-wp-global{$min}.css",
+            GambWPMigrator_PRO_PLUGIN_URL . "assets/css/gamb-wp-migrator-global{$min}.css",
             [],
-            GambDuplicaWP_PRO_VERSION
+            GambWPMigrator_PRO_VERSION
         );
 
         //JS
-        wp_register_script('dup-pro-handlebars', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/handlebars.min.js', ['jquery'], '4.0.10');
-        wp_register_script('parsley', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/parsleyjs/parsley.min.js', ['jquery'], '2.9.2');
-        wp_register_script('popper', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/popper/popper.min.js', [], '2.4.4');
-        wp_register_script('dup-pro-tippy', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/tippy/tippy-bundle.umd.min.js', ['popper'], '6.2.6');
-        wp_register_script('formstone', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/formstone/bundle.js', ['jquery'], 'v1.4.16-1');
-        wp_register_script('jstree', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/jstree/jstree.min.js', [], '3.3.7');
-        wp_register_script('jscookie', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/jscookie/js.cookie.min.js', [], '3.0.0');
+        wp_register_script('dup-pro-handlebars', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/handlebars.min.js', ['jquery'], '4.0.10');
+        wp_register_script('parsley', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/parsleyjs/parsley.min.js', ['jquery'], '2.9.2');
+        wp_register_script('popper', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/popper/popper.min.js', [], '2.4.4');
+        wp_register_script('dup-pro-tippy', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/tippy/tippy-bundle.umd.min.js', ['popper'], '6.2.6');
+        wp_register_script('formstone', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/formstone/bundle.js', ['jquery'], 'v1.4.16-1');
+        wp_register_script('jstree', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/jstree/jstree.min.js', [], '3.3.7');
+        wp_register_script('jscookie', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/jscookie/js.cookie.min.js', [], '3.0.0');
         wp_register_script(
             'dup-pro-select2',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/select2/js/select2.js',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/select2/js/select2.js',
             ['jquery'],
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             true
         );
         wp_register_script(
-            'gamb-duplica-wp-tooltip',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/gamb-duplica-wp-tooltip.js',
+            'gamb-wp-migrator-tooltip',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/gamb-wp-migrator-tooltip.js',
             ['dup-pro-tippy'],
-            GambDuplicaWP_PRO_VERSION
+            GambWPMigrator_PRO_VERSION
         );
         wp_register_script(
             'dup-pro-import-installer',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/import-installer.js',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/import-installer.js',
             ['jquery'],
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             true
         );
         wp_register_script(
             'dup-pro-dynamic-help',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/dynamic-help.js',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/dynamic-help.js',
             ['jquery'],
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             true
         );
     }
@@ -406,8 +406,8 @@ class Bootstrap
     protected static function registerTranslations()
     {
         $translations = new Translations(
-            GAMB_DUPLICA_WP_Constants::PLUGIN_SLUG,
-            GAMB_DUPLICA_WP_Constants::TRANSLATIONS_API_URL,
+            GAMB_WP_MIGRATOR_Constants::PLUGIN_SLUG,
+            GAMB_WP_MIGRATOR_Constants::TRANSLATIONS_API_URL,
             'plugin'
         );
         $translations->init();
@@ -421,7 +421,7 @@ class Bootstrap
      */
     public static function enqueueStyles()
     {
-        wp_enqueue_style('gamb-duplica-wp-main');
+        wp_enqueue_style('gamb-wp-migrator-main');
     }
 
     /**
@@ -443,18 +443,18 @@ class Bootstrap
     {
         wp_enqueue_script(
             'dup-pro-global-script',
-            GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/global-admin-script.js',
+            GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/global-admin-script.js',
             ['jquery'],
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             true
         );
         wp_localize_script(
             'dup-pro-global-script',
             'dup_pro_global_script_data',
             [
-                'nonce_admin_notice_to_dismiss'              => wp_create_nonce('gamb-duplica-wp_pro_admin_notice_to_dismiss'),
-                'nonce_dashboard_widged_info'                =>  wp_create_nonce("gamb-duplica-wp_pro_dashboad_widget_info"),
-                'nonce_dashboard_widged_dismiss_recommended' => wp_create_nonce("gamb-duplica-wp_pro_dashboad_widget_dismiss_recommended"),
+                'nonce_admin_notice_to_dismiss'              => wp_create_nonce('gamb-wp-migrator_pro_admin_notice_to_dismiss'),
+                'nonce_dashboard_widged_info'                =>  wp_create_nonce("gamb-wp-migrator_pro_dashboad_widget_info"),
+                'nonce_dashboard_widged_dismiss_recommended' => wp_create_nonce("gamb-wp-migrator_pro_dashboad_widget_dismiss_recommended"),
                 'ajaxurl'                                    => admin_url('admin-ajax.php'),
             ]
         );
@@ -476,7 +476,7 @@ class Bootstrap
         wp_enqueue_script('jquery-ui-datepicker');
         wp_enqueue_script('parsley');
         wp_enqueue_script('accordion');
-        wp_enqueue_script('gamb-duplica-wp-tooltip');
+        wp_enqueue_script('gamb-wp-migrator-tooltip');
         wp_enqueue_script('formstone');
         wp_enqueue_script('jstree');
         wp_enqueue_script('jscookie');
@@ -484,19 +484,19 @@ class Bootstrap
         wp_enqueue_script('dup-pro-dynamic-help');
 
         wp_localize_script(
-            'gamb-duplica-wp-tooltip',
+            'gamb-wp-migrator-tooltip',
             'l10nDupTooltip',
             [
-                'copy'       => esc_html__('Copy to clipboard', 'gamb-duplica-wp'),
-                'copied'     => esc_html__('Copied to Clipboard', 'gamb-duplica-wp'),
-                'copyUnable' => esc_html__('Unable to copy', 'gamb-duplica-wp'),
+                'copy'       => esc_html__('Copy to clipboard', 'gamb-wp-migrator'),
+                'copied'     => esc_html__('Copied to Clipboard', 'gamb-wp-migrator'),
+                'copyUnable' => esc_html__('Unable to copy', 'gamb-wp-migrator'),
             ]
         );
         wp_localize_script(
             'dup-pro-dynamic-help',
             'l10nDupDynamicHelp',
             [
-                'failedLoad' => esc_html__('Failed to load help content!', 'gamb-duplica-wp'),
+                'failedLoad' => esc_html__('Failed to load help content!', 'gamb-wp-migrator'),
             ]
         );
     }
@@ -513,14 +513,14 @@ class Bootstrap
             return;
         }
 
-        if (GambDuplicaWP_PRO_VERSION != get_option(UpgradePlugin::DUP_VERSION_OPT_KEY)) {
+        if (GambWPMigrator_PRO_VERSION != get_option(UpgradePlugin::DUP_VERSION_OPT_KEY)) {
             UpgradePlugin::onActivationAction();
         }
 
         try {
             self::patchedDataInitialization();
         } catch (\Exception $ex) {
-            \GAMB_DUPLICA_WP_Log::traceError("Could not do data initialization. " . $ex->getMessage());
+            \GAMB_WP_MIGRATOR_Log::traceError("Could not do data initialization. " . $ex->getMessage());
         }
     }
 
@@ -558,37 +558,37 @@ class Bootstrap
     {
         ControllersManager::getInstance()->registerMenu();
 
-        $page_packages = \GambDuplicaWP\Controllers\PackagesPageController::getInstance()->getMenuHookSuffix();
-        if (($page_packages = \GambDuplicaWP\Controllers\PackagesPageController::getInstance()->getMenuHookSuffix())  != false) {
+        $page_packages = \GambWPMigrator\Controllers\PackagesPageController::getInstance()->getMenuHookSuffix();
+        if (($page_packages = \GambWPMigrator\Controllers\PackagesPageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_packages, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_packages, [self::class, 'enqueueStyles']);
             $packageScreen = new PackageScreen($page_packages); // Init hook on constructor
         }
 
-        if (($page_import = \GambDuplicaWP\Controllers\ImportPageController::getInstance()->getMenuHookSuffix())  != false) {
+        if (($page_import = \GambWPMigrator\Controllers\ImportPageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_import, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_import, [self::class, 'enqueueStyles']);
         }
-        if (($page_schedules = \GambDuplicaWP\Controllers\SchedulePageController::getInstance()->getMenuHookSuffix())  != false) {
+        if (($page_schedules = \GambWPMigrator\Controllers\SchedulePageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_schedules, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_schedules, [self::class, 'enqueueStyles']);
         }
-        if (($page_storage = \GambDuplicaWP\Controllers\StoragePageController::getInstance()->getMenuHookSuffix())  != false) {
+        if (($page_storage = \GambWPMigrator\Controllers\StoragePageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_storage, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_storage, [self::class, 'enqueueStyles']);
         }
-        if (($page_settings = \GambDuplicaWP\Controllers\SettingsPageController::getInstance()->getMenuHookSuffix())  != false) {
+        if (($page_settings = \GambWPMigrator\Controllers\SettingsPageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_settings, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_settings, [self::class, 'enqueueStyles']);
         }
-        if (($page_tools = \GambDuplicaWP\Controllers\ToolsPageController::getInstance()->getMenuHookSuffix())  != false) {
+        if (($page_tools = \GambWPMigrator\Controllers\ToolsPageController::getInstance()->getMenuHookSuffix())  != false) {
             add_action('admin_print_scripts-' . $page_tools, [self::class, 'enqueueScripts']);
             add_action('admin_print_styles-' . $page_tools, [self::class, 'enqueueStyles']);
         }
-        $page_installer = \GambDuplicaWP\Controllers\ImportInstallerPageController::getInstance()->getMenuHookSuffix();
+        $page_installer = \GambWPMigrator\Controllers\ImportInstallerPageController::getInstance()->getMenuHookSuffix();
 
         //Init Blank Pages
-        \GambDuplicaWP\Controllers\HelpPageController::getInstance();
+        \GambWPMigrator\Controllers\HelpPageController::getInstance();
 
         add_action('admin_print_styles', [self::class, 'enqueueGlobalStyles']);
     }
@@ -601,7 +601,7 @@ class Bootstrap
      */
     protected static function patchedDataInitialization()
     {
-        $global = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $global->configure_dropbox_transfer_mode();
 
         if ($global->initial_activation_timestamp == 0) {
@@ -620,11 +620,11 @@ class Bootstrap
      */
     public static function unhookThirdPartyAssets($hook)
     {
-        if (!ControllersManager::getInstance()->isGambDuplicaWPPage()) {
+        if (!ControllersManager::getInstance()->isGambWPMigratorPage()) {
             return;
         }
 
-        $global = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $assets = [];
 
         if ($global->unhook_third_party_css) {
@@ -644,7 +644,7 @@ class Bootstrap
                     strpos($src, 'wp-admin') === false &&
                     strpos($src, 'wp-include') === false &&
                     // things below are specific to your plugin, so change them
-                    strpos($src, 'gamb-duplica-wp') === false &&
+                    strpos($src, 'gamb-wp-migrator') === false &&
                     strpos($src, 'woocommerce') === false &&
                     strpos($src, 'jetpack') === false &&
                     strpos($src, 'debug-bar') === false
@@ -669,12 +669,12 @@ class Bootstrap
         static $this_plugin;
 
         if (!$this_plugin) {
-            $this_plugin = plugin_basename(GambDuplicaWP____FILE);
+            $this_plugin = plugin_basename(GambWPMigrator____FILE);
         }
 
         if ($file == $this_plugin) {
             $url           = ControllersManager::getMenuLink(ControllersManager::PACKAGES_SUBMENU_SLUG);
-            $settings_link = "<a href='$url'>" . __('Manage', 'gamb-duplica-wp') . '</a>';
+            $settings_link = "<a href='$url'>" . __('Manage', 'gamb-wp-migrator') . '</a>';
             array_unshift($links, $settings_link);
         }
         return $links;
@@ -691,10 +691,10 @@ class Bootstrap
      */
     public static function metaLinks($links, $file)
     {
-        $plugin = plugin_basename(GambDuplicaWP____FILE);
+        $plugin = plugin_basename(GambWPMigrator____FILE);
         if ($file == $plugin) {
             $help_url = ControllersManager::getMenuLink(ControllersManager::TOOLS_SUBMENU_SLUG);
-            $links[]  = sprintf('<a href="%1$s" title="%2$s">%3$s</a>', esc_url($help_url), __('Get Help', 'gamb-duplica-wp'), __('Help', 'gamb-duplica-wp'));
+            $links[]  = sprintf('<a href="%1$s" title="%2$s">%3$s</a>', esc_url($help_url), __('Get Help', 'gamb-wp-migrator'), __('Help', 'gamb-wp-migrator'));
 
             return $links;
         }
@@ -702,18 +702,18 @@ class Bootstrap
     }
 
     /**
-     * When user is on a gamb-duplica-wp related admin pages, display admin footer text
+     * When user is on a gamb-wp-migrator related admin pages, display admin footer text
      * that graciously asks them to rate us.
      *
      * @return string
      */
     public static function adminFooterText()
     {
-        return '<a href="https://github.com/gamberine/gamb-duplica-wp" target="_blank" rel="noopener noreferrer">Gamb Duplica WP - Repositório e documentação</a>';
+        return '<a href="https://github.com/gamberine/gamb-wp-migrator" target="_blank" rel="noopener noreferrer">Gamb WP Migrator - Repositório e documentação</a>';
     }
 
     /**
-     * Updates admin footer text by adding gamb-duplica-wp version
+     * Updates admin footer text by adding gamb-wp-migrator version
      *
      * @param string $defaultText Default WP footer text
      *
@@ -721,14 +721,14 @@ class Bootstrap
      */
     public static function adminFooterVersion($defaultText)
     {
-        if (!ControllersManager::getInstance()->isGambDuplicaWPPage()) {
+        if (!ControllersManager::getInstance()->isGambWPMigratorPage()) {
             return $defaultText;
         }
 
         return sprintf(
-            '%1$s | Gamb Duplica WP %2$s',
+            '%1$s | Gamb WP Migrator %2$s',
             $defaultText,
-            esc_html(GambDuplicaWP_PRO_VERSION)
+            esc_html(GambWPMigrator_PRO_VERSION)
         );
     }
 
@@ -741,8 +741,8 @@ class Bootstrap
     public static function adminFooter()
     {
         if (
-            !ControllersManager::getInstance()->isGambDuplicaWPPage() ||
-            !get_option('gamb-duplica-wp_pro_trace_log_enabled', false)
+            !ControllersManager::getInstance()->isGambWPMigratorPage() ||
+            !get_option('gamb-wp-migrator_pro_trace_log_enabled', false)
         ) {
             return;
         }
@@ -751,7 +751,7 @@ class Bootstrap
             return;
         }
 
-        $txt_trace_zero = esc_html__('Download', 'gamb-duplica-wp') . ' (0B)';
+        $txt_trace_zero = esc_html__('Download', 'gamb-wp-migrator') . ' (0B)';
         $turnOffUrl     = SettingsPageController::getInstance()->getTraceActionUrl(false);
         $traceLogUrl    = ControllersManager::getMenuLink(
             ControllersManager::TOOLS_SUBMENU_SLUG,
@@ -759,8 +759,8 @@ class Bootstrap
         );
 
         $ajaxGetTraceUrl = admin_url('admin-ajax.php') . '?' . http_build_query([
-            'action' => 'gamb-duplica-wp_pro_get_trace_log',
-            'nonce'  => wp_create_nonce('gamb-duplica-wp_pro_get_trace_log'),
+            'action' => 'gamb-wp-migrator_pro_get_trace_log',
+            'nonce'  => wp_create_nonce('gamb-wp-migrator_pro_get_trace_log'),
         ]);
 
         if (
@@ -781,26 +781,26 @@ class Bootstrap
         </style>
         <div class="dup-styles" >
             <div id="dpro-monitor-trace-area">
-                <b><?php esc_html_e('TRACE LOG OPTIONS', 'gamb-duplica-wp'); ?></b><br />
+                <b><?php esc_html_e('TRACE LOG OPTIONS', 'gamb-wp-migrator'); ?></b><br />
                 <?php if (CapMng::can(CapMng::CAP_CREATE, false)) { ?>
                     <a class="button tiny hollow gray margin-bottom-0" href="<?php echo esc_url($traceLogUrl); ?>" target="_duptracelog">
-                        <i class="fa fa-file-alt"></i> <?php esc_html_e('View', 'gamb-duplica-wp'); ?>
+                        <i class="fa fa-file-alt"></i> <?php esc_html_e('View', 'gamb-wp-migrator'); ?>
                     </a>
                     <a class="button tiny hollow gray margin-bottom-0" onclick="<?php echo esc_attr($clear_trace_log_js); ?>">
-                        <i class="fa fa-times"></i> <?php esc_html_e('Clear', 'gamb-duplica-wp'); ?>
+                        <i class="fa fa-times"></i> <?php esc_html_e('Clear', 'gamb-wp-migrator'); ?>
                     </a>
                     <a 
                         class="button tiny hollow gray margin-bottom-0" 
                         onclick="<?php echo esc_attr('location.href = ' . json_encode($ajaxGetTraceUrl) . ';'); ?>"
                     >
                         <i class="fa fa-download"></i> <span id="dup_pro_trace_txt">
-                            <?php echo esc_html__('Download', 'gamb-duplica-wp') . ' (' . esc_html(\GAMB_DUPLICA_WP_Log::getTraceStatus()) . ')'; ?>
+                            <?php echo esc_html__('Download', 'gamb-wp-migrator') . ' (' . esc_html(\GAMB_WP_MIGRATOR_Log::getTraceStatus()) . ')'; ?>
                         </span>
                     </a>
                 <?php } ?>
                 <?php if (CapMng::can(CapMng::CAP_SETTINGS, false)) { ?>
                     <a class="button tiny hollow gray margin-bottom-0" href="<?php echo esc_url($turnOffUrl); ?>">
-                        <i class="fa fa-power-off"></i> <?php echo esc_html__('Turn Off', 'gamb-duplica-wp'); ?>
+                        <i class="fa fa-power-off"></i> <?php echo esc_html__('Turn Off', 'gamb-wp-migrator'); ?>
                     </a>
                 <?php } ?>
             </div>

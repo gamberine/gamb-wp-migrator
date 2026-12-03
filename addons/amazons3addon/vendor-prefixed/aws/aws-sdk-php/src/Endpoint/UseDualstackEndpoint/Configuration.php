@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint\UseDualstackEndpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint\UseDualstackEndpoint;
 
-use VendorGambDuplicaWP\Aws;
-use VendorGambDuplicaWP\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException;
+use VendorGambWPMigrator\Aws;
+use VendorGambWPMigrator\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException;
 class Configuration implements ConfigurationInterface
 {
     private $useDualstackEndpoint;

@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Creates a composed Guzzle handler function by stacking middlewares on top of
  * an HTTP handler function.

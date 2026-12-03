@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snapcreek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /**
  * This class is for accumulation of messages. It implements __toString method, so objects

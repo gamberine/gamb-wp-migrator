@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\CipherMethod;
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\Cbc;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Stream;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\CipherMethod;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\Cbc;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Stream;
 /**
  * Legacy abstract encryption client. New workflows should use
  * AbstractCryptoClientV2.

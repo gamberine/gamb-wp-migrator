@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn;
+namespace VendorGambWPMigrator\Aws\Arn;
 
 /**
  * @internal

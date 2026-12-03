@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\WpConfig;
+namespace GambWPMigrator\Libs\WpConfig;
 
 use Exception;
 
@@ -52,7 +52,7 @@ class WPConfigTransformer
         if (! file_exists($wp_config_path)) {
             throw new Exception('wp-config.php file does not exist. Path:' . $wp_config_path);
         }
-        // gamb-duplica-wp Extra
+        // gamb-wp-migrator Extra
         /*
         if ( ! is_writable( $wp_config_path ) ) {
             throw new Exception( 'wp-config.php file is not writable.' );
@@ -125,7 +125,7 @@ class WPConfigTransformer
             throw new Exception("Config type '{$type}' does not exist.");
         }
 
-        // gamb-duplica-wp Extra
+        // gamb-wp-migrator Extra
         $val = $this->wp_configs[ $type ][ $name ]['value'];
         if ($get_real_value) {
             return self::getRealValFromVal($val);

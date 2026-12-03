@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -29,7 +29,7 @@ $brandNewUrl = ControllersManager::getCurrentLink(
 
 $tipContent = __(
     'Create a new Brand.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
 ?>  
 <span
@@ -40,6 +40,6 @@ $tipContent = __(
         id="dup-pro-create-new" 
         class="button primary small font-bold margin-0"
     >
-        <?php esc_html_e('Add New', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Add New', 'gamb-wp-migrator'); ?>
     </a>
 </span>

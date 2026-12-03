@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto\Cipher;
+namespace VendorGambWPMigrator\Aws\Crypto\Cipher;
 
 interface CipherMethod
 {

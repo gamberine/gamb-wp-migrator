@@ -9,14 +9,14 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
 use MongoDB\Driver\BulkWrite;
 use MongoDB\Driver\Manager;
-use VendorGambDuplicaWP\MongoDB\Client;
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
-use VendorGambDuplicaWP\Monolog\Formatter\MongoDBFormatter;
+use VendorGambWPMigrator\MongoDB\Client;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Formatter\MongoDBFormatter;
 /**
  * Logs to a MongoDB database.
  *

@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
-use VendorGambDuplicaWP\JmesPath\Lexer as T;
+use VendorGambWPMigrator\JmesPath\Lexer as T;
 /**
  * JMESPath Pratt parser
  * @link http://hall.org.ua/halls/wizzard/pdf/Vaughan.Pratt.TDOP.pdf

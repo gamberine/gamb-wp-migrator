@@ -3,7 +3,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * Maintain PHP 5.2 compatibility, don't use namespace and don't include gamb-duplica-wp Libs
+ * Maintain PHP 5.2 compatibility, don't use namespace and don't include gamb-wp-migrator Libs
  */
 
 // If uninstall not called from WordPress, then exit
@@ -14,19 +14,19 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
 
 /**
  * Uninstall class
- * Maintain PHP 5.2 compatibility, don't use namespace and don't include gamb-duplica-wp Libs.
+ * Maintain PHP 5.2 compatibility, don't use namespace and don't include gamb-wp-migrator Libs.
  *
  * This is a standalone class.
  */
-class GambDuplicaWpUninstall // phpcs:ignore
+class GambWPMigratorUninstall // phpcs:ignore
 {
-    const ENTITIES_TABLE_NAME           = 'gamb_duplica_wp_entities';
-    const PACKAGES_TABLE_NAME           = 'gamb_duplica_wp_backups';
-    const OLD_ENTITIES_TABLE_NAME       = 'gamb-duplica-wp_pro_entities';
-    const OLD_PACKAGES_TABLE_NAME       = 'gamb-duplica-wp_pro_packages';
-    const VERSION_OPTION_KEY            = 'gamb-duplica-wp_pro_plugin_version';
-    const UNINSTALL_PACKAGE_OPTION_KEY  = 'gamb-duplica-wp_pro_uninstall_package';
-    const UNINSTALL_SETTINGS_OPTION_KEY = 'gamb-duplica-wp_pro_uninstall_settings';
+    const ENTITIES_TABLE_NAME           = 'gamb_wp_migrator_entities';
+    const PACKAGES_TABLE_NAME           = 'gamb_wp_migrator_backups';
+    const OLD_ENTITIES_TABLE_NAME       = 'gamb-wp-migrator_pro_entities';
+    const OLD_PACKAGES_TABLE_NAME       = 'gamb-wp-migrator_pro_packages';
+    const VERSION_OPTION_KEY            = 'gamb-wp-migrator_pro_plugin_version';
+    const UNINSTALL_PACKAGE_OPTION_KEY  = 'gamb-wp-migrator_pro_uninstall_package';
+    const UNINSTALL_SETTINGS_OPTION_KEY = 'gamb-wp-migrator_pro_uninstall_settings';
 
     /**
      * Uninstall plugin
@@ -36,18 +36,18 @@ class GambDuplicaWpUninstall // phpcs:ignore
     public static function uninstall()
     {
         try {
-            do_action('gamb-duplica-wp_unistall');
+            do_action('gamb-wp-migrator_unistall');
             self::removePackages();
             self::removeSettings();
             self::removePluginVersion();
         } catch (Exception $e) {
             if (function_exists('error_log')) {
-                error_log('gamb-duplica-wp PRO uninstall clenan Backups error: ' . $e->getMessage());
+                error_log('gamb-wp-migrator PRO uninstall clenan Backups error: ' . $e->getMessage());
             }
             // Prevent error on uninstall
         } catch (Error $e) {
             if (function_exists('error_log')) {
-                error_log('gamb-duplica-wp PRO uninstall clenan Backups error: ' . $e->getMessage());
+                error_log('gamb-wp-migrator PRO uninstall clenan Backups error: ' . $e->getMessage());
             }
             // Prevent error on uninstall
         }
@@ -64,7 +64,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
     }
 
     /**
-     * Return gamb-duplica-wp PRO backup path
+     * Return gamb-wp-migrator PRO backup path
      *
      * @return string
      */
@@ -107,12 +107,12 @@ class GambDuplicaWpUninstall // phpcs:ignore
             }
         } catch (Exception $e) {
             if (function_exists('error_log')) {
-                error_log('gamb-duplica-wp PRO uninstall clenan Backups error: ' . $e->getMessage());
+                error_log('gamb-wp-migrator PRO uninstall clenan Backups error: ' . $e->getMessage());
             }
             // Prevent error on remove Backups
         } catch (Error $e) {
             if (function_exists('error_log')) {
-                error_log('gamb-duplica-wp PRO uninstall clenan Backups error: ' . $e->getMessage());
+                error_log('gamb-wp-migrator PRO uninstall clenan Backups error: ' . $e->getMessage());
             }
             // Prevent error on remove Backups
         }
@@ -152,7 +152,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
         /** @var wpdb */
         global $wpdb;
 
-        $wpdb->query("DELETE FROM " . $wpdb->usermeta . " WHERE meta_key REGEXP '^gamb-duplica-wp_pro_' OR meta_key = 'gamb-duplica-wp_user_ui_option'");
+        $wpdb->query("DELETE FROM " . $wpdb->usermeta . " WHERE meta_key REGEXP '^gamb-wp-migrator_pro_' OR meta_key = 'gamb-wp-migrator_user_ui_option'");
     }
 
     /**
@@ -163,7 +163,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
     protected static function deleteOptions()
     {
         $optionsTableName = $GLOBALS['wpdb']->base_prefix . "options";
-        $dupOptionNames   = $GLOBALS['wpdb']->get_col("SELECT `option_name` FROM `{$optionsTableName}` WHERE `option_name` REGEXP '^gamb-duplica-wp_pro_'");
+        $dupOptionNames   = $GLOBALS['wpdb']->get_col("SELECT `option_name` FROM `{$optionsTableName}` WHERE `option_name` REGEXP '^gamb-wp-migrator_pro_'");
 
         foreach ($dupOptionNames as $dupOptionName) {
             delete_option($dupOptionName);
@@ -178,7 +178,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
     protected static function deleteExpire()
     {
         $optionsTableName = $GLOBALS['wpdb']->base_prefix . "options";
-        $dupOptionNames   = $GLOBALS['wpdb']->get_col("SELECT `option_name` FROM `{$optionsTableName}` WHERE `option_name` REGEXP '^gamb-duplica-wp_expire_'");
+        $dupOptionNames   = $GLOBALS['wpdb']->get_col("SELECT `option_name` FROM `{$optionsTableName}` WHERE `option_name` REGEXP '^gamb-wp-migrator_expire_'");
 
         foreach ($dupOptionNames as $dupOptionName) {
             delete_option($dupOptionName);
@@ -212,7 +212,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
 
             $tableName         = $GLOBALS['wpdb']->base_prefix . $mainName;
             $dupTransientNames = $GLOBALS['wpdb']->get_col(
-                "SELECT `{$tableKey}` FROM `{$tableName}` WHERE `{$tableKey}` REGEXP '^(_site)?_transient_gamb-duplica-wp_'"
+                "SELECT `{$tableKey}` FROM `{$tableName}` WHERE `{$tableKey}` REGEXP '^(_site)?_transient_gamb-wp-migrator_'"
             );
 
             foreach ($dupTransientNames as $dupTransientName) {
@@ -240,7 +240,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
             return false;
         }
 
-        $content = preg_replace('/^.*define.+[\'"]gamb-duplica-wp_AUTH_KEY[\'"].*$/m', '', $content);
+        $content = preg_replace('/^.*define.+[\'"]gamb-wp-migrator_AUTH_KEY[\'"].*$/m', '', $content);
 
         return (file_put_contents($wpConfigFile, $content) !== false);
     }
@@ -275,7 +275,7 @@ class GambDuplicaWpUninstall // phpcs:ignore
      */
     protected static function removeAllCapabilities()
     {
-        if (($capabilities = get_option('gamb-duplica-wp_pro_capabilities')) == false) {
+        if (($capabilities = get_option('gamb-wp-migrator_pro_capabilities')) == false) {
             return;
         }
 
@@ -296,4 +296,4 @@ class GambDuplicaWpUninstall // phpcs:ignore
     }
 }
 
-GambDuplicaWpUninstall::uninstall();
+GambWPMigratorUninstall::uninstall();

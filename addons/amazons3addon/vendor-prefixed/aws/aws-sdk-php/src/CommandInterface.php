@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
 /**
  * A command object encapsulates the input parameters used to control the

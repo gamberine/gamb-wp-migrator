@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Chunking\Persistance;
+namespace GambWPMigrator\Libs\Chunking\Persistance;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
 use Exception;
 
 class FileJsonPersistanceAdapter implements PersistanceAdapterInterface

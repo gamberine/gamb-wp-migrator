@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class AppIcons extends \VendorGambDuplicaWP\Google\Model
+class AppIcons extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -75,4 +75,4 @@ class AppIcons extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(AppIcons::class, 'VendorGambDuplicaWP\Google_Service_Drive_AppIcons');
+class_alias(AppIcons::class, 'VendorGambWPMigrator\Google_Service_Drive_AppIcons');

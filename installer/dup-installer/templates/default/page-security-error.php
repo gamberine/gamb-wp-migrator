@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -19,7 +19,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
     <?php dupxTplRender('pages-parts/boot-error/header'); ?>
     <body id="page-security-error" >
         <div>
-            <h2>gamb-duplica-wp PRO: SECURITY CHECK</h2>
+            <h2>gamb-wp-migrator PRO: SECURITY CHECK</h2>
             An invalid request was made.<br>
             Message: <b><?php echo htmlspecialchars($message); ?></b><br>
             <br>

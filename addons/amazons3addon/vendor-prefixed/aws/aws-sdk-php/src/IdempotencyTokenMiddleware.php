@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * @internal Middleware that auto fills parameters with `idempotencyToken` trait
  */
@@ -29,7 +29,7 @@ class IdempotencyTokenMiddleware
      * You may also supply a custom bytes generator as an optional second
      * parameter.
      *
-     * @param \VendorGambDuplicaWP\Aws\Api\Service $service
+     * @param \VendorGambWPMigrator\Aws\Api\Service $service
      * @param callable|null $bytesGenerator
      *
      * @return callable

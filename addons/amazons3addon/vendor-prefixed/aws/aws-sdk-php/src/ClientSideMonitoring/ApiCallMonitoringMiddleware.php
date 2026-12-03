@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\ClientSideMonitoring;
+namespace VendorGambWPMigrator\Aws\ClientSideMonitoring;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * @internal
  */
@@ -17,7 +17,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
      *
      * @var array
      */
-    private static $eventKeys = ['FinalAwsException' => 'VendorGambDuplicaWP\\AwsException', 'FinalAwsExceptionMessage' => 'VendorGambDuplicaWP\\AwsExceptionMessage', 'FinalSdkException' => 'SdkException', 'FinalSdkExceptionMessage' => 'SdkExceptionMessage', 'FinalHttpStatusCode' => 'HttpStatusCode'];
+    private static $eventKeys = ['FinalAwsException' => 'VendorGambWPMigrator\\AwsException', 'FinalAwsExceptionMessage' => 'VendorGambWPMigrator\\AwsExceptionMessage', 'FinalSdkException' => 'SdkException', 'FinalSdkExceptionMessage' => 'SdkExceptionMessage', 'FinalHttpStatusCode' => 'HttpStatusCode'];
     /**
      * Standard middleware wrapper function with CSM options passed in.
      *

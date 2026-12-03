@@ -9,10 +9,10 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler\FingersCrossed;
+namespace VendorGambWPMigrator\Monolog\Handler\FingersCrossed;
 
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Psr\Log\LogLevel;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Psr\Log\LogLevel;
 /**
  * Channel and Error level based monolog activation strategy. Allows to trigger activation
  * based on level per channel. e.g. trigger activation on level 'ERROR' by default, except
@@ -57,7 +57,7 @@ class ChannelLevelActivationStrategy implements ActivationStrategyInterface
     public function __construct($defaultActionLevel, array $channelToActionLevel = [])
     {
         $this->defaultActionLevel = Logger::toMonologLevel($defaultActionLevel);
-        $this->channelToActionLevel = array_map('VendorGambDuplicaWP\Monolog\Logger::toMonologLevel', $channelToActionLevel);
+        $this->channelToActionLevel = array_map('VendorGambWPMigrator\Monolog\Logger::toMonologLevel', $channelToActionLevel);
     }
     /**
      * @phpstan-param Record $record

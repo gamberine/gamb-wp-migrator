@@ -15,28 +15,28 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
 use DateTime;
-use VendorGambDuplicaWP\Firebase\JWT\ExpiredException;
-use VendorGambDuplicaWP\Firebase\JWT\JWT;
-use VendorGambDuplicaWP\Firebase\JWT\Key;
-use VendorGambDuplicaWP\Firebase\JWT\SignatureInvalidException;
-use VendorGambDuplicaWP\Google\Auth\Cache\MemoryCacheItemPool;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils;
+use VendorGambWPMigrator\Firebase\JWT\ExpiredException;
+use VendorGambWPMigrator\Firebase\JWT\JWT;
+use VendorGambWPMigrator\Firebase\JWT\Key;
+use VendorGambWPMigrator\Firebase\JWT\SignatureInvalidException;
+use VendorGambWPMigrator\Google\Auth\Cache\MemoryCacheItemPool;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Utils;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\phpseclib3\Crypt\PublicKeyLoader;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\phpseclib3\Crypt\PublicKeyLoader;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 use RuntimeException;
-use VendorGambDuplicaWP\SimpleJWT\InvalidTokenException;
-use VendorGambDuplicaWP\SimpleJWT\JWT as SimpleJWT;
-use VendorGambDuplicaWP\SimpleJWT\Keys\KeyFactory;
-use VendorGambDuplicaWP\SimpleJWT\Keys\KeySet;
+use VendorGambWPMigrator\SimpleJWT\InvalidTokenException;
+use VendorGambWPMigrator\SimpleJWT\JWT as SimpleJWT;
+use VendorGambWPMigrator\SimpleJWT\Keys\KeyFactory;
+use VendorGambWPMigrator\SimpleJWT\Keys\KeySet;
 use TypeError;
 use UnexpectedValueException;
 /**

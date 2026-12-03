@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 /**
  * Represents an AWS client.
  */
@@ -54,7 +54,7 @@ interface AwsClientInterface
      *
      * @param CommandInterface $command Command to execute
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface
+     * @return \VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface
      */
     public function executeAsync(CommandInterface $command);
     /**
@@ -82,7 +82,7 @@ interface AwsClientInterface
     /**
      * Get the service description associated with the client.
      *
-     * @return \VendorGambDuplicaWP\Aws\Api\Service
+     * @return \VendorGambWPMigrator\Aws\Api\Service
      */
     public function getApi();
     /**
@@ -118,7 +118,7 @@ interface AwsClientInterface
      * @param string $name   Name of the operation used for iterator
      * @param array  $args   Command args to be used with each command
      *
-     * @return \VendorGambDuplicaWP\Aws\ResultPaginator
+     * @return \VendorGambWPMigrator\Aws\ResultPaginator
      * @throws \UnexpectedValueException if the iterator config is invalid.
      */
     public function getPaginator($name, array $args = []);
@@ -149,7 +149,7 @@ interface AwsClientInterface
      *                              by the waiter. Waiter configuration options
      *                              can be provided in an associative array in
      *                              the @waiter key.
-     * @return \VendorGambDuplicaWP\Aws\Waiter
+     * @return \VendorGambWPMigrator\Aws\Waiter
      * @throws \UnexpectedValueException if the waiter is invalid.
      */
     public function getWaiter($name, array $args = []);

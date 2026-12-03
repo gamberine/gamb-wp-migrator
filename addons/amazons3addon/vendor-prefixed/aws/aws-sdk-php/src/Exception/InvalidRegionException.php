@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Exception;
+namespace VendorGambWPMigrator\Aws\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
 class InvalidRegionException extends \RuntimeException implements MonitoringEventsInterface
 {
     use HasMonitoringEventsTrait;

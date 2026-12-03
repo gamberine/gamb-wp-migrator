@@ -6,9 +6,9 @@
  * @package Requests\Proxy
  * @since   1.6
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Hooks;
+use VendorGambWPMigrator\WpOrg\Requests\Hooks;
 /**
  * Proxy connection interface
  *
@@ -17,7 +17,7 @@ use VendorGambDuplicaWP\WpOrg\Requests\Hooks;
  * Parameters should be passed via the constructor where possible, as this
  * makes it much easier for users to use your provider.
  *
- * @see \VendorGambDuplicaWP\WpOrg\Requests\Hooks
+ * @see \VendorGambWPMigrator\WpOrg\Requests\Hooks
  *
  * @package Requests\Proxy
  * @since   1.6
@@ -31,8 +31,8 @@ interface Proxy
      * has set an instance as the 'auth' option. Use this callback to register all the
      * hooks you'll need.
      *
-     * @see \VendorGambDuplicaWP\WpOrg\Requests\Hooks::register()
-     * @param \VendorGambDuplicaWP\WpOrg\Requests\Hooks $hooks Hook system
+     * @see \VendorGambWPMigrator\WpOrg\Requests\Hooks::register()
+     * @param \VendorGambWPMigrator\WpOrg\Requests\Hooks $hooks Hook system
      */
     public function register(Hooks $hooks);
 }

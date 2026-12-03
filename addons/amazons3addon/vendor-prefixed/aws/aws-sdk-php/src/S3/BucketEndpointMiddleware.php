@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Used to update the host used for S3 requests in the case of using a
  * "bucket endpoint" or CNAME bucket.

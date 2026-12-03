@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Handler;
+namespace VendorGambWPMigrator\GuzzleHttp\Handler;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 interface CurlFactoryInterface
 {
     /**

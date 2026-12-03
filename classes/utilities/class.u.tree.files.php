@@ -16,19 +16,19 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 /**
  * Tree files utility
  */
-class GAMB_DUPLICA_WP_Tree_files
+class GAMB_WP_MIGRATOR_Tree_files
 {
     /**
      * All props must be public for json encode
      */
     /**
      *
-     * @var GAMB_DUPLICA_WP_Tree_files_node[]
+     * @var GAMB_WP_MIGRATOR_Tree_files_node[]
      */
     protected $treeList = [];
 
@@ -52,7 +52,7 @@ class GAMB_DUPLICA_WP_Tree_files
         }
         $rootPaths = array_map([SnapIO::class, 'safePathUntrailingslashit'], $rootPaths);
         foreach ($rootPaths as $path) {
-            $this->treeList[$path] = new GAMB_DUPLICA_WP_Tree_files_node($path);
+            $this->treeList[$path] = new GAMB_WP_MIGRATOR_Tree_files_node($path);
             if ($addAllChilds) {
                 $this->treeList[$path]->addAllChilds($excludeList);
             }
@@ -64,7 +64,7 @@ class GAMB_DUPLICA_WP_Tree_files
      * @param string              $path full path
      * @param array<string,mixed> $data optiona data associated at node
      *
-     * @return bool|GAMB_DUPLICA_WP_Tree_files_node
+     * @return bool|GAMB_WP_MIGRATOR_Tree_files_node
      */
     public function addElement($path, $data = [])
     {
@@ -110,7 +110,7 @@ class GAMB_DUPLICA_WP_Tree_files
 
     /**
      *
-     * @return GAMB_DUPLICA_WP_Tree_files_node[]
+     * @return GAMB_WP_MIGRATOR_Tree_files_node[]
      */
     public function getTreeList()
     {
@@ -121,7 +121,7 @@ class GAMB_DUPLICA_WP_Tree_files
 /**
  * Tree node data
  */
-class GAMB_DUPLICA_WP_Tree_files_node
+class GAMB_WP_MIGRATOR_Tree_files_node
 {
     const MAX_CHILDS_FOR_FOLDER = 250;
     const MAX_TREE_NODES        = 5000;
@@ -161,7 +161,7 @@ class GAMB_DUPLICA_WP_Tree_files_node
 
     /**
      *
-     * @var GAMB_DUPLICA_WP_Tree_files_node[] childs nodes
+     * @var GAMB_WP_MIGRATOR_Tree_files_node[] childs nodes
      */
     public $childs = [];
 
@@ -219,7 +219,7 @@ class GAMB_DUPLICA_WP_Tree_files_node
      * @param bool   $fullPath     if true is considered a full path and must be a child of a current node else is a relative path
      * @param bool   $loadTraverse if true, add the files and folders present at the level of each node
      *
-     * @return boolean|GAMB_DUPLICA_WP_Tree_files_node if fails terurn false ellse return the leaf child added
+     * @return boolean|GAMB_WP_MIGRATOR_Tree_files_node if fails terurn false ellse return the leaf child added
      */
     public function addChild($path, $fullPath = true, $loadTraverse = false)
     {
@@ -311,7 +311,7 @@ class GAMB_DUPLICA_WP_Tree_files_node
      *
      * @param string $name child name
      *
-     * @return boolean|GAMB_DUPLICA_WP_Tree_files_node if notes exceeded return false
+     * @return boolean|GAMB_WP_MIGRATOR_Tree_files_node if notes exceeded return false
      */
     private function checkAndAddChild($name)
     {
@@ -320,7 +320,7 @@ class GAMB_DUPLICA_WP_Tree_files_node
                 $this->nodesExceeded++;
                 return false;
             } else {
-                $child               = new GAMB_DUPLICA_WP_Tree_files_node($this->fullPath . '/' . $name, (string) count($this->childs), $this->id);
+                $child               = new GAMB_WP_MIGRATOR_Tree_files_node($this->fullPath . '/' . $name, (string) count($this->childs), $this->id);
                 $this->childs[$name] = $child;
                 $this->numTreeNodes++;
             }

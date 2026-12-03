@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Binary;
+namespace GambWPMigrator\Libs\Binary;
 
 /**
  * BinaryIO class to encode and decode length prefixed binary data.

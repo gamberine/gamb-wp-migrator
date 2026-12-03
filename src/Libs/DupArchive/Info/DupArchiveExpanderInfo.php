@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Libs\DupArchive\Info;
+namespace GambWPMigrator\Libs\DupArchive\Info;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
 
 class DupArchiveExpanderInfo
 {

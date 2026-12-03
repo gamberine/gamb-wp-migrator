@@ -3,20 +3,20 @@
 /**
  * Import menu page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 class ImportPageController extends AbstractMenuPageController
 {
@@ -34,14 +34,14 @@ class ImportPageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::IMPORT_SUBMENU_SLUG;
-        $this->pageTitle    = __('Import Backups', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Import Backups', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Import Backups', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Import Backups', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_IMPORT;
         $this->menuPos      = 20;
 
-        add_filter('gamb-duplica-wp_page_template_data_' . $this->pageSlug, [$this, 'templateData']);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
+        add_filter('gamb-wp-migrator_page_template_data_' . $this->pageSlug, [$this, 'templateData']);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
     }
 
     /**
@@ -51,7 +51,7 @@ class ImportPageController extends AbstractMenuPageController
      */
     public function isEnabled()
     {
-        return !((bool) GambDuplicaWP_PRO_DISALLOW_IMPORT); // @phpstan-ignore-line
+        return !((bool) GambWPMigrator_PRO_DISALLOW_IMPORT); // @phpstan-ignore-line
     }
 
     /**
@@ -78,7 +78,7 @@ class ImportPageController extends AbstractMenuPageController
         /** @todo view mode basic is deprecated */
         /*
         if (!($userId = get_current_user_id())) {
-            throw new Exception(__('User not logged in', 'gamb-duplica-wp'));
+            throw new Exception(__('User not logged in', 'gamb-wp-migrator'));
         }
 
         if (!($viewMode = get_user_meta($userId, self::USER_META_VIEW_MODE, true))) {
@@ -115,7 +115,7 @@ class ImportPageController extends AbstractMenuPageController
         } else {
             $url = admin_url('admin.php');
         }
-        $queryStr = http_build_query(['page' => 'gamb-duplica-wp-import']);
+        $queryStr = http_build_query(['page' => 'gamb-wp-migrator-import']);
         return $url . '?' . $queryStr;
     }
 
@@ -130,7 +130,7 @@ class ImportPageController extends AbstractMenuPageController
         if (is_null($chunkSize)) {
             $postMaxSize       = SnapUtil::convertToBytes(ini_get('post_max_size'));
             $uploadMaxFilesize = SnapUtil::convertToBytes(ini_get('upload_max_filesize'));
-            $chunkSettings     = SnapUtil::convertToBytes(GAMB_DUPLICA_WP_Global_Entity::getInstance()->import_chunk_size . 'k');
+            $chunkSettings     = SnapUtil::convertToBytes(GAMB_WP_MIGRATOR_Global_Entity::getInstance()->import_chunk_size . 'k');
 
             $chunkSize = floor(min(
                 empty($postMaxSize) ? PHP_INT_MAX : max(0, $postMaxSize - MB_IN_BYTES),
@@ -149,14 +149,14 @@ class ImportPageController extends AbstractMenuPageController
     public static function getChunkSizes()
     {
         return [
-            128   => __('100k [Slowest]', 'gamb-duplica-wp'),
+            128   => __('100k [Slowest]', 'gamb-wp-migrator'),
             256   => '200k',
             512   => '500k',
             1024  => '1M',
             2048  => '2M',
             5120  => '5M',
-            10240 => __('10M [Very Fast]', 'gamb-duplica-wp'),
-            0     => __('Disabled [Fastest, BUT php.ini limits archive size]', 'gamb-duplica-wp'),
+            10240 => __('10M [Very Fast]', 'gamb-wp-migrator'),
+            0     => __('Disabled [Fastest, BUT php.ini limits archive size]', 'gamb-wp-migrator'),
         ];
     }
 

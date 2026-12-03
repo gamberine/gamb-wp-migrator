@@ -2,7 +2,7 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -11,59 +11,59 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Package $package
+ * @var GAMB_WP_MIGRATOR_Package $package
  */
 $package      = $tplData['package'];
-$global       = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-$totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive)
-        ? GambDuplicaWP_PRO_SCAN_SITE_ZIP_ARCHIVE_WARNING_SIZE
-        : GambDuplicaWP_PRO_SCAN_SITE_WARNING_SIZE;
+$global       = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+$totalSizeMax = ($global->getBuildMode() == GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive)
+        ? GambWPMigrator_PRO_SCAN_SITE_ZIP_ARCHIVE_WARNING_SIZE
+        : GambWPMigrator_PRO_SCAN_SITE_WARNING_SIZE;
 ?>
 <div class="scan-item">
     <div class='title' onclick="DupPro.Pack.toggleScanItem(this);">
-        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Size Checks', 'gamb-duplica-wp');?></div>
+        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Size Checks', 'gamb-wp-migrator');?></div>
         <div id="data-arc-status-size"></div>
     </div>
     <div class="info" id="scan-item-file-size">
-        <b><?php esc_html_e('Size', 'gamb-duplica-wp'); ?>:</b> <span id="data-arc-size2"></span>  &nbsp; | &nbsp;
-        <b><?php esc_html_e('Files', 'gamb-duplica-wp'); ?>:</b> <span id="data-arc-files"></span>  &nbsp; | &nbsp;
-        <b><?php esc_html_e('Directories ', 'gamb-duplica-wp'); ?>:</b> <span id="data-arc-dirs"></span>   &nbsp; | &nbsp;
-        <b><?php esc_html_e('Total', 'gamb-duplica-wp'); ?>:</b> <span id="data-arc-fullcount"></span>
+        <b><?php esc_html_e('Size', 'gamb-wp-migrator'); ?>:</b> <span id="data-arc-size2"></span>  &nbsp; | &nbsp;
+        <b><?php esc_html_e('Files', 'gamb-wp-migrator'); ?>:</b> <span id="data-arc-files"></span>  &nbsp; | &nbsp;
+        <b><?php esc_html_e('Directories ', 'gamb-wp-migrator'); ?>:</b> <span id="data-arc-dirs"></span>   &nbsp; | &nbsp;
+        <b><?php esc_html_e('Total', 'gamb-wp-migrator'); ?>:</b> <span id="data-arc-fullcount"></span>
         <br/>
         <?php echo wp_kses(
-            __('Compressing larger sites on <i>some budget hosts</i> may cause timeouts.', 'gamb-duplica-wp'),
+            __('Compressing larger sites on <i>some budget hosts</i> may cause timeouts.', 'gamb-wp-migrator'),
             ['i' => []]
         ); ?>
         <i>
             <a href="javascipt:void(0)" onclick="jQuery('#size-more-details').toggle(100); return false;">
-                [<?php esc_html_e('more details...', 'gamb-duplica-wp'); ?>]
+                [<?php esc_html_e('more details...', 'gamb-wp-migrator'); ?>]
             </a>
         </i>
         <div id="size-more-details">
-            <b><?php esc_html_e('Overview', 'gamb-duplica-wp'); ?>:</b><br/>
+            <b><?php esc_html_e('Overview', 'gamb-wp-migrator'); ?>:</b><br/>
             <?php echo wp_kses(
                 sprintf(
                     __(
                         'This notice is triggered at <b>%s</b> and can be ignored on most hosts. 
                         If the build process hangs or is unable to complete then this host has strict processing limits.  
                         Below are some options you can take to overcome constraints setup on this host.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    GAMB_DUPLICA_WP_U::byteSize($totalSizeMax)
+                    GAMB_WP_MIGRATOR_U::byteSize($totalSizeMax)
                 ),
                 ['b' => []]
             ); ?>
             <br/><br/>
-            <b><?php esc_html_e('Timeout Options', 'gamb-duplica-wp'); ?>: </b><br/>
+            <b><?php esc_html_e('Timeout Options', 'gamb-wp-migrator'); ?>: </b><br/>
             <ul>
-                <li><?php esc_html_e('Apply the "Quick Filters" below or click the back button to apply on previous page.', 'gamb-duplica-wp'); ?> </li>
+                <li><?php esc_html_e('Apply the "Quick Filters" below or click the back button to apply on previous page.', 'gamb-wp-migrator'); ?> </li>
                 <li>
-                    <?php esc_html_e('See the FAQ link to adjust this hosts timeout limits: ', 'gamb-duplica-wp'); ?>
-                    &nbsp;<a href="<?php echo esc_html(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL); ?>how-to-handle-server-timeout-issues" target="_blank">
-                        <?php esc_html_e('What can I try for Timeout Issues?', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('See the FAQ link to adjust this hosts timeout limits: ', 'gamb-wp-migrator'); ?>
+                    &nbsp;<a href="<?php echo esc_html(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL); ?>how-to-handle-server-timeout-issues" target="_blank">
+                        <?php esc_html_e('What can I try for Timeout Issues?', 'gamb-wp-migrator'); ?>
                     </a>
                 </li>
             </ul>
@@ -72,11 +72,11 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
             <div class="container">
                 <div class="hdrs">
                     <span style="font-weight:bold">
-                        <?php esc_html_e('Quick Filters', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('Quick Filters', 'gamb-wp-migrator'); ?>
                         <sup>
                             <i 
                                 class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                                data-tooltip-title="<?php esc_attr_e("Large Files", 'gamb-duplica-wp'); ?>"
+                                data-tooltip-title="<?php esc_attr_e("Large Files", 'gamb-wp-migrator'); ?>"
                                 data-tooltip="<?php
                                 echo wp_kses(
                                     sprintf(
@@ -85,9 +85,9 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
                                             can cause timeout issues on some budget hosts. If you are having issues creating 
                                             a Backup try excluding the directory paths below or go back to Step 1 and add them.
                                             <br><br><b>Right click on tree node to open the bulk actions menu</b>',
-                                            'gamb-duplica-wp'
+                                            'gamb-wp-migrator'
                                         ),
-                                        GAMB_DUPLICA_WP_U::byteSize(GambDuplicaWP_PRO_SCAN_WARN_FILE_SIZE)
+                                        GAMB_WP_MIGRATOR_U::byteSize(GambWPMigrator_PRO_SCAN_WARN_FILE_SIZE)
                                     ),
                                     [
                                         'br' => [],
@@ -101,12 +101,12 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
                         <i
                             class="fa fa-caret-up fa-lg dup-nav-toggle"
                             onclick="DupPro.Pack.toggleAllDirPath(this, 'hide')"
-                            title="<?php esc_attr_e("Hide All", 'gamb-duplica-wp'); ?>">
+                            title="<?php esc_attr_e("Hide All", 'gamb-wp-migrator'); ?>">
                         </i>
                         <i
                             class="fa fa-caret-down fa-lg dup-nav-toggle"
                             onclick="DupPro.Pack.toggleAllDirPath(this, 'show')"
-                            title="<?php esc_attr_e("Show All", 'gamb-duplica-wp'); ?>">
+                            title="<?php esc_attr_e("Show All", 'gamb-wp-migrator'); ?>">
                         </i>
                     </div>
                 </div>
@@ -117,10 +117,10 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
                         id="hb-files-large-tree-full-load" 
                         class="tree-full-load-button dup-tree-show-all button gray hollow small margin-bottom-0" 
                     >
-                        <?php esc_html_e('Show All', 'gamb-duplica-wp') ?>
+                        <?php esc_html_e('Show All', 'gamb-wp-migrator') ?>
                     </button>
-                    <span class="size"><?php esc_html_e('Size', 'gamb-duplica-wp') ?></span> 
-                    <span class="nodes"><?php esc_html_e('Nodes', 'gamb-duplica-wp') ?></span>
+                    <span class="size"><?php esc_html_e('Size', 'gamb-wp-migrator') ?></span>
+                    <span class="nodes"><?php esc_html_e('Nodes', 'gamb-wp-migrator') ?></span>
                     </div>
                 </div>
                 <div class="data">
@@ -129,20 +129,20 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
             </div>
             <div class="apply-btn">
                 <div class="apply-warn">
-                     <?php esc_html_e('*Checking a directory will exclude all items in that path recursively.', 'gamb-duplica-wp'); ?>
+                     <?php esc_html_e('*Checking a directory will exclude all items in that path recursively.', 'gamb-wp-migrator'); ?>
                 </div>
                 <button 
                     type="button" 
-                    class="button gray hollow tiny gamb-duplica-wp-quick-filter-btn" 
+                    class="button gray hollow tiny gamb-wp-migrator-quick-filter-btn"
                     disabled="disabled" onclick="DupPro.Pack.applyFilters(this, 'large')"
                 >
-                    <i class="fa fa-filter fa-sm"></i> <?php esc_html_e('Add Filters &amp; Rescan', 'gamb-duplica-wp');?>
+                    <i class="fa fa-filter fa-sm"></i> <?php esc_html_e('Add Filters &amp; Rescan', 'gamb-wp-migrator');?>
                 </button>
                 <button 
                     type="button" 
                     class="button gray hollow tiny" 
                     onclick="DupPro.Pack.showPathsDlg('large')" 
-                    title="<?php esc_attr_e('Copy Paths to Clipboard', 'gamb-duplica-wp');?>"
+                    title="<?php esc_attr_e('Copy Paths to Clipboard', 'gamb-wp-migrator');?>"
                 >
                     <i class="fa far fa-clipboard" aria-hidden="true"></i>
                 </button>
@@ -153,19 +153,19 @@ $totalSizeMax = ($global->getBuildMode() == GAMB_DUPLICA_WP_Archive_Build_Mode::
 <!-- =======================
 DIALOG: PATHS COPY & PASTE -->
 <div id="dup-archive-paths" style="display:none">
-    <b><i class="fa fa-folder"></i> <?php esc_html_e('Directories', 'gamb-duplica-wp');?></b>
+    <b><i class="fa fa-folder"></i> <?php esc_html_e('Directories', 'gamb-wp-migrator');?></b>
     <div class="copy-butto float-right">
         <button type="button" class="button secondary hollow tiny" onclick="DupPro.Pack.copyText(this, '.arc-paths-dlg textarea.path-dirs')">
-            <i class="fa far fa-clipboard"></i> <?php esc_html_e('Click to Copy', 'gamb-duplica-wp');?>
+            <i class="fa far fa-clipboard"></i> <?php esc_html_e('Click to Copy', 'gamb-wp-migrator');?>
         </button>
     </div>
     <textarea class="path-dirs"></textarea>
-    <b><i class="fa fa-files fa-sm"></i> <?php esc_html_e('Files', 'gamb-duplica-wp');?></b>
+    <b><i class="fa fa-files fa-sm"></i> <?php esc_html_e('Files', 'gamb-wp-migrator');?></b>
     <div class="copy-button float-right">
         <button type="button" class="button secondary hollow tiny" onclick="DupPro.Pack.copyText(this, '.arc-paths-dlg textarea.path-files')">
-            <i class="fa far fa-clipboard"></i> <?php esc_html_e('Click to Copy', 'gamb-duplica-wp');?>
+            <i class="fa far fa-clipboard"></i> <?php esc_html_e('Click to Copy', 'gamb-wp-migrator');?>
         </button>
     </div>
     <textarea class="path-files"></textarea>
-    <small><?php esc_html_e('Copy the paths above and apply them as needed on Step 1 &gt; Archive &gt; Files section.', 'gamb-duplica-wp');?></small>
+    <small><?php esc_html_e('Copy the paths above and apply them as needed on Step 1 &gt; Archive &gt; Files section.', 'gamb-wp-migrator');?></small>
 </div>

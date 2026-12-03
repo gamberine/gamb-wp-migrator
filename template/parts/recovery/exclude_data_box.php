@@ -1,19 +1,19 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Recovery\RecoveryStatus;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Recovery\RecoveryStatus;
+use GambWPMigrator\Views\ViewHelper;
 
 defined("ABSPATH") or die("");
 
@@ -50,7 +50,7 @@ global $wpdb;
 <div class="dup-recover-dlg-notice-box">
     <div class="title-area">
         <div class="title">
-            <?php esc_html_e("REQUIREMENTS", 'gamb-duplica-wp'); ?>:
+            <?php esc_html_e("REQUIREMENTS", 'gamb-wp-migrator'); ?>:
         </div>
     </div>
 
@@ -67,13 +67,13 @@ global $wpdb;
         }
         ?>
         <a class="req-title" href="javascript:void(0)" onclick="jQuery(this).parent().children('div.req-info').toggle();">
-            <?php esc_html_e("Local Server Storage", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Local Server Storage", 'gamb-wp-migrator'); ?>
         </a>
         
         <div class="req-info">
 
             <i class="fas fa-server  fa-fw fa-lg"></i>
-            <?php esc_html_e("Recovery points require one of the following 'Local Server' storage types:", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Recovery points require one of the following 'Local Server' storage types:", 'gamb-wp-migrator'); ?>
             <ul class="req-info-list">
                 <li>
                     <?php
@@ -82,8 +82,8 @@ global $wpdb;
                             . wp_kses(ViewHelper::disasterIcon(false), ['i' => ['class' => []]])
                             . "</sup>&nbsp; "
                             . "<b><a href='" . esc_url($editDefaultStorageURL) . "' target='_blank'>%s</a></b> %s",
-                            esc_html__('[Local Default]', 'gamb-duplica-wp'),
-                            esc_html__('This is the default built-in local storage type.', 'gamb-duplica-wp')
+                            esc_html__('[Local Default]', 'gamb-wp-migrator'),
+                            esc_html__('This is the default built-in local storage type.', 'gamb-wp-migrator')
                         );
                         ?>
                 </li>
@@ -93,30 +93,30 @@ global $wpdb;
                             "<i class='fas fa-hdd'></i><sup>"
                             . wp_kses(ViewHelper::disasterIcon(false), ['i' => ['class' => []]])
                             . "</sup>&nbsp; <b>%s</b> %s",
-                            esc_html__('[Local Non-Default]', 'gamb-duplica-wp'),
-                            esc_html__('This is a custom directory on this server.', 'gamb-duplica-wp')
+                            esc_html__('[Local Non-Default]', 'gamb-wp-migrator'),
+                            esc_html__('This is a custom directory on this server.', 'gamb-wp-migrator')
                         );
                         ?>
                 </li>
             </ul>
 
             <div class="req-status">
-                <b><?php esc_html_e("STATUS", 'gamb-duplica-wp'); ?>:</b><br/>
+                <b><?php esc_html_e("STATUS", 'gamb-wp-migrator'); ?>:</b><br/>
                 <?php
                 if ($activeType == $recoverStatus::TYPE_TEMPLATE) {
                     esc_html_e(
                         "Templates do not control storage locations, only schedules and new backup creation control this process.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     echo ' ';
-                    esc_html_e('No changes can be made to affect this test.', 'gamb-duplica-wp');
+                    esc_html_e('No changes can be made to affect this test.', 'gamb-wp-migrator');
                 } elseif ($isLocalStorageSafe) {
                     echo '<span class="darkgreen">';
-                    echo esc_html__("At least one local server storage is associated with this ", 'gamb-duplica-wp') . esc_html($activeLabel) . '.';
+                    echo esc_html__("At least one local server storage is associated with this ", 'gamb-wp-migrator') . esc_html($activeLabel) . '.';
                     echo '</span>';
                 } else {
                     echo '<span class="maroon">';
-                    echo esc_html__("No local server storage found for this ", 'gamb-duplica-wp') . esc_html($activeLabel) . '.';
+                    echo esc_html__("No local server storage found for this ", 'gamb-wp-migrator') . esc_html($activeLabel) . '.';
                     echo '</span>';
                 }
                 ?>
@@ -133,34 +133,34 @@ global $wpdb;
                 : '<i class="far fa-times-circle fa-fw fail"></i>';
         ?>
         <a class="req-title" href="javascript:void(0)" onclick="jQuery(this).parent().children('div.req-info').toggle();">
-            <?php esc_html_e("WordPress Core Folders", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("WordPress Core Folders", 'gamb-wp-migrator'); ?>
         </a>
         <div class="req-info">
              <i class="fab fa-wordpress-simple fa-fw fa-lg"></i>
              <?php esc_html_e(
                  "A recovery point needs all WordPress core folders included in the backup (wp-admin, wp-content &amp; wp-includes).",
-                 'gamb-duplica-wp'
+                 'gamb-wp-migrator'
              ); ?>
 
              <div class="req-status">
-                <b><?php esc_html_e("STATUS", 'gamb-duplica-wp'); ?>:</b><br/>
+                <b><?php esc_html_e("STATUS", 'gamb-wp-migrator'); ?>:</b><br/>
                 <?php if (($filteredData['dbonly'])) : ?>
                     <span class="maroon">
                         <?php esc_html_e(
                             "Backup is setup as a database only configuration, the core WordPress folders have been excluded automatically.",
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ); ?>
                     </span>
                 <?php elseif (count($filteredData['filterDirs']) > 0) : ?>
                     <span class="maroon">
-                        <?php esc_html_e("Filtered out WordPress core folders.", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Filtered out WordPress core folders.", 'gamb-wp-migrator'); ?>
                         <?php foreach ($filteredData['filterDirs'] as $path) { ?>
                             <small class="req-paths-data"><?php echo esc_html($path); ?></small>
                         <?php } ?>
                     </span>
                 <?php else : ?>
                     <span class="darkgreen">
-                        <?php esc_html_e("No WordPress core folder filters set", 'gamb-duplica-wp'); ?>.
+                        <?php esc_html_e("No WordPress core folder filters set", 'gamb-wp-migrator'); ?>.
                     </span>
                 <?php endif; ?>
             </div>
@@ -177,12 +177,12 @@ global $wpdb;
                     : '<i class="far fa-times-circle fa-fw fail"></i>';
             ?>
             <a class="req-title" href="javascript:void(0)" onclick="jQuery(this).parent().children('div.req-info').toggle();">
-                <?php esc_html_e("Multisite", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Multisite", 'gamb-wp-migrator'); ?>
             </a>
             <div class="req-info">
                 <?php esc_html_e(
                     'Some subsites are filterd.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </div>
         </div>
@@ -197,7 +197,7 @@ global $wpdb;
                : '<i class="far fa-times-circle fa-fw fail"></i>';
         ?>
        <a class="req-title" href="javascript:void(0)" onclick="jQuery(this).parent().children('div.req-info').toggle();">
-           <?php esc_html_e("Primary Database Tables", 'gamb-duplica-wp'); ?>
+           <?php esc_html_e("Primary Database Tables", 'gamb-wp-migrator'); ?>
        </a>
        <div class="req-info">
            <i class="fas fa-database fa-fw fa-lg"></i>
@@ -206,16 +206,16 @@ global $wpdb;
                     esc_html_x(
                         'All database tables with the prefix %1$s must be included in the %2$s for this to be an eligible recovery point.',
                         '%1$s representes the database prefix and %2$s is one of the following: backup, schedule or template',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<i>' . esc_html($wpdb->prefix) . '</i>',
                     esc_html($activeLabel)
                 );
                 ?>
             <div class="req-status">
-                <b><?php esc_html_e("STATUS", 'gamb-duplica-wp'); ?>:</b><br/>
+                <b><?php esc_html_e("STATUS", 'gamb-wp-migrator'); ?>:</b><br/>
                 <?php if (count($filteredData['filterTables']) > 0) : ?>
-                    <?php esc_html_e("Filtered table list", 'gamb-duplica-wp'); ?>:
+                    <?php esc_html_e("Filtered table list", 'gamb-wp-migrator'); ?>:
                     <?php
                     foreach ($filteredData['filterTables'] as $table) {
                         if (strpos($table, $wpdb->prefix) !== false) {
@@ -227,7 +227,7 @@ global $wpdb;
                     ?>
                 <?php else : ?>
                     <span class="darkgreen">
-                        <?php esc_html_e("No table filters set on this backup.", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("No table filters set on this backup.", 'gamb-wp-migrator'); ?>
                     </span>
                 <?php endif; ?>
             </div>
@@ -243,19 +243,19 @@ global $wpdb;
             <i class="far fa-times-circle fa-fw fail"></i>
         <?php } ?>
         <a class="req-title" href="javascript:void(0)" onclick="jQuery(this).parent().children('div.req-info').toggle();">
-            <?php esc_html_e("Backup Components", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Backup Components", 'gamb-wp-migrator'); ?>
         </a>
         <div class="req-info">
-            <b><?php esc_html_e('Required components:', 'gamb-duplica-wp'); ?>:</b>   
+            <b><?php esc_html_e('Required components:', 'gamb-wp-migrator'); ?>:</b>
             <ul class="dup-recovery-package-components-required">            
             <?php foreach (RecoveryStatus::COMPONENTS_REQUIRED as $component) { ?>
                 <li>
                     <span class="label"><?php echo esc_html(BuildComponents::getLabel($component)); ?></span>
                     <span class="value">
                             <?php if ($recoverStatus->hasComponent($component)) { ?>
-                                <i class="fas fa-check-circle green"></i> <?php  esc_html_e('included', 'gamb-duplica-wp'); ?>
+                                <i class="fas fa-check-circle green"></i> <?php  esc_html_e('included', 'gamb-wp-migrator'); ?>
                             <?php } else { ?>
-                                <i class="fas fa-times-circle maroon"></i> <?php  esc_html_e('excluded', 'gamb-duplica-wp'); ?>
+                                <i class="fas fa-times-circle maroon"></i> <?php  esc_html_e('excluded', 'gamb-wp-migrator'); ?>
                             <?php } ?>
                     </span>
                 </li>
@@ -266,7 +266,7 @@ global $wpdb;
 
     <div class="title-area">
         <div class="title">
-            <?php esc_html_e("NOTES", 'gamb-duplica-wp'); ?>:
+            <?php esc_html_e("NOTES", 'gamb-wp-migrator'); ?>:
         </div>
     </div>
 
@@ -276,14 +276,14 @@ global $wpdb;
             case $recoverStatus::TYPE_PACKAGE:
                 esc_html_e(
                     'To create a recovery-point enabled backup change the conditions of the backup build or template to meet the requirements listed above.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 echo ' ';
                 printf(
                     esc_html_x(
                         'Then use either the %1$sRecovery Point%2$s tool or the Recovery Point button to set which backup you would like as the active recovery-point.', // phpcs:ignore Generic.Files.LineLength
                         '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a href="' . esc_url(RecoveryController::getRecoverPageLink()) . '" target="_blank" >',
                     '</a>'
@@ -293,22 +293,22 @@ global $wpdb;
             case $recoverStatus::TYPE_SCHEDULE:
                 esc_html_e(
                     'To change the recovery status visit the template link above and make sure that it passes the recovery status test.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 esc_html_e(
                     'If the local storage test does not pass check the schedule storage types and make sure the local server storage type is selected.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 esc_html_e(
                     'These steps are optional and only required if you want to enable this schedule as an active recovery point.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 break;
 
             case $recoverStatus::TYPE_TEMPLATE:
                 esc_html_e(
                     'To change a template recovery point status to enabled, edit the template and make sure that it passes the recovery status test.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 break;
         }

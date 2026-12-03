@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class PermissionTeamDrivePermissionDetails extends \VendorGambDuplicaWP\Google\Model
+class PermissionTeamDrivePermissionDetails extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var bool
@@ -93,4 +93,4 @@ class PermissionTeamDrivePermissionDetails extends \VendorGambDuplicaWP\Google\M
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(PermissionTeamDrivePermissionDetails::class, 'VendorGambDuplicaWP\Google_Service_Drive_PermissionTeamDrivePermissionDetails');
+class_alias(PermissionTeamDrivePermissionDetails::class, 'VendorGambWPMigrator\Google_Service_Drive_PermissionTeamDrivePermissionDetails');

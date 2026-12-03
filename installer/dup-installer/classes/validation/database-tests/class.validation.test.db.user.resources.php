@@ -12,7 +12,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class DUPX_Validation_test_db_user_resources extends DUPX_Validation_abstract_item
 {

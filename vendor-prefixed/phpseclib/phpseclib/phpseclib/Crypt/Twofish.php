@@ -32,10 +32,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\BlockCipher;
-use VendorGambDuplicaWP\phpseclib3\Exception\BadModeException;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\BlockCipher;
+use VendorGambWPMigrator\phpseclib3\Exception\BadModeException;
 /**
  * Pure-PHP implementation of Twofish.
  *
@@ -47,14 +47,14 @@ class Twofish extends BlockCipher
     /**
      * The mcrypt specific name of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
      * @var string
      */
     protected $cipher_name_mcrypt = 'twofish';
     /**
      * Optimizing value while CFB-encrypting
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
      * @var int
      */
     protected $cfb_init_len = 800;
@@ -208,7 +208,7 @@ class Twofish extends BlockCipher
     /**
      * Setup the key (expansion)
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::_setupKey()
      */
     protected function setupKey()
     {
@@ -402,7 +402,7 @@ class Twofish extends BlockCipher
     /**
      * Setup the performance-optimized function for de/encrypt()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::_setupInlineCrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::_setupInlineCrypt()
      */
     protected function setupInlineCrypt()
     {

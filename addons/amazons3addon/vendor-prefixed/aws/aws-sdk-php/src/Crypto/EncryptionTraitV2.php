@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\AppendStream;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Stream;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\AppendStream;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Stream;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 trait EncryptionTraitV2
 {
     private static $allowedOptions = ['Cipher' => \true, 'KeySize' => \true, 'Aad' => \true];

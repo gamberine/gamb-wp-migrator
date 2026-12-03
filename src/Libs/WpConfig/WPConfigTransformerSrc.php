@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\WpConfig;
+namespace GambWPMigrator\Libs\WpConfig;
 
 use Exception;
 
@@ -75,7 +75,7 @@ class WPConfigTransformerSrc extends WPConfigTransformer
             throw new Exception("Config type '{$type}' does not exist.");
         }
 
-        // gamb-duplica-wp Extra
+        // gamb-wp-migrator Extra
         $val = $this->wp_configs[$type][$name]['value'];
         if ($get_real_value) {
             return self::getRealValFromVal($val);

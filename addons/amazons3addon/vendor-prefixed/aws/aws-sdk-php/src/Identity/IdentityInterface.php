@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Identity;
+namespace VendorGambWPMigrator\Aws\Identity;
 
 /**
  * An Identity object is used in identifying credential types and determining how

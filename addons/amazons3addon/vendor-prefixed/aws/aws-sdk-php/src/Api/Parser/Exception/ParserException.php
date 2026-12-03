@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser\Exception;
+namespace VendorGambWPMigrator\Aws\Api\Parser\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
-use VendorGambDuplicaWP\Aws\ResponseContainerInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\ResponseContainerInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 class ParserException extends \RuntimeException implements MonitoringEventsInterface, ResponseContainerInterface
 {
     use HasMonitoringEventsTrait;

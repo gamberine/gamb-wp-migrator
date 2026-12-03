@@ -1,28 +1,28 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Views\AdminNotices;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Views\AdminNotices;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
 $blur = $tplData['blur'];
 /** @var int */
 $storage_id = $tplData["storage_id"];
-/** @var gamb-duplica-wp\Models\Storages\AbstractStorageEntity */
+/** @var gamb-wp-migrator\Models\Storages\AbstractStorageEntity */
 $storage = $tplData["storage"];
 /** @var ?string */
 $error_message = $tplData["error_message"];
@@ -68,18 +68,18 @@ $fullEditUrl = ControllersManager::getMenuLink(
     <table class="form-table top-entry">
         <tr valign="top">
             <th scope="row">
-                <label><?php esc_html_e("Name", 'gamb-duplica-wp'); ?></label>
+                <label><?php esc_html_e("Name", 'gamb-wp-migrator'); ?></label>
             </th>
             <td>
                 <?php if ($storage->isDefault()) {
-                    esc_html_e('Default', 'gamb-duplica-wp');
-                    $tCont = __('The "Default" storage type is a built in type that cannot be removed.', 'gamb-duplica-wp') . ' ' .
-                    __(' This storage type is used by default should no other storage types be available.', 'gamb-duplica-wp') . ' ' .
-                    __('This storage type is always stored to the local server.', 'gamb-duplica-wp');
+                    esc_html_e('Default', 'gamb-wp-migrator');
+                    $tCont = __('The "Default" storage type is a built in type that cannot be removed.', 'gamb-wp-migrator') . ' ' .
+                    __(' This storage type is used by default should no other storage types be available.', 'gamb-wp-migrator') . ' ' .
+                    __('This storage type is always stored to the local server.', 'gamb-wp-migrator');
                     ?>
                     <i 
                         class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                        data-tooltip-title="<?php esc_attr_e("Default Storage Type", 'gamb-duplica-wp'); ?>"
+                        data-tooltip-title="<?php esc_attr_e("Default Storage Type", 'gamb-wp-migrator'); ?>"
                         data-tooltip="<?php echo esc_attr($tCont); ?>"
                     >
                     </i>
@@ -92,17 +92,17 @@ $fullEditUrl = ControllersManager::getMenuLink(
                         value="<?php echo esc_attr($storage->getName()); ?>" autocomplete="off" 
                     >
                 <?php } ?>
-                <div id="name_error_container" class="gamb-duplica-wp-error-container"></div>
+                <div id="name_error_container" class="gamb-wp-migrator-error-container"></div>
             </td>
         </tr>
         <tr valign="top">
-            <th scope="row"><label><?php esc_html_e("Notes", 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e("Notes", 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <textarea id="notes" name="notes" style="width:100%; max-width: 500px"><?php echo esc_textarea($storage->getNotes()); ?></textarea>
             </td>
         </tr>
         <tr valign="top">
-            <th scope="row"><label><?php esc_html_e("Type", 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e("Type", 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <?php $tplMng->render('admin_pages/storages/parts/storage_type_select'); ?>
             </td>
@@ -127,7 +127,7 @@ $fullEditUrl = ControllersManager::getMenuLink(
         class="button primary small" 
         type="submit"
     >
-        <?php esc_html_e('Save Provider', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Save Provider', 'gamb-wp-migrator'); ?>
     </button>
 </form>
 <script>
@@ -182,11 +182,11 @@ $fullEditUrl = ControllersManager::getMenuLink(
         
         DupPro.Storage.RevokeAuth = function (storageId)
         {
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 {
-                    action: 'gamb-duplica-wp_pro_revoke_storage',
+                    action: 'gamb-wp-migrator_pro_revoke_storage',
                     storage_id: storageId,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_revoke_storage')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_revoke_storage')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     if (funcData.success) {
@@ -205,12 +205,12 @@ $fullEditUrl = ControllersManager::getMenuLink(
 
         DupPro.Storage.Authorize = function (storageId, storageType, extraData)
         {
-            extraData.action       = 'gamb-duplica-wp_pro_auth_storage';
+            extraData.action       = 'gamb-wp-migrator_pro_auth_storage';
             extraData.storage_id   = storageId;
             extraData.storage_type = storageType;
-            extraData.nonce = '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_auth_storage')); ?>';
+            extraData.nonce = '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_auth_storage')); ?>';
 
-            GambDuplicaWP.Util.ajaxWrapper(
+            GambWPMigrator.Util.ajaxWrapper(
                 extraData,
                 function (result, data, funcData, textStatus, jqXHR) {
                     if (funcData.success) {

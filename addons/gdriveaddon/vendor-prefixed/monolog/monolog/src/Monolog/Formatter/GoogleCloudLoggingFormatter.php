@@ -9,10 +9,10 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Formatter;
+namespace VendorGambWPMigrator\Monolog\Formatter;
 
 use DateTimeInterface;
-use VendorGambDuplicaWP\Monolog\LogRecord;
+use VendorGambWPMigrator\Monolog\LogRecord;
 /**
  * Encodes message information into JSON in a format compatible with Cloud logging.
  *

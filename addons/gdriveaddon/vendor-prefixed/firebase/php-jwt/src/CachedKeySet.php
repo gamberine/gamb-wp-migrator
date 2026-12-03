@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Firebase\JWT;
+namespace VendorGambWPMigrator\Firebase\JWT;
 
 use ArrayAccess;
 use InvalidArgumentException;
 use LogicException;
 use OutOfBoundsException;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemInterface;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
-use VendorGambDuplicaWP\Psr\Http\Client\ClientInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestFactoryInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Http\Client\ClientInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestFactoryInterface;
 use RuntimeException;
 use UnexpectedValueException;
 /**

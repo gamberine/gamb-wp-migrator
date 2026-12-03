@@ -12,8 +12,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class DUPX_Validation_test_open_basedir extends DUPX_Validation_abstract_item
 {

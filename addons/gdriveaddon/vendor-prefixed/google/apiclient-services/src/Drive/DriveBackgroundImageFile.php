@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class DriveBackgroundImageFile extends \VendorGambDuplicaWP\Google\Model
+class DriveBackgroundImageFile extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -93,4 +93,4 @@ class DriveBackgroundImageFile extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(DriveBackgroundImageFile::class, 'VendorGambDuplicaWP\Google_Service_Drive_DriveBackgroundImageFile');
+class_alias(DriveBackgroundImageFile::class, 'VendorGambWPMigrator\Google_Service_Drive_DriveBackgroundImageFile');

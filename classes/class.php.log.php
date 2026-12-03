@@ -2,10 +2,10 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Libs\Snap\SnapOS;
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\SnapOS;
+use GambWPMigrator\Libs\Shell\Shell;
 
-class GAMB_DUPLICA_WP_PHP_Log
+class GAMB_WP_MIGRATOR_PHP_Log
 {
     /**
      * GET ERROR LOG DIRECT PATH
@@ -302,10 +302,10 @@ class GAMB_DUPLICA_WP_PHP_Log
         $possible_places    = [
 
             // Look into root
-            GambDuplicaWP_pro_get_home_path(),
+            GambWPMigrator_pro_get_home_path(),
 
             // Look out of root
-            dirname(GambDuplicaWP_pro_get_home_path()),
+            dirname(GambWPMigrator_pro_get_home_path()),
 
             //Other places
             '/etc/httpd/logs',
@@ -316,10 +316,10 @@ class GAMB_DUPLICA_WP_PHP_Log
             '/var/www',
 
             // Some wierd cases
-            GambDuplicaWP_pro_get_home_path() . '/logs',
-            GambDuplicaWP_pro_get_home_path() . '/log',
-            dirname(GambDuplicaWP_pro_get_home_path()) . '/logs',
-            dirname(GambDuplicaWP_pro_get_home_path()) . '/log',
+            GambWPMigrator_pro_get_home_path() . '/logs',
+            GambWPMigrator_pro_get_home_path() . '/log',
+            dirname(GambWPMigrator_pro_get_home_path()) . '/logs',
+            dirname(GambWPMigrator_pro_get_home_path()) . '/log',
             '/etc/httpd/log',
             '/var/logs/apache2',
             '/var/logs/httpd',

@@ -18,12 +18,12 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\DH\Formats\Keys;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\DH\Formats\Keys;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\Formats\Keys\PKCS1 as Progenitor;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Maps;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\Formats\Keys\PKCS1 as Progenitor;
+use VendorGambWPMigrator\phpseclib3\File\ASN1;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Maps;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * "PKCS1" Formatted DH Key Handler
  *

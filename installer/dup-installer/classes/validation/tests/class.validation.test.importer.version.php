@@ -10,9 +10,9 @@
  * @package SC\DUPX\U
  */
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class DUPX_Validation_test_importer_version extends DUPX_Validation_abstract_item
 {
@@ -42,7 +42,7 @@ class DUPX_Validation_test_importer_version extends DUPX_Validation_abstract_ite
      */
     public function getTitle(): string
     {
-        return 'gamb-duplica-wp importer version';
+        return 'gamb-wp-migrator importer version';
     }
 
     protected function failContent()

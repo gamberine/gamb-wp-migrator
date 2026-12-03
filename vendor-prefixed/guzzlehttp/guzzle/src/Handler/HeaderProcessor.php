@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Handler;
+namespace VendorGambWPMigrator\GuzzleHttp\Handler;
 
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
 /**
  * @internal
  */

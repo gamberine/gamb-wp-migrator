@@ -3,11 +3,11 @@
 /**
  * Interface that collects the functions of initial checks on the requirements to run the plugin
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core;
+namespace GambWPMigrator\Core;
 
 if (!interface_exists(RequirementsInterface::class, false)) {
 

@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 $recoveryLink = PrmMng::getInstance()->getValue(PrmMng::PARAM_RECOVERY_LINK);
 ?>
@@ -27,7 +27,7 @@ $recoveryLink = PrmMng::getInstance()->getValue(PrmMng::PARAM_RECOVERY_LINK);
     &raquo; <a target='_blank' href="<?php echo DUPX_Constants::FAQ_URL; ?>how-to-read-fix-various-http-status-codes" >
         Check the documentation</a> for general information about each status code<br>
     &raquo; <a target='_blank' href='<?php echo DUPX_Constants::FAQ_URL; ?>'>Help Resources</a><br/>
-    &raquo; <a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base-article-categories/troubleshooting'>Technical FAQ</a>
+    &raquo; <a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base-article-categories/troubleshooting'>Technical FAQ</a>
 </p>
 <p class="text-center">
     <input id="ajax-error-try-again" type="button" class="default-btn" value="&laquo; Try Again" />
@@ -38,8 +38,8 @@ $recoveryLink = PrmMng::getInstance()->getValue(PrmMng::PARAM_RECOVERY_LINK);
     <?php } ?>
 </p>
 <p class="text-center">
-    <i style='font-size:11px'>See online help for more details at <a href='https://gamb-duplica-wp.com/my-account/support/' target='_blank'>
-        gamb-duplica-wp.com
+    <i style='font-size:11px'>See online help for more details at <a href='https://gamb-wp-migrator.com/my-account/support/' target='_blank'>
+        gamb-wp-migrator.com
     </a></i>
 </p>
 </div>

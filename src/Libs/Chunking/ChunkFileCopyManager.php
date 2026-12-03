@@ -1,16 +1,16 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Chunking;
+namespace GambWPMigrator\Libs\Chunking;
 
-use GambDuplicaWP\Libs\Chunking\Iterators\ChunkFileCopyIterator;
-use GambDuplicaWP\Libs\Chunking\Persistance\NoPersistanceAdapter;
-use GambDuplicaWP\Libs\Chunking\Persistance\PersistanceAdapterInterface;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Chunking\Iterators\ChunkFileCopyIterator;
+use GambWPMigrator\Libs\Chunking\Persistance\NoPersistanceAdapter;
+use GambWPMigrator\Libs\Chunking\Persistance\PersistanceAdapterInterface;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
 
 class ChunkFileCopyManager extends ChunkingManager

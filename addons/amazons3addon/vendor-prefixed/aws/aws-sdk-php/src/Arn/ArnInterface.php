@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn;
+namespace VendorGambWPMigrator\Aws\Arn;
 
 /**
  * Amazon Resource Names (ARNs) uniquely identify AWS resources. Classes

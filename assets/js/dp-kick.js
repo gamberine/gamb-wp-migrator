@@ -6,8 +6,8 @@ jQuery(document).ready(function () {
     // Start calling the thing every 15 seconds to ensure it runs in a decent amount of time
 
     var data = {
-        action: 'gamb-duplica-wp_pro_process_worker',
-        nonce: dp_gateway['GambDuplicaWP_pro_process_worker_nonce'],
+        action: 'gamb-wp-migrator_pro_process_worker',
+        nonce: dp_gateway['GambWPMigrator_pro_process_worker_nonce'],
     }
 
     dp_kickme = function () {

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api;
+namespace VendorGambWPMigrator\Aws\Api;
 
 /**
  * Builds shape based on shape references.

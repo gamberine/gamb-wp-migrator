@@ -1,26 +1,26 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Upgrade;
+namespace GambWPMigrator\Core\Upgrade;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\MigrationMng;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\MigrationMng;
 
 /**
  * Upgrade logic of plugin resides here
  *
- * GAMB_DUPLICA_WP_Plugin_Upgrade
+ * GAMB_WP_MIGRATOR_Plugin_Upgrade
  */
 class UpgradePlugin
 {
-    const DUP_VERSION_OPT_KEY          = 'gamb-duplica-wp_pro_plugin_version';
-    const DUP_INSTALL_INFO_OPT_KEY     = 'gamb-duplica-wp_pro_install_info';
-    const GAMB_DUPLICA_WP_INSTALL_TIME_OLD_KEY = 'gamb-duplica-wp_pro_install_time';
+    const DUP_VERSION_OPT_KEY          = 'gamb-wp-migrator_pro_plugin_version';
+    const DUP_INSTALL_INFO_OPT_KEY     = 'gamb-wp-migrator_pro_install_info';
+    const GAMB_WP_MIGRATOR_INSTALL_TIME_OLD_KEY = 'gamb-wp-migrator_pro_install_time';
 
     /**
      * Perform activation action.
@@ -41,7 +41,7 @@ class UpgradePlugin
         //Rename installer files if exists
         MigrationMng::renameInstallersPhpFiles();
 
-        do_action('gamb-duplica-wp_pro_after_activation');
+        do_action('gamb-wp-migrator_pro_after_activation');
     }
 
     /**
@@ -51,7 +51,7 @@ class UpgradePlugin
      */
     protected static function newInstallation()
     {
-        UpgradeFunctions::performUpgrade(false, GambDuplicaWP_PRO_VERSION);
+        UpgradeFunctions::performUpgrade(false, GambWPMigrator_PRO_VERSION);
 
         // WordPress Options Hooks
         self::updateOptionVersion();
@@ -67,7 +67,7 @@ class UpgradePlugin
      */
     protected static function updateInstallation($oldVersion)
     {
-        UpgradeFunctions::performUpgrade($oldVersion, GambDuplicaWP_PRO_VERSION);
+        UpgradeFunctions::performUpgrade($oldVersion, GambWPMigrator_PRO_VERSION);
 
         //WordPress Options Hooks
         self::updateOptionVersion();
@@ -86,7 +86,7 @@ class UpgradePlugin
         if (empty($oldVersion) || ($installInfo = get_option(self::DUP_INSTALL_INFO_OPT_KEY, false)) === false) {
             // If is new installation or install info is not set generate new install info
             $installInfo = [
-                'version'    => GambDuplicaWP_PRO_VERSION,
+                'version'    => GambWPMigrator_PRO_VERSION,
                 'time'       => time(),
                 'updateTime' => time(),
             ];
@@ -94,11 +94,11 @@ class UpgradePlugin
             $installInfo['updateTime'] = time();
         }
 
-        if (($installTime = get_option(self::GAMB_DUPLICA_WP_INSTALL_TIME_OLD_KEY, false)) !== false) {
+        if (($installTime = get_option(self::GAMB_WP_MIGRATOR_INSTALL_TIME_OLD_KEY, false)) !== false) {
             // Migrate the previously used option to install info and remove old option if exists
             $installInfo['version'] = $oldVersion;
             $installInfo['time']    = $installTime;
-            delete_option(self::GAMB_DUPLICA_WP_INSTALL_TIME_OLD_KEY);
+            delete_option(self::GAMB_WP_MIGRATOR_INSTALL_TIME_OLD_KEY);
         }
 
         delete_option(self::DUP_INSTALL_INFO_OPT_KEY);
@@ -127,15 +127,15 @@ class UpgradePlugin
     protected static function updateOptionVersion()
     {
         // WordPress Options Hooks
-        if (update_option(self::DUP_VERSION_OPT_KEY, GambDuplicaWP_PRO_VERSION, true) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Couldn't update gamb-duplica-wp_pro_plugin_version so deleting it.");
+        if (update_option(self::DUP_VERSION_OPT_KEY, GambWPMigrator_PRO_VERSION, true) === false) {
+            GAMB_WP_MIGRATOR_Log::trace("Couldn't update gamb-wp-migrator_pro_plugin_version so deleting it.");
 
             delete_option(self::DUP_VERSION_OPT_KEY);
 
-            if (update_option(self::DUP_VERSION_OPT_KEY, GambDuplicaWP_PRO_VERSION, true) === false) { // @phpstan-ignore-line
-                GAMB_DUPLICA_WP_Log::trace("Still couldn\'t update the option!");
+            if (update_option(self::DUP_VERSION_OPT_KEY, GambWPMigrator_PRO_VERSION, true) === false) { // @phpstan-ignore-line
+                GAMB_WP_MIGRATOR_Log::trace("Still couldn\'t update the option!");
             } else { // @phpstan-ignore-line
-                GAMB_DUPLICA_WP_Log::trace("Option updated.");
+                GAMB_WP_MIGRATOR_Log::trace("Option updated.");
             }
         }
     }

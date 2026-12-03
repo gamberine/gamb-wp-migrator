@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\Processors;
+namespace GambWPMigrator\Libs\DupArchive\Processors;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveCreateState;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveCreateState;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class DupArchiveDirectoryProcessor
 {

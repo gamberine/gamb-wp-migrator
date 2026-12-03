@@ -1,20 +1,20 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\MapShape;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\Api\ListShape;
-use VendorGambDuplicaWP\Aws\Api\TimestampShape;
+use VendorGambWPMigrator\Aws\Api\MapShape;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\Api\ListShape;
+use VendorGambWPMigrator\Aws\Api\TimestampShape;
 use XMLWriter;
 /**
  * @internal Formats the XML body of a REST-XML services.
  */
 class XmlBody
 {
-    /** @var \VendorGambDuplicaWP\Aws\Api\Service */
+    /** @var \VendorGambWPMigrator\Aws\Api\Service */
     private $api;
     /**
      * @param Service $api API being used to create the XML body.

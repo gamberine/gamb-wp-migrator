@@ -10,10 +10,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Math\BigInteger\Engines\PHP\Reductions;
+namespace VendorGambWPMigrator\phpseclib3\Math\BigInteger\Engines\PHP\Reductions;
 
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger\Engines\PHP;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger\Engines\PHP\Base;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger\Engines\PHP;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger\Engines\PHP\Base;
 /**
  * PHP Barrett Modular Exponentiation Engine
  *

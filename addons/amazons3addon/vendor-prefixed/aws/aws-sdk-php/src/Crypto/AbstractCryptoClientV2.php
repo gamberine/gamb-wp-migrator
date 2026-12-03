@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\CipherMethod;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Stream;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\CipherMethod;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Stream;
 /**
  * @internal
  */

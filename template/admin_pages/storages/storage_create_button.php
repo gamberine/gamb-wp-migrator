@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Core\CapMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
@@ -34,7 +34,7 @@ if (CapMng::can(CapMng::CAP_STORAGE, false) && !$blur) {
 
     $tipContent = __(
         'Create a new Storage.',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     );
     ?>  
     <span
@@ -46,7 +46,7 @@ if (CapMng::can(CapMng::CAP_STORAGE, false) && !$blur) {
             id="dup-pro-create-new" 
             class="button primary tiny font-bold margin-bottom-0"
         >
-            <?php esc_html_e('Add New', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Add New', 'gamb-wp-migrator'); ?>
         </a>
     </span>
     <?php

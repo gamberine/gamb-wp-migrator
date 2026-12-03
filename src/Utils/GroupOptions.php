@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snapcreek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 use ReflectionClass;
 

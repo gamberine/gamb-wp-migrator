@@ -4,7 +4,7 @@
  * Error handler for test scripts
  * *******************
  * IMPORTANT
- * Don\'t use snap lib functions o other gamb-duplica-wp functions
+ * Don\'t use snap lib functions o other gamb-wp-migrator functions
  * *******************
  *
  * Standard: PSR-2
@@ -14,7 +14,7 @@
  * @package SC\DUPX\U
  */
 
-namespace GambDuplicaWP\Installer\Utils\Tests\WP;
+namespace GambWPMigrator\Installer\Utils\Tests\WP;
 
 use Error;
 use Exception;

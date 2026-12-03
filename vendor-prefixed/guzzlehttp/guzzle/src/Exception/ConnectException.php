@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Exception;
+namespace VendorGambWPMigrator\GuzzleHttp\Exception;
 
-use VendorGambDuplicaWP\Psr\Http\Client\NetworkExceptionInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Client\NetworkExceptionInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Exception thrown when a connection cannot be established.
  *

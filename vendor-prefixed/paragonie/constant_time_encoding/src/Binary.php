@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\ParagonIE\ConstantTime;
+namespace VendorGambWPMigrator\ParagonIE\ConstantTime;
 
 use TypeError;
 /**
@@ -32,7 +32,7 @@ use TypeError;
  * Binary string operators that don't choke on
  * mbstring.func_overload
  *
- * @package VendorGambDuplicaWP\ParagonIE\ConstantTime
+ * @package VendorGambWPMigrator\ParagonIE\ConstantTime
  */
 abstract class Binary
 {

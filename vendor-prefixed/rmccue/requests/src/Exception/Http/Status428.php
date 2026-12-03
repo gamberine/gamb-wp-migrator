@@ -7,9 +7,9 @@
  *
  * @package Requests\Exceptions
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests\Exception\Http;
+namespace VendorGambWPMigrator\WpOrg\Requests\Exception\Http;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\Http;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\Http;
 /**
  * Exception for 428 Precondition Required responses
  *

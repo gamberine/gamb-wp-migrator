@@ -3,15 +3,15 @@
 /**
  * Class that collects the functions of initial checks on the requirements to run the plugin
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Addons;
+namespace GambWPMigrator\Installer\Core\Addons;
 
 abstract class InstAbstractAddonCore
 {
-    const ADDON_DATA_CONTEXT = 'gamb-duplica-wp_addon';
+    const ADDON_DATA_CONTEXT = 'gamb-wp-migrator_addon';
 
     /**
      * Addons instances
@@ -190,7 +190,7 @@ abstract class InstAbstractAddonCore
             'authorURI'         => 'Author URI',
             'requiresWP'        => 'Requires WP min version',
             'requiresPHP'       => 'Requires PHP',
-            'requiresDuplcator' => 'Requires gamb-duplica-wp min version',
+            'requiresDuplcator' => 'Requires gamb-wp-migrator min version',
             'requiresAddons'    => 'Requires addons',
         ];
     }

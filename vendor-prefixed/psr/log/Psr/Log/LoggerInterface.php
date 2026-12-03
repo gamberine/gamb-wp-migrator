@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log;
+namespace VendorGambWPMigrator\Psr\Log;
 
 /**
  * Describes a logger instance.
@@ -111,7 +111,7 @@ interface LoggerInterface
      *
      * @return void
      *
-     * @throws \VendorGambDuplicaWP\Psr\Log\InvalidArgumentException
+     * @throws \VendorGambWPMigrator\Psr\Log\InvalidArgumentException
      */
     public function log($level, $message, array $context = array());
 }

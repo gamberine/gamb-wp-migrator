@@ -10,21 +10,21 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescUsers;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbCleanup;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbDumpIterator;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbUserMode;
-use GambDuplicaWP\Installer\Core\Deploy\Database\DbUtils;
-use GambDuplicaWP\Installer\Core\Deploy\Database\QueryFixes;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescUsers;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbCleanup;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbDumpIterator;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbUserMode;
+use GambWPMigrator\Installer\Core\Deploy\Database\DbUtils;
+use GambWPMigrator\Installer\Core\Deploy\Database\QueryFixes;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 require_once(DUPX_INIT . '/api/class.cpnl.ctrl.php');
 
@@ -198,7 +198,7 @@ class DUPX_DBInstall extends AbstractJsonSerializable
         $paramsManager = PrmMng::getInstance();
         $labelPadSize  = 20;
         Log::info("\n\n\n********************************************************************************");
-        Log::info('* gamb-duplica-wp PRO INSTALL-LOG');
+        Log::info('* gamb-wp-migrator PRO INSTALL-LOG');
         Log::info('* STEP-2 START @ ' . @date('h:i:s'));
         Log::info('* NOTICE: Do NOT post to public sites or forums!!');
         Log::info("********************************************************************************");

@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
 use Iterator;
-use VendorGambDuplicaWP\Aws\Exception\EventStreamDataException;
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Exception\EventStreamDataException;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * @internal Implements a decoder for a binary encoded event stream that will
  * decode, validate, and provide individual events from the stream.

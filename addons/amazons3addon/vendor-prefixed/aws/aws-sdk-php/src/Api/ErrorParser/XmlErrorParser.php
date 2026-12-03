@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\ErrorParser;
+namespace VendorGambWPMigrator\Aws\Api\ErrorParser;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\PayloadParserTrait;
-use VendorGambDuplicaWP\Aws\Api\Parser\XmlParser;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\PayloadParserTrait;
+use VendorGambWPMigrator\Aws\Api\Parser\XmlParser;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Parses XML errors.
  */

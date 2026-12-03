@@ -1,30 +1,30 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Recovery;
+namespace GambWPMigrator\Package\Recovery;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 class BackupPackage extends PackageImporter
 {
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     protected $package;
 
     /**
      * Used for restor backup button
      *
      * @param string          $path    Archiv path
-     * @param GAMB_DUPLICA_WP_Package $package Recovery Backup
+     * @param GAMB_WP_MIGRATOR_Package $package Recovery Backup
      */
-    public function __construct($path, GAMB_DUPLICA_WP_Package $package)
+    public function __construct($path, GAMB_WP_MIGRATOR_Package $package)
     {
         $this->package    = $package;
         $this->archivePwd = $this->package->Archive->getArchivePassword();
@@ -58,7 +58,7 @@ class BackupPackage extends PackageImporter
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_WP_CORE_NEW   => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('abs'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('abs'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_URL_CONTENT_NEW    => [
@@ -66,7 +66,7 @@ class BackupPackage extends PackageImporter
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_CONTENT_NEW   => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('wpcontent'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('wpcontent'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_URL_UPLOADS_NEW    => [
@@ -74,7 +74,7 @@ class BackupPackage extends PackageImporter
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_UPLOADS_NEW   => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('uploads'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('uploads'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_URL_PLUGINS_NEW    => [
@@ -82,7 +82,7 @@ class BackupPackage extends PackageImporter
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_PLUGINS_NEW   => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('plugins'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('plugins'),
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_URL_MUPLUGINS_NEW  => [
@@ -90,7 +90,7 @@ class BackupPackage extends PackageImporter
                 'formStatus' => 'st_infoonly',
             ],
             PrmMng::PARAM_PATH_MUPLUGINS_NEW => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalPaths('muplugins'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalPaths('muplugins'),
                 'formStatus' => 'st_infoonly',
             ],
         ];

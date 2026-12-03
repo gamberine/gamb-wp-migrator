@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\ClientSideMonitoring;
+namespace VendorGambWPMigrator\Aws\ClientSideMonitoring;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
-use VendorGambDuplicaWP\Aws\ResponseContainerInterface;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\ResponseContainerInterface;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * @internal
  */
@@ -107,7 +107,7 @@ abstract class AbstractMonitoringMiddleware implements MonitoringMiddlewareInter
     }
     private function getNewEvent(CommandInterface $cmd, RequestInterface $request)
     {
-        $event = ['Api' => $cmd->getName(), 'ClientId' => $this->getClientId(), 'Region' => $this->getRegion(), 'Service' => $this->getService(), 'Timestamp' => (int) floor(microtime(\true) * 1000), 'UserAgent' => substr($request->getHeaderLine('User-Agent') . ' ' . \VendorGambDuplicaWP\Aws\default_user_agent(), 0, 256), 'Version' => 1];
+        $event = ['Api' => $cmd->getName(), 'ClientId' => $this->getClientId(), 'Region' => $this->getRegion(), 'Service' => $this->getService(), 'Timestamp' => (int) floor(microtime(\true) * 1000), 'UserAgent' => substr($request->getHeaderLine('User-Agent') . ' ' . \VendorGambWPMigrator\Aws\default_user_agent(), 0, 256), 'Version' => 1];
         return $event;
     }
     private function getHost()

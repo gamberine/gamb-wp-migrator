@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\MuPlugin;
+namespace GambWPMigrator\MuPlugin;
 
 /**
  * Mu plugin generator
  */
 class MuGenerator
 {
-    const NAME = 'gamb-duplica-wp-mu-plugin.php';
+    const NAME = 'gamb-wp-migrator-mu-plugin.php';
 
     /**
      * Create mu plugin
@@ -51,13 +51,13 @@ class MuGenerator
      */
     protected static function getPluginContent(): string
     {
-        $pluginVersion = GambDuplicaWP_PRO_VERSION;
+        $pluginVersion = GambWPMigrator_PRO_VERSION;
 
         return <<<MUCONTENT
 <?php
 /**
- * Plugin Name: gamb-duplica-wp mu-plugin
- * Description: gamb-duplica-wp startup utiliy plugin.
+ * Plugin Name: gamb-wp-migrator mu-plugin
+ * Description: gamb-wp-migrator startup utiliy plugin.
  * Version    : {$pluginVersion}
  * Author     : Snap Creek
  * Author URI : http://snapcreek.com
@@ -66,11 +66,11 @@ class MuGenerator
  */
 
 defined('ABSPATH') || exit;
-define('GambDuplicaWP_MU_PLUGIN_VERSION', '{$pluginVersion}');
+define('GambWPMigrator_MU_PLUGIN_VERSION', '{$pluginVersion}');
 
-use GambDuplicaWP\MuPlugin\MuBootstrap;
+use GambWPMigrator\MuPlugin\MuBootstrap;
 
-\$bootstrapFile = WP_PLUGIN_DIR . '/gamb-duplica-wp/src/MuPlugin/MuBootstrap.php';
+\$bootstrapFile = WP_PLUGIN_DIR . '/gamb-wp-migrator/src/MuPlugin/MuBootstrap.php';
 if (file_exists(\$bootstrapFile)) {
     include(\$bootstrapFile);
     if (class_exists(MuBootstrap::class)) {

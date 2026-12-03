@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Utils\ReplaceEngine;
+namespace GambWPMigrator\Installer\Utils\ReplaceEngine;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 /**
  * search and replace item use in manager to creat the search and replace list.

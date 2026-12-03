@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
 /**
  * Interface for adding and retrieving client-side monitoring events

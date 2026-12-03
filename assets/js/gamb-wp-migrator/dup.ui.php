@@ -1,6 +1,6 @@
 <script>
 /*! ============================================================================
-*  UI NAMESPACE: All methods at the top of the gamb-duplica-wp Namespace
+*  UI NAMESPACE: All methods at the top of the gamb-wp-migrator Namespace
 *  =========================================================================== */
 (function ($) {
     /**
@@ -19,10 +19,10 @@
                 url: ajaxurl,
                 dataType: "json",
                 data: {
-                    action: 'GAMB_DUPLICA_WP_UI_ViewState_SaveByPost', 
+                    action: 'GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost', 
                     key: key, 
                     value: value, 
-                    nonce: '<?php echo esc_js(wp_create_nonce('GAMB_DUPLICA_WP_UI_ViewState_SaveByPost')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost')); ?>'
                 },
                 success: function (data) {},
                 error: function (data) {}
@@ -37,9 +37,9 @@
            url: ajaxurl,
            dataType: "json",
            data: {
-            action: 'GAMB_DUPLICA_WP_UI_ViewState_SaveByPost',
+            action: 'GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost',
             states: states,
-            nonce: '<?php echo esc_js(wp_create_nonce('GAMB_DUPLICA_WP_UI_ViewState_SaveByPost')); ?>'
+            nonce: '<?php echo esc_js(wp_create_nonce('GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost')); ?>'
             },
            success: function (data) {},
            error: function (data) {}
@@ -50,7 +50,7 @@
     {
        var scanMode = jQuery('#scan-mode').val();
 
-       if (scanMode == <?php echo (int) GAMB_DUPLICA_WP_DB::PHPDUMP_MODE_MULTI; ?>) {
+       if (scanMode == <?php echo (int) GAMB_WP_MIGRATOR_DB::PHPDUMP_MODE_MULTI; ?>) {
            jQuery('#scan-multithread-size').show();
            jQuery('#scan-chunk-size-label').show();
        } else {
@@ -96,8 +96,8 @@
            type: "POST",
            url: ajaxurl,
            data: {
-               action: 'gamb-duplica-wp_pro_delete_trace_log',
-               nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_delete_trace_log')); ?>'
+               action: 'gamb-wp-migrator_pro_delete_trace_log',
+               nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_delete_trace_log')); ?>'
            },
            success: function (respData) {
                if (reload && respData.success) {

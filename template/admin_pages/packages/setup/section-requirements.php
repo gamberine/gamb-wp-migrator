@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string,mixed> $tplData
  * @var array<string,mixed> $requirements
  */
@@ -27,42 +27,42 @@ if ($requirements['Success']) {
 <div class="dup-box dup-requirements-wrapper">
     <div class="dup-box-title">
         <i class="far fa-check-circle"></i>
-        <?php esc_html_e("Requirements:", 'gamb-duplica-wp'); ?> <div class="dup-sys-fail">Fail</div>
+        <?php esc_html_e("Requirements:", 'gamb-wp-migrator'); ?> <div class="dup-sys-fail">Fail</div>
         <button class="dup-box-arrow">
             <span class="screen-reader-text">
-                <?php esc_html_e('Toggle panel:', 'gamb-duplica-wp') ?> <?php esc_html_e('Requirements:', 'gamb-duplica-wp') ?>
+                <?php esc_html_e('Toggle panel:', 'gamb-wp-migrator') ?> <?php esc_html_e('Requirements:', 'gamb-wp-migrator') ?>
             </span>
         </button>
     </div>
     <div class="dup-box-panel">
         <div class="dup-sys-section">
-            <i><?php esc_html_e("System requirements must pass for the gamb-duplica-wp to work properly.  Click each link for details.", 'gamb-duplica-wp'); ?></i>
+            <i><?php esc_html_e("System requirements must pass for the gamb-wp-migrator to work properly.  Click each link for details.", 'gamb-wp-migrator'); ?></i>
         </div>
 
         <!-- PHP SUPPORT -->
         <div class='dup-sys-req'>
             <div class='dup-sys-title'>
-                <a><?php esc_html_e('PHP Support', 'gamb-duplica-wp'); ?></a>
+                <a><?php esc_html_e('PHP Support', 'gamb-wp-migrator'); ?></a>
                 <div><?php echo esc_html($requirements['PHP']['ALL']); ?></div>
             </div>
             <div class="dup-sys-info dup-info-box">
                 <table class="dup-sys-info-results">
                     <tr>
                         <td>
-                            <?php esc_html_e('PHP Version', 'gamb-duplica-wp'); ?> [<?php echo esc_html(phpversion()); ?>]
+                            <?php esc_html_e('PHP Version', 'gamb-wp-migrator'); ?> [<?php echo esc_html(phpversion()); ?>]
                         </td>
                         <td><?php echo esc_html($requirements['PHP']['VERSION']); ?></td>
                     </tr>  
-                    <?php foreach (GAMB_DUPLICA_WP_Server::getFunctionalitiesCheckList() as $func) { ?>
+                    <?php foreach (GAMB_WP_MIGRATOR_Server::getFunctionalitiesCheckList() as $func) { ?>
                     <tr>
                         <td>
                             <?php
                             switch ($func->getType()) {
                                 case FunctionalityCheck::TYPE_FUNCTION:
-                                    esc_html_e('Function', 'gamb-duplica-wp');
+                                    esc_html_e('Function', 'gamb-wp-migrator');
                                     break;
                                 case FunctionalityCheck::TYPE_CLASS:
-                                    esc_html_e('Class', 'gamb-duplica-wp');
+                                    esc_html_e('Class', 'gamb-wp-migrator');
                                     break;
                                 default:
                                     throw new Exception('Invalid item type');
@@ -75,11 +75,11 @@ if ($requirements['Success']) {
                         <td>
                         <?php
                         if ($func->check()) {
-                            echo esc_html_e('Pass', 'gamb-duplica-wp');
+                            echo esc_html_e('Pass', 'gamb-wp-migrator');
                         } elseif ($func->isRequired()) {
-                            echo esc_html_e('Fail', 'gamb-duplica-wp');
+                            echo esc_html_e('Fail', 'gamb-wp-migrator');
                         } else {
-                            echo esc_html_e('Warning', 'gamb-duplica-wp');
+                            echo esc_html_e('Warning', 'gamb-wp-migrator');
                         }
                         if (strlen($func->troubleshoot) > 0) {
                             echo ' &nbsp; ';
@@ -108,9 +108,9 @@ if ($requirements['Success']) {
                         esc_html__(
                             "PHP versions %s+ including the listed functions are required for the plugin to create a Backup. 
                             For additional information see our online technical FAQs.",
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        esc_html(GambDuplicaWP_PRO_PHP_MINIMUM_VERSION)
+                        esc_html(GambWPMigrator_PRO_PHP_MINIMUM_VERSION)
                     );
                     ?>
                 </small>
@@ -120,15 +120,15 @@ if ($requirements['Success']) {
         <!-- PERMISSIONS -->
         <div class='dup-sys-req'>
             <div class='dup-sys-title'>
-                <a><?php esc_html_e('Permissions', 'gamb-duplica-wp'); ?></a> <div><?php echo esc_html($requirements['IO']['ALL']); ?></div>
+                <a><?php esc_html_e('Permissions', 'gamb-wp-migrator'); ?></a> <div><?php echo esc_html($requirements['IO']['ALL']); ?></div>
             </div>
             <div class="dup-sys-info dup-info-box">
-                <b><?php esc_html_e("Required Paths", 'gamb-duplica-wp'); ?></b>
+                <b><?php esc_html_e("Required Paths", 'gamb-wp-migrator'); ?></b>
                 <div style="padding:3px 0px 0px 15px">
                     <?php
-                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['WPROOT']), esc_html(GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home')));
-                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['SSDIR']), esc_html(GambDuplicaWP_PRO_SSDIR_PATH));
-                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['SSTMP']), esc_html(GambDuplicaWP_PRO_SSDIR_PATH_TMP));
+                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['WPROOT']), esc_html(GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home')));
+                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['SSDIR']), esc_html(GambWPMigrator_PRO_SSDIR_PATH));
+                    printf("<b>%s</b> &nbsp; [%s] <br/>", esc_html($requirements['IO']['SSTMP']), esc_html(GambWPMigrator_PRO_SSDIR_PATH_TMP));
                     ?>
                 </div>
 
@@ -141,8 +141,8 @@ if ($requirements['Success']) {
                     2) Check the owner/group settings for both files and directories. 
                     The PHP script owner and the process owner are different. The script owner owns the PHP script but the process owner 
                     is the user the script is running as, thus determining its capabilities/privileges in the file system. 
-                    For more details contact your host or server administrator or visit the 'Help' menu under gamb-duplica-wp for additional online resources.",
-                    'gamb-duplica-wp'
+                    For more details contact your host or server administrator or visit the 'Help' menu under gamb-wp-migrator for additional online resources.",
+                    'gamb-wp-migrator'
                 );
                 ?>
                 </small>                    
@@ -152,20 +152,20 @@ if ($requirements['Success']) {
         <!-- SERVER SUPPORT -->
         <div class='dup-sys-req'>
             <div class='dup-sys-title'>
-                <a><?php esc_html_e('Server Support', 'gamb-duplica-wp'); ?></a>
+                <a><?php esc_html_e('Server Support', 'gamb-wp-migrator'); ?></a>
                 <div><?php echo esc_html($requirements['SRV']['ALL']); ?></div>
             </div>
             <div class="dup-sys-info dup-info-box">
                 <table class="dup-sys-info-results">
                     <tr>
-                        <td><?php printf("%s [%s]", esc_html__("MySQL Version", 'gamb-duplica-wp'), esc_html(GAMB_DUPLICA_WP_DB::getVersion())); ?></td>
+                        <td><?php printf("%s [%s]", esc_html__("MySQL Version", 'gamb-wp-migrator'), esc_html(GAMB_WP_MIGRATOR_DB::getVersion())); ?></td>
                         <td><?php echo esc_html($requirements['SRV']['MYSQL_VER']); ?></td>
                     </tr>
                 </table>
                 <small>
                     <?php esc_html_e(
                         "MySQL version 5.0+ or better is required.  Contact your server administrator and request MySQL Server 5.0+ be installed.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                 </small>
                 <hr>
@@ -179,7 +179,7 @@ if ($requirements['Success']) {
                     <?php esc_html_e(
                         "The function mysqli_real_escape_string is not working properly. 
                         Please consult host support and ask them to switch to a different PHP version or configuration.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                 </small>
             </div>
@@ -188,12 +188,12 @@ if ($requirements['Success']) {
         <!-- INSTALLATION FILES -->
         <div class='dup-sys-req'>
             <div class='dup-sys-title'>
-                <a><?php esc_html_e('Installation Files', 'gamb-duplica-wp'); ?></a> <div><?php echo esc_html($requirements['RES']['INSTALL']); ?></div>
+                <a><?php esc_html_e('Installation Files', 'gamb-wp-migrator'); ?></a> <div><?php echo esc_html($requirements['RES']['INSTALL']); ?></div>
             </div>
             <div class="dup-sys-info dup-info-box">
                 <?php
                 if ($requirements['RES']['INSTALL'] == 'Pass') :
-                    esc_html_e("No reserved installation files were found from a previous install. You are clear to create a new Backup.", 'gamb-duplica-wp');
+                    esc_html_e("No reserved installation files were found from a previous install. You are clear to create a new Backup.", 'gamb-wp-migrator');
                 else :
                     ?>                     
                     <form method="post" action="<?php echo esc_url(ToolsPageController::getInstance()->getCleanFilesAcrtionUrl()); ?>">
@@ -201,10 +201,10 @@ if ($requirements['Success']) {
                         esc_html_e(
                             "An installer file(s) was found in the WordPress root directory.
                             To archive your data correctly please remove any of these files and try creating your Backup again.",
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         );
                         ?><br/>
-                        <b><?php esc_html_e('Installer file names include', 'gamb-duplica-wp'); ?></b>
+                        <b><?php esc_html_e('Installer file names include', 'gamb-wp-migrator'); ?></b>
                         <ul>
                             <?php foreach (MigrationMng::checkInstallerFilesList() as $filePath) { ?>
                                 <li>
@@ -215,7 +215,7 @@ if ($requirements['Success']) {
                         <input 
                             type='submit' 
                             class='button action' 
-                            value='<?php esc_attr_e('Remove Files Now', 'gamb-duplica-wp') ?>' 
+                            value='<?php esc_attr_e('Remove Files Now', 'gamb-wp-migrator') ?>'
                             style='font-size:10px; margin-top:5px;' 
                         >
                     </form>
@@ -227,9 +227,9 @@ if ($requirements['Success']) {
         <div class="dup-sys-contact">
             <?php
             printf(
-                "<i class='fa fa-question-circle'></i> %s <a href='" . esc_attr(GambDuplicaWP_PRO_TECH_FAQ_URL) . "' target='_blank'>[%s]</a>",
-                esc_html__("For additional help please see the ", 'gamb-duplica-wp'),
-                esc_html__("online FAQs", 'gamb-duplica-wp')
+                "<i class='fa fa-question-circle'></i> %s <a href='" . esc_attr(GambWPMigrator_PRO_TECH_FAQ_URL) . "' target='_blank'>[%s]</a>",
+                esc_html__("For additional help please see the ", 'gamb-wp-migrator'),
+                esc_html__("online FAQs", 'gamb-wp-migrator')
             );
             ?>
         </div>

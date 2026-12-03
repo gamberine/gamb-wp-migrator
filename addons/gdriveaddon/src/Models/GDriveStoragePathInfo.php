@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\GDriveAddon\Models;
+namespace GambWPMigrator\Addons\GDriveAddon\Models;
 
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use VendorGambDuplicaWP\Google\Service\Drive\DriveFile;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use VendorGambWPMigrator\Google\Service\Drive\DriveFile;
 
 class GDriveStoragePathInfo extends StoragePathInfo
 {

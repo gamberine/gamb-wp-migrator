@@ -12,8 +12,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
 
 class DUPX_Validation_test_php_functionalities extends DUPX_Validation_abstract_item
 {
@@ -76,7 +76,7 @@ class DUPX_Validation_test_php_functionalities extends DUPX_Validation_abstract_
 
         $archiveEngine = PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE);
 
-        if ($archiveEngine == GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP || $archiveEngine == GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK) {
+        if ($archiveEngine == GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP || $archiveEngine == GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK) {
             $result[] = new FunctionalityCheck(
                 FunctionalityCheck::TYPE_CLASS,
                 \ZipArchive::class,

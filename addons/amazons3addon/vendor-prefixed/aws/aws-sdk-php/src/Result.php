@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\JmesPath\Env as JmesPath;
+use VendorGambWPMigrator\JmesPath\Env as JmesPath;
 /**
  * AWS result.
  */

@@ -2,17 +2,17 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Index;
+namespace GambWPMigrator\Libs\Index;
 
-use GambDuplicaWP\Libs\Binary\AbstractBinaryEncodable;
+use GambWPMigrator\Libs\Binary\AbstractBinaryEncodable;
 use Generator;
 
 /**
- * The index manager is a class to create, write, read the index file of gamb-duplica-wp.
+ * The index manager is a class to create, write, read the index file of gamb-wp-migrator.
  *
  * @template T of AbstractBinaryEncodable
  */

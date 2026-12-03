@@ -15,11 +15,11 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive\Resource;
+namespace VendorGambWPMigrator\Google\Service\Drive\Resource;
 
-use VendorGambDuplicaWP\Google\Service\Drive\ChangeList;
-use VendorGambDuplicaWP\Google\Service\Drive\Channel;
-use VendorGambDuplicaWP\Google\Service\Drive\StartPageToken;
+use VendorGambWPMigrator\Google\Service\Drive\ChangeList;
+use VendorGambWPMigrator\Google\Service\Drive\Channel;
+use VendorGambWPMigrator\Google\Service\Drive\StartPageToken;
 /**
  * The "changes" collection of methods.
  * Typical usage is:
@@ -28,7 +28,7 @@ use VendorGambDuplicaWP\Google\Service\Drive\StartPageToken;
  *   $changes = $driveService->changes;
  *  </code>
  */
-class Changes extends \VendorGambDuplicaWP\Google\Service\Resource
+class Changes extends \VendorGambWPMigrator\Google\Service\Resource
 {
     /**
      * Gets the starting pageToken for listing future changes.
@@ -44,7 +44,7 @@ class Changes extends \VendorGambDuplicaWP\Google\Service\Resource
      * instead.
      * @opt_param string teamDriveId Deprecated: Use `driveId` instead.
      * @return StartPageToken
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function getStartPageToken($optParams = [])
     {
@@ -91,7 +91,7 @@ class Changes extends \VendorGambDuplicaWP\Google\Service\Resource
      * instead.
      * @opt_param string teamDriveId Deprecated: Use `driveId` instead.
      * @return ChangeList
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function listChanges($pageToken, $optParams = [])
     {
@@ -139,7 +139,7 @@ class Changes extends \VendorGambDuplicaWP\Google\Service\Resource
      * instead.
      * @opt_param string teamDriveId Deprecated: Use `driveId` instead.
      * @return Channel
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function watch($pageToken, Channel $postBody, $optParams = [])
     {
@@ -149,4 +149,4 @@ class Changes extends \VendorGambDuplicaWP\Google\Service\Resource
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(Changes::class, 'VendorGambDuplicaWP\Google_Service_Drive_Resource_Changes');
+class_alias(Changes::class, 'VendorGambWPMigrator\Google_Service_Drive_Resource_Changes');

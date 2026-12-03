@@ -3,11 +3,11 @@
 /**
  * Controller interface
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
 interface ControllerInterface
 {

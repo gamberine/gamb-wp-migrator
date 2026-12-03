@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
@@ -19,8 +19,8 @@ HELP FORM -->
     <?php if ($archiveConfig->brand['isDefault']) : ?>
         <div class="help-online"><br/>
             <i class="far fa-file-alt fa-sm"></i> For complete help visit <br/>
-            <a href="<?php echo DUPX_Constants::FAQ_URL; ?>" target="_blank">gamb-duplica-wp Migration and Backup Online Help</a> <br/>
-            <small class="hlp-lite-hide">The <sup class="hlp-pro-lbl">Pro</sup> tag indicates the feature is only available in gamb-duplica-wp Pro</small>
+            <a href="<?php echo DUPX_Constants::FAQ_URL; ?>" target="_blank">gamb-wp-migrator Migration and Backup Online Help</a> <br/>
+            <small class="hlp-lite-hide">The <sup class="hlp-pro-lbl">Pro</sup> tag indicates the feature is only available in gamb-wp-migrator Pro</small>
         </div>
     <?php endif; ?>
 

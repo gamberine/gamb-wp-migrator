@@ -2,25 +2,25 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Addons\DropboxAddon\Models\DropboxStorage;
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Addons\DropboxAddon\Models\DropboxStorage;
+use GambWPMigrator\Core\Views\TplMng;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Package $package
+ * @var GAMB_WP_MIGRATOR_Package $package
  */
 $package = $tplData['package'];
-$global  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
 global $wp_version;
 ?>
@@ -28,9 +28,9 @@ global $wp_version;
 SETUP
 ================================================================ -->
 <div class="details-title">
-    <i class="fas fa-tasks fa-sm fa-fw"></i> <?php esc_html_e("Setup", 'gamb-duplica-wp'); ?>
+    <i class="fas fa-tasks fa-sm fa-fw"></i> <?php esc_html_e("Setup", 'gamb-wp-migrator'); ?>
     <div class="dup-more-details">
-        <a href="site-health.php" target="_blank" title="<?php esc_attr_e('Site Health', 'gamb-duplica-wp'); ?>">
+        <a href="site-health.php" target="_blank" title="<?php esc_attr_e('Site Health', 'gamb-wp-migrator'); ?>">
             <i class="fas fa-file-medical-alt"></i>
         </a>
     </div>

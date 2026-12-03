@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Models;
+namespace GambWPMigrator\Installer\Models;
 
 class ImportUser
 {

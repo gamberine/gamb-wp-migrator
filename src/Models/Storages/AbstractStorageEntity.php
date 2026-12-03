@@ -1,29 +1,29 @@
 <?php
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
 use classObj;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GAMB_DUPLICA_WP_Storage_Entity;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GAMB_WP_MIGRATOR_Storage_Entity;
 use DateTime;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\IncrementalStatusMessage;
-use GambDuplicaWP\Utils\Settings\ModelMigrateSettingsInterface;
-use GambDuplicaWP\Package\Storage\StorageTransferChunkFiles;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\IncrementalStatusMessage;
+use GambWPMigrator\Utils\Settings\ModelMigrateSettingsInterface;
+use GambWPMigrator\Package\Storage\StorageTransferChunkFiles;
 use Error;
 use Exception;
 use ReflectionClass;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
-abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity implements AbstractStorageEntityInterface, ModelMigrateSettingsInterface
+abstract class AbstractStorageEntity extends GAMB_WP_MIGRATOR_Storage_Entity implements AbstractStorageEntityInterface, ModelMigrateSettingsInterface
 {
     /** @var int */
     const BACKUP_RECORDS_REMOVE_ALL = 0;
@@ -57,7 +57,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
      */
     public function __construct()
     {
-        $this->name         = __('New Storage', "gamb-duplica-wp");
+        $this->name         = __('New Storage', "gamb-wp-migrator");
         $this->storage_type = static::getSType();
         $this->legacyEntity = false;
         $this->testLog      = new IncrementalStatusMessage();
@@ -71,7 +71,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
      */
     public static function getType()
     {
-        return 'GAMB_DUPLICA_WP_Storage_Entity';
+        return 'GAMB_WP_MIGRATOR_Storage_Entity';
     }
 
     /**
@@ -124,7 +124,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     {
         $data = parent::__serialize();
 
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->isEncryptionEnabled()) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isEncryptionEnabled()) {
             if (($dataString = JsonSerialize::serialize($data['config'])) == false) {
                 throw new Exception('Error serialize storage config');
             }
@@ -255,7 +255,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             $class = self::$storageTypes[$type] ?? UnknownStorage::class;
             $data  = [];
         }
-        return apply_filters('gamb-duplica-wp_pro_storage_type_class', $class, $type, $data);
+        return apply_filters('gamb-wp-migrator_pro_storage_type_class', $class, $type, $data);
     }
 
     /**
@@ -311,7 +311,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         $this->adapter = null; // Reset the adapter on update
         $this->name    = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'name', '');
         if (strlen($this->name) == 0) {
-            $message = __('Storage name is required.', 'gamb-duplica-wp');
+            $message = __('Storage name is required.', 'gamb-wp-migrator');
             return false;
         }
         $this->notes = SnapUtil::sanitizeDefaultInput(SnapUtil::INPUT_REQUEST, 'notes', '');
@@ -394,7 +394,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         $result = sprintf(
             __(
                 'The Storage %s is not supported on this server.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             static::getStypeName()
         );
@@ -492,11 +492,11 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     /**
      * Return Backup transfer files
      *
-     * @param GAMB_DUPLICA_WP_Package $package the Backup
+     * @param GAMB_WP_MIGRATOR_Package $package the Backup
      *
      * @return array<string,string> return array from => to
      */
-    protected function getPackageTransferFiles(GAMB_DUPLICA_WP_Package $package)
+    protected function getPackageTransferFiles(GAMB_WP_MIGRATOR_Package $package)
     {
         return [
             $package->Installer->getSafeFilePath() => $package->Installer->getInstallerName(),
@@ -507,14 +507,14 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     /**
      * Copies the Backup files from the default local storage to another local storage location
      *
-     * @param GAMB_DUPLICA_WP_Package             $package     the Backup
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $upload_info the upload info
+     * @param GAMB_WP_MIGRATOR_Package             $package     the Backup
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info the upload info
      *
      * @return void
      */
-    public function copyFromDefault(GAMB_DUPLICA_WP_Package $package, GAMB_DUPLICA_WP_Package_Upload_Info $upload_info)
+    public function copyFromDefault(GAMB_WP_MIGRATOR_Package $package, GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info)
     {
-        GAMB_DUPLICA_WP_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
+        GAMB_WP_MIGRATOR_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
 
         $storageUpload = new StorageTransferChunkFiles(
             [
@@ -531,23 +531,23 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
 
         switch ($storageUpload->start()) {
             case StorageTransferChunkFiles::CHUNK_COMPLETE:
-                GAMB_DUPLICA_WP_Log::trace('LOCAL UPLOAD IN CHUNKS COMPLETED');
+                GAMB_WP_MIGRATOR_Log::trace('LOCAL UPLOAD IN CHUNKS COMPLETED');
                 $upload_info->copied_installer = true;
                 $upload_info->copied_archive   = true;
 
                 if ($this->config['max_packages'] > 0) {
-                    GAMB_DUPLICA_WP_Log::trace('Purge old local Backups');
+                    GAMB_WP_MIGRATOR_Log::trace('Purge old local Backups');
                     $this->purgeOldPackages();
                 }
-                do_action('gamb-duplica-wp_pro_upload_complete', $upload_info);
+                do_action('gamb-wp-migrator_pro_upload_complete', $upload_info);
                 break;
             case StorageTransferChunkFiles::CHUNK_STOP:
-                GAMB_DUPLICA_WP_Log::trace('LOCAL UPLOAD IN CHUNKS NOT COMPLETED >> CONTINUE NEXT CHUNK');
+                GAMB_WP_MIGRATOR_Log::trace('LOCAL UPLOAD IN CHUNKS NOT COMPLETED >> CONTINUE NEXT CHUNK');
                 //do nothing for now
                 break;
             case StorageTransferChunkFiles::CHUNK_ERROR:
             default:
-                GAMB_DUPLICA_WP_Log::infoTrace('Local upload in chunks, upload error: ' . $storageUpload->getLastErrorMessage());
+                GAMB_WP_MIGRATOR_Log::infoTrace('Local upload in chunks, upload error: ' . $storageUpload->getLastErrorMessage());
                 $upload_info->increaseFailureCount();
         }
         $package->update();
@@ -556,23 +556,23 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     /**
      * Copies the Backup files from the default local storage to another local storage location
      *
-     * @param GAMB_DUPLICA_WP_Package             $package     the Backup
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $upload_info the upload info
+     * @param GAMB_WP_MIGRATOR_Package             $package     the Backup
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info the upload info
      *
      * @return void
      */
-    public function copyToDefault(GAMB_DUPLICA_WP_Package $package, GAMB_DUPLICA_WP_Package_Upload_Info $upload_info)
+    public function copyToDefault(GAMB_WP_MIGRATOR_Package $package, GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info)
     {
-        GAMB_DUPLICA_WP_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
+        GAMB_WP_MIGRATOR_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
 
-        $archiveTmpPath   = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $package->Archive->getArchiveName() . '.part';
-        $installerTmpPath = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $package->Installer->getInstallerName() . '.part';
+        $archiveTmpPath   = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $package->Archive->getArchiveName() . '.part';
+        $installerTmpPath = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $package->Installer->getInstallerName() . '.part';
         $replacements     = [
             $package->Installer->getInstallerName() => $installerTmpPath,
             $package->Archive->getArchiveName()     => $archiveTmpPath,
         ];
 
-        GAMB_DUPLICA_WP_Log::infoTrace("Download chunk size: " . $this->getDownloadChunkSize());
+        GAMB_WP_MIGRATOR_Log::infoTrace("Download chunk size: " . $this->getDownloadChunkSize());
 
         $storageDownload = new StorageTransferChunkFiles(
             [
@@ -590,7 +590,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
 
         switch ($storageDownload->start()) {
             case StorageTransferChunkFiles::CHUNK_COMPLETE:
-                GAMB_DUPLICA_WP_Log::trace('DOWNLOAD FROM REMOTE IN CHUNKS COMPLETED');
+                GAMB_WP_MIGRATOR_Log::trace('DOWNLOAD FROM REMOTE IN CHUNKS COMPLETED');
                 if (
                     $this->renamePartDownloadFiles(
                         $installerTmpPath,
@@ -601,17 +601,17 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
                     ) == false
                 ) {
                     // No retry on file rename error
-                    GAMB_DUPLICA_WP_Log::infoTrace("Upload failed without retry [Storage Id: $this->id]");
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Upload failed without retry [Storage Id: $this->id]");
                     $upload_info->uploadFailed();
                 }
                 break;
             case StorageTransferChunkFiles::CHUNK_STOP:
-                GAMB_DUPLICA_WP_Log::trace('DOWNLOAD IN CHUNKS NOT COMPLETED >> CONTINUE NEXT CHUNK');
+                GAMB_WP_MIGRATOR_Log::trace('DOWNLOAD IN CHUNKS NOT COMPLETED >> CONTINUE NEXT CHUNK');
                 //do nothing for now
                 break;
             case StorageTransferChunkFiles::CHUNK_ERROR:
             default:
-                GAMB_DUPLICA_WP_Log::infoTrace('Local download in chunks, download error: ' . $storageDownload->getLastErrorMessage());
+                GAMB_WP_MIGRATOR_Log::infoTrace('Local download in chunks, download error: ' . $storageDownload->getLastErrorMessage());
                 $upload_info->increaseFailureCount();
         }
         $package->update();
@@ -624,7 +624,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
      * @param string                      $installerPath    Installer file path
      * @param string                      $archiveTmpPath   Archive part file path
      * @param string                      $archivePath      Archive file path
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo       the upload info
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo       the upload info
      *
      * @return bool True if success, false otherwise
      */
@@ -633,7 +633,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         $installerPath,
         $archiveTmpPath,
         $archivePath,
-        GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo
+        GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo
     ) {
         if (
             SnapIO::rename(
@@ -642,7 +642,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
                 true
             ) == false
         ) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to rename part file [{$installerTmpPath}] to installer file [{$installerPath}]");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to rename part file [{$installerTmpPath}] to installer file [{$installerPath}]");
             return false;
         } else {
             $uploadInfo->copied_installer = true;
@@ -655,7 +655,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
                 true
             ) == false
         ) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to rename part file [{$archiveTmpPath}] to archive file [{$archivePath}]");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to rename part file [{$archiveTmpPath}] to archive file [{$archivePath}]");
             return false;
         } else {
             $uploadInfo->copied_archive = true;
@@ -667,16 +667,16 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     /**
      * Returns true if the storage has the backup
      *
-     * @param GAMB_DUPLICA_WP_Package $package the Backup
+     * @param GAMB_WP_MIGRATOR_Package $package the Backup
      *
      * @return bool
      */
-    public function hasPackage(GAMB_DUPLICA_WP_Package $package)
+    public function hasPackage(GAMB_WP_MIGRATOR_Package $package)
     {
         try {
             return $this->getAdapter()->isFile($package->Archive->getArchiveName());
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, 'Error getting storage adapter');
+            GAMB_WP_MIGRATOR_Log::traceException($e, 'Error getting storage adapter');
             return false;
         }
     }
@@ -692,7 +692,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         $fullFilesList = $adapter->scanDir('', true, false);
         $packagesList  = array_filter(
             $fullFilesList,
-            fn($file): bool => preg_match(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, $file) === 1
+            fn($file): bool => preg_match(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, $file) === 1
         );
         return ($this->config['max_packages'] > 0 && count($packagesList) >= $this->config['max_packages']);
     }
@@ -712,29 +712,29 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             return [];
         }
 
-        GAMB_DUPLICA_WP_Log::infoTrace("Attempting to purge old Backups at " . $this->name . '[ID: ' . $this->id . '] type: ' . $this->getSTypeName());
+        GAMB_WP_MIGRATOR_Log::infoTrace("Attempting to purge old Backups at " . $this->name . '[ID: ' . $this->id . '] type: ' . $this->getSTypeName());
 
         $result        = [];
-        $global        = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global        = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $adapter       = $this->getAdapter();
         $fullFilesList = $adapter->scanDir('', true, false);
         $filesToPurge  = self::getPurgeFileList($fullFilesList, $this->config['max_packages'], $exclude);
         try {
             foreach ($filesToPurge as $file) {
                 if (!$adapter->delete($file)) {
-                    GAMB_DUPLICA_WP_Log::infoTrace("Failed to purge backup from remote storage: " . $file);
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Failed to purge backup from remote storage: " . $file);
                     continue;
                 }
                 $result[] = $file;
 
-                if (preg_match(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, $file) !== 1) {
+                if (preg_match(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, $file) !== 1) {
                     // Skip non-archive files
                     continue;
                 }
 
-                $package = GAMB_DUPLICA_WP_Package::getByArchiveName($file);
+                $package = GAMB_WP_MIGRATOR_Package::getByArchiveName($file);
                 if ($package === null) {
-                    GAMB_DUPLICA_WP_Log::infoTrace("Won't update package storage status, package not found");
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Won't update package storage status, package not found");
                     continue;
                 }
 
@@ -745,11 +745,11 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
                 );
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTraceException($e, "FAIL: purge Backup for storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
+            GAMB_WP_MIGRATOR_Log::infoTraceException($e, "FAIL: purge Backup for storage " . $this->name . '[ID: ' . $this->id . '] type:' . $this->getStypeName());
             return false;
         }
 
-        GAMB_DUPLICA_WP_Log::infoTrace("Purge of old Backups at " . $this->name . '[ID: ' . $this->id . "] storage completed. Num packages deleted " . count($result));
+        GAMB_WP_MIGRATOR_Log::infoTrace("Purge of old Backups at " . $this->name . '[ID: ' . $this->id . "] storage completed. Num packages deleted " . count($result));
         return $result;
     }
 
@@ -769,7 +769,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     {
         $backupList = array_filter(
             $fullFileList,
-            fn($file): bool => preg_match(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, $file) === 1
+            fn($file): bool => preg_match(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, $file) === 1
         );
 
         if (count($backupList) <= $maxBackups) {
@@ -816,17 +816,17 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     public static function sortBackupListByDate(&$backupList, $ascending = true)
     {
         // Calculate the date string position and length
-        $dateStrLen = strlen(date(GAMB_DUPLICA_WP_Package::PACKAGE_HASH_DATE_FORMAT));
+        $dateStrLen = strlen(date(GAMB_WP_MIGRATOR_Package::PACKAGE_HASH_DATE_FORMAT));
         $dateStrPos = -(strlen('_archive.zip') + $dateStrLen);
 
         // Sort by reverse creation time
         usort($backupList, function ($a, $b) use ($dateStrPos, $dateStrLen, $ascending) {
             $aDate = DateTime::createFromFormat(
-                GAMB_DUPLICA_WP_Package::PACKAGE_HASH_DATE_FORMAT,
+                GAMB_WP_MIGRATOR_Package::PACKAGE_HASH_DATE_FORMAT,
                 substr($a, $dateStrPos, $dateStrLen)
             )->getTimestamp();
             $bDate = DateTime::createFromFormat(
-                GAMB_DUPLICA_WP_Package::PACKAGE_HASH_DATE_FORMAT,
+                GAMB_WP_MIGRATOR_Package::PACKAGE_HASH_DATE_FORMAT,
                 substr($b, $dateStrPos, $dateStrLen)
             )->getTimestamp();
 
@@ -853,7 +853,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         ob_start();
         ?>
         <div>
-            <label><?php esc_html_e('Location', 'gamb-duplica-wp') ?>:</label>
+            <label><?php esc_html_e('Location', 'gamb-wp-migrator') ?>:</label>
             <?php
                 echo wp_kses(
                     $this->getHtmlLocationLink(),
@@ -927,31 +927,31 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Transferring to %1$s folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Transferring to %1$s folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Transfer to %1$s folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Transfer to %1$s folder %2$s is pending', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to transfer to %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to transfer to %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could transfer to %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could transfer to %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Transferred Backup to %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Transferred Backup to %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
@@ -972,31 +972,31 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         switch ($key) {
             case 'action':
                 return sprintf(
-                    __('Downloading from %1$s folder:<br/> <i>%2$s</i>', "gamb-duplica-wp"),
+                    __('Downloading from %1$s folder:<br/> <i>%2$s</i>', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'pending':
                 return sprintf(
-                    __('Download from %1$s folder %2$s is pending', "gamb-duplica-wp"),
+                    __('Download from %1$s folder %2$s is pending', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'failed':
                 return sprintf(
-                    __('Failed to download from %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Failed to download from %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'cancelled':
                 return sprintf(
-                    __('Cancelled before could download from %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Cancelled before could download from %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
             case 'success':
                 return sprintf(
-                    __('Downloaded Backup from %1$s folder %2$s', "gamb-duplica-wp"),
+                    __('Downloaded Backup from %1$s folder %2$s', "gamb-wp-migrator"),
                     $this->getStypeName(),
                     $this->getStorageFolder()
                 );
@@ -1169,16 +1169,16 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
     public function test(&$message = '')
     {
         $this->testLog->reset();
-        $message = sprintf(__('Testing %s storage...', 'gamb-duplica-wp'), $this->getStypeName());
+        $message = sprintf(__('Testing %s storage...', 'gamb-wp-migrator'), $this->getStypeName());
         $this->testLog->addMessage($message);
 
         if (static::isSupported() == false) {
-            $message = sprintf(__('Storage %s isn\'t supported on current server', 'gamb-duplica-wp'), $this->getStypeName());
+            $message = sprintf(__('Storage %s isn\'t supported on current server', 'gamb-wp-migrator'), $this->getStypeName());
             $this->testLog->addMessage($message);
             return false;
         }
         if ($this->isValid() == false) {
-            $message = sprintf(__('Storage %s config data isn\'t valid', 'gamb-duplica-wp'), $this->getStypeName());
+            $message = sprintf(__('Storage %s config data isn\'t valid', 'gamb-wp-migrator'), $this->getStypeName());
             $this->testLog->addMessage($message);
             return false;
         }
@@ -1192,50 +1192,50 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
         }
         $testFileName = 'dup_test_' . md5(uniqid((string) random_int(0, mt_getrandmax()), true)) . '.txt';
 
-        $this->testLog->addMessage(sprintf(__('Checking if the temporary file exists "%1$s"...', 'gamb-duplica-wp'), $testFileName));
+        $this->testLog->addMessage(sprintf(__('Checking if the temporary file exists "%1$s"...', 'gamb-wp-migrator'), $testFileName));
         if ($adapter->exists($testFileName)) {
             $this->testLog->addMessage(sprintf(__(
                 'File with the temporary file name already exists, please try again "%1$s"',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ), $testFileName));
-            $message = __('File with the temporary file name already exists, please try again', 'gamb-duplica-wp');
+            $message = __('File with the temporary file name already exists, please try again', 'gamb-wp-migrator');
             return false;
         }
 
-        $this->testLog->addMessage(sprintf(__('Creating temporary file "%1$s"...', 'gamb-duplica-wp'), $testFileName));
+        $this->testLog->addMessage(sprintf(__('Creating temporary file "%1$s"...', 'gamb-wp-migrator'), $testFileName));
         if (!$adapter->createFile($testFileName, 'test')) {
             $this->testLog->addMessage(
                 __(
                     'There was a problem when storing the temporary file',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 )
             );
-            $message = __('There was a problem storing the temporary file', 'gamb-duplica-wp');
+            $message = __('There was a problem storing the temporary file', 'gamb-wp-migrator');
             return false;
         }
 
-        $this->testLog->addMessage(sprintf(__('Checking if the temporary file exists "%1$s"...', 'gamb-duplica-wp'), $testFileName));
+        $this->testLog->addMessage(sprintf(__('Checking if the temporary file exists "%1$s"...', 'gamb-wp-migrator'), $testFileName));
         if (!$adapter->isFile($testFileName)) {
             $this->testLog->addMessage(sprintf(__(
                 'The temporary file was not found "%1$s"',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ), $testFileName));
-            $message = __('The temporary file was not found', 'gamb-duplica-wp');
+            $message = __('The temporary file was not found', 'gamb-wp-migrator');
             return false;
         }
 
-        $this->testLog->addMessage(sprintf(__('Deleting temporary file "%1$s"...', 'gamb-duplica-wp'), $testFileName));
+        $this->testLog->addMessage(sprintf(__('Deleting temporary file "%1$s"...', 'gamb-wp-migrator'), $testFileName));
         if (!$adapter->delete($testFileName)) {
             $this->testLog->addMessage(sprintf(__(
                 'There was a problem when deleting the temporary file "%1$s"',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ), $testFileName));
-            $message = __('There was a problem deleting the temporary file', 'gamb-duplica-wp');
+            $message = __('There was a problem deleting the temporary file', 'gamb-wp-migrator');
             return false;
         }
 
-        $this->testLog->addMessage(__('Successfully stored and deleted file', 'gamb-duplica-wp'));
-        $message = __('Successfully stored and deleted file', 'gamb-duplica-wp');
+        $this->testLog->addMessage(__('Successfully stored and deleted file', 'gamb-wp-migrator'));
+        $message = __('Successfully stored and deleted file', 'gamb-wp-migrator');
         return true;
     }
 
@@ -1294,7 +1294,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             }
             $prop->setAccessible(true);
             if ($prop->getName() == 'name') {
-                $newName = sprintf(__('%1$s - Copy', "gamb-duplica-wp"), $prop->getValue($source));
+                $newName = sprintf(__('%1$s - Copy', "gamb-wp-migrator"), $prop->getValue($source));
                 $prop->setValue($target, $newName);
             } else {
                 $prop->setValue($target, $prop->getValue($source));
@@ -1374,7 +1374,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             return false;
         }
 
-        do_action('gamb-duplica-wp_pro_after_storage_create', $id);
+        do_action('gamb-wp-migrator_pro_after_storage_create', $id);
         return $id;
     }
 
@@ -1391,10 +1391,10 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             return false;
         }
 
-        GAMB_DUPLICA_WP_Package::by_status_callback(function (GAMB_DUPLICA_WP_Package $package) use ($id): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(function (GAMB_WP_MIGRATOR_Package $package) use ($id): void {
             foreach ($package->upload_infos as $key => $upload_info) {
                 if ($upload_info->getStorageId() == $id) {
-                    GAMB_DUPLICA_WP_Log::traceObject("deleting uploadinfo from package $package->ID", $upload_info);
+                    GAMB_WP_MIGRATOR_Log::traceObject("deleting uploadinfo from package $package->ID", $upload_info);
                     unset($package->upload_infos[$key]);
                     $package->save();
                     break;
@@ -1402,7 +1402,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             }
         });
 
-        GAMB_DUPLICA_WP_Schedule_Entity::listCallback(function (GAMB_DUPLICA_WP_Schedule_Entity $schedule) use ($id): void {
+        GAMB_WP_MIGRATOR_Schedule_Entity::listCallback(function (GAMB_WP_MIGRATOR_Schedule_Entity $schedule) use ($id): void {
             if (($key = array_search($id, $schedule->storage_ids)) !== false) {
                 $key = (int) $key;
                 //use array_splice() instead of unset() to reset keys
@@ -1414,7 +1414,7 @@ abstract class AbstractStorageEntity extends GAMB_DUPLICA_WP_Storage_Entity impl
             }
         });
 
-        do_action('gamb-duplica-wp_pro_after_storage_delete', $id);
+        do_action('gamb-wp-migrator_pro_after_storage_delete', $id);
 
         return true;
     }

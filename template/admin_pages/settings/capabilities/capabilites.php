@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -25,28 +25,28 @@ defined("ABSPATH") or die("");
     <?php $tplData['actions'][SettingsPageController::ACTION_CAPABILITIES_SAVE]->getActionNonceFileds(); ?>
     <div class="dup-capabilities-selector-wrapper" >
         <h3 class="title">
-            <?php esc_html_e('Roles and Permissions', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Roles and Permissions', 'gamb-wp-migrator') ?>
         </h3>
         <?php $tplMng->render('admin_pages/settings/capabilities/no_license_message'); ?>
         <p>
             <?php
             esc_html_e(
-                'Select the user roles and/or users that are allowed to manage different aspects of gamb-duplica-wp.',
-                'gamb-duplica-wp'
+                'Select the user roles and/or users that are allowed to manage different aspects of gamb-wp-migrator.',
+                'gamb-wp-migrator'
             ); ?><br>
             <?php if (!is_multisite()) {
                 esc_html_e(
                     'By default, all permissions are provided only to administrator users.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?> <br>
             <?php }
             esc_html_e(
                 'Some capabilities depend on others so if you select for example storage capability automatically the Backup read and Backup edit capabilities are assigned.', // phpcs:ignore Generic.Files.LineLength
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?><br>
             <b>
-                <?php esc_html_e('It is not possible to self remove the manage settings capabilities.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('It is not possible to self remove the manage settings capabilities.', 'gamb-wp-migrator'); ?>
             </b>
         </p>
         <?php if (is_multisite()) { ?>
@@ -56,7 +56,7 @@ defined("ABSPATH") or die("");
                 <?php esc_html_e(
                     'In multisite installations, only Super Admin users can be granted access of any type. By default, all 
                     Super Admin users are granted all permissions.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </b>
         </p>
@@ -141,7 +141,7 @@ defined("ABSPATH") or die("");
         <input 
             type="submit" name="submit" id="submit" 
             class="button primary small" 
-            value="<?php esc_attr_e('Update Capabilities', 'gamb-duplica-wp') ?>"
+            value="<?php esc_attr_e('Update Capabilities', 'gamb-wp-migrator') ?>"
             <?php disabled(License::can(License::CAPABILITY_CAPABILITIES_MNG), false); ?>
         >
         &nbsp;
@@ -149,16 +149,16 @@ defined("ABSPATH") or die("");
             id="dup-capabilities-reset"
             class="button secondary hollow small"
         >
-            <?php esc_html_e('Reset to Default', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Reset to Default', 'gamb-wp-migrator'); ?>
         </button>
     </p>
 </form>
 
 <?php
 //Delete Dialog
-$dlgDelete             = new GAMB_DUPLICA_WP_UI_Dialog();
-$dlgDelete->title      = __('Are you sure do you want to reset the capabilities to default?', 'gamb-duplica-wp');
-$dlgDelete->message    = '<p>' . __('This action will reassign all the capabilities of the Administrator role.', 'gamb-duplica-wp') . '<p>';
+$dlgDelete             = new GAMB_WP_MIGRATOR_UI_Dialog();
+$dlgDelete->title      = __('Are you sure do you want to reset the capabilities to default?', 'gamb-wp-migrator');
+$dlgDelete->message    = '<p>' . __('This action will reassign all the capabilities of the Administrator role.', 'gamb-wp-migrator') . '<p>';
 $dlgDelete->jsCallback = 'DupPro.Settings.CapabilitesReset()';
 $dlgDelete->initConfirm();
 ?>
@@ -180,8 +180,8 @@ $dlgDelete->initConfirm();
                     let query = {
                         search: params.term,
                         page: params.page || 1,
-                        action: 'gamb-duplica-wp_settings_cap_users_list',
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_settings_cap_users_list')); ?>'
+                        action: 'gamb-wp-migrator_settings_cap_users_list',
+                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_settings_cap_users_list')); ?>'
                     }
                     return query;
                 },
@@ -190,7 +190,7 @@ $dlgDelete->initConfirm();
                 },
                 cache: true
             },
-            placeholder: <?php echo json_encode(__('Search roles or users', 'gamb-duplica-wp')); ?>,
+            placeholder: <?php echo json_encode(__('Search roles or users', 'gamb-wp-migrator')); ?>,
             minimumInputLength: <?php echo (License::can(License::CAPABILITY_CAPABILITIES_MNG_PLUS) ? 2 : 0); ?>
         });
 

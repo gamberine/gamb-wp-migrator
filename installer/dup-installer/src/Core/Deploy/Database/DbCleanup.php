@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Database;
+namespace  GambWPMigrator\Installer\Core\Deploy\Database;
 
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;
 use DUPX_DBInstall;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 
@@ -75,7 +75,7 @@ class DbCleanup
             self::deletePackageInBackup();
         } else {
             Log::info("EMPTY PACKAGES TABLE");
-            self::emptyGambDuplicaWPPackages();
+            self::emptyGambWPMigratorPackages();
         }
     }
 
@@ -105,7 +105,7 @@ class DbCleanup
             }
         } else {
             $optionsTableList[]  = mysqli_real_escape_string($dbh, DUPX_DB_Functions::getOptionsTableName());
-            $deleteOptionConds[] = '`option_name` = "gamb-duplica-wp_pro_plugin_data_stats"';
+            $deleteOptionConds[] = '`option_name` = "gamb-wp-migrator_pro_plugin_data_stats"';
         }
 
         $deleteOptionConds[] = '`option_name` LIKE "\_transient%"';
@@ -144,7 +144,7 @@ class DbCleanup
         Log::info("CLEANUP CURRENT PACKAGE STATUS ID " . $packageId);
 
         $optionsTable = mysqli_real_escape_string($dbh, DUPX_DB_Functions::getOptionsTableName());
-        DUPX_DB::mysqli_query($dbh, "DELETE FROM `" . $optionsTable . "` WHERE `option_name` = 'gamb-duplica-wp_pro_package_active'");
+        DUPX_DB::mysqli_query($dbh, "DELETE FROM `" . $optionsTable . "` WHERE `option_name` = 'gamb-wp-migrator_pro_package_active'");
 
         $overwriteData = PrmMng::getInstance()->getValue(PrmMng::PARAM_OVERWRITE_SITE_DATA);
         if (!$overwriteData['packagesTableExists']) {
@@ -155,11 +155,11 @@ class DbCleanup
     }
 
     /**
-     * Empty gamb-duplica-wp packages table
+     * Empty gamb-wp-migrator packages table
      *
      * @return int return number of packages deleted
      */
-    protected static function emptyGambDuplicaWPPackages()
+    protected static function emptyGambWPMigratorPackages()
     {
         Log::info("CLEAN PACKAGES");
         $dbh           = DUPX_DB_Functions::getInstance()->dbConnection();

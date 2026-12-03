@@ -1,31 +1,31 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Utils\Email\EmailSummary;
+use GambWPMigrator\Utils\Email\EmailSummary;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 ?>
 
 <h3 class="title">
-    <?php esc_html_e('Email Summary', 'gamb-duplica-wp') ?>
+    <?php esc_html_e('Email Summary', 'gamb-wp-migrator') ?>
 </h3>
 <hr size="1" />
 
 <label class="lbl-larger">
-    <?php esc_html_e('Frequency', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('Frequency', 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1">
     <select 
@@ -45,7 +45,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
             esc_html_x(
                 'You can view the email summary example %1$shere%2$s.',
                 '%1$s and %2$s are the opening and close <a> tags to the summary preview link',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             '<a href="' . esc_url(EmailSummary::getPreviewLink()) . '" target="_blank">',
             '</a>'
@@ -55,7 +55,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
 </div>
 
 <label class="lbl-larger">
-    <?php esc_html_e('Recipients', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('Recipients', 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1">
     <select 
@@ -75,7 +75,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
     <p class="descriptionred">
         <em>
             <span class="maroon">
-                <?php esc_html_e('No recipients entered. Email summary won\'t be send.', 'gamb-duplica-wp') ?>
+                <?php esc_html_e('No recipients entered. Email summary won\'t be send.', 'gamb-wp-migrator') ?>
             </span>
         </em>
     </p>
@@ -87,7 +87,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
         $('#email-summary-recipients').select2({
             tags: true,
             tokenSeparators: [',', ' '],
-            placeholder: '<?php esc_attr_e('Enter email addresses', 'GambDuplicaWP'); ?>',
+            placeholder: '<?php esc_attr_e('Enter email addresses', 'GambWPMigrator'); ?>',
             minimumInputLength: 3,
         });
     });

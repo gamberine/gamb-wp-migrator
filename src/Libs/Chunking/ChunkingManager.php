@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Chunking;
+namespace GambWPMigrator\Libs\Chunking;
 
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
-use GambDuplicaWP\Libs\Chunking\Persistance\NoPersistanceAdapter;
-use GambDuplicaWP\Libs\Chunking\Persistance\PersistanceAdapterInterface;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GambWPMigrator\Libs\Chunking\Persistance\NoPersistanceAdapter;
+use GambWPMigrator\Libs\Chunking\Persistance\PersistanceAdapterInterface;
 use Error;
 use Exception;
 

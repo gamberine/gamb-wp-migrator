@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Handler;
+namespace VendorGambWPMigrator\GuzzleHttp\Handler;
 
-use VendorGambDuplicaWP\GuzzleHttp\Exception\ConnectException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise as P;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\FulfilledPromise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\TransferStats;
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\GuzzleHttp\Exception\ConnectException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\Promise as P;
+use VendorGambWPMigrator\GuzzleHttp\Promise\FulfilledPromise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\TransferStats;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * HTTP handler that uses PHP's HTTP stream wrapper.
  *

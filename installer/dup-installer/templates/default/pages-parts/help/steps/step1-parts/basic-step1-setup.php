@@ -1,6 +1,6 @@
 <?php
 
-use GambDuplicaWP\Installer\Utils\InstDescMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
@@ -23,7 +23,7 @@ An overview of each view is explained below.
         <b>Advanced:</b>
         This four-step mode allows for higher levels of customization with various detail settings. The Advanced view allows users to implement and apply
         additional settings/features to the install process.   <br/>
-        <small class="hlp-lite-hide">This is the only mode that gamb-duplica-wp supported before version 1.5</small>
+        <small class="hlp-lite-hide">This is the only mode that gamb-wp-migrator supported before version 1.5</small>
     </li>
 </ul>
 
@@ -150,7 +150,7 @@ This section will give an overview of the various install modes, methods and typ
     <i class="far fa-folder fa-fw"></i>
     Archive Tab
 </h4>
-The archive tab shows various details about the archive file and site details related to the site that was archived. With gamb-duplica-wp Pro the following
+The archive tab shows various details about the archive file and site details related to the site that was archived. With gamb-wp-migrator Pro the following
 install modes are currently supported:
 <ul>
     <li>
@@ -167,8 +167,8 @@ install modes are currently supported:
         <b><a href="<?php echo DUPX_Constants::FAQ_URL; ?>import-install" target="_blank">Import Install:</a></b> 
         Drag and drop or use a URL for super-fast installs.  This Pro-only feature will import both Pro and Lite archives.
         <ul>
-            <li><b>Import File:</b>  Drag and drop an existing gamb-duplica-wp Lite or Pro archive and quickly replace the existing WordPress site</li>
-            <li><b>Import Link:</b> Provide a link to an existing gamb-duplica-wp Lite or Pro archive and quickly replace the existing WordPress site.</li>
+            <li><b>Import File:</b>  Drag and drop an existing gamb-wp-migrator Lite or Pro archive and quickly replace the existing WordPress site</li>
+            <li><b>Import Link:</b> Provide a link to an existing gamb-wp-migrator Lite or Pro archive and quickly replace the existing WordPress site.</li>
         </ul>
     </li>
 </ul>
@@ -302,7 +302,7 @@ two options you can use to perform the database setup:
             - Your host has disabled cPanel API access. <br/>
             - Your host has configured cPanel to work differently (please contact your host). <br/>
             - View a list of valid cPanel
-            <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-duplica-wp/' target='_blank'>
+            <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-wp-migrator/' target='_blank'>
              Supported Hosts
             </a>.
         </td>

@@ -3,19 +3,19 @@
 /**
  * Impost installer page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\Bootstrap;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractSinglePageController;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GambWPMigrator\Core\Bootstrap;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractSinglePageController;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 class ImportInstallerPageController extends AbstractSinglePageController
 {
@@ -30,11 +30,11 @@ class ImportInstallerPageController extends AbstractSinglePageController
     protected function __construct()
     {
         $this->pageSlug     = ControllersManager::IMPORT_INSTALLER_PAGE;
-        $this->pageTitle    = __('Install Backup', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Install Backup', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_IMPORT;
 
-        add_action('gamb-duplica-wp_before_run_actions_' . $this->pageSlug, [$this, 'packageCheck']);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_before_run_actions_' . $this->pageSlug, [$this, 'packageCheck']);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
     }
 
     /**
@@ -44,7 +44,7 @@ class ImportInstallerPageController extends AbstractSinglePageController
      */
     public function isEnabled()
     {
-        return !((bool) GambDuplicaWP_PRO_DISALLOW_IMPORT); // @phpstan-ignore-line
+        return !((bool) GambWPMigrator_PRO_DISALLOW_IMPORT); // @phpstan-ignore-line
     }
 
     /**

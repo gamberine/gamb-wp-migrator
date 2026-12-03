@@ -1,28 +1,28 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Constants;
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_U;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Secure_Global_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Utils\Logging\TraceLogMng;
-use GambDuplicaWP\Utils\Settings\MigrateSettings;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
+use GAMB_WP_MIGRATOR_Constants;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_U;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Secure_Global_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Utils\Logging\TraceLogMng;
+use GambWPMigrator\Utils\Settings\MigrateSettings;
+use GambWPMigrator\Utils\ZipArchiveExtended;
 use Exception;
 
 class ServicesSettings extends AbstractAjaxService
@@ -35,11 +35,11 @@ class ServicesSettings extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_settings_cap_users_list", "capUsersList");
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_trace_log', 'getTraceLog');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_delete_trace_log', 'deleteTraceLog');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_export_settings', 'exportSettings');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_quick_fix', 'quickFix');
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_settings_cap_users_list", "capUsersList");
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_trace_log', 'getTraceLog');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_delete_trace_log', 'deleteTraceLog');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_export_settings', 'exportSettings');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_quick_fix', 'quickFix');
     }
 
     /**
@@ -112,29 +112,29 @@ class ServicesSettings extends AbstractAjaxService
                 self::class,
                 'capUsersListCallback',
             ],
-            'gamb-duplica-wp_settings_cap_users_list',
+            'gamb-wp-migrator_settings_cap_users_list',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_SETTINGS
         );
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_get_trace_log
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_get_trace_log
      *
      * @return never
      */
     public function getTraceLog()
     {
         /**
-         * don't init GAMB_DUPLICA_WP_Handler::init_error_handler() in get trace
+         * don't init GAMB_WP_MIGRATOR_Handler::init_error_handler() in get trace
          */
-        check_ajax_referer('gamb-duplica-wp_pro_get_trace_log', 'nonce');
-        GAMB_DUPLICA_WP_Log::trace("enter");
+        check_ajax_referer('gamb-wp-migrator_pro_get_trace_log', 'nonce');
+        GAMB_WP_MIGRATOR_Log::trace("enter");
 
         try {
             CapMng::can(CapMng::CAP_CREATE);
 
-            $zip_path = GambDuplicaWP_PRO_SSDIR_PATH . "/" . GAMB_DUPLICA_WP_Constants::ZIPPED_LOG_FILENAME;
+            $zip_path = GambWPMigrator_PRO_SSDIR_PATH . "/" . GAMB_WP_MIGRATOR_Constants::ZIPPED_LOG_FILENAME;
 
             if (file_exists($zip_path)) {
                 SnapIO::unlink($zip_path);
@@ -174,7 +174,7 @@ class ServicesSettings extends AbstractAjaxService
                 ob_end_clean();
             }
 
-            GAMB_DUPLICA_WP_Log::trace("streaming $zip_path");
+            GAMB_WP_MIGRATOR_Log::trace("streaming $zip_path");
             fpassthru($fp);
             fclose($fp);
             unlink($zip_path);
@@ -182,26 +182,26 @@ class ServicesSettings extends AbstractAjaxService
             header("Content-Type: text/plain");
             header("Content-Disposition: attachment; filename=\"error.txt\";");
             $message = 'Create Log Zip error message: ' . $e->getMessage();
-            GAMB_DUPLICA_WP_Log::trace($message);
+            GAMB_WP_MIGRATOR_Log::trace($message);
             echo esc_html($message);
         }
         die();
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_delete_trace_log
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_delete_trace_log
      *
      * @return never
      */
     public function deleteTraceLog()
     {
         /**
-         * don't init GAMB_DUPLICA_WP_Handler::init_error_handler() in get trace
+         * don't init GAMB_WP_MIGRATOR_Handler::init_error_handler() in get trace
          */
-        check_ajax_referer('gamb-duplica-wp_pro_delete_trace_log', 'nonce');
+        check_ajax_referer('gamb-wp-migrator_pro_delete_trace_log', 'nonce');
         CapMng::can(CapMng::CAP_CREATE);
 
-        $res = GAMB_DUPLICA_WP_Log::deleteTraceLog();
+        $res = GAMB_WP_MIGRATOR_Log::deleteTraceLog();
         if ($res) {
             wp_send_json_success();
         } else {
@@ -210,17 +210,17 @@ class ServicesSettings extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_export_settings
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_export_settings
      *
      * @return never
      */
     public function exportSettings()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_export_settings', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_export_settings', 'nonce');
 
         try {
-            GAMB_DUPLICA_WP_Log::trace("Export settings start");
+            GAMB_WP_MIGRATOR_Log::trace("Export settings start");
             CapMng::can(CapMng::CAP_SETTINGS);
 
             $message = '';
@@ -229,20 +229,20 @@ class ServicesSettings extends AbstractAjaxService
                 throw new Exception($message);
             }
 
-            GAMB_DUPLICA_WP_U::getDownloadAttachment($filePath, 'application/octet-stream');
+            GAMB_WP_MIGRATOR_U::getDownloadAttachment($filePath, 'application/octet-stream');
         } catch (Exception $ex) {
             // RSR TODO: set the error message to this $this->message = 'Error processing with export:' .  $e->getMessage();
             header("Content-Type: text/plain");
             header("Content-Disposition: attachment; filename=\"error.txt\";");
             $message = $ex->getMessage();
-            GAMB_DUPLICA_WP_Log::trace($message);
+            GAMB_WP_MIGRATOR_Log::trace($message);
             echo esc_html($message);
         }
         die();
     }
 
     /**
-     * gamb-duplica-wp_PRO_QUICK_FIX
+     * gamb-wp-migrator_PRO_QUICK_FIX
      * Set default quick fix values automaticaly to help user
      *
      * @return void
@@ -254,14 +254,14 @@ class ServicesSettings extends AbstractAjaxService
                 self::class,
                 'quickFixCallback',
             ],
-            'gamb-duplica-wp_pro_quick_fix',
+            'gamb-wp-migrator_pro_quick_fix',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce'),
             CapMng::CAP_CREATE
         );
     }
 
     /**
-     * gamb-duplica-wp_PRO_QUICK_FIX
+     * gamb-wp-migrator_PRO_QUICK_FIX
      * Set default quick fix values automaticaly to help user
      *
      * @return array<string, mixed>
@@ -289,7 +289,7 @@ class ServicesSettings extends AbstractAjaxService
         $id    = $inputData['id'];
 
         if (!$id || empty($setup)) {
-            throw new Exception(__("Invalid request.", 'gamb-duplica-wp'));
+            throw new Exception(__("Invalid request.", 'gamb-wp-migrator'));
         }
 
         $data      = [];
@@ -379,7 +379,7 @@ class ServicesSettings extends AbstractAjaxService
         if (count($fileRemoved) > 0) {
             $data['removed_installer_files'] = true;
         } else {
-            throw new Exception(esc_html__("Unable to remove installer files.", 'gamb-duplica-wp'));
+            throw new Exception(esc_html__("Unable to remove installer files.", 'gamb-wp-migrator'));
         }
         return $data;
     }
@@ -391,7 +391,7 @@ class ServicesSettings extends AbstractAjaxService
      */
     private static function quickFixStuck5Percent(): array
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
         $data    = [];
         $kickoff = true;
@@ -458,12 +458,12 @@ class ServicesSettings extends AbstractAjaxService
      */
     private static function quickFixBasicAuth(): array
     {
-        $global   = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $sglobal  = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+        $global   = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $sglobal  = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
         $username = SnapUtil::sanitizeTextInput(INPUT_SERVER, 'PHP_AUTH_USER', '');
         $password = SnapUtil::sanitizeTextInput(INPUT_SERVER, 'PHP_AUTH_PW', '');
         if ($username == '' || $password == '') {
-            throw new Exception(esc_html__("Username or password were not set.", 'gamb-duplica-wp'));
+            throw new Exception(esc_html__("Username or password were not set.", 'gamb-wp-migrator'));
         }
 
         $data                       = [];

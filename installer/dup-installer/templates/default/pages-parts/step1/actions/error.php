@@ -15,7 +15,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
             hosting provider or visit the resources below for additional help.
         </i>
         <div style="padding:10px">
-            &raquo; <a href="https://gamb-duplica-wp.com/knowledge-base-article-categories/troubleshooting" target="_blank">Technical FAQs</a> <br/>
+            &raquo; <a href="https://gamb-wp-migrator.com/knowledge-base-article-categories/troubleshooting" target="_blank">Technical FAQs</a> <br/>
             &raquo; <a href="<?php echo DUPX_Constants::FAQ_URL; ?>" target="_blank">Online Documentation</a> <br/>
         </div>
     </div>

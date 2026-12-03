@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Middleware;
+namespace VendorGambWPMigrator\Google\Auth\Middleware;
 
-use VendorGambDuplicaWP\Google\Auth\CacheTrait;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Google\Auth\CacheTrait;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * ScopedAccessTokenMiddleware is a Guzzle Middleware that adds an Authorization
  * header provided by a closure.
@@ -79,7 +79,7 @@ class ScopedAccessTokenMiddleware
      *   $middleware = new ScopedAccessTokenMiddleware(
      *       'AppIdentityService::getAccessToken',
      *       $scope,
-     *       [ 'prefix' => 'VendorGambDuplicaWP\\Google\Auth\ScopedAccessToken::' ],
+     *       [ 'prefix' => 'VendorGambWPMigrator\\Google\Auth\ScopedAccessToken::' ],
      *       $cache = new Memcache()
      *   );
      *   $stack = HandlerStack::create();

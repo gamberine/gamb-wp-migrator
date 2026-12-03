@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
 interface StorageAuthInterface
 {

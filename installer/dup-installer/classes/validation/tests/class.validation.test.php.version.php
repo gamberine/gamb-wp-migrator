@@ -10,7 +10,7 @@
  * @package SC\DUPX\U
  */
 
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 

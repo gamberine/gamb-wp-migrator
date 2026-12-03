@@ -1,20 +1,20 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Support;
+namespace GambWPMigrator\Utils\Support;
 
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Server;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Logging\TraceLogMng;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Server;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Logging\TraceLogMng;
+use GambWPMigrator\Utils\ZipArchiveExtended;
 use Exception;
 
 class SupportToolkit
 {
     const SUPPORT_TOOLKIT_BACKUP_NUMBER = 10;
-    const SUPPORT_TOOLKIT_PREFIX        = 'gamb-duplica-wp_support_toolkit_';
+    const SUPPORT_TOOLKIT_PREFIX        = 'gamb-wp-migrator_support_toolkit_';
 
     /**
      * Returns true if the diagnostic data can be downloaded
@@ -42,7 +42,7 @@ class SupportToolkit
                 _x(
                     '%1$sdiagnostic data file%2$s',
                     '1: opening anchor tag, 2: closing anchor tag',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 '<a href="' . esc_url(self::getSupportToolkitDownloadUrl()) . '">',
                 '</a>'
@@ -63,9 +63,9 @@ class SupportToolkit
                         _x(
                             '%1$spackage%2$s',
                             '1: opening anchor tag, 2: closing anchor tag',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-do-i-read-the-package-build-log/') . '" target="_blank">',
+                        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-do-i-read-the-package-build-log/') . '" target="_blank">',
                         '</a>'
                     );
                     break;
@@ -74,14 +74,14 @@ class SupportToolkit
                         _x(
                             '%1$strace%2$s',
                             '1: opening anchor tag, 2: closing anchor tag',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-do-i-read-the-package-trace-log/') . '" target="_blank">',
+                        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-do-i-read-the-package-trace-log/') . '" target="_blank">',
                         '</a>'
                     );
                     break;
                 case 'debug':
-                    $links[] = __('debug', 'gamb-duplica-wp');
+                    $links[] = __('debug', 'gamb-wp-migrator');
                     break;
             }
         }
@@ -91,7 +91,7 @@ class SupportToolkit
                 _x(
                     '%1$s log',
                     '1: log file label (backup, trace, debug)',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $links[0]
             );
@@ -102,7 +102,7 @@ class SupportToolkit
                 _x(
                     '%1$s and %2$s logs',
                     '1: first log label, 2: second log label (backup, trace, debug)',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $links[0],
                 $links[1]
@@ -113,7 +113,7 @@ class SupportToolkit
             _x(
                 '%1$s, %2$s and %3$s logs',
                 '1: first log, 2: second log, 3: third log (backup, trace, debug)',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             $links[0],
             $links[1],
@@ -134,8 +134,8 @@ class SupportToolkit
         }
 
         return admin_url('admin-ajax.php') . '?' . http_build_query([
-            'action' => 'gamb-duplica-wp_download_support_toolkit',
-            'nonce'  => wp_create_nonce('gamb-duplica-wp_download_support_toolkit'),
+            'action' => 'gamb-wp-migrator_download_support_toolkit',
+            'nonce'  => wp_create_nonce('gamb-wp-migrator_download_support_toolkit'),
         ]);
     }
 
@@ -146,12 +146,12 @@ class SupportToolkit
      */
     public static function getToolkit()
     {
-        $tempZipFilePath = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' .
-            self::SUPPORT_TOOLKIT_PREFIX . date(GAMB_DUPLICA_WP_Package::PACKAGE_HASH_DATE_FORMAT) . '_' .
+        $tempZipFilePath = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' .
+            self::SUPPORT_TOOLKIT_PREFIX . date(GAMB_WP_MIGRATOR_Package::PACKAGE_HASH_DATE_FORMAT) . '_' .
             SnapUtil::generatePassword(16, false, false) . '.zip';
         $zip             = new ZipArchiveExtended($tempZipFilePath);
         if ($zip->open() === false) {
-            throw new Exception(__('Failed to create zip file', 'gamb-duplica-wp'));
+            throw new Exception(__('Failed to create zip file', 'gamb-wp-migrator'));
         }
 
         // Trace log
@@ -184,8 +184,8 @@ class SupportToolkit
         $zip->addFileFromString('serverinfo.txt', self::getPlainServerSettings());
 
         //Last 10 backup build logs
-        GAMB_DUPLICA_WP_Package::by_status_callback(
-            function (GAMB_DUPLICA_WP_Package $package) use ($zip): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(
+            function (GAMB_WP_MIGRATOR_Package $package) use ($zip): void {
                 $zip->addFile($package->get_safe_log_filepath());
             },
             [],
@@ -206,7 +206,7 @@ class SupportToolkit
     {
         $result = '';
 
-        foreach (GAMB_DUPLICA_WP_Server::getServerSettingsData() as $section) {
+        foreach (GAMB_WP_MIGRATOR_Server::getServerSettingsData() as $section) {
             $result .= $section['title'] . "\n";
             $result .= str_repeat('=', 50) . "\n";
             foreach ($section['settings'] as $data) {

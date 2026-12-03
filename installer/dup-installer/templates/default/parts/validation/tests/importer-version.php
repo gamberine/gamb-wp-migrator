@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -19,9 +19,9 @@ $statusClass = ($testResult > DUPX_Validation_abstract_item::LV_SOFT_WARNING ? '
 <div class="sub-title">STATUS</div>
 <p class="<?php echo $statusClass; ?>">
     <?php if ($testResult > DUPX_Validation_abstract_item::LV_SOFT_WARNING) { ?>
-        The version of gamb-duplica-wp importer is compatible with the current package.
+        The version of gamb-wp-migrator importer is compatible with the current package.
     <?php } else { ?>
-        Version of gamb-duplica-wp importer is old compared to version of current package.
+        Version of gamb-wp-migrator importer is old compared to version of current package.
     <?php } ?>
 </p>
 
@@ -34,8 +34,8 @@ $statusClass = ($testResult > DUPX_Validation_abstract_item::LV_SOFT_WARNING ? '
 <div class="sub-title">TROUBLESHOOT</div>
 <ul>
     <li>
-        The version of gamb-duplica-wp in the importer site must be equal to or greater than the version with which the package was created.<br>
-        <b>Please update gamb-duplica-wp to the latest version and restart the installation.</b>
+        The version of gamb-wp-migrator in the importer site must be equal to or greater than the version with which the package was created.<br>
+        <b>Please update gamb-wp-migrator to the latest version and restart the installation.</b>
     </li>
     <li>
         In case it is not possible to update the plugin, it is possible to perform a classic installation by starting the installer directly

@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create\DupArchive;
+namespace GambWPMigrator\Package\Create\DupArchive;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveExpandState;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveExpandState;
 use Exception;
 
 /**
@@ -19,23 +19,23 @@ use Exception;
  */
 class PackageDupArchiveExpandState extends DupArchiveExpandState
 {
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     private $package;
 
     /**
      * Class constructor
      *
      * @param DupArchiveHeader $archiveHeader archive header
-     * @param GAMB_DUPLICA_WP_Package  $package       package
+     * @param GAMB_WP_MIGRATOR_Package  $package       package
      */
-    public function __construct(DupArchiveHeader $archiveHeader, ?GAMB_DUPLICA_WP_Package $package = null)
+    public function __construct(DupArchiveHeader $archiveHeader, ?GAMB_WP_MIGRATOR_Package $package = null)
     {
         if ($package == null) {
             throw new Exception('Package required');
         }
         $this->package = $package;
         parent::__construct($archiveHeader);
-        $global                  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->throttleDelayInUs = $global->getMicrosecLoadReduction();
     }
 
@@ -53,11 +53,11 @@ class PackageDupArchiveExpandState extends DupArchiveExpandState
     /**
      * Set Backup
      *
-     * @param GAMB_DUPLICA_WP_Package $package packge archive
+     * @param GAMB_WP_MIGRATOR_Package $package packge archive
      *
      * @return void
      */
-    public function setPackage(GAMB_DUPLICA_WP_Package $package)
+    public function setPackage(GAMB_WP_MIGRATOR_Package $package)
     {
         $this->package = $package;
     }

@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\REST;
+namespace GambWPMigrator\Core\REST;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Error;
 use Exception;
 use WP_REST_Request;
@@ -20,7 +20,7 @@ use WP_REST_Response;
  */
 abstract class AbstractRESTPoint
 {
-    const REST_NAMESPACE = 'gamb-duplica-wp/v1';
+    const REST_NAMESPACE = 'gamb-wp-migrator/v1';
 
     /** @var array<string, mixed> */
     protected $args = [];
@@ -137,7 +137,7 @@ abstract class AbstractRESTPoint
         $invalidOutput = SnapUtil::obCleanAll();
         ob_end_clean();
         if (strlen($invalidOutput) > 0) {
-            GAMB_DUPLICA_WP_Log::trace('REST CALL INVALID OUTPUT: ' . $invalidOutput);
+            GAMB_WP_MIGRATOR_Log::trace('REST CALL INVALID OUTPUT: ' . $invalidOutput);
         }
 
         return $result;

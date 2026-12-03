@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Bootstrap;
+namespace GambWPMigrator\Installer\Bootstrap;
 
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveExpandBasicEngine;
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\DupArchive\DupArchiveExpandBasicEngine;
+use GambWPMigrator\Libs\Shell\Shell;
 use Exception;
 use InstallerBootstrapData;
 use ZipArchive;
@@ -165,13 +165,13 @@ class BootstrapRunner
         define('KB_IN_BYTES', 1024);
         define('MB_IN_BYTES', 1024 * KB_IN_BYTES);
         define('GB_IN_BYTES', 1024 * MB_IN_BYTES);
-        define('GambDuplicaWP_PRO_PHP_MAX_MEMORY', 4096 * MB_IN_BYTES);
+        define('GambWPMigrator_PRO_PHP_MAX_MEMORY', 4096 * MB_IN_BYTES);
 
         date_default_timezone_set('UTC'); // Some machines don’t have this set so just do it here.
         @ignore_user_abort(true);
         @set_time_limit(3600);
         if (BootstrapUtils::isIniValChangeable('memory_limit')) {
-            @ini_set('memory_limit', (string) GambDuplicaWP_PRO_PHP_MAX_MEMORY);
+            @ini_set('memory_limit', (string) GambWPMigrator_PRO_PHP_MAX_MEMORY);
         }
         if (BootstrapUtils::isIniValChangeable('max_input_time')) {
             @ini_set('max_input_time', '-1');
@@ -226,7 +226,7 @@ class BootstrapRunner
     {
         date_default_timezone_set('UTC'); // Some machines don't have this set so just do it here
 
-        $this->log('==gamb-duplica-wp INSTALLER BOOTSTRAP v' . $this->version . '==');
+        $this->log('==gamb-wp-migrator INSTALLER BOOTSTRAP v' . $this->version . '==');
         $this->log('----------------------------------------------------');
         $this->log('Installer bootstrap start');
 
@@ -326,7 +326,7 @@ class BootstrapRunner
 
         if (!file_exists($this->targetDupInst)) {
             $this->errorMessage = 'Can\'t extract installer directory. ' .
-                'See <a target="_blank" href="https://gamb-duplica-wp.com/knowledge-base/how-to-fix-installer-archive-extraction-issues/">this FAQ item</a>' .
+                'See <a target="_blank" href="https://gamb-wp-migrator.com/knowledge-base/how-to-fix-installer-archive-extraction-issues/">this FAQ item</a>' .
                 ' for details on how to resolve.</a>';
                 return BootstrapView::VIEW_ERROR;
         }
@@ -450,7 +450,7 @@ class BootstrapRunner
                 } else {
                     $isEncrypted = null;
                     throw new Exception("ERROR: Can't check if zip archive is encrypted. " .
-                        "<a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
+                        "<a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
                         "and <a target='_blank' href='http://php.net/manual/en/function.shell-exec.php'>ShellExec unzip</a>" .
                         "are not enabled on this server. Please " .
                         "talk to your host or server admin about enabling at least one of them.<br>" .
@@ -546,7 +546,7 @@ class BootstrapRunner
                 . "<li>If the archive is not finished downloading please wait for it to complete.</li>"
                 . "<li>Rename the file to it original hash name.  See WordPress-Admin ❯ Packages ❯  Details. </li>"
                 . "<li>When downloading, both files both should be from the same package line. </li>"
-                . "<li>Also see: <a href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-general-installer-ui-bootstrap-archive-issues' target='_blank'>"
+                . "<li>Also see: <a href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-general-installer-ui-bootstrap-archive-issues' target='_blank'>"
                 . "How to fix various errors that show up before step-1 of the installer?</a></li>"
                 . "</ul><br/>"
                 . "<b>Extraction Path:</b> <span class='file-info'>{$this->targetRoot}/</span><br/>";
@@ -561,7 +561,7 @@ class BootstrapRunner
             $this->log('[ERROR] ' . $this->errorMessage);
             $this->errorMessage .= 'Possibibles solutions:<br>';
             $this->errorMessage .= '- Use the file filters to get your package lower to support this server or try the package on a Linux server.' . '<br>';
-            $this->errorMessage .= '- Perform a <a target="_blank" href="https://gamb-duplica-wp.com/knowledge-base/how-to-handle-various-install-scenarios">' .
+            $this->errorMessage .= '- Perform a <a target="_blank" href="https://gamb-wp-migrator.com/knowledge-base/how-to-handle-various-install-scenarios">' .
                 'Manual Extract Install</a>' . '<br>';
 
             switch ($noOfBits == 32) {
@@ -574,7 +574,7 @@ class BootstrapRunner
             }
 
             if (self::isWindows()) {
-                $this->errorMessage .= '- <a target="_blank" href="https://gamb-duplica-wp.com/knowledge-base/how-to-work-with-daf-files-and-the-duparchive-'
+                $this->errorMessage .= '- <a target="_blank" href="https://gamb-wp-migrator.com/knowledge-base/how-to-work-with-daf-files-and-the-duparchive-'
                 . 'extraction-tool">Windows DupArchive extractor</a> to extract all files from the archive.' . '<br>';
             }
 
@@ -593,7 +593,7 @@ class BootstrapRunner
                 . "Currently the archive size is <b class='fail'>[{$archiveActualEasy}]</b>. <br/>"
                 . "The archive file may have <b>not fully been uploaded to the server.</b>"
                 . "<ul>"
-                . "<li>Download the whole archive from the source website (open WP Admin &gt; gamb-duplica-wp Pro &gt; Packages) "
+                . "<li>Download the whole archive from the source website (open WP Admin &gt; gamb-wp-migrator Pro &gt; Packages) "
                 . "and validate that the file size is close to the expected size. </li>"
                 . "<li>Make sure to upload the whole archive file to the destination server.</li>"
                 . "<li>If the archive file is still uploading then please refresh this page to get an update on the currently uploaded file size.</li>"
@@ -616,7 +616,7 @@ class BootstrapRunner
                 if (!BootstrapUtils::isZipAvailable()) {
                     $msg = "ZipArchive and Shell Exec are not enabled on this server. Please " .
                     "talk to your host or server admin about enabling " .
-                    "<a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
+                    "<a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
                     "or <a target='_blank' href='http://php.net/manual/en/function.shell-exec.php'>Shell Exec</a> " .
                     "on this server or manually extract archive then choose Advanced > Manual Extract in installer.";
                     throw new Exception($msg);
@@ -683,7 +683,7 @@ class BootstrapRunner
         if (!is_writable($destination)) {
             $this->log("WARNING: The {$destination} directory is not writable.");
             $this->errorMessage  = "NOTICE: The {$destination} directory is not writable on this server please talk to your host or server admin about making ";
-            $this->errorMessage .= "<a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-file-permissions-issues'>" .
+            $this->errorMessage .= "<a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-file-permissions-issues'>" .
             "writable {$destination} directory</a> on this server. <br/>";
             throw new Exception('Destination folter isn\'t writeable');
         }
@@ -755,7 +755,7 @@ class BootstrapRunner
             'ignore_user_abort'      => 'On',
             'post_max_size'          => '4096M',
             'upload_max_filesize'    => '4096M',
-            'memory_limit'           => GambDuplicaWP_PRO_PHP_MAX_MEMORY,
+            'memory_limit'           => GambWPMigrator_PRO_PHP_MAX_MEMORY,
             'default_socket_timeout' => 3600,
             'pcre.backtrack_limit'   => 99999999999,
         ];
@@ -861,7 +861,7 @@ class BootstrapRunner
                     $this->log("WARNING: ZipArchive and Shell Exec are not enabled on this server.");
                     $this->errorMessage = "NOTICE: ZipArchive and Shell Exec are not enabled on this server. Please " .
                     "talk to your host or server admin about enabling " .
-                    "<a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
+                    "<a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
                     "or <a target='_blank' href='http://php.net/manual/en/function.shell-exec.php'>Shell Exec</a> " .
                     "on this server or manually extract archive then choose Advanced > Manual Extract in installer.";
                 }
@@ -1493,6 +1493,6 @@ class BootstrapRunner
      */
     public static function isBridgeInstall()
     {
-        return defined('GambDuplicaWP_MU_PLUGIN_VERSION');
+        return defined('GambWPMigrator_MU_PLUGIN_VERSION');
     }
 }

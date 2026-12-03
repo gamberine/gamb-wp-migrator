@@ -1,11 +1,11 @@
 <?php
 
-namespace GambDuplicaWP\Libs\DupArchive;
+namespace GambWPMigrator\Libs\DupArchive;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveGlobHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveGlobHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
 use Error;
 use Exception;
 

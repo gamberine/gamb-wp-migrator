@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log\Test;
+namespace VendorGambWPMigrator\Psr\Log\Test;
 
-use VendorGambDuplicaWP\Psr\Log\LoggerInterface;
-use VendorGambDuplicaWP\Psr\Log\LogLevel;
+use VendorGambWPMigrator\Psr\Log\LoggerInterface;
+use VendorGambWPMigrator\Psr\Log\LogLevel;
 use PHPUnit\Framework\TestCase;
 /**
  * Provides a base test class for ensuring compliance with the LoggerInterface.
@@ -29,7 +29,7 @@ abstract class LoggerInterfaceTest extends TestCase
     abstract public function getLogs();
     public function testImplements()
     {
-        $this->assertInstanceOf('VendorGambDuplicaWP\Psr\Log\LoggerInterface', $this->getLogger());
+        $this->assertInstanceOf('VendorGambWPMigrator\Psr\Log\LoggerInterface', $this->getLogger());
     }
     /**
      * @dataProvider provideLevelsAndMessages
@@ -64,9 +64,9 @@ abstract class LoggerInterfaceTest extends TestCase
     public function testObjectCastToString()
     {
         if (method_exists($this, 'createPartialMock')) {
-            $dummy = $this->createPartialMock('VendorGambDuplicaWP\Psr\Log\Test\DummyTest', array('__toString'));
+            $dummy = $this->createPartialMock('VendorGambWPMigrator\Psr\Log\Test\DummyTest', array('__toString'));
         } else {
-            $dummy = $this->getMock('VendorGambDuplicaWP\Psr\Log\Test\DummyTest', array('__toString'));
+            $dummy = $this->getMock('VendorGambWPMigrator\Psr\Log\Test\DummyTest', array('__toString'));
         }
         $dummy->expects($this->once())->method('__toString')->will($this->returnValue('DUMMY'));
         $this->getLogger()->warning($dummy);

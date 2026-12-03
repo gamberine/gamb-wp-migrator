@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Installer\Utils\InstDescMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
@@ -23,7 +23,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
 <h2 class="header expand-header">Installer Security</h2>
 <div class="content" >
     <div id="dup-help-installer" class="help-page">
-        The installer for gamb-duplica-wp supports these three security modes.  Secure-file name, basic password and archive encryption (pro only).
+        The installer for gamb-wp-migrator supports these three security modes.  Secure-file name, basic password and archive encryption (pro only).
         <br/><br/>
 
         <table class="help-opt">
@@ -55,7 +55,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
                     <small>Backup File Name</small>
                 </td>
                 <td>
-                    When gamb-duplica-wp creates a site archive it generates three separate files.  The archive.zip/daf, installer.php, and a log
+                    When gamb-wp-migrator creates a site archive it generates three separate files.  The archive.zip/daf, installer.php, and a log
                     of the build process.   All three files are built with a secure-file name and stored to a storage location either on the server or in
                     the cloud.  Examples of the files will look something like the following:
                     <ul>
@@ -82,7 +82,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
 
                     <i class="fas fa-info-circle"></i> Backup File Name Tip: The secure-file archive name can be viewed the following ways:
                     <ul>
-                        <li>Goto: WordPress Admin ❯ gamb-duplica-wp ❯ Packages ❯ Details of the site where the package was built</li>
+                        <li>Goto: WordPress Admin ❯ gamb-wp-migrator ❯ Packages ❯ Details of the site where the package was built</li>
                         <li>Copy the name from any cPanel, file explorer, or FTP client where it was downloaded/uploaded</li>
                         <li>
                             Search for 'package_name' in the <i>archive.(zip|daf)/dup-installer/
@@ -129,7 +129,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
         Note: Even though the installer has a password protection feature, it should only be used for the short term while the installer is being used.
         All installer files should and must be removed after the install is completed.  Files should not to be left on the server for any long duration
         of time to prevent any security related issues. It is absolutely required and recommended to remove <u>all</u> installer files after  installation
-        is completed by logging into the WordPress admin and following the gamb-duplica-wp prompts.
+        is completed by logging into the WordPress admin and following the gamb-wp-migrator prompts.
        </i>
 
     </div>

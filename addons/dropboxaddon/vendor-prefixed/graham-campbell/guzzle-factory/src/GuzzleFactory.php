@@ -9,17 +9,17 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\GrahamCampbell\GuzzleFactory;
+namespace VendorGambWPMigrator\GrahamCampbell\GuzzleFactory;
 
-use VendorGambDuplicaWP\GuzzleHttp\BodySummarizer;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\ConnectException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\TransferException;
-use VendorGambDuplicaWP\GuzzleHttp\HandlerStack;
-use VendorGambDuplicaWP\GuzzleHttp\Middleware;
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\GuzzleHttp\BodySummarizer;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\GuzzleHttp\Exception\ConnectException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\TransferException;
+use VendorGambWPMigrator\GuzzleHttp\HandlerStack;
+use VendorGambWPMigrator\GuzzleHttp\Middleware;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * This is the guzzle factory class.
  *
@@ -63,7 +63,7 @@ final class GuzzleFactory
      * @param int[]|null $codes
      * @param int|null   $retries
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\Client
+     * @return \VendorGambWPMigrator\GuzzleHttp\Client
      */
     public static function make(array $options = [], ?int $backoff = null, ?array $codes = null, ?int $retries = null)
     {
@@ -77,9 +77,9 @@ final class GuzzleFactory
      * @param int|null                      $backoff
      * @param int[]|null                    $codes
      * @param int|null                      $retries
-     * @param \VendorGambDuplicaWP\GuzzleHttp\HandlerStack|null $stack
+     * @param \VendorGambWPMigrator\GuzzleHttp\HandlerStack|null $stack
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\HandlerStack
+     * @return \VendorGambWPMigrator\GuzzleHttp\HandlerStack
      */
     public static function handler(?int $backoff = null, ?array $codes = null, ?int $retries = null, ?HandlerStack $stack = null)
     {
@@ -95,7 +95,7 @@ final class GuzzleFactory
      *
      * @param callable|null $handler
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\HandlerStack
+     * @return \VendorGambWPMigrator\GuzzleHttp\HandlerStack
      */
     public static function innerHandler(?callable $handler = null): HandlerStack
     {

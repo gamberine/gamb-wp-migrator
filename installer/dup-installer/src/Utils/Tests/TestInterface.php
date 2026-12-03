@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Utils\Tests;
+namespace GambWPMigrator\Installer\Utils\Tests;
 
 interface TestInterface
 {

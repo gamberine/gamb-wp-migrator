@@ -1,17 +1,17 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointDiscovery;
+namespace VendorGambWPMigrator\Aws\EndpointDiscovery;
 
-use VendorGambDuplicaWP\Aws\AwsClient;
-use VendorGambDuplicaWP\Aws\CacheInterface;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
-use VendorGambDuplicaWP\Aws\LruArrayCache;
-use VendorGambDuplicaWP\Aws\Middleware;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Aws\AwsClient;
+use VendorGambWPMigrator\Aws\CacheInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\LruArrayCache;
+use VendorGambWPMigrator\Aws\Middleware;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 class EndpointDiscoveryMiddleware
 {
     /**

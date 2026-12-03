@@ -7,15 +7,15 @@
  *
  * @link http://www.php-fig.org/psr/psr-2
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Pro;
+namespace GambWPMigrator\Pro;
 
-class Requirements implements \GambDuplicaWP\Core\RequirementsInterface
+class Requirements implements \GambWPMigrator\Core\RequirementsInterface
 {
-    const DUP_LITE_PLUGIN_KEY = 'gamb-duplica-wp/gamb-duplica-wp.php';
+    const DUP_LITE_PLUGIN_KEY = 'gamb-wp-migrator/gamb-wp-migrator.php';
 
     /**
      *
@@ -30,7 +30,7 @@ class Requirements implements \GambDuplicaWP\Core\RequirementsInterface
     protected static $deactivationMessage = '';
 
     /**
-     * This function checks the requirements to run gamb-duplica-wp.
+     * This function checks the requirements to run gamb-wp-migrator.
      * At this point WordPress is not yet completely initialized so functionality is limited.
      * It need to hook into "admin_init" to get the full functionality of WordPress.
      *
@@ -48,10 +48,10 @@ class Requirements implements \GambDuplicaWP\Core\RequirementsInterface
             $pluginUrl                 = (is_multisite() ? network_admin_url('plugins.php') : admin_url('plugins.php'));
             self::$deactivationMessage = sprintf(
                 _x(
-                    'Sorry, you cannot activate the gamb-duplica-wp PRO plugin while the gamb-duplica-wp LITE version is active. <br>
-                    Please deactivate the gamb-duplica-wp LITE plugin, then reactivate the gamb-duplica-wp PRO Plugin from the %1$splugins page%2$s.',
+                    'Sorry, you cannot activate the gamb-wp-migrator PRO plugin while the gamb-wp-migrator LITE version is active. <br>
+                    Please deactivate the gamb-wp-migrator LITE plugin, then reactivate the gamb-wp-migrator PRO Plugin from the %1$splugins page%2$s.',
                     '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 '<a href="' . esc_url($pluginUrl) . '">',
                 '</a>'
@@ -132,7 +132,7 @@ class Requirements implements \GambDuplicaWP\Core\RequirementsInterface
     }
 
     /**
-     * diplay admin notice if gamb-duplica-wp pro is enabled
+     * diplay admin notice if gamb-wp-migrator pro is enabled
      *
      * @return void
      */
@@ -143,16 +143,16 @@ class Requirements implements \GambDuplicaWP\Core\RequirementsInterface
         <div class="error notice">
             <p>
                 <span class="dashicons dashicons-warning"></span>
-                <b><?php esc_html_e('gamb-duplica-wp Pro Notice:', 'gamb-duplica-wp'); ?></b>
-                <?php esc_html_e('The "gamb-duplica-wp Lite" and "gamb-duplica-wp Pro" plugins cannot both be active at the same time.  ', 'gamb-duplica-wp'); ?>
+                <b><?php esc_html_e('gamb-wp-migrator Pro Notice:', 'gamb-wp-migrator'); ?></b>
+                <?php esc_html_e('The "gamb-wp-migrator Lite" and "gamb-wp-migrator Pro" plugins cannot both be active at the same time.  ', 'gamb-wp-migrator'); ?>
             </p>
             <p>
                 <?php
                     printf(
                         esc_html_x(
-                            'To use "gamb-duplica-wp PRO" please deactivate "gamb-duplica-wp LITE" from the %1$splugins page%2$s.',
+                            'To use "gamb-wp-migrator PRO" please deactivate "gamb-wp-migrator LITE" from the %1$splugins page%2$s.',
                             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<a href="' . esc_url($pluginUrl) . '">',
                         '</a>'

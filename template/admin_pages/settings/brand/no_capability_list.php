@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Views\ViewHelper;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -27,7 +27,7 @@ if (License::can(License::CAPABILITY_BRAND)) {
         "Create your own WordPress distribution by adding a custom name and logo to the installer! 
         Installer branding lets you create multiple brands for your installers and then choose 
         which one you want when the Backup is built (example shown below).",
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     );
     ?>
     <br/><br/>
@@ -36,7 +36,7 @@ if (License::can(License::CAPABILITY_BRAND)) {
             wp_kses(
                 __(
                     'This option isn\'t available at the <b>%1$s</b> license level.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 ViewHelper::GEN_KSES_TAGS
             ),
@@ -49,7 +49,7 @@ if (License::can(License::CAPABILITY_BRAND)) {
             esc_html_x(
                 'To enable this option %1$supgrade%2$s the License.',
                 '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             '<a href="' . esc_url(License::getUpsellURL()) . '" target="_blank">',
             '</a>'
@@ -59,5 +59,5 @@ if (License::can(License::CAPABILITY_BRAND)) {
 </div>
 
 <div style="border:0px solid #999; padding: 5px; margin: 5px; border-radius: 5px; width:700px">
-    <img src="<?php echo esc_attr(GambDuplicaWP_PRO_IMG_URL . '/dpro-brand.png'); ?>" >
+    <img src="<?php echo esc_attr(GambWPMigrator_PRO_IMG_URL . '/dpro-brand.png'); ?>" >
 </div>

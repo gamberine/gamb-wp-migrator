@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\StreamDecoratorTrait;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\StreamDecoratorTrait;
 use LogicException;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\CipherMethod;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\CipherMethod;
 /**
  * @internal Represents a stream of data to be encrypted with a passed cipher.
  */

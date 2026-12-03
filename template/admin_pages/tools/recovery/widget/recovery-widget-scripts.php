@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,8 +9,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -22,19 +22,19 @@ defined("ABSPATH") or die("");
         let errorMsgContent = <?php echo json_encode($tplMng->render('admin_pages/tools/recovery/widget/recovery-message-set-error', [], false)); ?>;
 
         DupPro.Pack.removeRecoveryMessages();
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_set_recovery',
+                action: 'gamb-wp-migrator_pro_set_recovery',
                 recovery_package: packageId,
-                fromPageTab: <?php echo json_encode(\GambDuplicaWP\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
-                nonce: '<?php echo wp_create_nonce('GambDuplicaWP_pro_set_recovery'); ?>'
+                fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
+                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_set_recovery'); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (topHeaderMessage) {
                     DupPro.addAdminMessage(okMsgContent, 'notice', {
                         updateCallback: function (msgNode) {
                             msgNode.find('.recovery-set-message-ok').html(funcData.adminMessage);
-                            GambDuplicaWPTooltip.reload();
+                            GambWPMigratorTooltip.reload();
                             msgNode.find('.dup-pro-recovery-download-launcher').click(function () {
                                 DupPro.Pack.downloadLauncher();
                             });
@@ -71,11 +71,11 @@ defined("ABSPATH") or die("");
         let errorMsgContent = <?php echo json_encode($tplMng->render('admin_pages/tools/recovery/widget/recovery-message-reset-error', [], false)); ?>;
 
         DupPro.Pack.removeRecoveryMessages();
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_reset_recovery',
-                nonce: '<?php echo wp_create_nonce('GambDuplicaWP_pro_reset_recovery'); ?>',
-                fromPageTab: <?php echo json_encode(\GambDuplicaWP\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
+                action: 'gamb-wp-migrator_pro_reset_recovery',
+                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_reset_recovery'); ?>',
+                fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 DupPro.addAdminMessage(okMsgContent, 'notice');
@@ -102,11 +102,11 @@ defined("ABSPATH") or die("");
         let errorMsgContent = <?php echo json_encode($tplMng->render('admin_pages/tools/recovery/widget/recovery-message-reset-error', [], false)); ?>;
 
         DupPro.Pack.removeRecoveryMessages();
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_get_recovery_widget',
-                nonce: '<?php echo wp_create_nonce('GambDuplicaWP_pro_get_recovery_widget'); ?>',
-                fromPageTab: <?php echo json_encode(\GambDuplicaWP\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
+                action: 'gamb-wp-migrator_pro_get_recovery_widget',
+                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_get_recovery_widget'); ?>',
+                fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (typeof callbackOnSuccess === "function") {
@@ -115,7 +115,7 @@ defined("ABSPATH") or die("");
                 return '';
             },
             function (result, data, funcData, textStatus, jqXHR) {
-                return <?php json_encode(__('Can\'t update recovery widget', 'gamb-duplica-wp')); ?>;
+                return <?php json_encode(__('Can\'t update recovery widget', 'gamb-wp-migrator')); ?>;
             }
         );
     };
@@ -135,9 +135,9 @@ defined("ABSPATH") or die("");
 
         wrapper.closest('.dup-pro-import-box').find('.box-title .badge').each(function () {
             if (wrapper.find('.dup-pro-recovery-active-link-header .dup-pro-recovery-status').hasClass('green')) {
-                jQuery(this).removeClass('badge-warn').addClass('badge-pass').text('<?php echo esc_js(__('Good', 'GambDuplicaWP')) ?>');
+                jQuery(this).removeClass('badge-warn').addClass('badge-pass').text('<?php echo esc_js(__('Good', 'GambWPMigrator')) ?>');
             } else {
-                jQuery(this).removeClass('badge-pass').addClass('badge-warn').text('<?php echo esc_js(__('Notice', 'GambDuplicaWP')) ?>');
+                jQuery(this).removeClass('badge-pass').addClass('badge-warn').text('<?php echo esc_js(__('Notice', 'GambWPMigrator')) ?>');
             }
         });
 
@@ -171,10 +171,10 @@ defined("ABSPATH") or die("");
     };
 
     DupPro.Pack.downloadLauncher = function () {
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_disaster_launcher_download',
-                nonce: '<?php echo wp_create_nonce('GambDuplicaWP_pro_disaster_launcher_download'); ?>'
+                action: 'gamb-wp-migrator_pro_disaster_launcher_download',
+                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_disaster_launcher_download'); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {
@@ -214,7 +214,7 @@ defined("ABSPATH") or die("");
             }
         });
 
-        GambDuplicaWPTooltip.reload();
+        GambWPMigratorTooltip.reload();
 
         widgetWrapper.find('.dup-pro-recovery-windget-refresh').off().click(function () {
             DupPro.Pack.UpdatgeRecoveryWidget(function (funcData, data, textStatus, jqXHR) {

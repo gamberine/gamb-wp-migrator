@@ -2,7 +2,7 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -11,15 +11,15 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
 
 <div class="scan-item">
     <div class='title' onclick="DupPro.Pack.toggleScanItem(this);">
-        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Object Access', 'gamb-duplica-wp');?></div>
+        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Object Access', 'gamb-wp-migrator');?></div>
         <div id="data-arc-status-showcreatefunc"></div>
     </div>
     <div class="info">
@@ -30,7 +30,7 @@ defined("ABSPATH") or die("");
                     <?php esc_html_e(
                         "The database user for this WordPress site has sufficient permissions to write stored procedures
                         and functions to the sql file of the archive. [The commands SHOW CREATE PROCEDURE/FUNCTION will work.]",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                     {{else}}
                     <span style="color: red;">
@@ -38,7 +38,7 @@ defined("ABSPATH") or die("");
                         esc_html_e(
                             "The database user for this WordPress site does NOT have sufficient permissions to write stored
                             procedures to the sql file of the archive. [The command SHOW CREATE FUNCTION will NOT work.]",
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         );
                         ?>
                     </span>

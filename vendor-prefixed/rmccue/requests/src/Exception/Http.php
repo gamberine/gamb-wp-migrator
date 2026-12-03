@@ -5,10 +5,10 @@
  *
  * @package Requests\Exceptions
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests\Exception;
+namespace VendorGambWPMigrator\WpOrg\Requests\Exception;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\StatusUnknown;
+use VendorGambWPMigrator\WpOrg\Requests\Exception;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\Http\StatusUnknown;
 /**
  * Exception based on HTTP response
  *
@@ -65,7 +65,7 @@ class Http extends Exception
         if (!$code) {
             return StatusUnknown::class;
         }
-        $class = sprintf('\VendorGambDuplicaWP\\WpOrg\Requests\Exception\Http\Status%d', $code);
+        $class = sprintf('\VendorGambWPMigrator\\WpOrg\Requests\Exception\Http\Status%d', $code);
         if (class_exists($class)) {
             return $class;
         }

@@ -3,11 +3,11 @@
 /**
  * Singlethon class that manages rest endpoints
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\REST;
+namespace GambWPMigrator\Core\REST;
 
 final class RESTManager
 {
@@ -46,12 +46,12 @@ final class RESTManager
     private function getRestPoints()
     {
         $basicRestPoints   = [];
-        $basicRestPoints[] = new \GambDuplicaWP\RESTPoints\Versions();
-        $basicRestPoints[] = new \GambDuplicaWP\RESTPoints\SubsiteActions();
+        $basicRestPoints[] = new \GambWPMigrator\RESTPoints\Versions();
+        $basicRestPoints[] = new \GambWPMigrator\RESTPoints\SubsiteActions();
 
         return array_filter(
             apply_filters(
-                'gamb-duplica-wp_endpoints',
+                'gamb-wp-migrator_endpoints',
                 $basicRestPoints
             ),
             fn($restPoint): bool => is_subclass_of($restPoint, AbstractRESTPoint::class)

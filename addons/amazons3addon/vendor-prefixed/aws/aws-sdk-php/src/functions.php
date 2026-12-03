@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\FulfilledPromise;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\FulfilledPromise;
 //-----------------------------------------------------------------------------
 // Functional functions
 //-----------------------------------------------------------------------------
@@ -252,11 +252,11 @@ function default_http_handler()
     $version = guzzle_major_version();
     // If Guzzle 6 or 7 installed
     if ($version === 6 || $version === 7) {
-        return new \VendorGambDuplicaWP\Aws\Handler\GuzzleV6\GuzzleHandler();
+        return new \VendorGambWPMigrator\Aws\Handler\GuzzleV6\GuzzleHandler();
     }
     // If Guzzle 5 installed
     if ($version === 5) {
-        return new \VendorGambDuplicaWP\Aws\Handler\GuzzleV5\GuzzleHandler();
+        return new \VendorGambWPMigrator\Aws\Handler\GuzzleV5\GuzzleHandler();
     }
     throw new \RuntimeException('Unknown Guzzle version: ' . $version);
 }
@@ -270,11 +270,11 @@ function default_user_agent()
     $version = guzzle_major_version();
     // If Guzzle 6 or 7 installed
     if ($version === 6 || $version === 7) {
-        return \VendorGambDuplicaWP\GuzzleHttp\default_user_agent();
+        return \VendorGambWPMigrator\GuzzleHttp\default_user_agent();
     }
     // If Guzzle 5 installed
     if ($version === 5) {
-        return \VendorGambDuplicaWP\GuzzleHttp\Client::getDefaultUserAgent();
+        return \VendorGambWPMigrator\GuzzleHttp\Client::getDefaultUserAgent();
     }
     throw new \RuntimeException('Unknown Guzzle version: ' . $version);
 }
@@ -291,7 +291,7 @@ function guzzle_major_version()
     if (null !== $cache) {
         return $cache;
     }
-    if (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::VERSION')) {
+    if (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::VERSION')) {
         $version = (string) ClientInterface::VERSION;
         if ($version[0] === '6') {
             return $cache = 6;
@@ -299,7 +299,7 @@ function guzzle_major_version()
         if ($version[0] === '5') {
             return $cache = 5;
         }
-    } elseif (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+    } elseif (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
         return $cache = ClientInterface::MAJOR_VERSION;
     }
     throw new \RuntimeException('Unable to determine what Guzzle version is installed.');

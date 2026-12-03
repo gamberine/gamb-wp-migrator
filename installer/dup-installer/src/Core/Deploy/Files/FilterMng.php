@@ -1,17 +1,17 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Files;
+namespace GambWPMigrator\Installer\Core\Deploy\Files;
 
-use GAMB_DUPLICA_WP_Extraction;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GAMB_WP_MIGRATOR_Extraction;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapWP;
 use DUPX_ArchiveConfig;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Libs\Index\FileIndexManager;
 use DUPX_Package;
 use DUPX_Server;
 use Exception;
@@ -38,7 +38,7 @@ class FilterMng
         $acceptFolderOfFilterChilds = [];
 
         $result->addFile($archiveConfig->installer_backup_name);
-        $result->addDir(ltrim($subFolderArchive . '/' . GAMB_DUPLICA_WP_Extraction::DUP_FOLDER_NAME, '/'));
+        $result->addDir(ltrim($subFolderArchive . '/' . GAMB_WP_MIGRATOR_Extraction::DUP_FOLDER_NAME, '/'));
 
         if (self::filterWpCoreFiles()) {
             $relAbsPath      = $archiveConfig->getRelativePathsInArchive('abs');
@@ -286,11 +286,11 @@ class FilterMng
     public static function filterWpCoreFiles(): bool
     {
         switch (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES)) {
-            case GAMB_DUPLICA_WP_Extraction::FILTER_NONE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_NONE:
                 return false;
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
                 return true;
             default:
                 throw new Exception('Unknown filter type');
@@ -305,11 +305,11 @@ class FilterMng
     protected static function filterExistsPlugins(): bool
     {
         switch (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES)) {
-            case GAMB_DUPLICA_WP_Extraction::FILTER_NONE:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_NONE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE:
                 return false;
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
                 return true;
             default:
                 throw new Exception('Unknown filter type');
@@ -324,11 +324,11 @@ class FilterMng
     protected static function filterExistsThemes(): bool
     {
         switch (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES)) {
-            case GAMB_DUPLICA_WP_Extraction::FILTER_NONE:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_NONE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE:
                 return false;
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
                 return true;
             default:
                 throw new Exception('Unknown filter type');
@@ -343,11 +343,11 @@ class FilterMng
     protected static function filterAllExceptPlugingThemesMedia(): bool
     {
         switch (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES)) {
-            case GAMB_DUPLICA_WP_Extraction::FILTER_NONE:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE:
-            case GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_NONE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES:
                 return false;
-            case GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
+            case GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES:
                 return true;
             default:
                 throw new Exception('Unknown filter type');

@@ -3,9 +3,9 @@
 /**
  * Map item class
  *
- * @package VendorGambDuplicaWP\Amk\JsonSerialize
+ * @package VendorGambWPMigrator\Amk\JsonSerialize
  */
-namespace VendorGambDuplicaWP\Amk\JsonSerialize;
+namespace VendorGambWPMigrator\Amk\JsonSerialize;
 
 /**
  * Map item element

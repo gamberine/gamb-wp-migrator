@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\ParagonIE\ConstantTime;
+namespace VendorGambWPMigrator\ParagonIE\ConstantTime;
 
 use InvalidArgumentException;
 use RangeException;
@@ -32,7 +32,7 @@ use TypeError;
  * Class Base64
  * [A-Z][a-z][0-9]+/
  *
- * @package VendorGambDuplicaWP\ParagonIE\ConstantTime
+ * @package VendorGambWPMigrator\ParagonIE\ConstantTime
  */
 abstract class Base64 implements EncoderInterface
 {

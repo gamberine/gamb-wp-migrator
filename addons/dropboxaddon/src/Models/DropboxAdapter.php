@@ -1,14 +1,14 @@
 <?php
 
-namespace GambDuplicaWP\Addons\DropboxAddon\Models;
+namespace GambWPMigrator\Addons\DropboxAddon\Models;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\DropboxAddon\Utils\DropboxClient;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\DropboxAddon\Utils\DropboxClient;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
 use Error;
 use Exception;
-use VendorGambDuplicaWP\Spatie\Dropbox\UploadSessionCursor;
+use VendorGambWPMigrator\Spatie\Dropbox\UploadSessionCursor;
 
 class DropboxAdapter extends AbstractStorageAdapter
 {
@@ -70,7 +70,7 @@ class DropboxAdapter extends AbstractStorageAdapter
             try {
                 $this->createDir('/');
             } catch (Exception $e) {
-                GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+                GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
                 $errorMsg = $e->getMessage();
                 return false;
             }
@@ -102,7 +102,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $this->client->getMetadata($this->storageFolder);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Dropbox storage is invalid: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Dropbox storage is invalid: " . $e->getMessage());
             $errorMsg = $e->getMessage();
             return false;
         }
@@ -123,7 +123,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $this->client->createFolder($path);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
 
@@ -145,7 +145,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $response = $this->client->upload($path, $content, 'overwrite');
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
 
@@ -176,7 +176,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $this->client->delete($path);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
         return true;
@@ -199,7 +199,7 @@ class DropboxAdapter extends AbstractStorageAdapter
                 $content .= $chunk;
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
 
@@ -222,7 +222,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $this->client->move($oldPath, $newPath);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
 
@@ -274,7 +274,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $response = $this->client->listFolder($path);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace('[DropboxAddon] ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace('[DropboxAddon] ' . $e->getMessage());
             return [];
         }
 
@@ -310,7 +310,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         try {
             $response = $this->client->listFolder($path);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             return false;
         }
         if (count($response['entries']) === 0) {
@@ -424,7 +424,7 @@ class DropboxAdapter extends AbstractStorageAdapter
             }
         } catch (Exception | Error $e) {
             $this->client->setTimeout(0);
-            GAMB_DUPLICA_WP_Log::infoTraceException($e, "[DROPBOX] CopyToStorage error");
+            GAMB_WP_MIGRATOR_Log::infoTraceException($e, "[DROPBOX] CopyToStorage error");
             return false;
         }
 
@@ -443,7 +443,7 @@ class DropboxAdapter extends AbstractStorageAdapter
     protected function uploadCompleteFile($sourceHandle, $storageFile, $chunkSize)
     {
         if (@fseek($sourceHandle, 0) !== 0) {
-            GAMB_DUPLICA_WP_Log::info("[DropboxAddon] Could not seek to start of source file for {$storageFile}");
+            GAMB_WP_MIGRATOR_Log::info("[DropboxAddon] Could not seek to start of source file for {$storageFile}");
             return false;
         }
         $cursor = $this->client->uploadSessionStart(@fread($sourceHandle, $chunkSize));
@@ -537,7 +537,7 @@ class DropboxAdapter extends AbstractStorageAdapter
     public function copyFromStorage($storageFile, $destFile, $offset = 0, $length = -1, $timeout = 0, &$extraData = [])
     {
         if (! $this->exists($storageFile)) {
-            GAMB_DUPLICA_WP_Log::trace("[DropboxAddon] Storage file {$storageFile} does not exist");
+            GAMB_WP_MIGRATOR_Log::trace("[DropboxAddon] Storage file {$storageFile} does not exist");
             return false;
         }
 
@@ -546,7 +546,7 @@ class DropboxAdapter extends AbstractStorageAdapter
         }
 
         if (! isset($extraData['resuming']) && file_put_contents($destFile, '') === false) {
-            GAMB_DUPLICA_WP_Log::trace("[DropboxAddon] Could not open destination file for writing. File: {$destFile}");
+            GAMB_WP_MIGRATOR_Log::trace("[DropboxAddon] Could not open destination file for writing. File: {$destFile}");
             return false;
         }
         $extraData['resuming'] = true;
@@ -562,12 +562,12 @@ class DropboxAdapter extends AbstractStorageAdapter
             try {
                 $content = $this->client->downloadPartial($this->formatPath($storageFile), $bytesWritten, $chunkSize);
             } catch (Exception $e) {
-                GAMB_DUPLICA_WP_Log::info('[DropboxAddon] Failed to download file: ' . $e->getMessage());
+                GAMB_WP_MIGRATOR_Log::info('[DropboxAddon] Failed to download file: ' . $e->getMessage());
                 break;
             }
 
             if (file_put_contents($destFile, $content, FILE_APPEND) === false) {
-                GAMB_DUPLICA_WP_Log::info("[DropboxAddon] Could not write to destination file. File: {$destFile}");
+                GAMB_WP_MIGRATOR_Log::info("[DropboxAddon] Could not write to destination file. File: {$destFile}");
                 break;
             }
 

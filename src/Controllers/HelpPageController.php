@@ -3,20 +3,20 @@
 /**
  * Impost installer page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Core\Controllers\AbstractBlankPageController;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Core\Controllers\AbstractBlankPageController;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class HelpPageController extends AbstractBlankPageController
 {
-    const HELP_SLUG = 'gamb-duplica-wp-dynamic-help';
+    const HELP_SLUG = 'gamb-wp-migrator-dynamic-help';
 
     /** @var string Help article tag of current page */
     protected $tag = '';
@@ -30,7 +30,7 @@ class HelpPageController extends AbstractBlankPageController
         $this->capatibility = CapMng::CAP_BASIC;
         $this->tag          = SnapUtil::sanitizeInput(INPUT_GET, 'tag', '');
 
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
     }
 
     /**

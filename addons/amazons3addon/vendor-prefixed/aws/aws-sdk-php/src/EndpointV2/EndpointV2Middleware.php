@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2;
+namespace VendorGambWPMigrator\Aws\EndpointV2;
 
-use VendorGambDuplicaWP\Aws\Api\Operation;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Auth\Exception\UnresolvedAuthSchemeException;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\MetricsBuilder;
+use VendorGambWPMigrator\Aws\Api\Operation;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Auth\Exception\UnresolvedAuthSchemeException;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\MetricsBuilder;
 use Closure;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\Promise;
-use function VendorGambDuplicaWP\JmesPath\search;
+use VendorGambWPMigrator\GuzzleHttp\Promise\Promise;
+use function VendorGambWPMigrator\JmesPath\search;
 /**
  * Handles endpoint rule evaluation and endpoint resolution.
  *

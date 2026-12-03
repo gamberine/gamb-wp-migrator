@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Signature;
+namespace VendorGambWPMigrator\Aws\Signature;
 
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedSignatureException;
-use VendorGambDuplicaWP\Aws\Token\BearerTokenAuthorization;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedSignatureException;
+use VendorGambWPMigrator\Aws\Token\BearerTokenAuthorization;
 /**
  * Signature providers.
  *

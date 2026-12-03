@@ -7,9 +7,9 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Libs\Snap\SnapURL;
 
 $paramsManager = PrmMng::getInstance();
 $nManager      = DUPX_NOTICE_MANAGER::getInstance();

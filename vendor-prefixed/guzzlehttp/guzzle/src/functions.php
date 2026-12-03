@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
 /**
  * Debug function used to describe the provided value type and class.

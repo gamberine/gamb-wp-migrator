@@ -23,10 +23,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC\BaseCurves\Prime;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC\BaseCurves\Prime;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 class brainpoolP160t1 extends Prime
 {
     public function __construct()

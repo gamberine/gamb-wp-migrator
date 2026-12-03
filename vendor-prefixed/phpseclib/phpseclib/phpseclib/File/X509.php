@@ -21,22 +21,22 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\File;
+namespace VendorGambWPMigrator\phpseclib3\File;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Hash;
-use VendorGambDuplicaWP\phpseclib3\Crypt\PublicKeyLoader;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Random;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedAlgorithmException;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Element;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Maps;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC;
+use VendorGambWPMigrator\phpseclib3\Crypt\Hash;
+use VendorGambWPMigrator\phpseclib3\Crypt\PublicKeyLoader;
+use VendorGambWPMigrator\phpseclib3\Crypt\Random;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedAlgorithmException;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Element;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Maps;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Pure-PHP X.509 Parser
  *
@@ -54,37 +54,37 @@ class X509
     /**
      * Return internal array representation
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_ARRAY = 0;
     /**
      * Return string
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_STRING = 1;
     /**
      * Return ASN.1 name string
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_ASN1 = 2;
     /**
      * Return OpenSSL compatible array
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_OPENSSL = 3;
     /**
      * Return canonical ASN.1 RDNs string
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_CANON = 4;
     /**
      * Return name hash for file indexing
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::getDN()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::getDN()
      */
     const DN_HASH = 5;
     /**
@@ -92,25 +92,25 @@ class X509
      *
      * ie. a base64-encoded PEM with a header and a footer
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveX509()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCSR()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCRL()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveX509()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCSR()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCRL()
      */
     const FORMAT_PEM = 0;
     /**
      * Save as DER
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveX509()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCSR()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCRL()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveX509()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCSR()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCRL()
      */
     const FORMAT_DER = 1;
     /**
      * Save as a SPKAC
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveX509()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCSR()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCRL()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveX509()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCSR()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCRL()
      *
      * Only works on CSRs. Not currently supported.
      */
@@ -120,9 +120,9 @@ class X509
      *
      * Used only by the load*() functions
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveX509()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCSR()
-     * @see \VendorGambDuplicaWP\phpseclib3\File\X509::saveCRL()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveX509()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCSR()
+     * @see \VendorGambWPMigrator\phpseclib3\File\X509::saveCRL()
      */
     const FORMAT_AUTO_DETECT = 3;
     /**
@@ -2345,7 +2345,7 @@ class X509
         }
         $altName = [];
         if (isset($subject->domains) && count($subject->domains)) {
-            $altName = array_map(['\VendorGambDuplicaWP\\phpseclib3\File\X509', 'dnsName'], $subject->domains);
+            $altName = array_map(['\VendorGambWPMigrator\\phpseclib3\File\X509', 'dnsName'], $subject->domains);
         }
         if (isset($subject->ipAddresses) && count($subject->ipAddresses)) {
             // should an IP address appear as the CN if no domain name is specified? idk

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Token;
+namespace VendorGambWPMigrator\Aws\Token;
 
 /**
  * Token that comes from the SSO provider

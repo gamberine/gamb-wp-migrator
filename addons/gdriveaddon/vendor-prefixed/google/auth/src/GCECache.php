@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
-use VendorGambDuplicaWP\Google\Auth\Credentials\GCECredentials;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Google\Auth\Credentials\GCECredentials;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 /**
  * A class to implement caching for calls to GCECredentials::onGce. This class
  * is used automatically when you pass a `Psr\Cache\CacheItemPoolInterface`

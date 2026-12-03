@@ -9,12 +9,12 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
  *
  * @link http://www.php-fig.org/psr/psr-2
  *
- * @package    gamb-duplica-wp
+ * @package    gamb-wp-migrator
  * @subpackage classes/ui
  * @copyright  (c) 2017, Snapcreek LLC
  */
 
-class GAMB_DUPLICA_WP_UI_Messages
+class GAMB_WP_MIGRATOR_UI_Messages
 {
     const UNIQUE_ID_PREFIX = 'dup_ui_msg_';
     const NOTICE           = 'updated';

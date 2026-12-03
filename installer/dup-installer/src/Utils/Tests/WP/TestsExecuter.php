@@ -10,12 +10,12 @@
  * @package SC\DUPX\U
  */
 
-namespace GambDuplicaWP\Installer\Utils\Tests\WP;
+namespace GambWPMigrator\Installer\Utils\Tests\WP;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Tests\TestInterface;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Tests\TestInterface;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 

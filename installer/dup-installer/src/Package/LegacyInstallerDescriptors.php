@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2024, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Package;
+namespace GambWPMigrator\Installer\Package;
 
 /**
  * This class is used to manage old installer files previously version 4.5.20

@@ -15,12 +15,12 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Task;
+namespace VendorGambWPMigrator\Google\Task;
 
-use VendorGambDuplicaWP\Composer\Script\Event;
+use VendorGambWPMigrator\Composer\Script\Event;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Symfony\Component\Filesystem\Filesystem;
-use VendorGambDuplicaWP\Symfony\Component\Finder\Finder;
+use VendorGambWPMigrator\Symfony\Component\Filesystem\Filesystem;
+use VendorGambWPMigrator\Symfony\Component\Finder\Finder;
 class Composer
 {
     /**
@@ -65,7 +65,7 @@ class Composer
             try {
                 $finder->in($serviceDir . '/' . $service);
             } catch (InvalidArgumentException $e) {
-                throw new InvalidArgumentException(sprintf('VendorGambDuplicaWP\\Google service "%s" does not exist or was removed previously', $service));
+                throw new InvalidArgumentException(sprintf('VendorGambWPMigrator\\Google service "%s" does not exist or was removed previously', $service));
             }
         }
     }

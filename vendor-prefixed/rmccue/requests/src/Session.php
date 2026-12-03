@@ -5,13 +5,13 @@
  *
  * @package Requests\SessionHandler
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Cookie\Jar;
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument;
-use VendorGambDuplicaWP\WpOrg\Requests\Iri;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\WpOrg\Requests\Utility\InputValidator;
+use VendorGambWPMigrator\WpOrg\Requests\Cookie\Jar;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument;
+use VendorGambWPMigrator\WpOrg\Requests\Iri;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\WpOrg\Requests\Utility\InputValidator;
 /**
  * Session handler for persistent requests and default parameters
  *
@@ -67,10 +67,10 @@ class Session
      * @param array $data Default data for requests
      * @param array $options Default options for requests
      *
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $url argument is not a string, Stringable or null.
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $headers argument is not an array.
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $data argument is not an array.
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $options argument is not an array.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $url argument is not a string, Stringable or null.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $headers argument is not an array.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $data argument is not an array.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $options argument is not an array.
      */
     public function __construct($url = null, $headers = [], $data = [], $options = [])
     {
@@ -136,11 +136,11 @@ class Session
         unset($this->options[$name]);
     }
     /**#@+
-     * @see \VendorGambDuplicaWP\WpOrg\Requests\Session::request()
+     * @see \VendorGambWPMigrator\WpOrg\Requests\Session::request()
      * @param string $url
      * @param array $headers
      * @param array $options
-     * @return \VendorGambDuplicaWP\WpOrg\Requests\Response
+     * @return \VendorGambWPMigrator\WpOrg\Requests\Response
      */
     /**
      * Send a GET request
@@ -165,12 +165,12 @@ class Session
     }
     /**#@-*/
     /**#@+
-     * @see \VendorGambDuplicaWP\WpOrg\Requests\Session::request()
+     * @see \VendorGambWPMigrator\WpOrg\Requests\Session::request()
      * @param string $url
      * @param array $headers
      * @param array $data
      * @param array $options
-     * @return \VendorGambDuplicaWP\WpOrg\Requests\Response
+     * @return \VendorGambWPMigrator\WpOrg\Requests\Response
      */
     /**
      * Send a POST request
@@ -205,16 +205,16 @@ class Session
      * This method initiates a request and sends it via a transport before
      * parsing.
      *
-     * @see \VendorGambDuplicaWP\WpOrg\Requests\Requests::request()
+     * @see \VendorGambWPMigrator\WpOrg\Requests\Requests::request()
      *
      * @param string $url URL to request
      * @param array $headers Extra headers to send with the request
      * @param array|null $data Data to send either as a query string for GET/HEAD requests, or in the body for POST requests
      * @param string $type HTTP request type (use \WpOrg\Requests\Requests constants)
      * @param array $options Options for the request (see {@see \WpOrg\Requests\Requests::request()})
-     * @return \VendorGambDuplicaWP\WpOrg\Requests\Response
+     * @return \VendorGambWPMigrator\WpOrg\Requests\Response
      *
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception On invalid URLs (`nonhttp`)
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception On invalid URLs (`nonhttp`)
      */
     public function request($url, $headers = [], $data = [], $type = Requests::GET, $options = [])
     {
@@ -224,14 +224,14 @@ class Session
     /**
      * Send multiple HTTP requests simultaneously
      *
-     * @see \VendorGambDuplicaWP\WpOrg\Requests\Requests::request_multiple()
+     * @see \VendorGambWPMigrator\WpOrg\Requests\Requests::request_multiple()
      *
      * @param array $requests Requests data (see {@see \WpOrg\Requests\Requests::request_multiple()})
      * @param array $options Global and default options (see {@see \WpOrg\Requests\Requests::request()})
      * @return array Responses (either \WpOrg\Requests\Response or a \WpOrg\Requests\Exception object)
      *
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $requests argument is not an array or iterable object with array access.
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When the passed $options argument is not an array.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $requests argument is not an array or iterable object with array access.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When the passed $options argument is not an array.
      */
     public function request_multiple($requests, $options = [])
     {

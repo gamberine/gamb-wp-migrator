@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\ClientSideMonitoring\Exception;
+namespace VendorGambWPMigrator\Aws\ClientSideMonitoring\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
 /**
  * Represents an error interacting with configuration for client-side monitoring.
  */

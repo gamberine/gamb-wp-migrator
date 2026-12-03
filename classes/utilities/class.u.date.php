@@ -16,7 +16,7 @@ defined("ABSPATH") or die("");
  *
  * @todo Finish Docs
  */
-class GAMB_DUPLICA_WP_DATE
+class GAMB_WP_MIGRATOR_DATE
 {
     /**
      * Get local time from GMT
@@ -42,7 +42,7 @@ class GAMB_DUPLICA_WP_DATE
      */
     public static function getLocalTicksFromGMT($timestamp)
     {
-        return $timestamp + \GambDuplicaWP\Libs\Snap\SnapWP::getGMTOffset();
+        return $timestamp + \GambWPMigrator\Libs\Snap\SnapWP::getGMTOffset();
     }
 
 
@@ -55,7 +55,7 @@ class GAMB_DUPLICA_WP_DATE
      */
     public static function getLocalTimeFromGMTTicks($ticks)
     {
-        return self::getStandardTime($ticks + \GambDuplicaWP\Libs\Snap\SnapWP::getGMTOffset());
+        return self::getStandardTime($ticks + \GambWPMigrator\Libs\Snap\SnapWP::getGMTOffset());
     }
 
     /**

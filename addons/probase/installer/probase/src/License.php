@@ -2,13 +2,13 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Addons\ProBase;
+namespace GambWPMigrator\Installer\Addons\ProBase;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 use DUPX_ArchiveConfig;
 use DUPX_U;
 
@@ -41,7 +41,7 @@ class License extends AbstractLicense
      */
     public static function getUpsellURL(): string
     {
-        return 'https://gamb-duplica-wp.com/my-account/';
+        return 'https://gamb-wp-migrator.com/my-account/';
     }
 
     /**

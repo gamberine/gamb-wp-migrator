@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Retry;
+namespace VendorGambWPMigrator\Aws\Retry;
 
-use VendorGambDuplicaWP\Aws\Retry\Exception\ConfigurationException;
+use VendorGambWPMigrator\Aws\Retry\Exception\ConfigurationException;
 class Configuration implements ConfigurationInterface
 {
     private $mode;

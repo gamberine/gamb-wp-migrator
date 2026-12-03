@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax\FileTransfer;
+namespace GambWPMigrator\Ajax\FileTransfer;
 
-use GAMB_DUPLICA_WP_Log;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GAMB_WP_MIGRATOR_Log;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use GambWPMigrator\Libs\Snap\SnapURL;
 use Exception;
 
 class RemoteDownloadCustom
@@ -31,7 +31,7 @@ class RemoteDownloadCustom
                 $queryVals['dl']   = 1;
                 $parseUrl['query'] = http_build_query($queryVals);
                 $realURL           = SnapURL::buildUrl($parseUrl);
-                GAMB_DUPLICA_WP_Log::trace("Real Dropbox URL: $realURL");
+                GAMB_WP_MIGRATOR_Log::trace("Real Dropbox URL: $realURL");
                 $downloadData['url'] = $realURL;
             }
             $downloadData['chunkTime'] = 20;
@@ -79,7 +79,7 @@ class RemoteDownloadCustom
             }
 
             $cookies = property_exists($response, 'cookies') ? $response->cookies : null;
-            GAMB_DUPLICA_WP_Log::trace("Real GDrive URL: $indirectURL");
+            GAMB_WP_MIGRATOR_Log::trace("Real GDrive URL: $indirectURL");
             $downloadData['url'] = $indirectURL;
 
             // Extracting archive name from response headers of $indirectURL
@@ -106,7 +106,7 @@ class RemoteDownloadCustom
                 throw new Exception("Could not get archive name for GDrive url: $url, no filename in headers");
             }
             $archiveName = $matches[1];
-            GAMB_DUPLICA_WP_Log::trace("Archive name on GDrive: $archiveName");
+            GAMB_WP_MIGRATOR_Log::trace("Archive name on GDrive: $archiveName");
             $downloadData['archiveName'] = $archiveName;
             $downloadData['chunkTime']   = 10;
 
@@ -114,7 +114,7 @@ class RemoteDownloadCustom
             if (session_id() == "") {
                 session_start();
             }
-            $_SESSION["gamb-duplica-wp_pro_import_from_link_cookies"] = property_exists($response, 'cookies') ? $response->cookies : null;
+            $_SESSION["gamb-wp-migrator_pro_import_from_link_cookies"] = property_exists($response, 'cookies') ? $response->cookies : null;
         }
 
         return $downloadData;
@@ -139,7 +139,7 @@ class RemoteDownloadCustom
             $encodedUrl  = "u!" . rtrim($base64Value, "=");
             $encodedUrl  = str_replace('+', '-', str_replace('/', '_', $encodedUrl));
             $nextURL     = "https://api.onedrive.com/v1.0/shares/$encodedUrl/root/content";
-            GAMB_DUPLICA_WP_Log::trace("Next step OneDrive URL: $nextURL");
+            GAMB_WP_MIGRATOR_Log::trace("Next step OneDrive URL: $nextURL");
 
             // Extracting archive name and real url from headers of $nextURL
             $response = Requests::get(
@@ -148,7 +148,7 @@ class RemoteDownloadCustom
                 [
                     'timeout'    => 60,
                     //'protocol_version' => 1.1,
-                    //'transport' => "\\Vendorgamb-duplica-wp\\WpOrg\\Requests\\Transport\\Fsockopen",
+                    //'transport' => "\\Vendorgamb-wp-migrator\\WpOrg\\Requests\\Transport\\Fsockopen",
                     'verify'     => false,
                     'verifyname' => false,
                 ]
@@ -170,10 +170,10 @@ class RemoteDownloadCustom
             }
             $archiveName                 = $matches[1];
             $downloadData['archiveName'] = $archiveName;
-            GAMB_DUPLICA_WP_Log::trace("Archive name on OneDrive: $archiveName");
+            GAMB_WP_MIGRATOR_Log::trace("Archive name on OneDrive: $archiveName");
 
             $realURL = $response->headers["content-location"];
-            GAMB_DUPLICA_WP_Log::trace("Real OneDrive URL: $realURL");
+            GAMB_WP_MIGRATOR_Log::trace("Real OneDrive URL: $realURL");
             $downloadData['url'] = $realURL;
 
             $downloadData['chunkTime'] = 5;

@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Utils\UsageStatistics;
+namespace GambWPMigrator\Utils\UsageStatistics;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\Snap\SnapLog;
 use Error;
 use Exception;
 use WP_Error;
@@ -11,7 +11,7 @@ use WP_Error;
 class CommStats
 {
     const API_VERSION            = '1.0';
-    const DEFAULT_REMOTE_HOST    = 'https://connect.gamb-duplica-wp.com';
+    const DEFAULT_REMOTE_HOST    = 'https://connect.gamb-wp-migrator.com';
     const END_POINT_PLUGIN_STATS = '/api/ustats/addProStats';
     const END_POINT_DISABLE      = '/api/ustats/disable';
     const END_POINT_INSTALLER    = '/api/ustats/installer';
@@ -44,7 +44,7 @@ class CommStats
      */
     public static function disableUsageTracking()
     {
-        if (GambDuplicaWP_USTATS_DISALLOW) { // @phpstan-ignore-line
+        if (GambWPMigrator_USTATS_DISALLOW) { // @phpstan-ignore-line
             // Don't use StatsBootstrap::isTrackingAllowed beacause on disalbe usage tracking i necessary disable the tracking on server
             return false;
         }
@@ -100,22 +100,22 @@ class CommStats
 
             if (is_wp_error($response)) {
                 /** @var WP_Error $response */
-                GAMB_DUPLICA_WP_Log::trace('URL Request: ' . $url);
-                GAMB_DUPLICA_WP_Log::trace($traceMessagePerefix . ' code: ' . $response->get_error_code());
-                GAMB_DUPLICA_WP_Log::trace('Error message: ' . $response->get_error_message());
+                GAMB_WP_MIGRATOR_Log::trace('URL Request: ' . $url);
+                GAMB_WP_MIGRATOR_Log::trace($traceMessagePerefix . ' code: ' . $response->get_error_code());
+                GAMB_WP_MIGRATOR_Log::trace('Error message: ' . $response->get_error_message());
                 return false;
             } elseif ($response['response']['code'] < 200 || $response['response']['code'] >= 300) {
-                GAMB_DUPLICA_WP_Log::trace('URL Request: ' . $url);
-                GAMB_DUPLICA_WP_Log::trace($traceMessagePerefix . ' code: ' . $response['response']['code']);
-                GAMB_DUPLICA_WP_Log::trace('Error message: ' . $response['response']['message']);
-                GAMB_DUPLICA_WP_Log::traceObject('Data', $data);
+                GAMB_WP_MIGRATOR_Log::trace('URL Request: ' . $url);
+                GAMB_WP_MIGRATOR_Log::trace($traceMessagePerefix . ' code: ' . $response['response']['code']);
+                GAMB_WP_MIGRATOR_Log::trace('Error message: ' . $response['response']['message']);
+                GAMB_WP_MIGRATOR_Log::traceObject('Data', $data);
                 return false;
             } else {
-                GAMB_DUPLICA_WP_Log::trace('Usage tracking updated successfully');
+                GAMB_WP_MIGRATOR_Log::trace('Usage tracking updated successfully');
                 return true;
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace($traceMessagePerefix . '  trace msg: ' . $e->getMessage() . "\n" . SnapLog::getTextException($e, false));
+            GAMB_WP_MIGRATOR_Log::trace($traceMessagePerefix . '  trace msg: ' . $e->getMessage() . "\n" . SnapLog::getTextException($e, false));
             return false;
         }
     }
@@ -127,8 +127,8 @@ class CommStats
      */
     public static function getRemoteHost()
     {
-        if (GambDuplicaWP_CUSTOM_STATS_REMOTE_HOST != '') {  // @phpstan-ignore-line
-            return GambDuplicaWP_CUSTOM_STATS_REMOTE_HOST;
+        if (GambWPMigrator_CUSTOM_STATS_REMOTE_HOST != '') {  // @phpstan-ignore-line
+            return GambWPMigrator_CUSTOM_STATS_REMOTE_HOST;
         } else {
             return self::DEFAULT_REMOTE_HOST;
         }

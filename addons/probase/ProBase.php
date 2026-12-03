@@ -3,47 +3,47 @@
 /**
  * Version Pro Base addon class
  *
- * Name: gamb-duplica-wp PRO base
+ * Name: gamb-wp-migrator PRO base
  * Version: 1
- * Author: gamb-duplica-wp
+ * Author: gamb-wp-migrator
  * Author URI: http://snapcreek.com
  *
  * PHP version 7.4
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Plugin
- * @author    gamb-duplica-wp
+ * @author    gamb-wp-migrator
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @version   GIT: $Id$
- * @link      https://gamb-duplica-wp.com/
+ * @link      https://gamb-wp-migrator.com/
  */
 
-namespace GambDuplicaWP\Addons\ProBase;
+namespace GambWPMigrator\Addons\ProBase;
 
 // phpcs:disable
 require_once __DIR__ . '/vendor/edd/EDD_SL_Plugin_Updater.php';
 // phpcs:enable
 
-use GambDuplicaWP\Controllers\SchedulePageController;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\License\LicenseNotices;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Installer\Models\MigrateData;
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GambWPMigrator\Controllers\SchedulePageController;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\License\LicenseNotices;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Installer\Models\MigrateData;
+use GambWPMigrator\Libs\Snap\SnapLog;
 
 /**
  * Version Pro Base addon class
  *
- * @category gamb-duplica-wp
+ * @category gamb-wp-migrator
  * @package  Plugin
  * @author   Snapcreek <admin@snapcreek.com>
  * @license  https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @link     http://snapcreek.com
  */
-class ProBase extends \GambDuplicaWP\Core\Addons\AbstractAddonCore
+class ProBase extends \GambWPMigrator\Core\Addons\AbstractAddonCore
 {
     /**
      * @return void
@@ -51,20 +51,20 @@ class ProBase extends \GambDuplicaWP\Core\Addons\AbstractAddonCore
     public function init()
     {
         add_action('init', [$this, 'hookInit']);
-        add_action('gamb-duplica-wp_unistall', [$this, 'unistall']);
+        add_action('gamb-wp-migrator_unistall', [$this, 'unistall']);
 
-        add_filter('gamb-duplica-wp_main_menu_label', fn(): string => 'Gamb Duplica WP');
+        add_filter('gamb-wp-migrator_main_menu_label', fn(): string => 'Gamb WP Migrator');
 
-        add_filter('gamb-duplica-wp_menu_pages', [$this, 'addScheduleMenuField']);
+        add_filter('gamb-wp-migrator_menu_pages', [$this, 'addScheduleMenuField']);
 
         add_action(MigrationMng::HOOK_FIRST_LOGIN_AFTER_INSTALL, function (MigrateData $migrationData): void {
             License::clearVersionCache();
         });
 
-        add_action('gamb-duplica-wp_pro_on_upgrade_version', [$this, 'onUpgradePlugin'], 10, 2);
+        add_action('gamb-wp-migrator_pro_on_upgrade_version', [$this, 'onUpgradePlugin'], 10, 2);
 
-        add_action('gamb-duplica-wp_before_update_crypt_setting', [self::class, 'beforeCryptUpdateSettings']);
-        add_action('gamb-duplica-wp_after_update_crypt_setting', [self::class, 'afterCryptUpdateSettings']);
+        add_action('gamb-wp-migrator_before_update_crypt_setting', [self::class, 'beforeCryptUpdateSettings']);
+        add_action('gamb-wp-migrator_after_update_crypt_setting', [self::class, 'afterCryptUpdateSettings']);
 
         LicenseNotices::init();
         LicensingController::init();
@@ -108,7 +108,7 @@ class ProBase extends \GambDuplicaWP\Core\Addons\AbstractAddonCore
     }
 
     /**
-     * Function calle on gamb-duplica-wp_addons_loaded hook
+     * Function calle on gamb-wp-migrator_addons_loaded hook
      *
      * @return void
      */

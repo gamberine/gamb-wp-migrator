@@ -9,15 +9,15 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\Utils;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
-use VendorGambDuplicaWP\Monolog\Formatter\LineFormatter;
-use VendorGambDuplicaWP\Symfony\Component\Mailer\MailerInterface;
-use VendorGambDuplicaWP\Symfony\Component\Mailer\Transport\TransportInterface;
-use VendorGambDuplicaWP\Symfony\Component\Mime\Email;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Utils;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Formatter\LineFormatter;
+use VendorGambWPMigrator\Symfony\Component\Mailer\MailerInterface;
+use VendorGambWPMigrator\Symfony\Component\Mailer\Transport\TransportInterface;
+use VendorGambWPMigrator\Symfony\Component\Mime\Email;
 /**
  * SymfonyMailerHandler uses Symfony's Mailer component to send the emails
  *

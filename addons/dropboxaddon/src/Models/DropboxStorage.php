@@ -2,24 +2,24 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\DropboxAddon\Models;
+namespace GambWPMigrator\Addons\DropboxAddon\Models;
 
-use GAMB_DUPLICA_WP_Dropbox_Transfer_Mode;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\DropboxAddon\Utils\DropboxClient;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StorageAuthInterface;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\OAuth\TokenEntity;
-use GambDuplicaWP\Utils\OAuth\TokenService;
+use GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\DropboxAddon\Utils\DropboxClient;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StorageAuthInterface;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\OAuth\TokenEntity;
+use GambWPMigrator\Utils\OAuth\TokenService;
 use Exception;
 
 /**
@@ -98,7 +98,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
      */
     public static function getStypeIcon()
     {
-        return '<img src="' . esc_url(GambDuplicaWP_PRO_IMG_URL . '/dropbox.svg') . '" class="dup-storage-icon" alt="' . esc_attr(static::getStypeName()) . '" />';
+        return '<img src="' . esc_url(GambWPMigrator_PRO_IMG_URL . '/dropbox.svg') . '" class="dup-storage-icon" alt="' . esc_attr(static::getStypeName()) . '" />';
     }
 
     /**
@@ -108,7 +108,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
      */
     public static function getStypeName()
     {
-        return __('Dropbox', 'gamb-duplica-wp');
+        return __('Dropbox', 'gamb-wp-migrator');
     }
 
     /**
@@ -120,7 +120,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
     {
         $dropBoxInfo = $this->getAccountInfo();
         if (!isset($dropBoxInfo['locale']) || $dropBoxInfo['locale'] == 'en') {
-            return "https://dropbox.com/home/Apps/gamb-duplica-wp%20Pro/" . ltrim($this->getStorageFolder(), '/');
+            return "https://dropbox.com/home/Apps/gamb-wp-migrator%20Pro/" . ltrim($this->getStorageFolder(), '/');
         } else {
             return "https://dropbox.com/home";
         }
@@ -157,7 +157,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
     {
         try {
             if (($refreshToken = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'auth_code')) === '') {
-                throw new Exception(__('Authorization code is empty', 'gamb-duplica-wp'));
+                throw new Exception(__('Authorization code is empty', 'gamb-wp-migrator'));
             }
 
             $this->name                     = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'name', '');
@@ -170,8 +170,8 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
             $token = new TokenEntity(self::getSType(), ['refresh_token' => $refreshToken]);
 
             if ($token->refresh(true) === false) {
-                GAMB_DUPLICA_WP_Log::infoTrace("Problem initializing Dropbox with {$refreshToken}");
-                throw new Exception(__("Couldn't connect. Dropbox access token is invalid or doesn't have required permissions.", 'gamb-duplica-wp'));
+                GAMB_WP_MIGRATOR_Log::infoTrace("Problem initializing Dropbox with {$refreshToken}");
+                throw new Exception(__("Couldn't connect. Dropbox access token is invalid or doesn't have required permissions.", 'gamb-wp-migrator'));
             }
             /** @todo Config should contain scalar data but it was chosen to assign complex structures ignoring the type. this should be fixed sooner or later. */
             $this->config['token_json']      = [ // @phpstan-ignore assign.propertyType
@@ -184,12 +184,12 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
             $this->config['v2_access_token'] = $token->getAccessToken();
             $this->config['authorized']      = true;
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Problem authorizing Dropbox access token msg: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Problem authorizing Dropbox access token msg: " . $e->getMessage());
             $message = $e->getMessage();
             return false;
         }
 
-        $message = __('Dropbox is connected successfully and Storage Provider Updated.', 'gamb-duplica-wp');
+        $message = __('Dropbox is connected successfully and Storage Provider Updated.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -203,7 +203,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
     public function revokeAuthorization(&$message = ''): bool
     {
         if (!$this->isAuthorized()) {
-            $message = __('Dropbox isn\'t authorized.', 'gamb-duplica-wp');
+            $message = __('Dropbox isn\'t authorized.', 'gamb-wp-migrator');
             return true;
         }
 
@@ -211,14 +211,14 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
             $client = $this->getAdapter()->getClient();
             $client->revokeToken();
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Problem revoking Dropbox access token msg: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Problem revoking Dropbox access token msg: " . $e->getMessage());
         } finally {
             $this->config['v2_access_token'] = '';
             $this->config['authorized']      = false;
             $this->config['token_json']      = false;
         }
 
-        $message = __('Dropbox is disconnected successfully.', 'gamb-duplica-wp');
+        $message = __('Dropbox is disconnected successfully.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -290,7 +290,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
         $this->config['storage_folder'] = self::getSanitizedInputFolder('_dropbox_storage_folder', 'remove');
 
         $message = sprintf(
-            __('Dropbox Storage Updated. Folder: %1$s', 'gamb-duplica-wp'),
+            __('Dropbox Storage Updated. Folder: %1$s', 'gamb-wp-migrator'),
             $this->getStorageFolder()
         );
         return true;
@@ -304,7 +304,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
     protected function getAdapter()
     {
         if (! $this->adapter) {
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
             // if we have an oauth2 token, we may need to refresh the access token.
             if (isset($this->config['token_json']) && is_array($this->config['token_json'])) {
@@ -322,7 +322,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
                         $this->config['v2_access_token'] = $token->getAccessToken();
                         $this->save();
                     } else {
-                        GAMB_DUPLICA_WP_Log::infoTrace('Problem refreshing Dropbox token');
+                        GAMB_WP_MIGRATOR_Log::infoTrace('Problem refreshing Dropbox token');
                     }
                 }
             }
@@ -330,7 +330,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
                 $this->setV2AccessTokenFromV1Client(),
                 $this->getStorageFolder(),
                 !$global->ssl_disableverify,
-                ($global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH),
+                ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
                 $global->ipv4_only
             );
         }
@@ -449,7 +449,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
             $this->config['v2_access_token']     = $accessToken;
             $this->save();
         } else {
-            GAMB_DUPLICA_WP_Log::trace("Problem converting Dropbox access token");
+            GAMB_WP_MIGRATOR_Log::trace("Problem converting Dropbox access token");
             $this->config['v2_access_token'] = '';
         }
 
@@ -469,7 +469,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
         try {
             return $this->getAdapter()->getClient()->getAccountInfo();
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Problem getting Dropbox account info. " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Problem getting Dropbox account info. " . $e->getMessage());
         }
         return false;
     }
@@ -537,7 +537,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
      */
     public function getUploadChunkTimeout()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         return (int) ($global->php_max_worker_time_in_sec <= 0 ? 0 :  $global->php_max_worker_time_in_sec * SECONDS_IN_MICROSECONDS);
     }
 
@@ -548,7 +548,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {
@@ -568,7 +568,7 @@ class DropboxStorage extends AbstractStorageEntity implements StorageAuthInterfa
         return [
             'dropbox_upload_chunksize_in_kb'   => 2000,
             'dropbox_download_chunksize_in_kb' => 10000,
-            'dropbox_transfer_mode'            => GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::Unconfigured,
+            'dropbox_transfer_mode'            => GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::Unconfigured,
         ];
     }
 

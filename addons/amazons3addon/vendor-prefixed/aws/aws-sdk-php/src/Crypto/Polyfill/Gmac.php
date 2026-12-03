@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto\Polyfill;
+namespace VendorGambWPMigrator\Aws\Crypto\Polyfill;
 
 /**
  * Class Gmac

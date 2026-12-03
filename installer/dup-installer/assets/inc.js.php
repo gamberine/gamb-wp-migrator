@@ -1,11 +1,11 @@
 <?php
 defined("DUPXABSPATH") or die("");
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 $paramsManager = PrmMng::getInstance();
 ?>
@@ -466,7 +466,7 @@ $paramsManager = PrmMng::getInstance();
 
     $(document).ready(function ()
     {
-        GambDuplicaWPTooltip.load();
+        GambWPMigratorTooltip.load();
 
         DUPX.initJsSelect('select.js-select');
 

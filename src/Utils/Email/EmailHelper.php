@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Email;
+namespace GambWPMigrator\Utils\Email;
 
 class EmailHelper
 {

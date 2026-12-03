@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core;
+namespace GambWPMigrator\Installer\Core;
 
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescConfigs;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Models\MigrateData;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescConfigs;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Models\MigrateData;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;
@@ -341,7 +341,7 @@ class InstState
      */
     public static function isBridgeInstall()
     {
-        return defined('GambDuplicaWP_MU_PLUGIN_VERSION');
+        return defined('GambWPMigrator_MU_PLUGIN_VERSION');
     }
 
     /**
@@ -584,7 +584,7 @@ class InstState
     }
 
     /**
-     * Returns the gamb-duplica-wp Pro version if it exists, otherwise '0'
+     * Returns the gamb-wp-migrator Pro version if it exists, otherwise '0'
      *
      * @param array<string, mixed> $overwriteData Overwrite data
      *
@@ -606,16 +606,16 @@ class InstState
                 throw new Exception("OVERWRITE DATA ERROR: Options tables doesn't exist.\n");
             }
 
-            $GambDuplicaWPProVersion = $dbFuncs->getGambDuplicaWPVersion($overwriteData['table_prefix']);
+            $GambWPMigratorProVersion = $dbFuncs->getGambWPMigratorVersion($overwriteData['table_prefix']);
 
-            $overwriteData['dupVersion']          = (empty($GambDuplicaWPProVersion) ? '0' : $GambDuplicaWPProVersion);
+            $overwriteData['dupVersion']          = (empty($GambWPMigratorProVersion) ? '0' : $GambWPMigratorProVersion);
             $overwriteData['ustatIdentifier']     = $dbFuncs->getUstatIdentifier($overwriteData['table_prefix']);
             $overwriteData['packagesTableExists'] = $dbFuncs->tablesExist($dbFuncs->getPackagesTableName($overwriteData['table_prefix']));
         } catch (Exception $e) {
-            Log::logException($e, Log::LV_DEFAULT, 'GET gamb-duplica-wp VERSION EXECPTION BUT CONTINUE');
+            Log::logException($e, Log::LV_DEFAULT, 'GET gamb-wp-migrator VERSION EXECPTION BUT CONTINUE');
             return false;
         } catch (Error $e) {
-            Log::logException($e, Log::LV_DEFAULT, 'GET gamb-duplica-wp VERSION ERROR BUT CONTINUE');
+            Log::logException($e, Log::LV_DEFAULT, 'GET gamb-wp-migrator VERSION ERROR BUT CONTINUE');
             return false;
         } finally {
             if ($dbFuncs instanceof DUPX_DB_Functions) {

@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Retry\Exception;
+namespace VendorGambWPMigrator\Aws\Retry\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
 /**
  * Represents an error interacting with retry configuration
  */

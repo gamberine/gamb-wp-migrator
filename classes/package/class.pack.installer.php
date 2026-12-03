@@ -9,37 +9,37 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Installer\Package\DescriptorFileInfo;
-use GambDuplicaWP\Installer\Package\DescriptorPackageInfo;
-use GambDuplicaWP\Installer\Package\DescriptorPlugin;
-use GambDuplicaWP\Installer\Package\DescriptorTheme;
-use GambDuplicaWP\Installer\Package\DescriptorWpInfo;
-use GambDuplicaWP\Installer\Package\InstallerDescriptors;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveEngine;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Libs\Snap\SnapCode;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapOrigFileManager;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
-use GambDuplicaWP\Models\BrandEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Create\BuildProgress;
-use GambDuplicaWP\Libs\Scan\ScanIterator;
-use GambDuplicaWP\Libs\Scan\ScanNodeInfo;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Package\DescriptorFileInfo;
+use GambWPMigrator\Installer\Package\DescriptorPackageInfo;
+use GambWPMigrator\Installer\Package\DescriptorPlugin;
+use GambWPMigrator\Installer\Package\DescriptorTheme;
+use GambWPMigrator\Installer\Package\DescriptorWpInfo;
+use GambWPMigrator\Installer\Package\InstallerDescriptors;
+use GambWPMigrator\Libs\DupArchive\DupArchiveEngine;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\SnapCode;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapOrigFileManager;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
+use GambWPMigrator\Models\BrandEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Create\BuildProgress;
+use GambWPMigrator\Libs\Scan\ScanIterator;
+use GambWPMigrator\Libs\Scan\ScanNodeInfo;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\ZipArchiveExtended;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
 
-class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
+class GAMB_WP_MIGRATOR_Installer extends AbstractJsonSerializable
 {
     const INSTALLER_SERVER_EXTENSION               = '.php.bak';
     const DEFAULT_INSTALLER_FILE_NAME_WITHOUT_HASH = 'installer.php';
@@ -94,7 +94,7 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
 
     /** @var SnapOrigFileManager */
     protected $origFileManger;
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     protected $Package;
     /** @var int<0,max> */
     public $numFilesAdded = 0;
@@ -106,9 +106,9 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
     /**
      * CLass constructor
      *
-     * @param GAMB_DUPLICA_WP_Package $package Backup
+     * @param GAMB_WP_MIGRATOR_Package $package Backup
      */
-    public function __construct(GAMB_DUPLICA_WP_Package $package)
+    public function __construct(GAMB_WP_MIGRATOR_Package $package)
     {
         $this->Package = $package;
         $this->loadInit();
@@ -122,8 +122,8 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
     protected function loadInit()
     {
         $this->origFileManger = new SnapOrigFileManager(
-            GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home'),
-            GambDuplicaWP_PRO_SSDIR_PATH_TMP,
+            GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home'),
+            GambWPMigrator_PRO_SSDIR_PATH_TMP,
             $this->Package->getPackageHash()
         );
 
@@ -174,7 +174,7 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
      */
     public function getSafeFilePath()
     {
-        return SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH . "/" . $this->getInstallerLocalName());
+        return SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH . "/" . $this->getInstallerLocalName());
     }
 
     /**
@@ -203,10 +203,10 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
      */
     public function getDownloadName()
     {
-        switch (GAMB_DUPLICA_WP_Global_Entity::getInstance()->installer_name_mode) {
-            case GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_SIMPLE:
-                return GAMB_DUPLICA_WP_Global_Entity::getInstance()->installer_base_name;
-            case GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH:
+        switch (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->installer_name_mode) {
+            case GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_SIMPLE:
+                return GAMB_WP_MIGRATOR_Global_Entity::getInstance()->installer_base_name;
+            case GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH:
             default:
                 $info = pathinfo($this->getInstallerName());
                 return $info['basename'];
@@ -222,7 +222,7 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
      */
     public function setFileName($nameHash)
     {
-        $this->File = $nameHash . '_' . GAMB_DUPLICA_WP_Global_Entity::getInstance()->installer_base_name;
+        $this->File = $nameHash . '_' . GAMB_WP_MIGRATOR_Global_Entity::getInstance()->installer_base_name;
     }
 
     /**
@@ -244,8 +244,8 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
      */
     public function build(BuildProgress $build_progress)
     {
-        /* @var $package GAMB_DUPLICA_WP_Package */
-        GAMB_DUPLICA_WP_Log::trace("building installer");
+        /* @var $package GAMB_WP_MIGRATOR_Package */
+        GAMB_WP_MIGRATOR_Log::trace("building installer");
         $success = false;
         if ($this->create_enhanced_installer_files()) {
             $success = $this->add_extra_files();
@@ -254,7 +254,7 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
         if ($success) {
             $build_progress->installer_built = true;
         } else {
-            GAMB_DUPLICA_WP_Log::infoTrace("Error in create_enhanced_installer_files, set build failed");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Error in create_enhanced_installer_files, set build failed");
             $build_progress->failed = true;
         }
     }
@@ -270,7 +270,7 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
         if ($this->create_enhanced_installer()) {
             $success = $this->create_archive_config_file();
         } else {
-            GAMB_DUPLICA_WP_Log::infoTrace("Error in create_enhanced_installer, set build failed");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Error in create_enhanced_installer, set build failed");
         }
 
         return $success;
@@ -285,8 +285,8 @@ class GAMB_DUPLICA_WP_Installer extends AbstractJsonSerializable
     {
         $success            = true;
         $archive_filepath   = SnapIO::safePath("{$this->Package->StorePath}/{$this->Package->Archive->File}");
-        $installer_filepath = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/" . $this->getInstallerLocalName();
-        $template_filepath  = GambDuplicaWP____PATH . '/installer/installer.tpl';
+        $installer_filepath = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/" . $this->getInstallerLocalName();
+        $template_filepath  = GambWPMigrator____PATH . '/installer/installer.tpl';
         // Replace the @@ARCHIVE@@ token
         $header             = <<<HEADER
 <?php
@@ -299,22 +299,22 @@ Please contact your host and ask them to enable "PHP" processing on your
 account.
 ----------------------------- NOTICE --------------------------------- */
 HEADER;
-        $installer_contents = $header . SnapCode::getSrcClassCode($template_filepath, false, true) . "\n/* gamb-duplica-wp_PRO_INSTALLER_EOF */";
+        $installer_contents = $header . SnapCode::getSrcClassCode($template_filepath, false, true) . "\n/* gamb-wp-migrator_PRO_INSTALLER_EOF */";
         // $installer_contents     = file_get_contents($template_filepath);
         // $csrf_class_contents = file_get_contents($csrf_class_filepath);
 
         $dupExpanderCoder  = '';
-        $bootPath          = GambDuplicaWP____PATH . '/installer/dup-installer/src/Bootstrap/';
+        $bootPath          = GambWPMigrator____PATH . '/installer/dup-installer/src/Bootstrap/';
         $dupExpanderCoder .= SnapCode::getSrcClassCode($bootPath . 'BootstrapRunner.php') . "\n";
-        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambDuplicaWP____PATH . '/src/Libs/Shell/Shell.php') . "\n";
-        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambDuplicaWP____PATH . '/src/Libs/Shell/ShellOutput.php') . "\n";
+        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambWPMigrator____PATH . '/src/Libs/Shell/Shell.php') . "\n";
+        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambWPMigrator____PATH . '/src/Libs/Shell/ShellOutput.php') . "\n";
         $dupExpanderCoder .= SnapCode::getSrcClassCode($bootPath . 'BootstrapUtils.php') . "\n";
         $dupExpanderCoder .= SnapCode::getSrcClassCode($bootPath . 'BootstrapView.php') . "\n";
         $dupExpanderCoder .= SnapCode::getSrcClassCode($bootPath . 'LogHandler.php') . "\n";
-        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambDuplicaWP____PATH . '/installer/dup-installer/src/Utils/SecureCsrf.php') . "\n";
+        $dupExpanderCoder .= SnapCode::getSrcClassCode(GambWPMigrator____PATH . '/installer/dup-installer/src/Utils/SecureCsrf.php') . "\n";
 
-        if ($this->Package->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
-            $dupLib            = GambDuplicaWP____PATH . '/src/Libs/DupArchive/';
+        if ($this->Package->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
+            $dupLib            = GambWPMigrator____PATH . '/src/Libs/DupArchive/';
             $dupExpanderCoder .= SnapCode::getSrcClassCode($dupLib . 'DupArchive.php') . "\n";
             $dupExpanderCoder .= SnapCode::getSrcClassCode($dupLib . 'DupArchiveExpandBasicEngine.php') . "\n";
             $dupExpanderCoder .= SnapCode::getSrcClassCode($dupLib . 'Headers/AbstractDupArchiveHeader.php') . "\n";
@@ -338,15 +338,15 @@ HEADER;
         $replace_array          = [
             $dupExpanderCoder,
             (string) $this->Package->Archive->File,
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             (string) filesize($archive_filepath),
             $package_hash,
             $secondary_package_hash,
         ];
         $installer_contents     = str_replace($search_array, $replace_array, $installer_contents);
         if (@file_put_contents($installer_filepath, $installer_contents) === false) {
-            $details = sprintf(__('Couldn\'t write to %s', 'gamb-duplica-wp'), $installer_filepath);
-            GAMB_DUPLICA_WP_Log::error(__('Error writing installer contents', 'gamb-duplica-wp'), $details, false);
+            $details = sprintf(__('Couldn\'t write to %s', 'gamb-wp-migrator'), $installer_filepath);
+            GAMB_WP_MIGRATOR_Log::error(__('Error writing installer contents', 'gamb-wp-migrator'), $details, false);
             $success = false;
         }
 
@@ -369,15 +369,15 @@ HEADER;
             restore_current_blog();
         }
 
-        $global                  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $success                 = true;
-        $archive_config_filepath = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt";
+        $archive_config_filepath = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt";
         $ac                      = new ArchiveDescriptor();
         $extension               = strtolower($this->Package->Archive->Format);
 
         //READ-ONLY: COMPARE VALUES
         $ac->created                 = $this->Package->getCreated();
-        $ac->version_dup             = GambDuplicaWP_PRO_VERSION;
+        $ac->version_dup             = GambWPMigrator_PRO_VERSION;
         $ac->version_wp              = $this->Package->VersionWP;
         $ac->version_db              = $this->Package->VersionDB;
         $ac->version_php             = $this->Package->VersionPHP;
@@ -400,7 +400,7 @@ HEADER;
         $ac->package_name          = "{$this->Package->getNameHash()}_archive.{$extension}";
         $ac->package_hash          = $this->Package->getPackageHash();
         $ac->package_notes         = $this->Package->notes;
-        $ac->opts_delete           = $GLOBALS['gamb-duplica-wp_PRO_OPTS_DELETE'];
+        $ac->opts_delete           = $GLOBALS['gamb-wp-migrator_PRO_OPTS_DELETE'];
         $ac->blogname              = sanitize_text_field(get_option('blogname'));
         $ac->defaultStorageId      = StoragesUtil::getDefaultStorageId();
         $ac->exportOnlyDB          = $this->Package->isDBOnly();
@@ -410,13 +410,13 @@ HEADER;
         $ac->secure_on   = $this->OptsSecureOn;
         $ac->secure_pass = $ac->secure_on ? Security::passwordHash($this->passowrd) : '';
 
-        $ac->mu_mode        = GAMB_DUPLICA_WP_MU::getMode();
+        $ac->mu_mode        = GAMB_WP_MIGRATOR_MU::getMode();
         $ac->wp_tableprefix = $wpdb->base_prefix;
-        $ac->mu_generation  = GAMB_DUPLICA_WP_MU::getGeneration();
+        $ac->mu_generation  = GAMB_WP_MIGRATOR_MU::getGeneration();
         $ac->mu_is_filtered = !empty($this->Package->Multisite->FilterSites);
         $ac->mu_siteadmins  = array_values(get_super_admins());
         $filteredTables     = ($this->Package->Database->FilterOn ? explode(',', $this->Package->Database->FilterTables) : []);
-        $ac->subsites       = GAMB_DUPLICA_WP_MU::getSubsites($this->Package->Multisite->FilterSites, $filteredTables, $this->Package->Archive->FilterInfo->Dirs->Instance);
+        $ac->subsites       = GAMB_WP_MIGRATOR_MU::getSubsites($this->Package->Multisite->FilterSites, $filteredTables, $this->Package->Archive->FilterInfo->Dirs->Instance);
         $ac->main_site_id   = get_main_site_id();
 
         //BRAND
@@ -427,11 +427,11 @@ HEADER;
         $ac->license_limit = LicenseData::getInstance()->getLicenseLimit();
 
         // OVERWRITE PARAMS
-        $ac->overwriteInstallerParams = apply_filters('gamb-duplica-wp_pro_overwrite_params_data', $this->getPrefillParams());
+        $ac->overwriteInstallerParams = apply_filters('gamb-wp-migrator_pro_overwrite_params_data', $this->getPrefillParams());
         $json                         = JsonSerialize::serialize($ac, JSON_PRETTY_PRINT);
-        GAMB_DUPLICA_WP_Log::traceObject('json', $json);
+        GAMB_WP_MIGRATOR_Log::traceObject('json', $json);
         if (file_put_contents($archive_config_filepath, $json) === false) {
-            GAMB_DUPLICA_WP_Log::error("Error writing archive config", "Couldn't write archive config at $archive_config_filepath", false);
+            GAMB_WP_MIGRATOR_Log::error("Error writing archive config", "Couldn't write archive config at $archive_config_filepath", false);
             $success = false;
         }
 
@@ -506,109 +506,109 @@ HEADER;
         $result = [];
 
         $result[] = [
-            'sourcePath'  => SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/" . $this->getInstallerLocalName(),
+            'sourcePath'  => SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/" . $this->getInstallerLocalName(),
             'archivePath' => $this->getInstallerBackupName(),
             'label'       => 'installer backup file',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/installer/dup-installer',
+            'sourcePath'  => GambWPMigrator____PATH . '/installer/dup-installer',
             'archivePath' => 'dup-installer',
             'label'       => 'dup installer folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Snap',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Snap',
             'archivePath' => 'dup-installer/libs/Snap',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Shell',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Shell',
             'archivePath' => 'dup-installer/libs/Shell',
             'label'       => 'dup shell folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Chunking',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Chunking',
             'archivePath' => 'dup-installer/libs/Chunking',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/DupArchive',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/DupArchive',
             'archivePath' => 'dup-installer/libs/DupArchive',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Binary',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Binary',
             'archivePath' => 'dup-installer/libs/Binary',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Index',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Index',
             'archivePath' => 'dup-installer/libs/Index',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Scan',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Scan',
             'archivePath' => 'dup-installer/libs/Scan',
             'label'       => 'dup snaplib folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/WpConfig',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/WpConfig',
             'archivePath' => 'dup-installer/libs/WpConfig',
             'label'       => 'lib config folder',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/src/Libs/Certificates',
+            'sourcePath'  => GambWPMigrator____PATH . '/src/Libs/Certificates',
             'archivePath' => 'dup-installer/libs/Certificates',
             'label'       => 'SSL certificates',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/vendor-prefixed/andreamk/jsonserialize',
+            'sourcePath'  => GambWPMigrator____PATH . '/vendor-prefixed/andreamk/jsonserialize',
             'archivePath' => 'dup-installer/vendor-prefixed/andreamk/jsonserialize',
             'label'       => 'Requests library',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/vendor-prefixed/rmccue/requests',
+            'sourcePath'  => GambWPMigrator____PATH . '/vendor-prefixed/rmccue/requests',
             'archivePath' => 'dup-installer/vendor-prefixed/rmccue/requests',
             'label'       => 'Requests library',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/assets/js/gamb-duplica-wp-tooltip.js',
-            'archivePath' => 'dup-installer/assets/js/gamb-duplica-wp-tooltip.js',
-            'label'       => 'gamb-duplica-wp tooltip script',
+            'sourcePath'  => GambWPMigrator____PATH . '/assets/js/gamb-wp-migrator-tooltip.js',
+            'archivePath' => 'dup-installer/assets/js/gamb-wp-migrator-tooltip.js',
+            'label'       => 'gamb-wp-migrator tooltip script',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/assets/js/popper',
+            'sourcePath'  => GambWPMigrator____PATH . '/assets/js/popper',
             'archivePath' => 'dup-installer/assets/js/popper',
             'label'       => 'popper js',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/assets/js/tippy',
+            'sourcePath'  => GambWPMigrator____PATH . '/assets/js/tippy',
             'archivePath' => 'dup-installer/assets/js/tippy',
             'label'       => 'tippy js',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/assets/js/select2',
+            'sourcePath'  => GambWPMigrator____PATH . '/assets/js/select2',
             'archivePath' => 'dup-installer/assets/js/select2',
             'label'       => 'select2 js',
         ];
 
         $result[] = [
-            'sourcePath'  => GambDuplicaWP____PATH . '/assets/css/font-awesome',
+            'sourcePath'  => GambWPMigrator____PATH . '/assets/css/font-awesome',
             'archivePath' => 'dup-installer/assets/font-awesome',
             'label'       => 'font awesome',
         ];
@@ -620,19 +620,19 @@ HEADER;
         ];
 
         $result[] = [
-            'sourcePath'  => SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt",
+            'sourcePath'  => SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt",
             'archivePath' => 'dup-installer/' . $dscMng->getName(InstallerDescriptors::TYPE_ARCHIVE_CONFIG),
             'label'       => 'archive descriptor file',
         ];
 
         $result[] = [
-            'sourcePath'  => SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_scan.json",
+            'sourcePath'  => SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_scan.json",
             'archivePath' => 'dup-installer/' . $dscMng->getName(InstallerDescriptors::TYPE_SCAN),
             'label'       => 'scan file',
         ];
 
         $result[] = [
-            'sourcePath'  => SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . '/' . $this->Package->getIndexFileName(),
+            'sourcePath'  => SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . '/' . $this->Package->getIndexFileName(),
             'archivePath' => 'dup-installer/' . $dscMng->getName(InstallerDescriptors::TYPE_INDEX),
             'label'       => 'index file',
         ];
@@ -643,7 +643,7 @@ HEADER;
             'label'       => 'manual extract file',
         ];
 
-        foreach (\GambDuplicaWP\Core\Addons\AddonsManager::getInstance()->getEnabledAddons() as $addon) {
+        foreach (\GambWPMigrator\Core\Addons\AddonsManager::getInstance()->getEnabledAddons() as $addon) {
             if (!is_readable($addon->getAddonInstallerPath())) {
                 continue;
             }
@@ -688,8 +688,8 @@ HEADER;
             $wpInfo->network_id = 1;
         }
 
-        $wpInfo->targetRoot  = GAMB_DUPLICA_WP_Archive::getTargetRootPath();
-        $wpInfo->targetPaths = GAMB_DUPLICA_WP_Archive::getScanPaths();
+        $wpInfo->targetRoot  = GAMB_WP_MIGRATOR_Archive::getTargetRootPath();
+        $wpInfo->targetPaths = GAMB_WP_MIGRATOR_Archive::getScanPaths();
         $wpInfo->adminUsers  = SnapWP::getAdminUserLists();
 
         $pluginFiltes = (
@@ -807,7 +807,7 @@ HEADER;
         $this->addDefineIfExists($wpInfo->configs->defines, 'WPMU_PLUGIN_URL');
         $this->addDefineIfExists($wpInfo->configs->defines, 'MUPLUGINDIR');
 
-        $originalUrls                               = GAMB_DUPLICA_WP_Archive::getOriginalUrls();
+        $originalUrls                               = GAMB_WP_MIGRATOR_Archive::getOriginalUrls();
         $wpInfo->configs->realValues->siteUrl       = $originalUrls['abs'];
         $wpInfo->configs->realValues->homeUrl       = $originalUrls['home'];
         $wpInfo->configs->realValues->loginUrl      = $originalUrls['login'];
@@ -817,14 +817,14 @@ HEADER;
         $wpInfo->configs->realValues->mupluginsUrl  = $originalUrls['muplugins'];
         $wpInfo->configs->realValues->themesUrl     = $originalUrls['themes'];
         $wpInfo->configs->realValues->originalPaths = [];
-        $originalpaths                              = GAMB_DUPLICA_WP_Archive::getOriginalPaths();
+        $originalpaths                              = GAMB_WP_MIGRATOR_Archive::getOriginalPaths();
         foreach ($originalpaths as $key => $val) {
             $originalpaths[$key] = untrailingslashit($val);
         }
         $wpInfo->configs->realValues->originalPaths = (object) $originalpaths;
         $wpInfo->configs->realValues->archivePaths  = (object) array_merge(
             $originalpaths,
-            GAMB_DUPLICA_WP_Archive::getArchiveListPaths()
+            GAMB_WP_MIGRATOR_Archive::getArchiveListPaths()
         );
         return $wpInfo;
     }
@@ -878,7 +878,7 @@ HEADER;
 
         // Prepare default fields
         $brand_property_default = [
-            'name'      => 'gamb-duplica-wp Professional',
+            'name'      => 'gamb-wp-migrator Professional',
             'isDefault' => true,
             'logo'      => '',
             'enabled'   => false,
@@ -892,7 +892,7 @@ HEADER;
         $brand_property['isDefault'] = $brand->isDefault();
 
         // Set brand name
-        $brand_property['name'] = $brand_property['isDefault'] ? 'gamb-duplica-wp Professional' : $brand->name;
+        $brand_property['name'] = $brand_property['isDefault'] ? 'gamb-wp-migrator Professional' : $brand->name;
 
         // Set logo and hosted images path
         $brand_property['logo'] = $brand->logo;
@@ -946,14 +946,14 @@ HEADER;
         $this->createManualExtractCheckFile();
         $this->addExtraFilesToIndex();
 
-        GAMB_DUPLICA_WP_Log::trace("Add extra files: Current build mode = " . $this->Package->build_progress->current_build_mode);
-        if ($this->Package->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive) {
+        GAMB_WP_MIGRATOR_Log::trace("Add extra files: Current build mode = " . $this->Package->build_progress->current_build_mode);
+        if ($this->Package->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive) {
             $success = $this->zipArchiveAddExtra();
-        } elseif ($this->Package->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec) {
+        } elseif ($this->Package->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec) {
             // Adding the shellexec fail text fix
             if (($success = $this->shellZipAddExtra()) == false) {
-                $error_text    = __("Problem adding installer to archive", 'gamb-duplica-wp');
-                $fix_text      = __("Click on button to set archive engine to DupArchive.", 'gamb-duplica-wp');
+                $error_text    = __("Problem adding installer to archive", 'gamb-wp-migrator');
+                $fix_text      = __("Click on button to set archive engine to DupArchive.", 'gamb-wp-migrator');
                 $system_global = SystemGlobalEntity::getInstance();
                 $system_global->addQuickFix(
                     $error_text,
@@ -963,18 +963,18 @@ HEADER;
                     ]
                 );
             }
-        } elseif ($this->Package->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
+        } elseif ($this->Package->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
             $success = $this->dupArchiveAddExtra();
         }
 
         try {
-            $archive_config_filepath = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt";
+            $archive_config_filepath = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . "/{$this->Package->getNameHash()}_archive.txt";
             // No sense keeping these files
             @unlink($archive_config_filepath);
             $this->origFileManger->deleteMainFolder();
             $this->deleteManualExtractCheckFile();
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Error clean temp installer file, but continue. Message: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::infoTrace("Error clean temp installer file, but continue. Message: " . $e->getMessage());
         }
 
         $this->Package->Archive->Size = @filesize($archive_filepath);
@@ -988,7 +988,7 @@ HEADER;
      */
     protected static function isIndexIncludeInstallerFiles(): bool
     {
-        return GambDuplicaWP_PRO_INDEX_INCLUDE_INSTALLER_FILES;
+        return GambWPMigrator_PRO_INDEX_INCLUDE_INSTALLER_FILES;
     }
 
     /**
@@ -1040,7 +1040,7 @@ HEADER;
      */
     public function getInstallerBackupName()
     {
-        return $this->Package->getNameHash() . '_' . GAMB_DUPLICA_WP_Global_Entity::getInstance()->get_installer_backup_filename();
+        return $this->Package->getNameHash() . '_' . GAMB_WP_MIGRATOR_Global_Entity::getInstance()->get_installer_backup_filename();
     }
 
     /**
@@ -1050,7 +1050,7 @@ HEADER;
      */
     private function dupArchiveAddExtra(): bool
     {
-        $logger = new \GambDuplicaWP\Package\Create\DupArchive\Logger();
+        $logger = new \GambWPMigrator\Package\Create\DupArchive\Logger();
         DupArchiveEngine::init($logger, null);
 
         $archivePath   = $this->getArchiveFullPath();
@@ -1112,7 +1112,7 @@ HEADER;
             throw new \Exception("Couldn't open zip archive ");
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Successfully opened zip");
+        GAMB_WP_MIGRATOR_Log::trace("Successfully opened zip");
 
         foreach ($this->getExtraFilesLists() as $extraItem) {
             if (is_dir($extraItem['sourcePath'])) {
@@ -1126,7 +1126,7 @@ HEADER;
             throw new \Exception("Couldn't close zip archive ");
         }
 
-        GAMB_DUPLICA_WP_Log::trace('After ziparchive close when adding installer');
+        GAMB_WP_MIGRATOR_Log::trace('After ziparchive close when adding installer');
 
         $this->zipArchiveCheck();
         return true;
@@ -1139,12 +1139,12 @@ HEADER;
      */
     private function zipArchiveCheck()
     {
-        \GambDuplicaWP\Utils\ZipIntegrityValidator::validate(
+        \GambWPMigrator\Utils\ZipIntegrityValidator::validate(
             $this->getArchiveFullPath(),
             $this->Package->Archive->getArchivePassword(),
             $this->getInstallerPathsForIntegrityCheck()
         );
-        GAMB_DUPLICA_WP_Log::info('ARCHIVE CONSISTENCY TEST: PASS (all entries: size and CRC)');
+        GAMB_WP_MIGRATOR_Log::info('ARCHIVE CONSISTENCY TEST: PASS (all entries: size and CRC)');
     }
 
     /**
@@ -1154,7 +1154,7 @@ HEADER;
      */
     private function shellZipAddExtra(): bool
     {
-        $tmpExtraFolder = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . '/extras/';
+        $tmpExtraFolder = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . '/extras/';
 
         if (file_exists($tmpExtraFolder)) {
             if (SnapIO::rrmdir($tmpExtraFolder) === false) {
@@ -1187,11 +1187,11 @@ HEADER;
         $paramsPostfix = ' -x "index.php"';
 
         $command  = 'cd ' . escapeshellarg(SnapIO::safePath($tmpExtraFolder));
-        $command .= ' && ' . escapeshellcmd(GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath()) . ' ' . $params . ' ';
+        $command .= ' && ' . escapeshellcmd(GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath()) . ' ' . $params . ' ';
         $command .= escapeshellarg($this->getArchiveFullPath()) . ' .[!.]* *' . $paramsPostfix;
-        GAMB_DUPLICA_WP_Log::infoTrace('EXECUTING SHELL COMMAND');
+        GAMB_WP_MIGRATOR_Log::infoTrace('EXECUTING SHELL COMMAND');
 
-        GAMB_DUPLICA_WP_Log::infoTrace("SHELL COMMAND: $command");
+        GAMB_WP_MIGRATOR_Log::infoTrace("SHELL COMMAND: $command");
         $shellOutput = Shell::runCommand($command, Shell::AVAILABLE_COMMANDS);
         if ($shellOutput !== false && !$shellOutput->isEmpty()) {
             throw new \Exception("Error excecuting shell command: " . $command . ' MSG: ' . $shellOutput->getOutputAsString());
@@ -1200,7 +1200,7 @@ HEADER;
         $this->shellZipFilesCheck();
 
         if (!SnapIO::rrmdir($tmpExtraFolder)) {
-            GAMB_DUPLICA_WP_Log::trace("Couldn't recursively delete {$tmpExtraFolder}");
+            GAMB_WP_MIGRATOR_Log::trace("Couldn't recursively delete {$tmpExtraFolder}");
         }
         return true;
     }
@@ -1212,18 +1212,18 @@ HEADER;
      */
     private function shellZipFilesCheck(): bool
     {
-        if (GAMB_DUPLICA_WP_U::getExeFilepath('unzip') == null) {
-            GAMB_DUPLICA_WP_Log::trace("unzip doesn't exist so not doing the extra file check");
+        if (GAMB_WP_MIGRATOR_U::getExeFilepath('unzip') == null) {
+            GAMB_WP_MIGRATOR_Log::trace("unzip doesn't exist so not doing the extra file check");
             return false;
         }
         $filesToValidate = $this->getInstallerPathsForIntegrityCheck();
-        GAMB_DUPLICA_WP_Log::infoTrace('CHECK FILES ' . \GambDuplicaWP\Libs\Snap\SnapLog::v2str($filesToValidate));
+        GAMB_WP_MIGRATOR_Log::infoTrace('CHECK FILES ' . \GambWPMigrator\Libs\Snap\SnapLog::v2str($filesToValidate));
 
         $params = '-Z1';
 
         // Verify the essential extras got in there
         $extraCountString = "unzip " . $params . ' ' . escapeshellarg($this->getArchiveFullPath()) . " | grep '^\(" . implode("\|", $filesToValidate) . "\)' | wc -l";
-        GAMB_DUPLICA_WP_Log::info("Executing extra count string $extraCountString");
+        GAMB_WP_MIGRATOR_Log::info("Executing extra count string $extraCountString");
 
         $shellOutput = Shell::runCommand($extraCountString . ' | awk \'{print $1 }\'', Shell::AVAILABLE_COMMANDS);
         $extraCount  = ($shellOutput !== false)
@@ -1239,7 +1239,7 @@ HEADER;
             throw new \Exception("Error retrieving extra count in shell zip " . $extraCount);
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Core extra files confirmed to be in the archive");
+        GAMB_WP_MIGRATOR_Log::trace("Core extra files confirmed to be in the archive");
         return true;
     }
 
@@ -1258,7 +1258,7 @@ HEADER;
                 try {
                     $this->origFileManger->addEntry($identifier, $path, SnapOrigFileManager::MODE_COPY, self::CONFIG_ORIG_FILE_FOLDER_PREFIX . $identifier);
                 } catch (Exception $ex) {
-                    GAMB_DUPLICA_WP_Log::infoTrace("Error while handling config files: " . $ex->getMessage());
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Error while handling config files: " . $ex->getMessage());
                 }
             }
         }
@@ -1274,7 +1274,7 @@ HEADER;
      */
     public function getConfigFilePaths()
     {
-        $home        = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home');
+        $home        = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home');
         $configFiles = [
             self::CONFIG_ORIG_FILE_USERINI_ID   => $home . '/.user.ini',
             self::CONFIG_ORIG_FILE_PHPINI_ID    => $home . '/php.ini',
@@ -1341,7 +1341,7 @@ HEADER;
      */
     private function getManualExtractFilePath()
     {
-        $tmp = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP);
+        $tmp = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP);
         return $tmp . '/dup-manual-extract__' . $this->Package->getPackageHash();
     }
 
@@ -1380,7 +1380,7 @@ HEADER;
                 }
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Can\'t inizialize wp-config transformer Message: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::infoTrace("Can\'t inizialize wp-config transformer Message: " . $e->getMessage());
         }
     }
 }

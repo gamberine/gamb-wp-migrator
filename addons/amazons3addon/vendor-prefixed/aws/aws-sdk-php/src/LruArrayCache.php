@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
 /**
  * Simple in-memory LRU cache that limits the number of cached entries.

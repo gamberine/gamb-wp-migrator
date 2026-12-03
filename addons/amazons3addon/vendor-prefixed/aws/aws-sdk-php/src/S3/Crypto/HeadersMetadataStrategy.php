@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\MetadataStrategyInterface;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataEnvelope;
+use VendorGambWPMigrator\Aws\Crypto\MetadataStrategyInterface;
+use VendorGambWPMigrator\Aws\Crypto\MetadataEnvelope;
 class HeadersMetadataStrategy implements MetadataStrategyInterface
 {
     /**

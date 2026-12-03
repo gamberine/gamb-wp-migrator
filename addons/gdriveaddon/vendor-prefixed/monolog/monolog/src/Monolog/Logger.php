@@ -9,13 +9,13 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog;
+namespace VendorGambWPMigrator\Monolog;
 
 use DateTimeZone;
-use VendorGambDuplicaWP\Monolog\Handler\HandlerInterface;
-use VendorGambDuplicaWP\Psr\Log\LoggerInterface;
-use VendorGambDuplicaWP\Psr\Log\InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Log\LogLevel;
+use VendorGambWPMigrator\Monolog\Handler\HandlerInterface;
+use VendorGambWPMigrator\Psr\Log\LoggerInterface;
+use VendorGambWPMigrator\Psr\Log\InvalidArgumentException;
+use VendorGambWPMigrator\Psr\Log\LogLevel;
 use Throwable;
 use Stringable;
 /**
@@ -392,7 +392,7 @@ class Logger implements LoggerInterface, ResettableInterface
     /**
      * Gets the name of the logging level.
      *
-     * @throws \VendorGambDuplicaWP\Psr\Log\InvalidArgumentException If level is not defined
+     * @throws \VendorGambWPMigrator\Psr\Log\InvalidArgumentException If level is not defined
      *
      * @phpstan-param  Level     $level
      * @phpstan-return LevelName
@@ -408,7 +408,7 @@ class Logger implements LoggerInterface, ResettableInterface
      * Converts PSR-3 levels to Monolog ones if necessary
      *
      * @param  string|int                        $level Level number (monolog) or name (PSR-3)
-     * @throws \VendorGambDuplicaWP\Psr\Log\InvalidArgumentException If level is not defined
+     * @throws \VendorGambWPMigrator\Psr\Log\InvalidArgumentException If level is not defined
      *
      * @phpstan-param  Level|LevelName|LogLevel::* $level
      * @phpstan-return Level

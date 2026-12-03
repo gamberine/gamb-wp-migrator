@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Message;
+namespace VendorGambWPMigrator\Psr\Http\Message;
 
 /**
  * HTTP messages consist of requests from a client to a server and responses

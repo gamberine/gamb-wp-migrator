@@ -1,10 +1,10 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Bootstrap;
+namespace GambWPMigrator\Installer\Bootstrap;
 
 use Exception;
 

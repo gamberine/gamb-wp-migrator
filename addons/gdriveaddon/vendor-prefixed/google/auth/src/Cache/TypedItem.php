@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Cache;
+namespace VendorGambWPMigrator\Google\Auth\Cache;
 
-use VendorGambDuplicaWP\Psr\Cache\CacheItemInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemInterface;
 /**
  * A cache item.
  *

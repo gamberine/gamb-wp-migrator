@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\SSOOIDC\Exception;
+namespace VendorGambWPMigrator\Aws\SSOOIDC\Exception;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
 /**
  * Represents an error interacting with the **AWS SSO OIDC** service.
  */

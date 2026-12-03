@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\DropboxAddon\Models\DropboxStorage;
+use GambWPMigrator\Addons\DropboxAddon\Models\DropboxStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -25,7 +25,7 @@ defined("ABSPATH") or die("");
     </div>
     <div class="accordion-content">
         <label class="lbl-larger" >
-            <?php esc_html_e("Upload Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Upload Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -39,14 +39,14 @@ defined("ABSPATH") or die("");
                 data-parsley-errors-container="#dropbox_upload_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['uploadChunkSize']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="dropbox_upload_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="dropbox_upload_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be uploaded to Dropbox per attempt. Higher=faster but less reliable.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('How much should be uploaded to Dropbox per attempt. Higher=faster but less reliable.', 'gamb-wp-migrator'); ?>
             </p>
         </div>
 
         <label class="lbl-larger" >
-            <?php esc_html_e("Download Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Download Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -60,9 +60,9 @@ defined("ABSPATH") or die("");
                 data-parsley-errors-container="#dropbox_download_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['downloadChunkSize']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="dropbox_download_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="dropbox_download_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be downloaded from Dropbox per attempt. Higher=faster but less reliable.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('How much should be downloaded from Dropbox per attempt. Higher=faster but less reliable.', 'gamb-wp-migrator'); ?>
             </p>
         </div>
     </div>

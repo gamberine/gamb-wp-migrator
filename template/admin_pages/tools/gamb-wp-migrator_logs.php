@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\CapMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
 
-$trace_log_filepath = GAMB_DUPLICA_WP_Log::getTraceFilepath();
+$trace_log_filepath = GAMB_WP_MIGRATOR_Log::getTraceFilepath();
 $trace_filename     = basename($trace_log_filepath);
 $logs               = ToolsPageController::getLogsList();
-$global             = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global             = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 $logname            = (isset($_GET['logname'])) ? trim($_GET['logname']) : "";
 $refresh            = (isset($_POST['refresh']) && $_POST['refresh'] == 1) ? 1 : 0;
 $auto               = (isset($_POST['auto']) && $_POST['auto'] == 1) ? 1 : 0;
@@ -42,8 +42,8 @@ if (!isset($logname) || !$logname) {
 }
 
 $nocache     = @date("ymdHis");
-$logurl      = GambDuplicaWP_PRO_SSDIR_URL . "/{$logname}?{$nocache}";
-$logurl_base = GambDuplicaWP_PRO_SSDIR_URL . "/{$logname}";
+$logurl      = GambWPMigrator_PRO_SSDIR_URL . "/{$logname}?{$nocache}";
+$logurl_base = GambWPMigrator_PRO_SSDIR_URL . "/{$logname}";
 $logfound    = strlen($logname) > 0;
 ?>
 <script>
@@ -144,7 +144,7 @@ jQuery(document).ready(function ($)
             <?php
             esc_html_e(
                 "Log file not found or unreadable.",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </h2>
@@ -152,22 +152,22 @@ jQuery(document).ready(function ($)
         printf(
             esc_html__(
                 "Try to create a Backup, since no log files were found in the %s directory ending in *_log.txt",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<b>' . esc_html(GambDuplicaWP_PRO_SSDIR_NAME) . '</b>'
+            '<b>' . esc_html(GambWPMigrator_PRO_SSDIR_NAME) . '</b>'
         );
         ?>.<br/><br/>
         <?php
         esc_html_e(
             "Reasons for log file not showing",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>: <br/>
         -
         <?php
         esc_html_e(
             "The web server does not support returning .txt file extensions",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>.<br/>
         -
@@ -175,9 +175,9 @@ jQuery(document).ready(function ($)
         printf(
             esc_html__(
                 "The %s directory does not have the correct permissions to write files.  Try setting the permissions to 755",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<b>' . esc_html(GambDuplicaWP_PRO_SSDIR_NAME) . '</b>'
+            '<b>' . esc_html(GambWPMigrator_PRO_SSDIR_NAME) . '</b>'
         );
         ?>. <br/>
         -
@@ -185,7 +185,7 @@ jQuery(document).ready(function ($)
         esc_html_e(
             "The process that PHP runs under does not have enough permissions to create files. 
              Please contact your hosting provider for more details",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>. <br/>
     </div>
@@ -196,46 +196,46 @@ jQuery(document).ready(function ($)
                 <div class="name"><i class="fas fa-file-contract fa-fw"></i> <?php echo basename($logurl); ?></div>
                 <div class="opts">
                     <a href="javascript:void(0)" id="dup-options">
-                        <?php esc_html_e("Options", 'gamb-duplica-wp') ?> <i class="fa fa-angle-double-right"></i>
+                        <?php esc_html_e("Options", 'gamb-wp-migrator') ?> <i class="fa fa-angle-double-right"></i>
                     </a> &nbsp;
                 </div>
                 <br style="clear:both" />
                 <iframe id="dpro-log-content" src="<?php echo esc_url($logurl); ?>" ></iframe>
             </td>
             <td id="dpro-log-pnl-right">
-                <h2><?php esc_html_e("Options", 'gamb-duplica-wp') ?></h2>
+                <h2><?php esc_html_e("Options", 'gamb-wp-migrator') ?></h2>
 
                 <div class="dpro-opts-items">
                     <input 
                         type="button" 
                         class="button secondary hollow tiny margin-0" 
                         id="dup-refresh" 
-                        value="<?php esc_attr_e("Refresh", 'gamb-duplica-wp') ?>" 
+                        value="<?php esc_attr_e("Refresh", 'gamb-wp-migrator') ?>" 
                     > &nbsp;
                     <div style="display:inline-block;margin-top:1px;">
                         <input type='checkbox' id="dup-auto-refresh" class="margin-0" />
                         <label id="dup-auto-refresh-lbl" for="dup-auto-refresh">
-                        <?php esc_html_e("Auto Refresh", 'gamb-duplica-wp') ?>  [<span id="dup-refresh-count"></span>]
+                        <?php esc_html_e("Auto Refresh", 'gamb-wp-migrator') ?>  [<span id="dup-refresh-count"></span>]
                         </label>
                     </div>
                 </div>
 
                 <div class="dpro-log-hdr">
-                    <?php esc_html_e('Trace Log:', 'gamb-duplica-wp') ?> &nbsp;
+                    <?php esc_html_e('Trace Log:', 'gamb-wp-migrator') ?> &nbsp;
                     <span style="font-size:11px; font-weight: normal">
                         <?php
-                        $trace_on        = get_option('gamb-duplica-wp_pro_trace_log_enabled', false);
-                        $txt_clear_trace = esc_html__('Clear', 'gamb-duplica-wp');
+                        $trace_on        = get_option('gamb-wp-migrator_pro_trace_log_enabled', false);
+                        $txt_clear_trace = esc_html__('Clear', 'gamb-wp-migrator');
                         $txt_profile     = '';
                         $html            = "";
 
                         if (CapMng::can(CapMng::CAP_SETTINGS, false)) {
                             if (!$trace_on) {
                                 $url  = SettingsPageController::getInstance()->getTraceActionUrl(true);
-                                $html = '<a href="' . esc_url($url) . '" target="_blank">' . __("Turn On", 'gamb-duplica-wp') . $txt_profile . '</a>';
+                                $html = '<a href="' . esc_url($url) . '" target="_blank">' . __("Turn On", 'gamb-wp-migrator') . $txt_profile . '</a>';
                             } else {
                                 $url  = SettingsPageController::getInstance()->getTraceActionUrl(false);
-                                $html = '<a href="' . esc_url($url) . '" target="_blank">' . __("Turn Off", 'gamb-duplica-wp') . $txt_profile . '</a>';
+                                $html = '<a href="' . esc_url($url) . '" target="_blank">' . __("Turn Off", 'gamb-wp-migrator') . $txt_profile . '</a>';
                             }
                             $html .= " | ";
                         }
@@ -249,11 +249,11 @@ jQuery(document).ready(function ($)
                 </div>
                 <div class="dpro-log-file-list">
                     <?php
-                    $trace_log_filepath = GAMB_DUPLICA_WP_Log::getTraceFilepath();
+                    $trace_log_filepath = GAMB_WP_MIGRATOR_Log::getTraceFilepath();
                     if (file_exists($trace_log_filepath)) {
                         $time = date('m/d/y h:i:s', @filemtime($trace_log_filepath));
                     } else {
-                        $time = __('No trace log found', 'gamb-duplica-wp');
+                        $time = __('No trace log found', 'gamb-wp-migrator');
                     }
                     $active_filename = basename($logurl_base);
                     $trace_log_url   = ControllersManager::getMenuLink(
@@ -272,8 +272,8 @@ jQuery(document).ready(function ($)
 
                 <br/>
                 <div class="dpro-log-hdr">
-                    <?php esc_html_e('Backup Logs', 'gamb-duplica-wp');  ?>
-                    <small><?php esc_html_e('Top 20', 'gamb-duplica-wp');  ?></small>
+                    <?php esc_html_e('Backup Logs', 'gamb-wp-migrator');  ?>
+                    <small><?php esc_html_e('Top 20', 'gamb-wp-migrator');  ?></small>
                 </div>
 
                 <div class="dpro-log-file-list" style="white-space: nowrap">

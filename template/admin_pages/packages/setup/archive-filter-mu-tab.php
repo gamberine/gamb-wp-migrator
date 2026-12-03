@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\License\License;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -24,12 +24,12 @@ if (!is_multisite()) {
     <div style="max-width:900px">
         <?php if (!License::can(License::CAPABILITY_MULTISITE_PLUS)) { ?>
             <div class="dpro-panel-optional-txt alert-disabled" style="text-align: center">
-            <b><?php esc_html_e("Notice:", 'gamb-duplica-wp'); ?></b>
+            <b><?php esc_html_e("Notice:", 'gamb-wp-migrator'); ?></b>
                 <?php
                     printf(
                         esc_html__(
                             'This option isn\'t available at the %1$s license level.',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         esc_html(License::getLicenseToString())
                     );
@@ -40,7 +40,7 @@ if (!is_multisite()) {
                         esc_html_x(
                             'To enable this option %1$supgrade%2$s the License.',
                             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<a href="' . esc_url(License::getUpsellURL()) . '" target="_blank">',
                         '</a>'
@@ -49,23 +49,23 @@ if (!is_multisite()) {
             </div>
         <?php } ?>
         <?php
-        echo '<b>' . esc_html__("Overview:", 'gamb-duplica-wp') . '</b><br/>';
+        echo '<b>' . esc_html__("Overview:", 'gamb-wp-migrator') . '</b><br/>';
         esc_html_e(
             "When you want to move a full multisite network or convert a subsite to a standalone site just 
             create a standard Backup like you would with a single site. 
             Then browse to the installer and choose either 'Restore entire multisite network' or 'Convert subsite into a standalone site'. 
             These options will be present on Step 1 of the installer when restoring a Multisite Backup.",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>
     </div>
     <table class="mu-opts">
         <tr>
             <td>
-                <b><?php esc_html_e("Included Sub-Sites", 'gamb-duplica-wp'); ?>:</b><br/>
+                <b><?php esc_html_e("Included Sub-Sites", 'gamb-wp-migrator'); ?>:</b><br/>
                 <select name="mu-include[]" id="mu-include" multiple="true" class="mu-selector">
                     <?php
-                    $subsites = License::can(License::CAPABILITY_MULTISITE_PLUS) ? GAMB_DUPLICA_WP_MU::getSubsites() : [];
+                    $subsites = License::can(License::CAPABILITY_MULTISITE_PLUS) ? GAMB_WP_MIGRATOR_MU::getSubsites() : [];
                     foreach ($subsites as $site) {
                         echo "<option value='" . (int) $site->id . "'>" . esc_html($site->domain . $site->path) . "</option>";
                     }
@@ -78,7 +78,7 @@ if (!is_multisite()) {
                 <button type="button" id="mu-include-btn" class="mu-push-btn"><i class="fa fa-chevron-left"></i></button>
             </td>
             <td>
-                <b><?php esc_html_e("Excluded Sub-Sites", 'gamb-duplica-wp'); ?>:</b><br/>
+                <b><?php esc_html_e("Excluded Sub-Sites", 'gamb-wp-migrator'); ?>:</b><br/>
                 <select name="mu-exclude[]" id="mu-exclude" multiple="true" class="mu-selector"></select>
             </td>
         </tr>
@@ -90,7 +90,7 @@ if (!is_multisite()) {
                 __(
                     "<u><b>Important:</b></u> Full network restoration is an installer option only if you include <b>all</b> subsites.
                     If any subsites are filtered then you may only restore individual subsites as standalones sites at install-time.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 [
                     'b' => [],
@@ -104,14 +104,14 @@ if (!is_multisite()) {
         esc_html_e(
             "This section allows you to control which sub-sites of a multisite network you want to include within your Backup. 
             The 'Included Sub-Sites' will also be available to choose from at install time.",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?> 
         <br/>
         <?php
         esc_html_e(
             "By default all Backups are included. The ability to exclude sub-sites are intended to help shrink your Backup if needed.",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>
     </div>

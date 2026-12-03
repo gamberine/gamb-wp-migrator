@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Database;
+namespace GambWPMigrator\Installer\Core\Deploy\Database;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_DB;
 use DUPX_DB_Functions;
 use mysqli;

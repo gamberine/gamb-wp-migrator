@@ -2,15 +2,15 @@
 
 defined('ABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
 /**
  * Return home path
  *
  * @return string
  */
-function GambDuplicaWP_pro_get_home_path()
+function GambWPMigrator_pro_get_home_path()
 {
     static $homePath = null;
     if (is_null($homePath)) {

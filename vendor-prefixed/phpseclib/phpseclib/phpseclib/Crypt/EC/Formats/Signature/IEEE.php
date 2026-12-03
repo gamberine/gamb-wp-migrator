@@ -14,9 +14,9 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\EC\Formats\Signature;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\EC\Formats\Signature;
 
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * ASN1 Signature Handler
  *

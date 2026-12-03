@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 use Error;
 use Exception;
 
@@ -24,7 +24,7 @@ class RecoveryController
      */
     public static function isDisallow()
     {
-        return (bool) GambDuplicaWP_PRO_DISALLOW_RECOVERY;
+        return (bool) GambWPMigrator_PRO_DISALLOW_RECOVERY;
     }
 
     /**

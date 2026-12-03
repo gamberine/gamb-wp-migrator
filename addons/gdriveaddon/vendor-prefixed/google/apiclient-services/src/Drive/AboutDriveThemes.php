@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class AboutDriveThemes extends \VendorGambDuplicaWP\Google\Model
+class AboutDriveThemes extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var string
@@ -75,4 +75,4 @@ class AboutDriveThemes extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(AboutDriveThemes::class, 'VendorGambDuplicaWP\Google_Service_Drive_AboutDriveThemes');
+class_alias(AboutDriveThemes::class, 'VendorGambWPMigrator\Google_Service_Drive_AboutDriveThemes');

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Google;
+namespace VendorGambWPMigrator\Google;
 
 /**
  * Extension to the regular Google\Model that automatically

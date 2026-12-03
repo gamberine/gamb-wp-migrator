@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\AmazonS3Storage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\AmazonS3Storage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -25,7 +25,7 @@ defined("ABSPATH") or die("");
     </div>
     <div class="accordion-content">
         <label class="lbl-larger" >
-            <?php esc_html_e("Upload Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Upload Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -40,15 +40,15 @@ defined("ABSPATH") or die("");
                 data-parsley-errors-container="#s3_upload_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['uploadPartSizeInKb']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="s3_upload_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="s3_upload_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be uploaded to Amazon S3 per attempt. Higher=faster but less reliable.', 'gamb-duplica-wp'); ?>
-                <?php echo esc_html(sprintf(__('Min size %skb.', 'gamb-duplica-wp'), AmazonS3Storage::UPLOAD_CHUNK_MIN_SIZE_IN_KB)); ?>
+                <?php esc_html_e('How much should be uploaded to Amazon S3 per attempt. Higher=faster but less reliable.', 'gamb-wp-migrator'); ?>
+                <?php echo esc_html(sprintf(__('Min size %skb.', 'gamb-wp-migrator'), AmazonS3Storage::UPLOAD_CHUNK_MIN_SIZE_IN_KB)); ?>
             </p>
         </div>
 
         <label class="lbl-larger" >
-            <?php esc_html_e("Download Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Download Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -63,10 +63,10 @@ defined("ABSPATH") or die("");
                 data-parsley-errors-container="#s3_download_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['downloadPartSizeInKb']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="s3_download_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="s3_download_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be downloaded from Amazon S3 per attempt. Higher=faster but less reliable.', 'gamb-duplica-wp'); ?>
-                <?php echo esc_html(sprintf(__('Min size %skb.', 'gamb-duplica-wp'), AmazonS3Storage::DOWNLOAD_CHUNK_MIN_SIZE_IN_KB)); ?>
+                <?php esc_html_e('How much should be downloaded from Amazon S3 per attempt. Higher=faster but less reliable.', 'gamb-wp-migrator'); ?>
+                <?php echo esc_html(sprintf(__('Min size %skb.', 'gamb-wp-migrator'), AmazonS3Storage::DOWNLOAD_CHUNK_MIN_SIZE_IN_KB)); ?>
             </p>
         </div>
     </div>

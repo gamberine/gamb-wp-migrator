@@ -5,7 +5,7 @@
  *
  * @package Requests\Utilities
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests\Utility;
+namespace VendorGambWPMigrator\WpOrg\Requests\Utility;
 
 use ArrayAccess;
 use CurlHandle;

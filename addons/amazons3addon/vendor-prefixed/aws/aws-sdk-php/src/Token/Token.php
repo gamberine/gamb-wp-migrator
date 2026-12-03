@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Token;
+namespace VendorGambWPMigrator\Aws\Token;
 
-use VendorGambDuplicaWP\Aws\Identity\BearerTokenIdentity;
-use VendorGambDuplicaWP\Aws\Token\TokenInterface;
+use VendorGambWPMigrator\Aws\Identity\BearerTokenIdentity;
+use VendorGambWPMigrator\Aws\Token\TokenInterface;
 /**
  * Basic implementation of the AWS Token interface that allows callers to
  * pass in an AWS token in the constructor.

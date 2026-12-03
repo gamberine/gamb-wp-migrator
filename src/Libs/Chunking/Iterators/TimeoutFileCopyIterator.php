@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Chunking\Iterators;
+namespace GambWPMigrator\Libs\Chunking\Iterators;
 
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
 use Exception;
 
 class TimeoutFileCopyIterator implements GenericSeekableIteratorInterface

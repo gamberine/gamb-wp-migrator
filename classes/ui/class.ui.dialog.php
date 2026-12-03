@@ -2,7 +2,7 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Core\Views\TplMng;
 
 /**
  * Used to generate a thick box inline dialog such as an alert or confirm pop-up
@@ -17,7 +17,7 @@ use GambDuplicaWP\Core\Views\TplMng;
  * @license    https://opensource.org/licenses/GPL-3.0 GNU Public License
  * @since      3.3.0
  */
-class GAMB_DUPLICA_WP_UI_Dialog
+class GAMB_WP_MIGRATOR_UI_Dialog
 {
     const TB_WINDOW_CLASS = 'dup-tb-wrapper dup-styles';
 
@@ -70,11 +70,11 @@ class GAMB_DUPLICA_WP_UI_Dialog
     public function __construct()
     {
         add_thickbox();
-        $this->progressText = __('Processing please wait...', 'gamb-duplica-wp');
+        $this->progressText = __('Processing please wait...', 'gamb-wp-migrator');
         $this->uniqid       = ++self::$uniqueIdCounter;
         $this->id           = 'dpro-dlg-' . $this->uniqid;
-        $this->okText       = __('OK', 'gamb-duplica-wp');
-        $this->cancelText   = __('Cancel', 'gamb-duplica-wp');
+        $this->okText       = __('OK', 'gamb-wp-migrator');
+        $this->cancelText   = __('Cancel', 'gamb-wp-migrator');
     }
 
     /**
@@ -161,7 +161,7 @@ class GAMB_DUPLICA_WP_UI_Dialog
             "var styleData = jQuery('#TB_window').attr('style') + 'height: " . (int) $this->height . "px !important';\n" .
             "jQuery('#TB_window').attr('style', styleData);" .
             "jQuery('#TB_window').addClass(" . json_encode(self::TB_WINDOW_CLASS) . ");" .
-            "gamb-duplica-wpTooltip.reload();";
+            "gamb-wp-migratorTooltip.reload();";
     }
 
 

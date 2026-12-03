@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2;
+namespace VendorGambWPMigrator\Aws\EndpointV2;
 
-use VendorGambDuplicaWP\Aws\Api\Serializer\RestSerializer;
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetEndpoint;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\Aws\Api\Serializer\RestSerializer;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetEndpoint;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
 /**
  * Set of helper functions used to set endpoints and endpoint
  * properties derived from dynamic endpoint resolution.

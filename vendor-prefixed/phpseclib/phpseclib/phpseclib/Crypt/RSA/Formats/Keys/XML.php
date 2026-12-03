@@ -17,12 +17,12 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\RSA\Formats\Keys;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\RSA\Formats\Keys;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Exception\BadConfigurationException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedFormatException;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Exception\BadConfigurationException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedFormatException;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * XML Formatted RSA Key Handler
  *

@@ -2,25 +2,25 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\GDriveAddon\Models;
+namespace GambWPMigrator\Addons\GDriveAddon\Models;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Google_Drive_Transfer_Mode;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GAMB_DUPLICA_WP_Server;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StorageAuthInterface;
-use GambDuplicaWP\Utils\OAuth\TokenEntity;
-use GambDuplicaWP\Utils\OAuth\TokenService;
-use GambDuplicaWP\Views\AdminNotices;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GAMB_WP_MIGRATOR_Server;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StorageAuthInterface;
+use GambWPMigrator\Utils\OAuth\TokenEntity;
+use GambWPMigrator\Utils\OAuth\TokenService;
+use GambWPMigrator\Views\AdminNotices;
 use Exception;
 
 /**
@@ -113,7 +113,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
      */
     public static function getStypeIcon()
     {
-        $imgUrl = GambDuplicaWP_PRO_IMG_URL . '/google-drive.svg';
+        $imgUrl = GambWPMigrator_PRO_IMG_URL . '/google-drive.svg';
         return '<img src="' . esc_url($imgUrl) . '" class="dup-storage-icon" alt="' . esc_attr(static::getStypeName()) . '" />';
     }
 
@@ -124,7 +124,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
      */
     public static function getStypeName()
     {
-        return __('Google Drive', 'gamb-duplica-wp');
+        return __('Google Drive', 'gamb-wp-migrator');
     }
 
     /**
@@ -137,7 +137,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         if ($this->isAuthorized()) {
             return $this->config['storage_folder_web_url'];
         } else {
-            return __('Not Authenticated', 'gamb-duplica-wp');
+            return __('Not Authenticated', 'gamb-wp-migrator');
         }
     }
 
@@ -165,12 +165,12 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         if (!SnapUtil::isCurlEnabled() && !SnapUtil::isUrlFopenEnabled()) {
             return esc_html__(
                 'Google Drive requires either the PHP CURL extension enabled or the allow_url_fopen runtime configuration to be enabled.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
         } elseif (!SnapUtil::isCurlEnabled()) {
-            return esc_html__('Google Drive requires the PHP CURL extension enabled.', 'gamb-duplica-wp');
+            return esc_html__('Google Drive requires the PHP CURL extension enabled.', 'gamb-wp-migrator');
         } else {
-            return esc_html__('Google Drive requires the allow_url_fopen runtime configuration to be enabled.', 'gamb-duplica-wp');
+            return esc_html__('Google Drive requires the allow_url_fopen runtime configuration to be enabled.', 'gamb-wp-migrator');
         }
     }
 
@@ -257,7 +257,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         $tokenPairString = '';
         try {
             if (($refreshToken = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'auth_code')) === '') {
-                throw new Exception(__('Authorization code is empty', 'gamb-duplica-wp'));
+                throw new Exception(__('Authorization code is empty', 'gamb-wp-migrator'));
             }
 
             $this->name                     = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'name', '');
@@ -269,18 +269,18 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
 
             $token = (new TokenEntity(static::getSType(), ['refresh_token' => $refreshToken]));
             if (!$token->refresh(true)) {
-                throw new Exception(__('Failed to fetch information from Google Drive. Make sure the token is valid.', 'gamb-duplica-wp'));
+                throw new Exception(__('Failed to fetch information from Google Drive. Make sure the token is valid.', 'gamb-wp-migrator'));
             }
 
             if (empty($token->getScope())) {
-                throw new Exception(__("Couldn't connect. Google Drive scopes not found.", 'gamb-duplica-wp'));
+                throw new Exception(__("Couldn't connect. Google Drive scopes not found.", 'gamb-wp-migrator'));
             }
 
             if (! $token->hasScopes(static::REQUIRED_SCOPES)) {
                 throw new Exception(
                     __(
                         "Authorization failed. You did not allow all required permissions. Try again and make sure that you checked all checkboxes.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     )
                 );
             }
@@ -297,14 +297,14 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
 
             $this->config['authorized'] = $token->isValid();
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, "Problem authorizing Google Drive access token");
-            GAMB_DUPLICA_WP_Log::traceObject('Token pair string from authorization:', $tokenPairString);
+            GAMB_WP_MIGRATOR_Log::traceException($e, "Problem authorizing Google Drive access token");
+            GAMB_WP_MIGRATOR_Log::traceObject('Token pair string from authorization:', $tokenPairString);
             $message = $e->getMessage();
             return false;
         }
         $this->save();
 
-        $message = __('Google Drive is connected successfully and Storage Provider Updated.', 'gamb-duplica-wp');
+        $message = __('Google Drive is connected successfully and Storage Provider Updated.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -318,7 +318,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
     public function revokeAuthorization(&$message = ''): bool
     {
         if (!$this->isAuthorized()) {
-            $message = __('Google Drive isn\'t authorized.', 'gamb-duplica-wp');
+            $message = __('Google Drive isn\'t authorized.', 'gamb-wp-migrator');
             return true;
         }
 
@@ -340,7 +340,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 $client->revokeToken($gdrive_access_token);
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Problem revoking Google Drive access token msg: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Problem revoking Google Drive access token msg: " . $e->getMessage());
             $message = $e->getMessage();
             return false;
         } finally {
@@ -350,7 +350,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
             $this->config['authorized']    = false;
         }
 
-        $message = __('Google Drive is disconnected successfully.', 'gamb-duplica-wp');
+        $message = __('Google Drive is disconnected successfully.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -371,7 +371,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
      */
     public function getAdapter()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $token  = $this->getTokenFromConfig();
 
         if (! $this->adapter) {
@@ -384,7 +384,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 $this->config['storage_folder'],
                 $storageFolderId,
                 !$global->ssl_disableverify,
-                ($global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH),
+                ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
                 $global->ipv4_only
             );
             $this->adapter->initialize();
@@ -408,7 +408,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 $this->config['storage_folder'],
                 '',
                 !$global->ssl_disableverify,
-                ($global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH),
+                ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
                 $global->ipv4_only
             );
             $this->adapter->initialize();
@@ -446,20 +446,20 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                     $available_quota = $quota_total - $quota_used;
                     $used_perc       = round($quota_used * 100 / $quota_total, 1);
                     $quotaString     = sprintf(
-                        __('%1$s%% used, %2$s available', 'gamb-duplica-wp'),
+                        __('%1$s%% used, %2$s available', 'gamb-wp-migrator'),
                         $used_perc,
                         size_format($available_quota)
                     );
                 }
             } catch (\Exception $e) {
-                GAMB_DUPLICA_WP_Log::info("Problem getting Google Drive user info and quota: " . $e->getMessage());
+                GAMB_WP_MIGRATOR_Log::info("Problem getting Google Drive user info and quota: " . $e->getMessage());
                 $userInfo = $quotaString = null;
             }
         }
 
         // Adapter is invalid, but we have a refresh token, so it has been revoked
         if (! $adapter->isValid() && ! empty($this->config['refresh_token'])) {
-            $errorMessage = __('Google Drive has been disconnected. Please connect to Google Drive again.', 'gamb-duplica-wp');
+            $errorMessage = __('Google Drive has been disconnected. Please connect to Google Drive again.', 'gamb-wp-migrator');
             AdminNotices::displayGeneralAdminNotice($errorMessage, AdminNotices::GEN_ERROR_NOTICE);
         }
 
@@ -518,7 +518,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         }
 
         $message = sprintf(
-            __('Google Drive Storage Updated.', 'gamb-duplica-wp'),
+            __('Google Drive Storage Updated.', 'gamb-wp-migrator'),
             $this->config['server'],
             $this->getStorageFolder()
         );
@@ -542,7 +542,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                     return $token;
                 }
             } catch (Exception $e) {
-                GAMB_DUPLICA_WP_Log::traceException($e, "Problem refreshing Google Drive access token");
+                GAMB_WP_MIGRATOR_Log::traceException($e, "Problem refreshing Google Drive access token");
             }
             $this->config['token_json'] = wp_json_encode([
                 'created'       => $token->getCreated(),
@@ -563,7 +563,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {
@@ -583,7 +583,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         return [
             'gdrive_upload_chunksize_in_kb'   => 1024,
             'gdrive_download_chunksize_in_kb' => 10 * 1024,
-            'gdrive_transfer_mode'            => GAMB_DUPLICA_WP_Google_Drive_Transfer_Mode::Auto,
+            'gdrive_transfer_mode'            => GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode::Auto,
         ];
     }
 
@@ -599,7 +599,7 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
             [
                 'uploadChunkSize'   => $dGlobal->getVal('gdrive_upload_chunksize_in_kb', 1024),
                 'downloadChunkSize' => $dGlobal->getVal('gdrive_download_chunksize_in_kb', 10 * 1024),
-                'transferMode'      => $dGlobal->getVal('gdrive_transfer_mode', GAMB_DUPLICA_WP_Google_Drive_Transfer_Mode::Auto),
+                'transferMode'      => $dGlobal->getVal('gdrive_transfer_mode', GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode::Auto),
             ]
         );
     }

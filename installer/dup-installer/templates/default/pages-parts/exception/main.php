@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -13,8 +13,8 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
  * @var Exception $exception
  */
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapString;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapString;
 
 $recoveryLink = PrmMng::getInstance()->getValue(PrmMng::PARAM_RECOVERY_LINK);
 if (SnapString::isHTML($exception->getMessage())) {
@@ -58,7 +58,7 @@ if (SnapString::isHTML($exception->getMessage())) {
 <?php } ?>
 
 <div style="text-align:center; margin:10px auto 0px auto">
-    <i style='font-size:11px'>See online help for more details at <a href='https://gamb-duplica-wp.com/my-account/support/' target='_blank'>
-        gamb-duplica-wp.com
+    <i style='font-size:11px'>See online help for more details at <a href='https://gamb-wp-migrator.com/my-account/support/' target='_blank'>
+        gamb-wp-migrator.com
     </a></i>
 </div>

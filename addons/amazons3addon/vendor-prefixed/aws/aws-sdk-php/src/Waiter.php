@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\Coroutine;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromisorInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\RejectedPromise;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\GuzzleHttp\Promise\Coroutine;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromisorInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\RejectedPromise;
 /**
  * "Waiters" are associated with an AWS resource (e.g., EC2 instance), and poll
  * that resource and until it is in a particular state.

@@ -1,25 +1,25 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils\Crypt;
+namespace GambWPMigrator\Utils\Crypt;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
 use Error;
 use Exception;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Blowfish;
+use VendorGambWPMigrator\phpseclib3\Crypt\Blowfish;
 
 class CryptBlowfish implements CryptInterface
 {
     const AUTH_DEFINE_NAME_OLD = 'DUP_SECURE_KEY'; // OLD define name
-    const AUTH_DEFINE_NAME     = 'GambDuplicaWP_AUTH_KEY';
+    const AUTH_DEFINE_NAME     = 'GambWPMigrator_AUTH_KEY';
     const AUTO_SALT_LEN        = 32;
 
     /** @var string */
@@ -45,7 +45,7 @@ class CryptBlowfish implements CryptInterface
             }
 
             if ($check === false) {
-                GAMB_DUPLICA_WP_Log::trace('Encryption is not available, check failed');
+                GAMB_WP_MIGRATOR_Log::trace('Encryption is not available, check failed');
             }
         }
         return $check;
@@ -108,7 +108,7 @@ class CryptBlowfish implements CryptInterface
                 $transformer->remove('constant', self::AUTH_DEFINE_NAME_OLD);
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace('Can\'t create wp-config secure key, error: ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace('Can\'t create wp-config secure key, error: ' . $e->getMessage());
         }
 
         return $result;
@@ -142,7 +142,7 @@ class CryptBlowfish implements CryptInterface
                 throw new Exception('wp-config isn\'t writeable');
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace('Can remove wp-config secure key, error: ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace('Can remove wp-config secure key, error: ' . $e->getMessage());
         }
 
         return $result;
@@ -210,7 +210,7 @@ class CryptBlowfish implements CryptInterface
 
             $encrypted_value = $crypt->encrypt($string);
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, "Error encrypting string");
+            GAMB_WP_MIGRATOR_Log::traceException($e, "Error encrypting string");
             return '';
         }
 
@@ -262,7 +262,7 @@ class CryptBlowfish implements CryptInterface
             $orig   = $string;
             $string = base64_decode($string);
             if ($string === false) {
-                GAMB_DUPLICA_WP_Log::trace("Bad encrypted string base64 encoded for " . $orig . "\n" . SnapLog::getCurrentbacktrace());
+                GAMB_WP_MIGRATOR_Log::trace("Bad encrypted string base64 encoded for " . $orig . "\n" . SnapLog::getCurrentbacktrace());
                 return '';
             }
 
@@ -274,7 +274,7 @@ class CryptBlowfish implements CryptInterface
                 $decrypted_value = substr($decrypted_value, self::AUTO_SALT_LEN, (strlen($decrypted_value) - (self::AUTO_SALT_LEN * 2)));
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceException($e, "Error decrypting string");
+            GAMB_WP_MIGRATOR_Log::traceException($e, "Error decrypting string");
             return '';
         }
 

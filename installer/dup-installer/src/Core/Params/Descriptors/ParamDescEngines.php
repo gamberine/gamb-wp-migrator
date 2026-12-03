@@ -3,23 +3,23 @@
 /**
  * Engines params descriptions
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Descriptors;
+namespace GambWPMigrator\Installer\Core\Params\Descriptors;
 
-use GAMB_DUPLICA_WP_Extraction;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamOption;
-use GambDuplicaWP\Installer\Package\PComponents;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GAMB_WP_MIGRATOR_Extraction;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Items\ParamOption;
+use GambWPMigrator\Installer\Package\PComponents;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_ArchiveConfig;
 use DUPX_DBInstall;
 
@@ -51,12 +51,12 @@ final class ParamDescEngines implements DescriptorInterface
             ParamForm::TYPE_STRING,
             ParamForm::FORM_TYPE_SELECT,
             [
-                'default'      => GAMB_DUPLICA_WP_Extraction::ACTION_DO_NOTHING,
+                'default'      => GAMB_WP_MIGRATOR_Extraction::ACTION_DO_NOTHING,
                 'acceptValues' => [
-                    GAMB_DUPLICA_WP_Extraction::ACTION_DO_NOTHING,
-                    GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_WP_FILES,
-                    GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_ALL_FILES,
-                    GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_UPLOADS,
+                    GAMB_WP_MIGRATOR_Extraction::ACTION_DO_NOTHING,
+                    GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_WP_FILES,
+                    GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_ALL_FILES,
+                    GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_UPLOADS,
                 ],
             ],
             [
@@ -71,10 +71,10 @@ final class ParamDescEngines implements DescriptorInterface
                     }
                 },
                 'options'        => [
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::ACTION_DO_NOTHING, 'Extract files over current files'),
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_WP_FILES, 'Remove WP core and content and extract', $statusRemoveActions),
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_ALL_FILES, 'Remove all files except addon sites and extract', $statusRemoveActions),
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_UPLOADS, 'Empty only uploads folder', $statusRemoveActions),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::ACTION_DO_NOTHING, 'Extract files over current files'),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_WP_FILES, 'Remove WP core and content and extract', $statusRemoveActions),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_ALL_FILES, 'Remove all files except addon sites and extract', $statusRemoveActions),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_UPLOADS, 'Empty only uploads folder', $statusRemoveActions),
                 ],
                 'wrapperClasses' => ['revalidate-on-change'],
                 'subNote'        => fn($param) => dupxTplRender('parts/params/archive-action-notes', [
@@ -88,12 +88,12 @@ final class ParamDescEngines implements DescriptorInterface
             ParamForm::TYPE_STRING,
             ParamForm::FORM_TYPE_SELECT,
             [
-                'default'      => GAMB_DUPLICA_WP_Extraction::FILTER_NONE,
+                'default'      => GAMB_WP_MIGRATOR_Extraction::FILTER_NONE,
                 'acceptValues' => [
-                    GAMB_DUPLICA_WP_Extraction::FILTER_NONE,
-                    GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE,
-                    GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES,
-                    GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES,
+                    GAMB_WP_MIGRATOR_Extraction::FILTER_NONE,
+                    GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE,
+                    GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES,
+                    GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES,
                 ],
             ],
             [
@@ -109,17 +109,17 @@ final class ParamDescEngines implements DescriptorInterface
                     }
                 },
                 'options'        => [
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::FILTER_NONE, 'Extract all files'),
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE, 'Skip extraction of WP core files'),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::FILTER_NONE, 'Extract all files'),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE, 'Skip extraction of WP core files'),
                     new ParamOption(
-                        GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_CORE_PLUG_THEMES,
+                        GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_CORE_PLUG_THEMES,
                         'Skip extraction of WP core files and plugins/themes existing on the host'
                     ),
-                    new ParamOption(GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES, 'Extract only media files and new plugins and themes'),
+                    new ParamOption(GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES, 'Extract only media files and new plugins and themes'),
                 ],
                 'wrapperClasses' => ['revalidate-on-change'],
                 'subNote'        => dupxTplRender('parts/params/extract-skip-notes', [
-                    'currentSkipMode' => GAMB_DUPLICA_WP_Extraction::FILTER_NONE,
+                    'currentSkipMode' => GAMB_WP_MIGRATOR_Extraction::FILTER_NONE,
                 ], false),
             ]
         );
@@ -137,9 +137,9 @@ final class ParamDescEngines implements DescriptorInterface
                     if (
                         PrmMng::getInstance()->getValue(
                             PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES
-                        ) !== GAMB_DUPLICA_WP_Extraction::FILTER_NONE && $value === GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_SHELL
+                        ) !== GAMB_WP_MIGRATOR_Extraction::FILTER_NONE && $value === GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_SHELL
                     ) {
-                        return GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK;
+                        return GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK;
                     }
                     return $value;
                 },
@@ -163,8 +163,8 @@ final class ParamDescEngines implements DescriptorInterface
                 'checkboxLabel' => 'Enable archive extraction throttling',
                 'status'        => function () {
                     if (
-                        PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE) === \GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP
-                        || PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE) === \GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK
+                        PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE) === \GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP
+                        || PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE) === \GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK
                     ) {
                         return ParamForm::STATUS_ENABLED;
                     } else {
@@ -309,7 +309,7 @@ final class ParamDescEngines implements DescriptorInterface
             $archiveConfig->mu_is_filtered === false
         ) {
             Log::info('IS RESTORE BACKUP WITH FULL FILES COMPONENTS: SET ARCHIVE ACTION TO REMOVE WP FILES');
-            $params[PrmMng::PARAM_ARCHIVE_ACTION]->setValue(GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_WP_FILES);
+            $params[PrmMng::PARAM_ARCHIVE_ACTION]->setValue(GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_WP_FILES);
         }
 
         if (
@@ -335,8 +335,8 @@ final class ParamDescEngines implements DescriptorInterface
         $params[PrmMng::PARAM_REPLACE_ENGINE]->setValue($default);
 
         if (
-            ($params[PrmMng::PARAM_ARCHIVE_ENGINE]->getValue() === \GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP
-                || $params[PrmMng::PARAM_ARCHIVE_ENGINE]->getValue() === \GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK)
+            ($params[PrmMng::PARAM_ARCHIVE_ENGINE]->getValue() === \GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP
+                || $params[PrmMng::PARAM_ARCHIVE_ENGINE]->getValue() === \GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK)
             && \DUPX_Custom_Host_Manager::getInstance()->isHosting(\DUPX_Custom_Host_Manager::HOST_SITEGROUND)
         ) {
             $params[PrmMng::PARAM_ZIP_THROTTLING]->setValue(true);
@@ -383,27 +383,27 @@ final class ParamDescEngines implements DescriptorInterface
         $acceptValues = [];
         $subNote      = null;
         if (($manualEnable = \DUPX_Conf_Utils::isManualExtractFilePresent()) === true) {
-            $acceptValues[] = GAMB_DUPLICA_WP_Extraction::ENGINE_MANUAL;
+            $acceptValues[] = GAMB_WP_MIGRATOR_Extraction::ENGINE_MANUAL;
         } else {
             $subNote = <<<SUBNOTEHTML
 * Option enabled when archive has been pre-extracted
-<a href="https://gamb-duplica-wp.com/knowledge-base/how-to-handle-various-install-scenarios" target="_blank">[more info]</a>               
+<a href="https://gamb-wp-migrator.com/knowledge-base/how-to-handle-various-install-scenarios" target="_blank">[more info]</a>
 SUBNOTEHTML;
         }
         if (($zipEnable = ($archiveConfig->isZipArchive() && \DUPX_Conf_Utils::archiveExists() && \DUPX_Conf_Utils::isPhpZipAvailable())) === true) {
-            $acceptValues[] = GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP;
-            $acceptValues[] = GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK;
+            $acceptValues[] = GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP;
+            $acceptValues[] = GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK;
         }
         if (($shellZipEnable = ($archiveConfig->isZipArchive() && \DUPX_Conf_Utils::archiveExists() && \DUPX_Conf_Utils::isShellZipAvailable())) === true) {
-            $acceptValues[] = GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_SHELL;
+            $acceptValues[] = GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_SHELL;
         }
         if (($dupEnable = (!$archiveConfig->isZipArchive() && \DUPX_Conf_Utils::archiveExists())) === true) {
-            $acceptValues[] = GAMB_DUPLICA_WP_Extraction::ENGINE_DUP;
+            $acceptValues[] = GAMB_WP_MIGRATOR_Extraction::ENGINE_DUP;
         }
 
         $options   = [];
         $options[] = new ParamOption(
-            GAMB_DUPLICA_WP_Extraction::ENGINE_MANUAL,
+            GAMB_WP_MIGRATOR_Extraction::ENGINE_MANUAL,
             'Manual Archive Extraction',
             $manualEnable ? ParamOption::OPT_ENABLED : ParamOption::OPT_DISABLED
         );
@@ -411,24 +411,24 @@ SUBNOTEHTML;
         if ($archiveConfig->isZipArchive()) {
             //ZIP-ARCHIVE
             $options[] = new ParamOption(
-                GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP,
+                GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP,
                 'PHP ZipArchive',
                 $zipEnable ? ParamOption::OPT_ENABLED : ParamOption::OPT_DISABLED
             );
 
             $options[] = new ParamOption(
-                GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK,
+                GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK,
                 'PHP ZipArchive Chunking',
                 $zipEnable ? ParamOption::OPT_ENABLED : ParamOption::OPT_DISABLED
             );
 
             $options[] = new ParamOption(
-                GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_SHELL,
+                GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_SHELL,
                 'Shell Exec Unzip',
                 function () {
                     $archiveConfig = \DUPX_ArchiveConfig::getInstance();
                     $pathsMapping  = $archiveConfig->getPathsMapping();
-                    if (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) !== GAMB_DUPLICA_WP_Extraction::FILTER_NONE) {
+                    if (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES) !== GAMB_WP_MIGRATOR_Extraction::FILTER_NONE) {
                         return ParamOption::OPT_DISABLED;
                     }
                     if (is_array($pathsMapping) && count($pathsMapping) > 1) {
@@ -443,20 +443,20 @@ SUBNOTEHTML;
         } else {
             // DUPARCHIVE
             $options[] = new ParamOption(
-                GAMB_DUPLICA_WP_Extraction::ENGINE_DUP,
+                GAMB_WP_MIGRATOR_Extraction::ENGINE_DUP,
                 'DupArchive',
                 $dupEnable ? ParamOption::OPT_ENABLED : ParamOption::OPT_DISABLED
             );
         }
 
         if ($manualEnable) {
-            $default = GAMB_DUPLICA_WP_Extraction::ENGINE_MANUAL;
+            $default = GAMB_WP_MIGRATOR_Extraction::ENGINE_MANUAL;
         } elseif ($zipEnable) {
-            $default = GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_CHUNK;
+            $default = GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_CHUNK;
         } elseif ($shellZipEnable) {
-            $default = GAMB_DUPLICA_WP_Extraction::ENGINE_ZIP_SHELL;
+            $default = GAMB_WP_MIGRATOR_Extraction::ENGINE_ZIP_SHELL;
         } elseif ($dupEnable) {
-            $default = GAMB_DUPLICA_WP_Extraction::ENGINE_DUP;
+            $default = GAMB_WP_MIGRATOR_Extraction::ENGINE_DUP;
         } else {
             $default = null;
         }

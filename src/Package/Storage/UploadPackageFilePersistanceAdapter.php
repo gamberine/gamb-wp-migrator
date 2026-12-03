@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Storage;
+namespace GambWPMigrator\Package\Storage;
 
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GambDuplicaWP\Libs\Chunking\Persistance\PersistanceAdapterInterface;
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GambWPMigrator\Libs\Chunking\Persistance\PersistanceAdapterInterface;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
 
 class UploadPackageFilePersistanceAdapter implements PersistanceAdapterInterface
 {
-    /** @var GAMB_DUPLICA_WP_Package_Upload_Info */
+    /** @var GAMB_WP_MIGRATOR_Package_Upload_Info */
     protected $uploadInfo;
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     protected $package;
 
     /**
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo upload info object
-     * @param GAMB_DUPLICA_WP_Package             $package    package object
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo upload info object
+     * @param GAMB_WP_MIGRATOR_Package             $package    package object
      */
-    public function __construct(GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo, GAMB_DUPLICA_WP_Package $package)
+    public function __construct(GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo, GAMB_WP_MIGRATOR_Package $package)
     {
         $this->uploadInfo = $uploadInfo;
         $this->package    = $package;

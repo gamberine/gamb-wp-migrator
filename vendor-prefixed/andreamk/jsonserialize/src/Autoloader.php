@@ -3,9 +3,9 @@
 /**
  * JsonSerialize class
  *
- * @package VendorGambDuplicaWP\Amk\JsonSerialize
+ * @package VendorGambWPMigrator\Amk\JsonSerialize
  */
-namespace VendorGambDuplicaWP\Amk\JsonSerialize;
+namespace VendorGambWPMigrator\Amk\JsonSerialize;
 
 /**
  * Autoloader class

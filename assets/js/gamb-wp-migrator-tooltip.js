@@ -1,6 +1,6 @@
 /*! dup tooltip */
 (function ($) {
-    GambDuplicaWPTooltip = {
+    GambWPMigratorTooltip = {
         initialized: false,
         messages: Object.assign(
             {}, 
@@ -16,7 +16,7 @@
                 return;
             }
 
-            this.loadSelector('.gamb-duplica-wp-page .wrap [title], [data-tooltip]');
+            this.loadSelector('.gamb-wp-migrator-page .wrap [title], [data-tooltip]');
             this.loadCopySelector('[data-dup-copy-value]');
 
             this.initialized = true;
@@ -56,7 +56,7 @@
                     allowHTML: true,
                     interactive: true,
                     placement: this.dataset.tooltipPlacement ? this.dataset.tooltipPlacement : 'bottom-start',
-                    theme: 'gamb-duplica-wp',
+                    theme: 'gamb-wp-migrator',
                     zIndex: 900000,
                     appendTo: document.body,
                     maxWidth: $maxWdith,
@@ -84,7 +84,7 @@
                 var tippyElement = tippy(this, {
                     allowHTML: true,
                     placement: this.dataset.tooltipPlacement ? this.dataset.tooltipPlacement : 'bottom-start',
-                    theme: 'gamb-duplica-wp',
+                    theme: 'gamb-wp-migrator',
                     zIndex: 900000,
                     hideOnClick: false,
                     trigger: 'manual',
@@ -95,7 +95,7 @@
                     },
                 });
 
-                var copyTitle = element.is('[data-dup-copy-title]') ? element.data('dup-copy-title') : GambDuplicaWPTooltip.messages.copy;
+                var copyTitle = element.is('[data-dup-copy-title]') ? element.data('dup-copy-title') : GambWPMigratorTooltip.messages.copy;
                 tippyElement.setContent('<div class="dup-tippy-content">' + copyTitle + '</div>');
 
                 //Have to set manually otherwise might hide on click.
@@ -107,8 +107,8 @@
 
                 element.on('click',function () {
                     var valueToCopy = element.data('dup-copy-value');
-                    var copiedTitle = element.is('[data-dup-copied-title]') ? element.data('dup-copied-title') : valueToCopy + ' ' + GambDuplicaWPTooltip.messages.copied;
-                    var message = GambDuplicaWPTooltip.messages.copyUnable;
+                    var copiedTitle = element.is('[data-dup-copied-title]') ? element.data('dup-copied-title') : valueToCopy + ' ' + GambWPMigratorTooltip.messages.copied;
+                    var message = GambWPMigratorTooltip.messages.copyUnable;
                     var tmpArea = jQuery("<textarea></textarea>").css({
                         position: 'absolute',
                         top: '-10000px'
@@ -116,17 +116,17 @@
                     tmpArea.select();
 
                     try {
-                        message = document.execCommand('copy') ? copiedTitle : GambDuplicaWPTooltip.messages.copyUnable;
+                        message = document.execCommand('copy') ? copiedTitle : GambWPMigratorTooltip.messages.copyUnable;
                     } catch (err) {
                         console.log(err);
                     }
 
                     tippyElement.setContent('<div class="dup-tippy-content">' + message + '</div>');
-                    tippyElement.setProps({ theme: 'gamb-duplica-wp-filled' });
+                    tippyElement.setProps({ theme: 'gamb-wp-migrator-filled' });
 
                     setTimeout(function () {
                         tippyElement.setContent('<div class="dup-tippy-content">' + copyTitle + '</div>');
-                        tippyElement.setProps({ theme: 'gamb-duplica-wp' });
+                        tippyElement.setProps({ theme: 'gamb-wp-migrator' });
                     }, 2000);
                 });
             });

@@ -15,14 +15,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Middleware;
+namespace VendorGambWPMigrator\Google\Auth\Middleware;
 
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenCache;
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenInterface;
-use VendorGambDuplicaWP\Google\Auth\GetQuotaProjectInterface;
-use VendorGambDuplicaWP\Google\Auth\UpdateMetadataInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenCache;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenInterface;
+use VendorGambWPMigrator\Google\Auth\GetQuotaProjectInterface;
+use VendorGambWPMigrator\Google\Auth\UpdateMetadataInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * AuthTokenMiddleware is a Guzzle Middleware that adds an Authorization header
  * provided by an object implementing FetchAuthTokenInterface.

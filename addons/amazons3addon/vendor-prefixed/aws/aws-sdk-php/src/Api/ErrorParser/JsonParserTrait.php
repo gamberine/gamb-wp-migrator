@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\ErrorParser;
+namespace VendorGambWPMigrator\Aws\Api\ErrorParser;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\PayloadParserTrait;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\PayloadParserTrait;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Provides basic JSON error parsing functionality.
  */

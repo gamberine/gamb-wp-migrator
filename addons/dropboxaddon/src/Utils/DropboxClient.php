@@ -1,13 +1,13 @@
 <?php
 
-namespace GambDuplicaWP\Addons\DropboxAddon\Utils;
+namespace GambWPMigrator\Addons\DropboxAddon\Utils;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use VendorGambDuplicaWP\GrahamCampbell\GuzzleFactory\GuzzleFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Client as GuzzleClient;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Response;
-use VendorGambDuplicaWP\Spatie\Dropbox\Client;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use VendorGambWPMigrator\GrahamCampbell\GuzzleFactory\GuzzleFactory;
+use VendorGambWPMigrator\GuzzleHttp\Client as GuzzleClient;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Response;
+use VendorGambWPMigrator\Spatie\Dropbox\Client;
 
 class DropboxClient extends Client
 {
@@ -79,7 +79,7 @@ class DropboxClient extends Client
         ]);
 
         if (is_wp_error($response)) {
-            GAMB_DUPLICA_WP_Log::traceObject("[DropboxClient] Something wrong with while trying to get v2_access_token with oauth1 token.", $response);
+            GAMB_WP_MIGRATOR_Log::traceObject("[DropboxClient] Something wrong with while trying to get v2_access_token with oauth1 token.", $response);
             return false;
         }
 
@@ -113,11 +113,11 @@ class DropboxClient extends Client
         $response = wp_remote_post($url, $args);
 
         if (is_wp_error($response)) {
-            GAMB_DUPLICA_WP_Log::traceObject("Something wrong with while trying to get v2_access_token with code", $response);
+            GAMB_WP_MIGRATOR_Log::traceObject("Something wrong with while trying to get v2_access_token with code", $response);
             return false;
         }
 
-        GAMB_DUPLICA_WP_Log::traceObject("Got v2 access_token", $response);
+        GAMB_WP_MIGRATOR_Log::traceObject("Got v2 access_token", $response);
         $ret_obj = json_decode($response['body']);
 
         return $ret_obj->access_token ?? false;
@@ -133,7 +133,7 @@ class DropboxClient extends Client
         try {
             return $this->rpcEndpointRequest('users/get_space_usage');
         } catch (\Exception $e) {
-            \GAMB_DUPLICA_WP_Log::trace('[DropboxClient] ' . $e->getMessage());
+            \GAMB_WP_MIGRATOR_Log::trace('[DropboxClient] ' . $e->getMessage());
             return false;
         }
     }
@@ -183,10 +183,10 @@ class DropboxClient extends Client
      */
     private function injectExtraReqArgs(array $opts)
     {
-        $global            = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global            = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $opts['sslverify'] = !$global->ssl_disableverify;
         if (!$global->ssl_useservercerts) {
-            $opts['sslcertificates'] = GambDuplicaWP_PRO_CERT_PATH;
+            $opts['sslcertificates'] = GambWPMigrator_PRO_CERT_PATH;
         }
         return $opts;
     }
@@ -199,7 +199,7 @@ class DropboxClient extends Client
      * @param string                $body      The body of the request
      * @param array<string, string> $headers   Custom headers to add.
      *
-     * @return \Vendorgamb-duplica-wp\Psr\Http\Message\ResponseInterface
+     * @return \Vendorgamb-wp-migrator\Psr\Http\Message\ResponseInterface
      *
      * @throws \Exception
      */

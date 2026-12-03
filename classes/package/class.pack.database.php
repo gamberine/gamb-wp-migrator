@@ -9,17 +9,17 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Create\DatabaseInfo;
-use GambDuplicaWP\Utils\GroupOptions;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Create\DatabaseInfo;
+use GambWPMigrator\Utils\GroupOptions;
 
 require_once __DIR__ . '/class.pack.database.build.iterator.php';
 /**
@@ -27,7 +27,7 @@ require_once __DIR__ . '/class.pack.database.build.iterator.php';
  * There are currently three modes: PHP, MYSQLDUMP, PHPCHUNKING
  * PHPCHUNKING and PHP will eventually be combined as one routine
  */
-class GAMB_DUPLICA_WP_Database
+class GAMB_WP_MIGRATOR_Database
 {
     /**
      * Marks the end of the CREATEs in the SQL file which have to be
@@ -75,7 +75,7 @@ class GAMB_DUPLICA_WP_Database
     public $dbStorePathPublic = '';
     /** @var bool */
     private $traceLogEnabled = false;
-    /** @var ?GAMB_DUPLICA_WP_Package */
+    /** @var ?GAMB_WP_MIGRATOR_Package */
     private $Package;
     /** @var int */
     private $throttleDelayInUs = 0;
@@ -83,17 +83,17 @@ class GAMB_DUPLICA_WP_Database
     /**
      * Class constructor
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup object
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup object
      */
-    public function __construct(GAMB_DUPLICA_WP_Package $package)
+    public function __construct(GAMB_WP_MIGRATOR_Package $package)
     {
         $this->Package           = $package;
-        $this->traceLogEnabled   = GAMB_DUPLICA_WP_Log::isTraceEnabled();
+        $this->traceLogEnabled   = GAMB_WP_MIGRATOR_Log::isTraceEnabled();
         $this->info              = new DatabaseInfo();
-        $global                  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->throttleDelayInUs = $global->getMicrosecLoadReduction();
 
-        $dbcomments     = GAMB_DUPLICA_WP_DB::getVariable('version_comment');
+        $dbcomments     = GAMB_WP_MIGRATOR_DB::getVariable('version_comment');
         $dbcomments     = is_null($dbcomments) ? '- unknown -' : $dbcomments;
         $this->Comments = esc_html($dbcomments);
 
@@ -125,7 +125,7 @@ class GAMB_DUPLICA_WP_Database
         }
 
         global $wpdb;
-        $query = $wpdb->prepare("SET SESSION wait_timeout = %d", GambDuplicaWP_PRO_DB_MAX_TIME);
+        $query = $wpdb->prepare("SET SESSION wait_timeout = %d", GambWPMigrator_PRO_DB_MAX_TIME);
         $wpdb->query($query);
         $isTimeoutSet = true;
     }
@@ -147,14 +147,14 @@ class GAMB_DUPLICA_WP_Database
      */
     public function build()
     {
-        GAMB_DUPLICA_WP_Log::trace("BUILDING DATABASE");
-        do_action('gamb-duplica-wp_pro_build_database_before_start', $this->Package);
-        $global                                      = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $this->Package->db_build_progress->startTime = GAMB_DUPLICA_WP_U::getMicrotime();
-        $this->Package->set_status(GAMB_DUPLICA_WP_PackageStatus::DBSTART);
+        GAMB_WP_MIGRATOR_Log::trace("BUILDING DATABASE");
+        do_action('gamb-wp-migrator_pro_build_database_before_start', $this->Package);
+        $global                                      = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $this->Package->db_build_progress->startTime = GAMB_WP_MIGRATOR_U::getMicrotime();
+        $this->Package->set_status(GAMB_WP_MIGRATOR_PackageStatus::DBSTART);
         $this->dbStorePathPublic = "{$this->Package->StorePath}/{$this->File}";
-        $mysqlDumpPath           = GAMB_DUPLICA_WP_DB::getMySqlDumpPath();
-        $mode                    = GAMB_DUPLICA_WP_DB::getBuildMode();
+        $mysqlDumpPath           = GAMB_WP_MIGRATOR_DB::getMySqlDumpPath();
+        $mode                    = GAMB_WP_MIGRATOR_DB::getBuildMode();
         // ($mysqlDumpPath && $global->package_mysqldump) ? 'MYSQLDUMP' : 'PHP';
 
         $mysqlDumpSupport = ($mysqlDumpPath) ? 'Is Supported' : 'Not Supported';
@@ -168,10 +168,10 @@ class GAMB_DUPLICA_WP_Database
 
         $log .= "(query limit - {$global->package_mysqldump_qrylimit})\n";
         $log .= "MYSQLDUMP:    {$mysqlDumpSupport}\n";
-        $log .= "MYSQLTIMEOUT: " . GambDuplicaWP_PRO_DB_MAX_TIME;
-        GAMB_DUPLICA_WP_Log::info($log);
+        $log .= "MYSQLTIMEOUT: " . GambWPMigrator_PRO_DB_MAX_TIME;
+        GAMB_WP_MIGRATOR_Log::info($log);
         $log = null;
-        do_action('gamb-duplica-wp_pro_build_database_start', $this->Package);
+        do_action('gamb-wp-migrator_pro_build_database_start', $this->Package);
         switch ($mode) {
             case 'MYSQLDUMP':
                 $this->runMysqlDump($mysqlDumpPath);
@@ -192,7 +192,7 @@ class GAMB_DUPLICA_WP_Database
      */
     public function getSafeFilePath()
     {
-        return SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH . "/{$this->File}");
+        return SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH . "/{$this->File}");
     }
 
     /**
@@ -200,7 +200,7 @@ class GAMB_DUPLICA_WP_Database
      */
     public function getURL()
     {
-        return GambDuplicaWP_PRO_SSDIR_URL . "/{$this->File}";
+        return GambWPMigrator_PRO_SSDIR_URL . "/{$this->File}";
     }
 
     /**
@@ -210,7 +210,7 @@ class GAMB_DUPLICA_WP_Database
      */
     protected function getStoreProgressFile()
     {
-        return trailingslashit(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . self::STORE_DB_PROGRESS_FILE_PREFIX . $this->Package->getHash() . '.json';
+        return trailingslashit(GambWPMigrator_PRO_SSDIR_PATH_TMP) . self::STORE_DB_PROGRESS_FILE_PREFIX . $this->Package->getHash() . '.json';
     }
 
     /**
@@ -291,7 +291,7 @@ class GAMB_DUPLICA_WP_Database
                 continue;
             }
 
-            $name = GAMB_DUPLICA_WP_DB::updateCaseSensitivePrefix($table["name"]);
+            $name = GAMB_WP_MIGRATOR_DB::updateCaseSensitivePrefix($table["name"]);
             if (in_array($name, $ms_tables_to_filter)) {
                 $muFilteredTableCount++;
                 continue;
@@ -310,7 +310,7 @@ class GAMB_DUPLICA_WP_Database
             $info['Rows']                     += ($table["rows"]);
             $info['TableList'][$name]['Case']  = preg_match('/[A-Z]/', $name) ? 1 : 0;
             $info['TableList'][$name]['Rows']  = empty($table["rows"]) ? '0' : number_format($table["rows"]);
-            $info['TableList'][$name]['Size']  = GAMB_DUPLICA_WP_U::byteSize($size);
+            $info['TableList'][$name]['Size']  = GAMB_WP_MIGRATOR_U::byteSize($size);
             $info['TableList'][$name]['USize'] = $size;
             $tblFinalCount++;
             $this->info->addTableInList($name, $table["rows"], $size);
@@ -321,11 +321,11 @@ class GAMB_DUPLICA_WP_Database
         }
 
         $this->info->addTriggers();
-        $info['Status']['Size']                   = $info['Size'] <= GambDuplicaWP_PRO_SCAN_DB_ALL_SIZE;
-        $info['Status']['Rows']                   = $info['Rows'] <= GambDuplicaWP_PRO_SCAN_DB_ALL_ROWS;
+        $info['Status']['Size']                   = $info['Size'] <= GambWPMigrator_PRO_SCAN_DB_ALL_SIZE;
+        $info['Status']['Rows']                   = $info['Rows'] <= GambWPMigrator_PRO_SCAN_DB_ALL_ROWS;
         $info['Status']['Triggers']               = count($this->info->triggerList) <= 0;
         $info['Status']['mysqlDumpMemoryCheck']   = self::mysqldumpMemoryCheck($info['Size']);
-        $info['Status']['requiredMysqlDumpLimit'] = GAMB_DUPLICA_WP_U::byteSize(self::requiredMysqlDumpLimit($info['Size']));
+        $info['Status']['requiredMysqlDumpLimit'] = GAMB_WP_MIGRATOR_U::byteSize(self::requiredMysqlDumpLimit($info['Size']));
 
         $info['TableCount']               = $tblFinalCount;
         $this->info->name                 = $wpdb->dbname;
@@ -337,14 +337,14 @@ class GAMB_DUPLICA_WP_Database
         $this->info->tablesRowCount       = $info['Rows'];
         $this->info->tablesSizeOnDisk     = $info['Size'];
         $this->info->dbEngine             = SnapDB::getDBEngine($wpdb->dbh);
-        $this->info->version              = GAMB_DUPLICA_WP_DB::getVersion();
-        $this->info->versionComment       = GAMB_DUPLICA_WP_DB::getVariable('version_comment');
+        $this->info->version              = GAMB_WP_MIGRATOR_DB::getVersion();
+        $this->info->versionComment       = GAMB_WP_MIGRATOR_DB::getVariable('version_comment');
         $tables                           = $this->getFilteredTables();
-        $this->info->charSetList          = GAMB_DUPLICA_WP_DB::getTableCharSetList($tables);
-        $this->info->collationList        = GAMB_DUPLICA_WP_DB::getTableCollationList($tables);
-        $this->info->engineList           = GAMB_DUPLICA_WP_DB::getTableEngineList($tables);
-        $this->info->buildMode            = GAMB_DUPLICA_WP_DB::getBuildMode();
-        $this->info->lowerCaseTableNames  = GAMB_DUPLICA_WP_DB::getLowerCaseTableNames();
+        $this->info->charSetList          = GAMB_WP_MIGRATOR_DB::getTableCharSetList($tables);
+        $this->info->collationList        = GAMB_WP_MIGRATOR_DB::getTableCollationList($tables);
+        $this->info->engineList           = GAMB_WP_MIGRATOR_DB::getTableEngineList($tables);
+        $this->info->buildMode            = GAMB_WP_MIGRATOR_DB::getBuildMode();
+        $this->info->lowerCaseTableNames  = GAMB_WP_MIGRATOR_DB::getLowerCaseTableNames();
         $this->info->viewCount            = count($views);
         $this->info->procCount            = count($procs);
         $this->info->funcCount            = count($funcs);
@@ -361,20 +361,20 @@ class GAMB_DUPLICA_WP_Database
      */
     private function runMysqlDump($exePath): bool
     {
-        GAMB_DUPLICA_WP_Log::trace("RUN MYSQL DUMP");
-        $sql_header = "/* gamb-duplica-wp (MYSQL-DUMP BUILD MODE) MYSQL SCRIPT CREATED ON : " . @date("Y-m-d H:i:s") . " */\n\n";
+        GAMB_WP_MIGRATOR_Log::trace("RUN MYSQL DUMP");
+        $sql_header = "/* gamb-wp-migrator (MYSQL-DUMP BUILD MODE) MYSQL SCRIPT CREATED ON : " . @date("Y-m-d H:i:s") . " */\n\n";
         if (file_put_contents($this->dbStorePathPublic, $sql_header, FILE_APPEND) === false) {
-            GAMB_DUPLICA_WP_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
+            GAMB_WP_MIGRATOR_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
             return false;
         }
 
         if (!BuildComponents::isDBExcluded($this->Package->components) && $this->mysqlDumpWriteCreates($exePath) != true) {
-            GAMB_DUPLICA_WP_Log::trace("Mysqldump error while writing CREATE queries");
+            GAMB_WP_MIGRATOR_Log::trace("Mysqldump error while writing CREATE queries");
             return false;
         }
 
         if ($this->mysqlDumpWriteInserts($exePath) != true) {
-            GAMB_DUPLICA_WP_Log::trace("Mysqldump error while writing INSERT queries");
+            GAMB_WP_MIGRATOR_Log::trace("Mysqldump error while writing INSERT queries");
             return false;
         }
 
@@ -391,7 +391,7 @@ class GAMB_DUPLICA_WP_Database
         /** @var wpdb $wpdb */
         global $wpdb;
 
-        GAMB_DUPLICA_WP_Log::trace("START WRITING CREATES TO SQL FILE");
+        GAMB_WP_MIGRATOR_Log::trace("START WRITING CREATES TO SQL FILE");
 
         $extraFlags          = [
             '--no-data',
@@ -420,7 +420,7 @@ class GAMB_DUPLICA_WP_Database
         $mysqlResult  = $this->mysqlDumpWriteCmd($cmd, $exePath);
 
         if (file_put_contents($this->dbStorePathPublic, self::TABLE_CREATION_END_MARKER . "\n", FILE_APPEND) === false) {
-            GAMB_DUPLICA_WP_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
+            GAMB_WP_MIGRATOR_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
             return false;
         }
         return $this->mysqlDumpEvaluateResult($mysqlResult);
@@ -436,7 +436,7 @@ class GAMB_DUPLICA_WP_Database
         /** @var wpdb $wpdb */
         global $wpdb;
 
-        GAMB_DUPLICA_WP_Log::trace("START WRITING INSERTS TO SQL FILE");
+        GAMB_WP_MIGRATOR_Log::trace("START WRITING INSERTS TO SQL FILE");
 
         $extraFlags          = [
             '--no-create-info',
@@ -462,10 +462,10 @@ class GAMB_DUPLICA_WP_Database
 
         $cmd         = $this->getMysqlDumpCmd($exePath, $extraFlags, '', $filtered, $optionFlagsToIgnore);
         $mysqlResult = $this->mysqlDumpWriteCmd($cmd, $exePath);
-        $sql_footer  = "\n\n/* gamb-duplica-wp WordPress Timestamp: " . date("Y-m-d H:i:s") . "*/\n";
-        $sql_footer .= "/* " . GambDuplicaWP_PRO_DB_EOF_MARKER . " */\n";
+        $sql_footer  = "\n\n/* gamb-wp-migrator WordPress Timestamp: " . date("Y-m-d H:i:s") . "*/\n";
+        $sql_footer .= "/* " . GambWPMigrator_PRO_DB_EOF_MARKER . " */\n";
         if (file_put_contents($this->dbStorePathPublic, $sql_footer, FILE_APPEND) === false) {
-            GAMB_DUPLICA_WP_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
+            GAMB_WP_MIGRATOR_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
             return false;
         }
         return $this->mysqlDumpEvaluateResult($mysqlResult);
@@ -498,10 +498,10 @@ class GAMB_DUPLICA_WP_Database
      */
     private function mysqlDumpWriteCmd($cmd, $exePath)
     {
-        GAMB_DUPLICA_WP_Log::trace("WRITING CREATES TO SQL FILE");
+        GAMB_WP_MIGRATOR_Log::trace("WRITING CREATES TO SQL FILE");
         $mysqlResult           = 0;
         $tables                = $this->getFilteredTables(true);
-        $caseSensitiveTables   = array_map([GAMB_DUPLICA_WP_DB::class, 'updateCaseSensitivePrefix'], $tables);
+        $caseSensitiveTables   = array_map([GAMB_WP_MIGRATOR_DB::class, 'updateCaseSensitivePrefix'], $tables);
         $findReplaceTableNames = [];
         foreach ($tables as $index => $tableName) {
             $csTable = $caseSensitiveTables[$index];
@@ -513,7 +513,7 @@ class GAMB_DUPLICA_WP_Database
         $firstLine     = '';
         $shellOutput   = Shell::runCommand($cmd);
         if ($shellOutput !== false && !$shellOutput->isEmpty()) {
-            GAMB_DUPLICA_WP_Log::trace($shellOutput->getOutputMethodName() . ' mysqldump: ' . $cmd);
+            GAMB_WP_MIGRATOR_Log::trace($shellOutput->getOutputMethodName() . ' mysqldump: ' . $cmd);
             $outputLines = $shellOutput->getArrayWithAllOutputLines();
             $queryFixes  = $this->getMysqlDumpFixes();
 
@@ -557,7 +557,7 @@ class GAMB_DUPLICA_WP_Database
                 $line = preg_replace($queryFixes['search'], $queryFixes['replace'], $line);
 
                 if (file_put_contents($this->dbStorePathPublic, $line, FILE_APPEND) === false) {
-                    GAMB_DUPLICA_WP_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
+                    GAMB_WP_MIGRATOR_Log::error("file_put_content failed", "file_put_content failed while writing to {$this->dbStorePathPublic}", false);
                     // return mysql result warning value
                     $mysqlResult = 1;
                     return $mysqlResult;
@@ -592,22 +592,22 @@ class GAMB_DUPLICA_WP_Database
              * 1 - Warning
              * 2 - Exception
              */
-            GAMB_DUPLICA_WP_Log::infoTrace('MYSQL DUMP ERROR ' . print_r($mysqlResult, true));
-            GAMB_DUPLICA_WP_Log::error(
-                __('Shell mysql dump failed. Last 10 lines of dump file below.', 'gamb-duplica-wp'),
-                implode("\n", SnapIO::getLastLinesOfFile($this->dbStorePathPublic, GambDuplicaWP_PRO_DB_MYSQLDUMP_ERROR_CONTAINING_LINE_COUNT, GambDuplicaWP_PRO_DB_MYSQLDUMP_ERROR_CHARS_IN_LINE_COUNT)),
+            GAMB_WP_MIGRATOR_Log::infoTrace('MYSQL DUMP ERROR ' . print_r($mysqlResult, true));
+            GAMB_WP_MIGRATOR_Log::error(
+                __('Shell mysql dump failed. Last 10 lines of dump file below.', 'gamb-wp-migrator'),
+                implode("\n", SnapIO::getLastLinesOfFile($this->dbStorePathPublic, GambWPMigrator_PRO_DB_MYSQLDUMP_ERROR_CONTAINING_LINE_COUNT, GambWPMigrator_PRO_DB_MYSQLDUMP_ERROR_CHARS_IN_LINE_COUNT)),
                 false
             );
             $this->setError(
-                __('Shell mysql dump error. Take a look at the Backup log for details.', 'gamb-duplica-wp'),
-                __('Change SQL engine to PHP', 'gamb-duplica-wp'),
+                __('Shell mysql dump error. Take a look at the Backup log for details.', 'gamb-wp-migrator'),
+                __('Change SQL engine to PHP', 'gamb-wp-migrator'),
                 [
                     'global' => ['package_mysqldump' => 0],
                 ]
             );
             return false;
         }
-        GAMB_DUPLICA_WP_Log::trace("Operation was successful");
+        GAMB_WP_MIGRATOR_Log::trace("Operation was successful");
         return true;
     }
 
@@ -661,7 +661,7 @@ class GAMB_DUPLICA_WP_Database
         $filtered = [],
         $ignoreOptionFlags = []
     ) {
-        $global     = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global     = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $parsedHost = SnapURL::parseUrl(DB_HOST);
         $port       = $parsedHost['port'];
         $host       = $parsedHost['host'];
@@ -682,7 +682,7 @@ class GAMB_DUPLICA_WP_Database
         $cmd .= ' --skip-comments';
         $cmd .= ' --skip-set-charset';
         $cmd .= ' --allow-keywords';
-        $cmd .= ' --net_buffer_length=' . SnapUtil::getIntBetween($global->package_mysqldump_qrylimit, GAMB_DUPLICA_WP_Constants::MYSQL_DUMP_CHUNK_SIZE_MIN_LIMIT, GAMB_DUPLICA_WP_Constants::MYSQL_DUMP_CHUNK_SIZE_MAX_LIMIT);
+        $cmd .= ' --net_buffer_length=' . SnapUtil::getIntBetween($global->package_mysqldump_qrylimit, GAMB_WP_MIGRATOR_Constants::MYSQL_DUMP_CHUNK_SIZE_MIN_LIMIT, GAMB_WP_MIGRATOR_Constants::MYSQL_DUMP_CHUNK_SIZE_MAX_LIMIT);
         $cmd .= ' --no-tablespaces';
 
         /** @var GroupOptions[] */
@@ -695,7 +695,7 @@ class GAMB_DUPLICA_WP_Database
             if (GroupOptions::optionExists($dumpOptions, $flag) !== false) {
                 continue;
             }
-            $dumpOptions[] = new GroupOptions($flag, GAMB_DUPLICA_WP_Global_Entity::INPUT_MYSQLDUMP_OPTION_PREFIX, true);
+            $dumpOptions[] = new GroupOptions($flag, GAMB_WP_MIGRATOR_Global_Entity::INPUT_MYSQLDUMP_OPTION_PREFIX, true);
         }
 
         foreach ($ignoreOptionFlags as $flag) {
@@ -713,7 +713,7 @@ class GAMB_DUPLICA_WP_Database
 
         //Compatibility mode
         if ($mysqlcompat_on) {
-            GAMB_DUPLICA_WP_Log::info("COMPATIBLE: [{$this->Compatible}]");
+            GAMB_WP_MIGRATOR_Log::info("COMPATIBLE: [{$this->Compatible}]");
             $cmd .= " --compatible={$this->Compatible}";
         }
 
@@ -759,12 +759,12 @@ class GAMB_DUPLICA_WP_Database
         $allTablesCount  = count($allTables);
         $allFilterCount  = count($allFilterTables);
         $createCount     = $allTablesCount - $allFilterCount;
-        GAMB_DUPLICA_WP_Log::infoTrace("TABLES: total: " . $allTablesCount . " | filtered:" . $allFilterCount . " | create:" . $createCount);
+        GAMB_WP_MIGRATOR_Log::infoTrace("TABLES: total: " . $allTablesCount . " | filtered:" . $allFilterCount . " | create:" . $createCount);
         if (!empty($filterTables)) {
-            GAMB_DUPLICA_WP_Log::infoTrace("MANUAL FILTER TABLES: \n\t" . implode("\n\t", $filterTables));
+            GAMB_WP_MIGRATOR_Log::infoTrace("MANUAL FILTER TABLES: \n\t" . implode("\n\t", $filterTables));
         }
         if (!empty($muFilterTables)) {
-            GAMB_DUPLICA_WP_Log::infoTrace("MU SITE FILTER TABLES: \n\t" . implode("\n\t", $muFilterTables));
+            GAMB_WP_MIGRATOR_Log::infoTrace("MU SITE FILTER TABLES: \n\t" . implode("\n\t", $muFilterTables));
         }
 
         if ($getExcludedTables) {
@@ -787,11 +787,11 @@ class GAMB_DUPLICA_WP_Database
     /**
      * Callback called in the insert iterator at the beginning of the current table dump.
      *
-     * @param GAMB_DUPLICA_WP_DB_Build_Iterator $iterator The iterator
+     * @param GAMB_WP_MIGRATOR_DB_Build_Iterator $iterator The iterator
      *
      * @return void
      */
-    public function startTableIteratorCallback(GAMB_DUPLICA_WP_DB_Build_Iterator $iterator)
+    public function startTableIteratorCallback(GAMB_WP_MIGRATOR_DB_Build_Iterator $iterator)
     {
         $this->Package->db_build_progress->tableCountStart($iterator->current());
     }
@@ -799,11 +799,11 @@ class GAMB_DUPLICA_WP_Database
     /**
      * Callback called in the insert iterator at the end of the current table dump.
      *
-     * @param GAMB_DUPLICA_WP_DB_Build_Iterator $iterator The iterator
+     * @param GAMB_WP_MIGRATOR_DB_Build_Iterator $iterator The iterator
      *
      * @return void
      */
-    public function endTableIteratorCallback(GAMB_DUPLICA_WP_DB_Build_Iterator $iterator)
+    public function endTableIteratorCallback(GAMB_WP_MIGRATOR_DB_Build_Iterator $iterator)
     {
         $this->Package->db_build_progress->tableCountEnd($iterator->current(), $iterator->getCurrentOffset());
     }
@@ -815,10 +815,10 @@ class GAMB_DUPLICA_WP_Database
      */
     private function runPHPDump()
     {
-        GAMB_DUPLICA_WP_Log::trace("RUN PHP DUMP");
+        GAMB_WP_MIGRATOR_Log::trace("RUN PHP DUMP");
         global $wpdb;
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $query  = $wpdb->prepare("SET session wait_timeout = %d", GambDuplicaWP_PRO_DB_MAX_TIME);
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $query  = $wpdb->prepare("SET session wait_timeout = %d", GambWPMigrator_PRO_DB_MAX_TIME);
         $wpdb->query($query);
         $this->doFiltering();
         $this->writeCreates();
@@ -844,7 +844,7 @@ class GAMB_DUPLICA_WP_Database
                     'SELECT * FROM `' . $table . '` WHERE 1',
                     $table,
                     $row_offset,
-                    GAMB_DUPLICA_WP_Constants::PHP_DUMP_READ_PAGE_SIZE,
+                    GAMB_WP_MIGRATOR_Constants::PHP_DUMP_READ_PAGE_SIZE,
                     $row_offset
                 );
                 if (($lastSelectNumRows = SnapDB::numRows($result)) > 0) {
@@ -860,7 +860,7 @@ class GAMB_DUPLICA_WP_Database
                         } else {
                             $line = ",\n";
                         }
-                        $line             .= '(' . implode(',', array_map(['GAMB_DUPLICA_WP_DB', 'escValueToQueryString'], $row)) . ')';
+                        $line             .= '(' . implode(',', array_map(['GAMB_WP_MIGRATOR_DB', 'escValueToQueryString'], $row)) . ')';
                         $lineSize          = SnapIO::fwriteChunked($handle, $line);
                         $totalCount        = $dbInsertIterator->nextRow(0, $lineSize);
                         $currentQuerySize += $lineSize;
@@ -870,7 +870,7 @@ class GAMB_DUPLICA_WP_Database
                     }
 
                     if ($this->throttleDelayInUs > 0) {
-                        usleep($this->throttleDelayInUs * GAMB_DUPLICA_WP_Constants::PHP_DUMP_READ_PAGE_SIZE);
+                        usleep($this->throttleDelayInUs * GAMB_WP_MIGRATOR_Constants::PHP_DUMP_READ_PAGE_SIZE);
                     }
                 } elseif ($insertQueryLine == false) {
                 // if false exists a insert to close
@@ -889,16 +889,16 @@ class GAMB_DUPLICA_WP_Database
     /**
      * Initialize the build iterator, based on the phpdumpmode, the storeprogress file is used or not.
      *
-     * @return GAMB_DUPLICA_WP_DB_Build_Iterator
+     * @return GAMB_WP_MIGRATOR_DB_Build_Iterator
      */
     private function getDbBuildIterator()
     {
         static $iterator = null;
 
         if (is_null($iterator)) {
-            $iterator = new GAMB_DUPLICA_WP_DB_Build_Iterator(
+            $iterator = new GAMB_WP_MIGRATOR_DB_Build_Iterator(
                 $this->Package->db_build_progress->tablesToProcess,
-                (GAMB_DUPLICA_WP_DB::getBuildMode() === GAMB_DUPLICA_WP_DB::BUILD_MODE_PHP_MULTI_THREAD ? $this->getStoreProgressFile() : null),
+                (GAMB_WP_MIGRATOR_DB::getBuildMode() === GAMB_WP_MIGRATOR_DB::BUILD_MODE_PHP_MULTI_THREAD ? $this->getStoreProgressFile() : null),
                 [
                     $this,
                     'startTableIteratorCallback',
@@ -923,11 +923,11 @@ class GAMB_DUPLICA_WP_Database
      */
     private function setError($message, $fix, $quickFix = false)
     {
-        GAMB_DUPLICA_WP_Log::trace($message);
+        GAMB_WP_MIGRATOR_Log::trace($message);
         $this->Package->build_progress->failed = true;
-        GAMB_DUPLICA_WP_Log::trace('Database: buildInChunks Failed');
+        GAMB_WP_MIGRATOR_Log::trace('Database: buildInChunks Failed');
         $this->Package->update();
-        GAMB_DUPLICA_WP_Log::error("**RECOMMENDATION:  $fix.", $message, false);
+        GAMB_WP_MIGRATOR_Log::error("**RECOMMENDATION:  $fix.", $message, false);
         $system_global = SystemGlobalEntity::getInstance();
         if ($quickFix === false) {
             $system_global->addTextFix($message, $fix);
@@ -943,17 +943,17 @@ class GAMB_DUPLICA_WP_Database
      */
     public function buildInChunks()
     {
-        GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks Start");
+        GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks Start");
         if ($this->Package->db_build_progress->wasInterrupted) {
             $this->Package->db_build_progress->failureCount++;
             $log_msg = 'Database: buildInChunks failure count increased to  ' . $this->Package->db_build_progress->failureCount;
-            GAMB_DUPLICA_WP_Log::trace($log_msg);
+            GAMB_WP_MIGRATOR_Log::trace($log_msg);
             SnapUtil::errorLog($log_msg);
         }
 
-        if ($this->Package->db_build_progress->errorOut || $this->Package->db_build_progress->failureCount > GambDuplicaWP_PRO_SQL_SCRIPT_PHP_CODE_MULTI_THREADED_MAX_RETRIES) {
+        if ($this->Package->db_build_progress->errorOut || $this->Package->db_build_progress->failureCount > GambWPMigrator_PRO_SQL_SCRIPT_PHP_CODE_MULTI_THREADED_MAX_RETRIES) {
             $this->Package->build_progress->failed = true;
-            GAMB_DUPLICA_WP_Log::trace('Database: buildInChunks Failed');
+            GAMB_WP_MIGRATOR_Log::trace('Database: buildInChunks Failed');
             $this->Package->update();
             return;
         }
@@ -962,19 +962,19 @@ class GAMB_DUPLICA_WP_Database
         $this->Package->update();
 //TODO: See where else it needs to directly error out
         if (!$this->Package->db_build_progress->doneInit) {
-            GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks Init");
+            GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks Init");
             $this->doInit();
             $this->Package->db_build_progress->doneInit = true;
         } elseif (!$this->Package->db_build_progress->doneFiltering) {
-            GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks Filtering");
+            GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks Filtering");
             $this->doFiltering();
             $this->Package->db_build_progress->doneFiltering = true;
         } elseif (!$this->Package->db_build_progress->doneCreates) {
-            GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks WriteCreates");
+            GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks WriteCreates");
             $this->writeCreates();
             $this->Package->db_build_progress->doneCreates = true;
         } elseif (!$this->Package->db_build_progress->completed) {
-            GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks WriteInsertChunk");
+            GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks WriteInsertChunk");
             $this->writeInsertChunk();
         }
 
@@ -983,13 +983,13 @@ class GAMB_DUPLICA_WP_Database
             if (!$this->Package->db_build_progress->validationStage1) {
                 $this->validateStage1();
             } else {
-                GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks completed");
+                GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks completed");
                 $this->Package->build_progress->database_script_built = true;
                 $this->doFinish();
             }
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Database: buildInChunks End");
+        GAMB_WP_MIGRATOR_Log::trace("Database: buildInChunks End");
         // Resetting failure count since we if it recovers after a single failure we won't count it against it.
         $this->Package->db_build_progress->failureCount   = 0;
         $this->Package->db_build_progress->wasInterrupted = false;
@@ -1003,18 +1003,18 @@ class GAMB_DUPLICA_WP_Database
      */
     protected function validateStage1()
     {
-        GAMB_DUPLICA_WP_Log::trace("DB VALIDATION 1");
+        GAMB_WP_MIGRATOR_Log::trace("DB VALIDATION 1");
         $isValid = true;
         // SEARCH END MARKER
-        $lastLines = GAMB_DUPLICA_WP_U::tailFile($this->dbStorePathPublic, 3);
-        if (strpos($lastLines, (string) GambDuplicaWP_PRO_DB_EOF_MARKER) === false) {
-            GAMB_DUPLICA_WP_Log::infoTrace('DB VALIDATION 1: can\'t find SQL EOR MARKER in sql file');
+        $lastLines = GAMB_WP_MIGRATOR_U::tailFile($this->dbStorePathPublic, 3);
+        if (strpos($lastLines, (string) GambWPMigrator_PRO_DB_EOF_MARKER) === false) {
+            GAMB_WP_MIGRATOR_Log::infoTrace('DB VALIDATION 1: can\'t find SQL EOR MARKER in sql file');
             $isValid = false;
         }
 
         foreach ($this->Package->db_build_progress->countCheckData['tables'] as $table => $tableInfo) {
             if ($tableInfo['create'] === false) {
-                GAMB_DUPLICA_WP_Log::infoTrace("DB VALIDATION STAGE 1 FAILED: CREATE query for the table {$table} does not exist");
+                GAMB_WP_MIGRATOR_Log::infoTrace("DB VALIDATION STAGE 1 FAILED: CREATE query for the table {$table} does not exist");
                 $isValid = false;
             }
 
@@ -1031,7 +1031,7 @@ class GAMB_DUPLICA_WP_Database
                     $tableInfo['count'] > ($maxVal + $delta)
                 )
             ) {
-                GAMB_DUPLICA_WP_Log::infoTrace(
+                GAMB_WP_MIGRATOR_Log::infoTrace(
                     'DB VALIDATION FAIL: count check table "' . $table . '"' .
                     ' START: ' . $tableInfo['start'] .
                     ' END: ' . $tableInfo['end'] .
@@ -1042,7 +1042,7 @@ class GAMB_DUPLICA_WP_Database
             } else {
                 $this->info->addInsertedRowsInTableList($table, $tableInfo['count']);
                 $message = 'DB VALIDATION ' . ($skipValidation ? 'SKIPPED FROM WP-CONFIG' : 'SUCCESS') . ': ';
-                GAMB_DUPLICA_WP_Log::trace(
+                GAMB_WP_MIGRATOR_Log::trace(
                     $message . 'count check table "' . $table . '"' .
                     ' START: ' . $tableInfo['start'] .
                     ' END: ' . $tableInfo['end'] .
@@ -1055,19 +1055,19 @@ class GAMB_DUPLICA_WP_Database
         $dbInsertIterator = $this->getDbBuildIterator();
         clearstatcache();
         if (filesize($this->dbStorePathPublic) !== $dbInsertIterator->getFileSize()) {
-            GAMB_DUPLICA_WP_Log::infoTrace('SQL FILE SIZE CHECK FAILED, EXPECTED: ' . $dbInsertIterator->getFileSize() . ' FILE SIZE: ' . filesize($this->dbStorePathPublic) . ' OF FILE ' . $this->dbStorePathPublic);
+            GAMB_WP_MIGRATOR_Log::infoTrace('SQL FILE SIZE CHECK FAILED, EXPECTED: ' . $dbInsertIterator->getFileSize() . ' FILE SIZE: ' . filesize($this->dbStorePathPublic) . ' OF FILE ' . $this->dbStorePathPublic);
             $isValid = false;
         } else {
-            GAMB_DUPLICA_WP_Log::infoTrace('SQL FILE SIZE CHECK OK, SIZE: ' . $dbInsertIterator->getFileSize());
+            GAMB_WP_MIGRATOR_Log::infoTrace('SQL FILE SIZE CHECK OK, SIZE: ' . $dbInsertIterator->getFileSize());
         }
 
         $dbInsertIterator->removeCounterFile();
         if ($isValid) {
-            GAMB_DUPLICA_WP_Log::trace("DB VALIDATION 1: successful");
+            GAMB_WP_MIGRATOR_Log::trace("DB VALIDATION 1: successful");
             $this->Package->db_build_progress->validationStage1 = true;
             $this->Package->update();
         } else {
-            GAMB_DUPLICA_WP_Log::infoTrace("DB VALIDATION 1: failed to validate");
+            GAMB_WP_MIGRATOR_Log::infoTrace("DB VALIDATION 1: failed to validate");
             throw new Exception("DB VALIDATION 1: failed to validate");
         }
     }
@@ -1082,10 +1082,10 @@ class GAMB_DUPLICA_WP_Database
         static $tableList = null;
         if (is_null($tableList)) {
             $tableList = [];
-            if (!is_array(GambDuplicaWP_TABLE_VALIDATION_FILTER_LIST)) { // @phpstan-ignore-line function.alreadyNarrowedType
-                $list = (strlen((string) GambDuplicaWP_TABLE_VALIDATION_FILTER_LIST) > 0 ? [GambDuplicaWP_TABLE_VALIDATION_FILTER_LIST] : []);
+            if (!is_array(GambWPMigrator_TABLE_VALIDATION_FILTER_LIST)) { // @phpstan-ignore-line function.alreadyNarrowedType
+                $list = (strlen((string) GambWPMigrator_TABLE_VALIDATION_FILTER_LIST) > 0 ? [GambWPMigrator_TABLE_VALIDATION_FILTER_LIST] : []);
             } else {
-                $list = GambDuplicaWP_TABLE_VALIDATION_FILTER_LIST;
+                $list = GambWPMigrator_TABLE_VALIDATION_FILTER_LIST;
             }
             foreach ($list as $table) {
                 $table = trim($table);
@@ -1105,18 +1105,18 @@ class GAMB_DUPLICA_WP_Database
      */
     private function doInit()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        do_action('gamb-duplica-wp_pro_build_database_before_start', $this->Package);
-        $this->Package->db_build_progress->startTime = GAMB_DUPLICA_WP_U::getMicrotime();
-        $this->Package->set_status(GAMB_DUPLICA_WP_PackageStatus::DBSTART);
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        do_action('gamb-wp-migrator_pro_build_database_before_start', $this->Package);
+        $this->Package->db_build_progress->startTime = GAMB_WP_MIGRATOR_U::getMicrotime();
+        $this->Package->set_status(GAMB_WP_MIGRATOR_PackageStatus::DBSTART);
         $this->dbStorePathPublic = "{$this->Package->StorePath}/{$this->File}";
         $log                     = "\n********************************************************************************\n";
         $log                    .= "DATABASE:\n";
         $log                    .= "********************************************************************************\n";
         $log                    .= "BUILD MODE:   PHP + CHUNKING ";
         $log                    .= "(query size limit - {$global->package_mysqldump_qrylimit} )\n";
-        GAMB_DUPLICA_WP_Log::info($log);
-        do_action('gamb-duplica-wp_pro_build_database_start', $this->Package);
+        GAMB_WP_MIGRATOR_Log::info($log);
+        do_action('gamb-wp-migrator_pro_build_database_start', $this->Package);
         $this->Package->update();
     }
 
@@ -1129,11 +1129,11 @@ class GAMB_DUPLICA_WP_Database
     {
         /** @var wpdb */
         global $wpdb;
-        $query = $wpdb->prepare("SET session wait_timeout = %d", GambDuplicaWP_PRO_DB_MAX_TIME);
+        $query = $wpdb->prepare("SET session wait_timeout = %d", GambWPMigrator_PRO_DB_MAX_TIME);
         $wpdb->query($query);
 
         $tables          = $this->getFilteredTables();
-        $tablesToProcess = array_map(['GAMB_DUPLICA_WP_DB', 'updateCaseSensitivePrefix'], $tables);
+        $tablesToProcess = array_map(['GAMB_WP_MIGRATOR_DB', 'updateCaseSensitivePrefix'], $tables);
 
         // PUT TABLES ON TOP, the ored is important
         $tablesOnTop = [
@@ -1168,8 +1168,8 @@ class GAMB_DUPLICA_WP_Database
         $handle = @fopen($this->dbStorePathPublic, 'a');
         // Added 'NO_AUTO_VALUE_ON_ZERO' at plugin version 3.4.8 to fix :
         //**ERROR** database error write 'Invalid default value for for older mysql versions
-        $sql_header  = "/* gamb-duplica-wp (";
-        $sql_header .= (GAMB_DUPLICA_WP_DB::getBuildMode() === GAMB_DUPLICA_WP_DB::BUILD_MODE_PHP_MULTI_THREAD ? 'PHP MULTI-THREADED BUILD MODE' : 'PHP SINGLE-THREAD BUILD MODE');
+        $sql_header  = "/* gamb-wp-migrator (";
+        $sql_header .= (GAMB_WP_MIGRATOR_DB::getBuildMode() === GAMB_WP_MIGRATOR_DB::BUILD_MODE_PHP_MULTI_THREAD ? 'PHP MULTI-THREADED BUILD MODE' : 'PHP SINGLE-THREAD BUILD MODE');
         $sql_header .= ") MYSQL SCRIPT CREATED ON : " . date("Y-m-d H:i:s") . " */\n\n";
         $sql_header .= "/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;\n";
         $sql_header .= "/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;\n";
@@ -1187,7 +1187,7 @@ class GAMB_DUPLICA_WP_Database
             $create_table_query = preg_replace('/^(\s*CREATE\s+TABLE\s+(?!IF NOT EXISTS))(`.+?`)/m', '$1IF NOT EXISTS $2', $create_table_query);
             if (SnapIO::fwrite($handle, "{$create_table_query};\n\n") > 0) {
                 $this->Package->db_build_progress->countCheckData['tables'][$table]['create'] = true;
-                GAMB_DUPLICA_WP_Log::trace("DATABASE CREATE TABLE: " . $table . " OK");
+                GAMB_WP_MIGRATOR_Log::trace("DATABASE CREATE TABLE: " . $table . " OK");
             }
         }
 
@@ -1247,7 +1247,7 @@ class GAMB_DUPLICA_WP_Database
         $startTime        = microtime(true);
         $elapsedTime      = 0;
         $totalCount       = 0;
-        $global           = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global           = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $dbInsertIterator = $this->getDbBuildIterator();
         $dbBuildProgress  = $this->Package->db_build_progress;
         $this->truncateSqlFileOnExpectedSize($dbInsertIterator->getFileSize());
@@ -1264,17 +1264,17 @@ class GAMB_DUPLICA_WP_Database
             $table = $dbInsertIterator->current();
             if ($this->traceLogEnabled) {
                 $table_number = $dbInsertIterator->key() + 1;
-                GAMB_DUPLICA_WP_Log::trace("------------ DB SCAN CHUNK LOOP ------------");
-                GAMB_DUPLICA_WP_Log::trace("table: " . $table . " (" . $table_number . " of " . $dbInsertIterator->count() . ")");
-                GAMB_DUPLICA_WP_Log::trace("worker_time: " . $elapsedTime . " Max worker time: " . self::PHP_DUMP_CHUNK_WORKER_TIME);
-                GAMB_DUPLICA_WP_Log::trace("row_offset: " . $dbInsertIterator->getCurrentOffset() . " of " . $dbInsertIterator->getCurrentRows());
+                GAMB_WP_MIGRATOR_Log::trace("------------ DB SCAN CHUNK LOOP ------------");
+                GAMB_WP_MIGRATOR_Log::trace("table: " . $table . " (" . $table_number . " of " . $dbInsertIterator->count() . ")");
+                GAMB_WP_MIGRATOR_Log::trace("worker_time: " . $elapsedTime . " Max worker time: " . self::PHP_DUMP_CHUNK_WORKER_TIME);
+                GAMB_WP_MIGRATOR_Log::trace("row_offset: " . $dbInsertIterator->getCurrentOffset() . " of " . $dbInsertIterator->getCurrentRows());
                 if (($primaryColumn = SnapDB::getUniqueIndexColumn($wpdb->dbh, $table)) === false) {
-                    GAMB_DUPLICA_WP_Log::trace("no key column found, use normal offset ");
+                    GAMB_WP_MIGRATOR_Log::trace("no key column found, use normal offset ");
                 } else {
-                    GAMB_DUPLICA_WP_Log::trace("primary column for offset system: " . SnapLog::v2str($primaryColumn));
+                    GAMB_WP_MIGRATOR_Log::trace("primary column for offset system: " . SnapLog::v2str($primaryColumn));
                 }
-                GAMB_DUPLICA_WP_Log::trace("last_index_offset: " . SnapLog::v2str($dbInsertIterator->getLastIndexOffset()));
-                GAMB_DUPLICA_WP_Log::trace("query size limit: " . $global->package_mysqldump_qrylimit);
+                GAMB_WP_MIGRATOR_Log::trace("last_index_offset: " . SnapLog::v2str($dbInsertIterator->getLastIndexOffset()));
+                GAMB_WP_MIGRATOR_Log::trace("query size limit: " . $global->package_mysqldump_qrylimit);
             }
 
             if ($dbInsertIterator->getCurrentRows() <= 0) {
@@ -1292,7 +1292,7 @@ class GAMB_DUPLICA_WP_Database
                     'SELECT * FROM `' . $table . '` WHERE 1',
                     $table,
                     $dbInsertIterator->getLastIndexOffset(),
-                    GAMB_DUPLICA_WP_Constants::PHP_DUMP_READ_PAGE_SIZE
+                    GAMB_WP_MIGRATOR_Constants::PHP_DUMP_READ_PAGE_SIZE
                 );
                 if (($lastSelectNumRows = SnapDB::numRows($result)) > 0) {
                     while (($row = SnapDB::fetchAssoc($result))) {
@@ -1307,7 +1307,7 @@ class GAMB_DUPLICA_WP_Database
                         } else {
                             $line = ",\n";
                         }
-                        $line    .= '(' . implode(',', array_map(['GAMB_DUPLICA_WP_DB', 'escValueToQueryString'], $row)) . ')';
+                        $line    .= '(' . implode(',', array_map(['GAMB_WP_MIGRATOR_DB', 'escValueToQueryString'], $row)) . ')';
                         $lineSize = SnapIO::fwriteChunked($handle, $line);
 /* TEST INTERRUPTION START *** */
                         /* mt_srand((double) microtime() * 1000000);
@@ -1328,7 +1328,7 @@ class GAMB_DUPLICA_WP_Database
                     }
 
                     if ($this->throttleDelayInUs > 0) {
-                        usleep($this->throttleDelayInUs * GAMB_DUPLICA_WP_Constants::PHP_DUMP_READ_PAGE_SIZE);
+                        usleep($this->throttleDelayInUs * GAMB_WP_MIGRATOR_Constants::PHP_DUMP_READ_PAGE_SIZE);
                     }
 
                     if ($elapsedTime >= self::PHP_DUMP_CHUNK_WORKER_TIME) {
@@ -1377,7 +1377,7 @@ class GAMB_DUPLICA_WP_Database
         }
 
         if (ftruncate($handle, $size)) {
-            GAMB_DUPLICA_WP_Log::trace("SQL FILE DON'T MATCH SIZE, TRUNCATE AT " . $size);
+            GAMB_WP_MIGRATOR_Log::trace("SQL FILE DON'T MATCH SIZE, TRUNCATE AT " . $size);
         } else {
             throw new Exception("FILE TRUNCATE ERROR: Could not truncate to file size " . $size);
         }
@@ -1397,8 +1397,8 @@ class GAMB_DUPLICA_WP_Database
         $sql_footer       = "\n/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;\n";
         $sql_footer      .= "/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;\n";
         $sql_footer      .= "/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;\n\n";
-        $sql_footer      .= "/* gamb-duplica-wp WordPress Timestamp: " . date("Y-m-d H:i:s") . "*/\n";
-        $sql_footer      .= "/* " . GambDuplicaWP_PRO_DB_EOF_MARKER . " */\n";
+        $sql_footer      .= "/* gamb-wp-migrator WordPress Timestamp: " . date("Y-m-d H:i:s") . "*/\n";
+        $sql_footer      .= "/* " . GambWPMigrator_PRO_DB_EOF_MARKER . " */\n";
         $dbInsertIterator = $this->getDbBuildIterator();
         $dbInsertIterator->addFileSize(SnapIO::fwrite($fileHandle, $sql_footer));
     }
@@ -1412,7 +1412,7 @@ class GAMB_DUPLICA_WP_Database
      */
     private function setProgressPer($offset)
     {
-        $per = SnapUtil::getWorkPercent(GAMB_DUPLICA_WP_PackageStatus::DBSTART, GAMB_DUPLICA_WP_PackageStatus::DBDONE, $this->Package->db_build_progress->countCheckData['impreciseTotalRows'], $offset);
+        $per = SnapUtil::getWorkPercent(GAMB_WP_MIGRATOR_PackageStatus::DBSTART, GAMB_WP_MIGRATOR_PackageStatus::DBDONE, $this->Package->db_build_progress->countCheckData['impreciseTotalRows'], $offset);
         $this->Package->set_status($per);
     }
 
@@ -1423,19 +1423,19 @@ class GAMB_DUPLICA_WP_Database
      */
     private function doFinish()
     {
-        GAMB_DUPLICA_WP_Log::info("SQL CREATED: {$this->File}");
-        $time_end      = GAMB_DUPLICA_WP_U::getMicrotime();
-        $elapsed_time  = GAMB_DUPLICA_WP_U::elapsedTime($time_end, $this->Package->db_build_progress->startTime);
+        GAMB_WP_MIGRATOR_Log::info("SQL CREATED: {$this->File}");
+        $time_end      = GAMB_WP_MIGRATOR_U::getMicrotime();
+        $elapsed_time  = GAMB_WP_MIGRATOR_U::elapsedTime($time_end, $this->Package->db_build_progress->startTime);
         $sql_file_size = filesize($this->dbStorePathPublic);
         if ($sql_file_size <= 0) {
-            GAMB_DUPLICA_WP_Log::error("SQL file generated zero bytes.", "No data was written to the sql file.  Check permission on file and parent directory at [{$this->dbStorePathPublic}]");
+            GAMB_WP_MIGRATOR_Log::error("SQL file generated zero bytes.", "No data was written to the sql file.  Check permission on file and parent directory at [{$this->dbStorePathPublic}]");
         }
-        GAMB_DUPLICA_WP_Log::info("SQL FILE SIZE: " . GAMB_DUPLICA_WP_U::byteSize($sql_file_size));
-        GAMB_DUPLICA_WP_Log::info("SQL FILE TIME: " . date("Y-m-d H:i:s"));
-        GAMB_DUPLICA_WP_Log::info("SQL RUNTIME: {$elapsed_time}");
-        GAMB_DUPLICA_WP_Log::info("MEMORY STACK: " . GAMB_DUPLICA_WP_Server::getPHPMemory());
+        GAMB_WP_MIGRATOR_Log::info("SQL FILE SIZE: " . GAMB_WP_MIGRATOR_U::byteSize($sql_file_size));
+        GAMB_WP_MIGRATOR_Log::info("SQL FILE TIME: " . date("Y-m-d H:i:s"));
+        GAMB_WP_MIGRATOR_Log::info("SQL RUNTIME: {$elapsed_time}");
+        GAMB_WP_MIGRATOR_Log::info("MEMORY STACK: " . GAMB_WP_MIGRATOR_Server::getPHPMemory());
         $this->Size = @filesize($this->dbStorePathPublic);
-        $this->Package->set_status(GAMB_DUPLICA_WP_PackageStatus::DBDONE);
-        do_action('gamb-duplica-wp_pro_build_database_completed', $this->Package);
+        $this->Package->set_status(GAMB_WP_MIGRATOR_PackageStatus::DBDONE);
+        do_action('gamb-wp-migrator_pro_build_database_completed', $this->Package);
     }
 }

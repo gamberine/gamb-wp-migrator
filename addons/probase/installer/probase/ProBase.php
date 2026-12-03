@@ -3,12 +3,12 @@
 /**
  * Version Pro Base Installer addon class
  *
- * Name: gamb-duplica-wp PRO base
+ * Name: gamb-wp-migrator PRO base
  * Version: 1
  * Author: Snap Creek
  * Author URI: http://snapcreek.com
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
@@ -17,21 +17,21 @@
  * @link      http://snapcreek.com
  */
 
-namespace GambDuplicaWP\Installer\Addons\ProBase;
+namespace GambWPMigrator\Installer\Addons\ProBase;
 
-use GambDuplicaWP\Installer\Core\Hooks\HooksMng;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Hooks\HooksMng;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
 
 /**
  * Version Pro Base Installer addon class
  *
- * @category gamb-duplica-wp
+ * @category gamb-wp-migrator
  * @package  Installer
  * @author   Snapcreek <admin@snapcreek.com>
  * @license  https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @link     http://snapcreek.com
  */
-class ProBase extends \GambDuplicaWP\Installer\Core\Addons\InstAbstractAddonCore
+class ProBase extends \GambWPMigrator\Installer\Core\Addons\InstAbstractAddonCore
 {
     /**
      * Main init addon
@@ -42,7 +42,7 @@ class ProBase extends \GambDuplicaWP\Installer\Core\Addons\InstAbstractAddonCore
     {
         HooksMng::getInstance()->addFilter(
             'dupx_main_header',
-            fn($value): string => 'gamb-duplica-wp PRO'
+            fn($value): string => 'gamb-wp-migrator PRO'
         );
 
         HooksMng::getInstance()->addFilter('installer_get_init_params', [self::class, 'getInitParams']);

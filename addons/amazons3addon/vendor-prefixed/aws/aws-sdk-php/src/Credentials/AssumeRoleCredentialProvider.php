@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Credentials;
+namespace VendorGambWPMigrator\Aws\Credentials;
 
-use VendorGambDuplicaWP\Aws\Exception\CredentialsException;
-use VendorGambDuplicaWP\Aws\Result;
-use VendorGambDuplicaWP\Aws\Sts\StsClient;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Aws\Exception\CredentialsException;
+use VendorGambWPMigrator\Aws\Result;
+use VendorGambWPMigrator\Aws\Sts\StsClient;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 /**
  * Credential provider that provides credentials via assuming a role
  * More Information, see: http://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sts-2011-06-15.html#assumerole

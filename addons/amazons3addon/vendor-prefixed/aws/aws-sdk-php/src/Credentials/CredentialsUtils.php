@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Credentials;
+namespace VendorGambWPMigrator\Aws\Credentials;
 
 final class CredentialsUtils
 {

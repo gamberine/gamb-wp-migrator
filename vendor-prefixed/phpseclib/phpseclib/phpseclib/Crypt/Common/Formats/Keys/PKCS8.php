@@ -22,19 +22,19 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\Common\Formats\Keys;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\Common\Formats\Keys;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Crypt\AES;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DES;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Random;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RC2;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RC4;
-use VendorGambDuplicaWP\phpseclib3\Crypt\TripleDES;
-use VendorGambDuplicaWP\phpseclib3\Exception\InsufficientSetupException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedAlgorithmException;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1;
-use VendorGambDuplicaWP\phpseclib3\File\ASN1\Maps;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Crypt\AES;
+use VendorGambWPMigrator\phpseclib3\Crypt\DES;
+use VendorGambWPMigrator\phpseclib3\Crypt\Random;
+use VendorGambWPMigrator\phpseclib3\Crypt\RC2;
+use VendorGambWPMigrator\phpseclib3\Crypt\RC4;
+use VendorGambWPMigrator\phpseclib3\Crypt\TripleDES;
+use VendorGambWPMigrator\phpseclib3\Exception\InsufficientSetupException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedAlgorithmException;
+use VendorGambWPMigrator\phpseclib3\File\ASN1;
+use VendorGambWPMigrator\phpseclib3\File\ASN1\Maps;
 /**
  * PKCS#8 Formatted Key Handler
  *
@@ -121,7 +121,7 @@ abstract class PKCS8 extends PKCS
     /**
      * Returns a SymmetricKey object based on a PBES1 $algo
      *
-     * @return \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey
+     * @return \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey
      * @param string $algo
      */
     private static function getPBES1EncryptionObject($algo)

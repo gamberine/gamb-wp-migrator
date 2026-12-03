@@ -7,8 +7,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 $paramsManager = PrmMng::getInstance();
 

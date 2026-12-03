@@ -8,12 +8,12 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\DSA;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\DSA;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA\Formats\Signature\ASN1 as ASN1Signature;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA\Formats\Signature\ASN1 as ASN1Signature;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * DSA Private Key
  *

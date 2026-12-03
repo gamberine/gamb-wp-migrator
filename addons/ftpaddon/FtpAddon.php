@@ -3,28 +3,28 @@
 /**
  * FTP/SFTP ADDON
  *
- * Name: gamb-duplica-wp PRO base
+ * Name: gamb-wp-migrator PRO base
  * Version: 1
- * Author: gamb-duplica-wp
- * Author URI: https://gamb-duplica-wp.com/
+ * Author: gamb-wp-migrator
+ * Author URI: https://gamb-wp-migrator.com/
  *
  * PHP version 5.3
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Plugin
- * @author    gamb-duplica-wp
+ * @author    gamb-wp-migrator
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @version   GIT: $Id$
- * @link      https://gamb-duplica-wp.com/
+ * @link      https://gamb-wp-migrator.com/
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon;
+namespace GambWPMigrator\Addons\FtpAddon;
 
-use GambDuplicaWP\Addons\FtpAddon\Models\FTPStorage;
-use GambDuplicaWP\Addons\FtpAddon\Models\SFTPStorage;
-use GambDuplicaWP\Core\Addons\AbstractAddonCore;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Addons\FtpAddon\Models\FTPStorage;
+use GambWPMigrator\Addons\FtpAddon\Models\SFTPStorage;
+use GambWPMigrator\Core\Addons\AbstractAddonCore;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 /**
  * Storage ftp/sftp addon class
@@ -39,13 +39,13 @@ class FtpAddon extends AbstractAddonCore
     public function init()
     {
         add_action('init', [$this, 'hookInit']);
-        add_action('gamb-duplica-wp_pro_register_storage_types', [$this, 'registerStorages']);
-        add_filter('gamb-duplica-wp_template_file', [self::class, 'getTemplateFile'], 10, 2);
-        add_filter('gamb-duplica-wp_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10);
+        add_action('gamb-wp-migrator_pro_register_storage_types', [$this, 'registerStorages']);
+        add_filter('gamb-wp-migrator_template_file', [self::class, 'getTemplateFile'], 10, 2);
+        add_filter('gamb-wp-migrator_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10);
     }
 
     /**
-     * Function calle on gamb-duplica-wp_addons_loaded hook
+     * Function calle on gamb-wp-migrator_addons_loaded hook
      *
      * @return void
      */

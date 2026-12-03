@@ -12,9 +12,9 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Models\ScanInfo;
-use GambDuplicaWP\Installer\Package\PComponents;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Models\ScanInfo;
+use GambWPMigrator\Installer\Package\PComponents;
 
 class DUPX_Validation_test_importable extends DUPX_Validation_abstract_item
 {

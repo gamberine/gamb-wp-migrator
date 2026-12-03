@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class DriveFileCapabilities extends \VendorGambDuplicaWP\Google\Model
+class DriveFileCapabilities extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var bool
@@ -759,4 +759,4 @@ class DriveFileCapabilities extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(DriveFileCapabilities::class, 'VendorGambDuplicaWP\Google_Service_Drive_DriveFileCapabilities');
+class_alias(DriveFileCapabilities::class, 'VendorGambWPMigrator\Google_Service_Drive_DriveFileCapabilities');

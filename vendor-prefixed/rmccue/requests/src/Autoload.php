@@ -10,7 +10,7 @@
  *
  * @codeCoverageIgnore
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
 /*
  * Ensure the autoloader is only declared once.
@@ -18,7 +18,7 @@ namespace VendorGambDuplicaWP\WpOrg\Requests;
  * and this file being required unconditionally could easily cause
  * fatal "Class already declared" errors.
  */
-if (class_exists('VendorGambDuplicaWP\WpOrg\Requests\Autoload') === \false) {
+if (class_exists('VendorGambWPMigrator\WpOrg\Requests\Autoload') === \false) {
     /**
      * Autoloader for Requests for PHP.
      *
@@ -38,64 +38,64 @@ if (class_exists('VendorGambDuplicaWP\WpOrg\Requests\Autoload') === \false) {
          */
         private static $deprecated_classes = [
             // Interfaces.
-            'requests_auth' => 'VendorGambDuplicaWP\WpOrg\Requests\Auth',
-            'requests_hooker' => 'VendorGambDuplicaWP\WpOrg\Requests\HookManager',
-            'requests_proxy' => 'VendorGambDuplicaWP\WpOrg\Requests\Proxy',
-            'requests_transport' => 'VendorGambDuplicaWP\WpOrg\Requests\Transport',
+            'requests_auth' => 'VendorGambWPMigrator\WpOrg\Requests\Auth',
+            'requests_hooker' => 'VendorGambWPMigrator\WpOrg\Requests\HookManager',
+            'requests_proxy' => 'VendorGambWPMigrator\WpOrg\Requests\Proxy',
+            'requests_transport' => 'VendorGambWPMigrator\WpOrg\Requests\Transport',
             // Classes.
-            'requests_cookie' => 'VendorGambDuplicaWP\WpOrg\Requests\Cookie',
-            'requests_exception' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception',
-            'requests_hooks' => 'VendorGambDuplicaWP\WpOrg\Requests\Hooks',
-            'requests_idnaencoder' => 'VendorGambDuplicaWP\WpOrg\Requests\IdnaEncoder',
-            'requests_ipv6' => 'VendorGambDuplicaWP\WpOrg\Requests\Ipv6',
-            'requests_iri' => 'VendorGambDuplicaWP\WpOrg\Requests\Iri',
-            'requests_response' => 'VendorGambDuplicaWP\WpOrg\Requests\Response',
-            'requests_session' => 'VendorGambDuplicaWP\WpOrg\Requests\Session',
-            'requests_ssl' => 'VendorGambDuplicaWP\WpOrg\Requests\Ssl',
-            'requests_auth_basic' => 'VendorGambDuplicaWP\WpOrg\Requests\Auth\Basic',
-            'requests_cookie_jar' => 'VendorGambDuplicaWP\WpOrg\Requests\Cookie\Jar',
-            'requests_proxy_http' => 'VendorGambDuplicaWP\WpOrg\Requests\Proxy\Http',
-            'requests_response_headers' => 'VendorGambDuplicaWP\WpOrg\Requests\Response\Headers',
-            'requests_transport_curl' => 'VendorGambDuplicaWP\WpOrg\Requests\Transport\Curl',
-            'requests_transport_fsockopen' => 'VendorGambDuplicaWP\WpOrg\Requests\Transport\Fsockopen',
-            'requests_utility_caseinsensitivedictionary' => 'VendorGambDuplicaWP\WpOrg\Requests\Utility\CaseInsensitiveDictionary',
-            'requests_utility_filterediterator' => 'VendorGambDuplicaWP\WpOrg\Requests\Utility\FilteredIterator',
-            'requests_exception_http' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http',
-            'requests_exception_transport' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Transport',
-            'requests_exception_transport_curl' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Transport\Curl',
-            'requests_exception_http_304' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status304',
-            'requests_exception_http_305' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status305',
-            'requests_exception_http_306' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status306',
-            'requests_exception_http_400' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status400',
-            'requests_exception_http_401' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status401',
-            'requests_exception_http_402' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status402',
-            'requests_exception_http_403' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status403',
-            'requests_exception_http_404' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status404',
-            'requests_exception_http_405' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status405',
-            'requests_exception_http_406' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status406',
-            'requests_exception_http_407' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status407',
-            'requests_exception_http_408' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status408',
-            'requests_exception_http_409' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status409',
-            'requests_exception_http_410' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status410',
-            'requests_exception_http_411' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status411',
-            'requests_exception_http_412' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status412',
-            'requests_exception_http_413' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status413',
-            'requests_exception_http_414' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status414',
-            'requests_exception_http_415' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status415',
-            'requests_exception_http_416' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status416',
-            'requests_exception_http_417' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status417',
-            'requests_exception_http_418' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status418',
-            'requests_exception_http_428' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status428',
-            'requests_exception_http_429' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status429',
-            'requests_exception_http_431' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status431',
-            'requests_exception_http_500' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status500',
-            'requests_exception_http_501' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status501',
-            'requests_exception_http_502' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status502',
-            'requests_exception_http_503' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status503',
-            'requests_exception_http_504' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status504',
-            'requests_exception_http_505' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status505',
-            'requests_exception_http_511' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\Status511',
-            'requests_exception_http_unknown' => 'VendorGambDuplicaWP\WpOrg\Requests\Exception\Http\StatusUnknown',
+            'requests_cookie' => 'VendorGambWPMigrator\WpOrg\Requests\Cookie',
+            'requests_exception' => 'VendorGambWPMigrator\WpOrg\Requests\Exception',
+            'requests_hooks' => 'VendorGambWPMigrator\WpOrg\Requests\Hooks',
+            'requests_idnaencoder' => 'VendorGambWPMigrator\WpOrg\Requests\IdnaEncoder',
+            'requests_ipv6' => 'VendorGambWPMigrator\WpOrg\Requests\Ipv6',
+            'requests_iri' => 'VendorGambWPMigrator\WpOrg\Requests\Iri',
+            'requests_response' => 'VendorGambWPMigrator\WpOrg\Requests\Response',
+            'requests_session' => 'VendorGambWPMigrator\WpOrg\Requests\Session',
+            'requests_ssl' => 'VendorGambWPMigrator\WpOrg\Requests\Ssl',
+            'requests_auth_basic' => 'VendorGambWPMigrator\WpOrg\Requests\Auth\Basic',
+            'requests_cookie_jar' => 'VendorGambWPMigrator\WpOrg\Requests\Cookie\Jar',
+            'requests_proxy_http' => 'VendorGambWPMigrator\WpOrg\Requests\Proxy\Http',
+            'requests_response_headers' => 'VendorGambWPMigrator\WpOrg\Requests\Response\Headers',
+            'requests_transport_curl' => 'VendorGambWPMigrator\WpOrg\Requests\Transport\Curl',
+            'requests_transport_fsockopen' => 'VendorGambWPMigrator\WpOrg\Requests\Transport\Fsockopen',
+            'requests_utility_caseinsensitivedictionary' => 'VendorGambWPMigrator\WpOrg\Requests\Utility\CaseInsensitiveDictionary',
+            'requests_utility_filterediterator' => 'VendorGambWPMigrator\WpOrg\Requests\Utility\FilteredIterator',
+            'requests_exception_http' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http',
+            'requests_exception_transport' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Transport',
+            'requests_exception_transport_curl' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Transport\Curl',
+            'requests_exception_http_304' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status304',
+            'requests_exception_http_305' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status305',
+            'requests_exception_http_306' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status306',
+            'requests_exception_http_400' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status400',
+            'requests_exception_http_401' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status401',
+            'requests_exception_http_402' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status402',
+            'requests_exception_http_403' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status403',
+            'requests_exception_http_404' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status404',
+            'requests_exception_http_405' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status405',
+            'requests_exception_http_406' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status406',
+            'requests_exception_http_407' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status407',
+            'requests_exception_http_408' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status408',
+            'requests_exception_http_409' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status409',
+            'requests_exception_http_410' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status410',
+            'requests_exception_http_411' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status411',
+            'requests_exception_http_412' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status412',
+            'requests_exception_http_413' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status413',
+            'requests_exception_http_414' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status414',
+            'requests_exception_http_415' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status415',
+            'requests_exception_http_416' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status416',
+            'requests_exception_http_417' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status417',
+            'requests_exception_http_418' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status418',
+            'requests_exception_http_428' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status428',
+            'requests_exception_http_429' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status429',
+            'requests_exception_http_431' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status431',
+            'requests_exception_http_500' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status500',
+            'requests_exception_http_501' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status501',
+            'requests_exception_http_502' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status502',
+            'requests_exception_http_503' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status503',
+            'requests_exception_http_504' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status504',
+            'requests_exception_http_505' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status505',
+            'requests_exception_http_511' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\Status511',
+            'requests_exception_http_unknown' => 'VendorGambWPMigrator\WpOrg\Requests\Exception\Http\StatusUnknown',
         ];
         /**
          * Register the autoloader.
@@ -127,8 +127,8 @@ if (class_exists('VendorGambDuplicaWP\WpOrg\Requests\Autoload') === \false) {
          */
         public static function load($class_name)
         {
-            // Check that the class starts with "Requests" (PSR-0) or "VendorGambDuplicaWP\\WpOrg\Requests" (PSR-4).
-            $psr_4_prefix_pos = strpos($class_name, 'VendorGambDuplicaWP\\WpOrg\Requests\\');
+            // Check that the class starts with "Requests" (PSR-0) or "VendorGambWPMigrator\\WpOrg\Requests" (PSR-4).
+            $psr_4_prefix_pos = strpos($class_name, 'VendorGambWPMigrator\\WpOrg\Requests\\');
             if (stripos($class_name, 'Requests') !== 0 && $psr_4_prefix_pos !== 0) {
                 return \false;
             }

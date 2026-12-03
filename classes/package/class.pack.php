@@ -2,48 +2,48 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonUnserializeMap;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Installer\Package\DescriptorDBTableInfo;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
-use GambDuplicaWP\Installer\Package\InstallerDescriptors;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapOrigFileManager;
-use GambDuplicaWP\Libs\Snap\SnapString;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
-use GambDuplicaWP\Models\BrandEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\Storages\UnknownStorage;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Create\BuildProgress;
-use GambDuplicaWP\Package\Create\DatabaseInfo;
-use GambDuplicaWP\Package\Create\DbBuildProgress;
-use GambDuplicaWP\Package\Create\DupArchive\PackageDupArchiveCreateState;
-use GambDuplicaWP\Package\Create\DupArchive\PackageDupArchiveExpandState;
-use GambDuplicaWP\Package\NameFormat;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Package\Recovery\RecoveryStatus;
-use GambDuplicaWP\Package\SettingsUtils;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\ExpireOptions;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonUnserializeMap;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Package\DescriptorDBTableInfo;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
+use GambWPMigrator\Installer\Package\InstallerDescriptors;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapOrigFileManager;
+use GambWPMigrator\Libs\Snap\SnapString;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
+use GambWPMigrator\Models\BrandEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\Storages\UnknownStorage;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Create\BuildProgress;
+use GambWPMigrator\Package\Create\DatabaseInfo;
+use GambWPMigrator\Package\Create\DbBuildProgress;
+use GambWPMigrator\Package\Create\DupArchive\PackageDupArchiveCreateState;
+use GambWPMigrator\Package\Create\DupArchive\PackageDupArchiveExpandState;
+use GambWPMigrator\Package\NameFormat;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Package\Recovery\RecoveryStatus;
+use GambWPMigrator\Package\SettingsUtils;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\ExpireOptions;
 
-require_once(GambDuplicaWP____PATH . '/classes/package/class.pack.upload.info.php');
-require_once(GambDuplicaWP____PATH . '/classes/package/class.pack.multisite.php');
-require_once(GambDuplicaWP____PATH . '/classes/class.exceptions.php');
+require_once(GambWPMigrator____PATH . '/classes/package/class.pack.upload.info.php');
+require_once(GambWPMigrator____PATH . '/classes/package/class.pack.multisite.php');
+require_once(GambWPMigrator____PATH . '/classes/class.exceptions.php');
 
-final class GAMB_DUPLICA_WP_PackageStatus
+final class GAMB_WP_MIGRATOR_PackageStatus
 {
     const REQUIREMENTS_FAILED = -6;
     const STORAGE_FAILED      = -5;
@@ -65,14 +65,14 @@ final class GAMB_DUPLICA_WP_PackageStatus
     const COMPLETE            = 100;
 }
 
-final class GAMB_DUPLICA_WP_PackageType
+final class GAMB_WP_MIGRATOR_PackageType
 {
     const MANUAL    = 0;
     const SCHEDULED = 1;
     const RUN_NOW   = 2;
 }
 
-abstract class GAMB_DUPLICA_WP_Package_File_Type
+abstract class GAMB_WP_MIGRATOR_Package_File_Type
 {
     const Installer = 0;
     const Archive   = 1;
@@ -87,9 +87,9 @@ abstract class GAMB_DUPLICA_WP_Package_File_Type
  *
  * @package Dupicator\classes
  */
-class GAMB_DUPLICA_WP_Package
+class GAMB_WP_MIGRATOR_Package
 {
-    const OPT_ACTIVE = 'gamb-duplica-wp_pro_package_active';
+    const OPT_ACTIVE = 'gamb-wp-migrator_pro_package_active';
 
     const FLAG_MANUAL                = 'MANUAL';
     const FLAG_SCHEDULE              = 'SCHEDULE';
@@ -121,14 +121,14 @@ class GAMB_DUPLICA_WP_Package
     protected $Name = '';
     /** @var string */
     protected $Hash = '';
-    /** @var int Enum GAMB_DUPLICA_WP_PackageType */
-    public $Type = GAMB_DUPLICA_WP_PackageType::MANUAL;
+    /** @var int Enum GAMB_WP_MIGRATOR_PackageType */
+    public $Type = GAMB_WP_MIGRATOR_PackageType::MANUAL;
     /** @var string */
     public $notes = '';
     /** @var string */
-    public $StorePath = GambDuplicaWP_PRO_SSDIR_PATH_TMP;
+    public $StorePath = GambWPMigrator_PRO_SSDIR_PATH_TMP;
     /** @var string */
-    public $StoreURL = GambDuplicaWP_PRO_SSDIR_URL . '/';
+    public $StoreURL = GambWPMigrator_PRO_SSDIR_URL . '/';
     /** @var string */
     public $ScanFile = '';
     /** @var float */
@@ -143,21 +143,21 @@ class GAMB_DUPLICA_WP_Package
     public $Brand = '';
     /** @var int<-2,max> */
     public $Brand_ID = -2;
-    /** @var int Enum GAMB_DUPLICA_WP_ZipArchive_Mode */
-    public $ziparchive_mode = GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded;
-    /** @var GAMB_DUPLICA_WP_Archive */
+    /** @var int Enum GAMB_WP_MIGRATOR_ZipArchive_Mode */
+    public $ziparchive_mode = GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded;
+    /** @var GAMB_WP_MIGRATOR_Archive */
     public $Archive;
-    /** @var GAMB_DUPLICA_WP_Multisite */
+    /** @var GAMB_WP_MIGRATOR_Multisite */
     public $Multisite;
-    /** @var GAMB_DUPLICA_WP_Installer */
+    /** @var GAMB_WP_MIGRATOR_Installer */
     public $Installer;
-    /** @var GAMB_DUPLICA_WP_Database */
+    /** @var GAMB_WP_MIGRATOR_Database */
     public $Database;
     /** @var string[] */
     public $components = [];
 
     /** @var float */
-    public $Status = GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS;
+    public $Status = GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS;
     /** @var int<-1,max> */
     public $schedule_id = -1;
     // Schedule ID that created this
@@ -169,7 +169,7 @@ class GAMB_DUPLICA_WP_Package
     public $build_progress;
     /** @var DbBuildProgress */
     public $db_build_progress;
-    /** @var GAMB_DUPLICA_WP_Package_Upload_Info[] */
+    /** @var GAMB_WP_MIGRATOR_Package_Upload_Info[] */
     public $upload_infos = [];
     /** @var int<-1,max> */
     public $active_storage_id = -1;
@@ -179,7 +179,7 @@ class GAMB_DUPLICA_WP_Package
     protected $buildEmailSent = false;
 
     /** @var string */
-    protected $version = GambDuplicaWP_PRO_VERSION;
+    protected $version = GambWPMigrator_PRO_VERSION;
     /** @var string */
     protected $created = '';
     /** @var string */
@@ -192,28 +192,28 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Class contructor
      *
-     * @param int                             $type       GAMB_DUPLICA_WP_PackageType ENUM
+     * @param int                             $type       GAMB_WP_MIGRATOR_PackageType ENUM
      * @param int[]                           $storageIds Storages id
-     * @param GAMB_DUPLICA_WP_Package_Template_Entity $template   Template for Backup or null
-     * @param GAMB_DUPLICA_WP_Schedule_Entity         $schedule   Schedule for Backup or null
+     * @param GAMB_WP_MIGRATOR_Package_Template_Entity $template   Template for Backup or null
+     * @param GAMB_WP_MIGRATOR_Schedule_Entity         $schedule   Schedule for Backup or null
      */
     public function __construct(
-        $type = GAMB_DUPLICA_WP_PackageType::MANUAL,
+        $type = GAMB_WP_MIGRATOR_PackageType::MANUAL,
         $storageIds = [],
-        ?GAMB_DUPLICA_WP_Package_Template_Entity $template = null,
-        ?GAMB_DUPLICA_WP_Schedule_Entity $schedule = null
+        ?GAMB_WP_MIGRATOR_Package_Template_Entity $template = null,
+        ?GAMB_WP_MIGRATOR_Schedule_Entity $schedule = null
     ) {
         global $wp_version;
 
         switch ($type) {
-            case GAMB_DUPLICA_WP_PackageType::MANUAL:
-                $this->Type = GAMB_DUPLICA_WP_PackageType::MANUAL;
+            case GAMB_WP_MIGRATOR_PackageType::MANUAL:
+                $this->Type = GAMB_WP_MIGRATOR_PackageType::MANUAL;
                 break;
-            case GAMB_DUPLICA_WP_PackageType::SCHEDULED:
-                $this->Type = GAMB_DUPLICA_WP_PackageType::SCHEDULED;
+            case GAMB_WP_MIGRATOR_PackageType::SCHEDULED:
+                $this->Type = GAMB_WP_MIGRATOR_PackageType::SCHEDULED;
                 break;
-            case GAMB_DUPLICA_WP_PackageType::RUN_NOW:
-                $this->Type = GAMB_DUPLICA_WP_PackageType::RUN_NOW;
+            case GAMB_WP_MIGRATOR_PackageType::RUN_NOW:
+                $this->Type = GAMB_WP_MIGRATOR_PackageType::RUN_NOW;
                 break;
             default:
                 throw new Exception("Package type $type not supported");
@@ -222,7 +222,7 @@ class GAMB_DUPLICA_WP_Package
         $this->VersionOS  = defined('PHP_OS') ? PHP_OS : 'unknown';
         $this->VersionWP  = $wp_version;
         $this->VersionPHP = phpversion();
-        $dbversion        = GAMB_DUPLICA_WP_DB::getVersion();
+        $dbversion        = GAMB_WP_MIGRATOR_DB::getVersion();
         $this->VersionDB  = (empty($dbversion) ? '- unknown -' : $dbversion);
 
         if ($schedule !== null) {
@@ -236,10 +236,10 @@ class GAMB_DUPLICA_WP_Package
 
         $this->components = BuildComponents::COMPONENTS_DEFAULT;
 
-        $this->Database          = new GAMB_DUPLICA_WP_Database($this);
-        $this->Archive           = new GAMB_DUPLICA_WP_Archive($this);
-        $this->Multisite         = new GAMB_DUPLICA_WP_Multisite();
-        $this->Installer         = new GAMB_DUPLICA_WP_Installer($this);
+        $this->Database          = new GAMB_WP_MIGRATOR_Database($this);
+        $this->Archive           = new GAMB_WP_MIGRATOR_Archive($this);
+        $this->Multisite         = new GAMB_WP_MIGRATOR_Multisite();
+        $this->Installer         = new GAMB_WP_MIGRATOR_Installer($this);
         $this->build_progress    = new BuildProgress();
         $this->db_build_progress = new DbBuildProgress();
 
@@ -256,11 +256,11 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Set properties by template
      *
-     * @param GAMB_DUPLICA_WP_Package_Template_Entity $template template
+     * @param GAMB_WP_MIGRATOR_Package_Template_Entity $template template
      *
      * @return void
      */
-    protected function setByTemplate(?GAMB_DUPLICA_WP_Package_Template_Entity $template = null)
+    protected function setByTemplate(?GAMB_WP_MIGRATOR_Package_Template_Entity $template = null)
     {
         if ($template === null) {
             return;
@@ -404,7 +404,7 @@ class GAMB_DUPLICA_WP_Package
      */
     public function cancel_all_uploads()
     {
-        GAMB_DUPLICA_WP_Log::trace("Cancelling all uploads");
+        GAMB_WP_MIGRATOR_Log::trace("Cancelling all uploads");
         foreach ($this->upload_infos as $upload_info) {
             if ($upload_info->has_completed() == false) {
                 $upload_info->cancelTransfer();
@@ -415,7 +415,7 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Get upload infos
      *
-     * @return array<int,GAMB_DUPLICA_WP_Package_Upload_Info>
+     * @return array<int,GAMB_WP_MIGRATOR_Package_Upload_Info>
      */
     public function get_latest_upload_infos(): array
     {
@@ -435,7 +435,7 @@ class GAMB_DUPLICA_WP_Package
      */
     public function get_status_progress()
     {
-        if ($this->Status != GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) {
+        if ($this->Status != GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) {
             return 0.0;
         }
 
@@ -469,15 +469,15 @@ class GAMB_DUPLICA_WP_Package
             }
         }
 
-        GAMB_DUPLICA_WP_Log::trace("partial progress $partial_progress");
-        GAMB_DUPLICA_WP_Log::trace("completed infos before $completed_infos");
+        GAMB_WP_MIGRATOR_Log::trace("partial progress $partial_progress");
+        GAMB_WP_MIGRATOR_Log::trace("completed infos before $completed_infos");
         $bcd = ($partial_progress / (float) 100);
-        GAMB_DUPLICA_WP_Log::trace("partial progress info contributor=$bcd");
+        GAMB_WP_MIGRATOR_Log::trace("partial progress info contributor=$bcd");
         $completed_infos += $bcd;
-        GAMB_DUPLICA_WP_Log::trace("completed infos after $completed_infos");
+        GAMB_WP_MIGRATOR_Log::trace("completed infos after $completed_infos");
         // Add on the particulars where the latest guy is at
         // return 100 * (bcdiv($completed_infos, $total_infos, 2));
-        return GAMB_DUPLICA_WP_U::percentage($completed_infos, $total_infos, 0);
+        return GAMB_WP_MIGRATOR_U::percentage($completed_infos, $total_infos, 0);
     }
 
     /**
@@ -489,15 +489,15 @@ class GAMB_DUPLICA_WP_Package
      */
     public function add_upload_infos($storage_ids)
     {
-        GAMB_DUPLICA_WP_Log::trace('adding upload infos');
+        GAMB_WP_MIGRATOR_Log::trace('adding upload infos');
         $this->upload_infos = [];
         foreach ($storage_ids as $storage_id) {
             $storage_id_is_exist = AbstractStorageEntity::exists($storage_id);
             if ($storage_id_is_exist) {
-                $this->upload_infos[] = new GAMB_DUPLICA_WP_Package_Upload_Info($storage_id);
+                $this->upload_infos[] = new GAMB_WP_MIGRATOR_Package_Upload_Info($storage_id);
             }
         }
-        GAMB_DUPLICA_WP_Log::trace("Number update infos added:" . count($this->upload_infos));
+        GAMB_WP_MIGRATOR_Log::trace("Number update infos added:" . count($this->upload_infos));
     }
 
     /**
@@ -507,35 +507,35 @@ class GAMB_DUPLICA_WP_Package
      */
     public function get_display_size()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($this->Status == 100 || $this->transferWasInterrupted()) {
-            return GAMB_DUPLICA_WP_U::byteSize($this->Archive->Size);
+            return GAMB_WP_MIGRATOR_U::byteSize($this->Archive->Size);
         } elseif (
-            ($this->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) &&
-            ($this->Status >= GAMB_DUPLICA_WP_PackageStatus::ARCVALIDATION) &&
-            ($this->Status <= GAMB_DUPLICA_WP_PackageStatus::ARCDONE)
+            ($this->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) &&
+            ($this->Status >= GAMB_WP_MIGRATOR_PackageStatus::ARCVALIDATION) &&
+            ($this->Status <= GAMB_WP_MIGRATOR_PackageStatus::ARCDONE)
         ) {
-            return __('Validating', 'gamb-duplica-wp');
+            return __('Validating', 'gamb-wp-migrator');
         } elseif (
-            (($this->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec) ||
-            (($this->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive) &&
-            ($global->ziparchive_mode == GAMB_DUPLICA_WP_ZipArchive_Mode::SingleThread))) &&
-            ($this->Status <= GAMB_DUPLICA_WP_PackageStatus::ARCDONE) &&
-            ($this->Status >= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS)
+            (($this->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec) ||
+            (($this->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive) &&
+            ($global->ziparchive_mode == GAMB_WP_MIGRATOR_ZipArchive_Mode::SingleThread))) &&
+            ($this->Status <= GAMB_WP_MIGRATOR_PackageStatus::ARCDONE) &&
+            ($this->Status >= GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS)
         ) {
-            return __('Building', 'gamb-duplica-wp');
+            return __('Building', 'gamb-wp-migrator');
         } else {
             $size              = 0;
-            $temp_archive_path = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $this->get_archive_filename();
-            $archive_path      = GambDuplicaWP_PRO_SSDIR_PATH . '/' . $this->get_archive_filename();
+            $temp_archive_path = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $this->get_archive_filename();
+            $archive_path      = GambWPMigrator_PRO_SSDIR_PATH . '/' . $this->get_archive_filename();
             if (file_exists($archive_path)) {
                 $size = @filesize($archive_path);
             } elseif (file_exists($temp_archive_path)) {
                 $size = @filesize($temp_archive_path);
             } else {
-                //  GAMB_DUPLICA_WP_Log::trace("Couldn't find archive for file size");
+                //  GAMB_WP_MIGRATOR_Log::trace("Couldn't find archive for file size");
             }
-            return GAMB_DUPLICA_WP_U::byteSize($size);
+            return GAMB_WP_MIGRATOR_U::byteSize($size);
         }
     }
 
@@ -567,7 +567,7 @@ class GAMB_DUPLICA_WP_Package
     public function get_safe_scan_filepath()
     {
         $filename = $this->get_scan_filename();
-        return SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH . "/$filename");
+        return SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH . "/$filename");
     }
 
     /**
@@ -612,7 +612,7 @@ class GAMB_DUPLICA_WP_Package
     public function get_safe_log_filepath()
     {
         $filename = $this->get_log_filename();
-        return SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH . "/$filename");
+        return SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH . "/$filename");
     }
 
     /**
@@ -623,7 +623,7 @@ class GAMB_DUPLICA_WP_Package
     public function dump_file_exists()
     {
         $filename = $this->get_dump_filename();
-        $filepath = SnapIO::safePath(GambDuplicaWP_PRO_DUMP_PATH . "/$filename");
+        $filepath = SnapIO::safePath(GambWPMigrator_PRO_DUMP_PATH . "/$filename");
         return file_exists($filepath);
     }
 
@@ -632,7 +632,7 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param int $storage_id storage id
      *
-     * @return ?GAMB_DUPLICA_WP_Package_Upload_Info upload info or null if not found
+     * @return ?GAMB_WP_MIGRATOR_Package_Upload_Info upload info or null if not found
      */
     public function get_upload_info_for_storage_id($storage_id)
     {
@@ -662,7 +662,7 @@ class GAMB_DUPLICA_WP_Package
         if (($uploadInfo = $this->get_upload_info_for_storage_id($storageId)) !== null) {
             $uploadInfo->setPackageExists(false);
             if (!$this->update()) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to update backup record with ID: " . $this->ID);
+                GAMB_WP_MIGRATOR_Log::trace("Failed to update backup record with ID: " . $this->ID);
                 return false;
             }
         }
@@ -672,7 +672,7 @@ class GAMB_DUPLICA_WP_Package
         }
 
         if (!$this->delete()) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to remove Backup record with ID: " . $this->ID);
+            GAMB_WP_MIGRATOR_Log::trace("Failed to remove Backup record with ID: " . $this->ID);
             return false;
         }
 
@@ -682,20 +682,20 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Get local Backup file
      *
-     * @param int $file_type GAMB_DUPLICA_WP_Package_File_Type
+     * @param int $file_type GAMB_WP_MIGRATOR_Package_File_Type
      *
      * @return bool|string file path or false if don't exists
      */
     public function getLocalPackageFilePath($file_type)
     {
         switch ($file_type) {
-            case GAMB_DUPLICA_WP_Package_File_Type::Installer:
+            case GAMB_WP_MIGRATOR_Package_File_Type::Installer:
                 $fileName = $this->Installer->getInstallerLocalName();
                 break;
-            case GAMB_DUPLICA_WP_Package_File_Type::Archive:
+            case GAMB_WP_MIGRATOR_Package_File_Type::Archive:
                 $fileName = $this->get_archive_filename();
                 break;
-            case GAMB_DUPLICA_WP_Package_File_Type::Log:
+            case GAMB_WP_MIGRATOR_Package_File_Type::Log:
                 $fileName = $this->get_log_filename();
                 break;
             default:
@@ -703,7 +703,7 @@ class GAMB_DUPLICA_WP_Package
         }
 
         //First check if default file exists
-        if (file_exists($filePath = SnapIO::trailingslashit(GambDuplicaWP_PRO_SSDIR_PATH) . $fileName)) {
+        if (file_exists($filePath = SnapIO::trailingslashit(GambWPMigrator_PRO_SSDIR_PATH) . $fileName)) {
             return SnapIO::safePath($filePath);
         }
 
@@ -718,13 +718,13 @@ class GAMB_DUPLICA_WP_Package
     }
 
     /**
-     * @param int $fileType Type of File to be Downloaded (GAMB_DUPLICA_WP_Package_File_Type)
+     * @param int $fileType Type of File to be Downloaded (GAMB_WP_MIGRATOR_Package_File_Type)
      *
      * @return string URL at which the file can be downloaded
      */
     public function getLocalPackageFileURL($fileType)
     {
-        if ($fileType == GAMB_DUPLICA_WP_Package_File_Type::Log) {
+        if ($fileType == GAMB_WP_MIGRATOR_Package_File_Type::Log) {
             return $this->get_log_url();
         }
 
@@ -733,12 +733,12 @@ class GAMB_DUPLICA_WP_Package
         }
 
         switch ($fileType) {
-            case GAMB_DUPLICA_WP_Package_File_Type::Installer:
-                return $this->getLocalPackageAjaxDownloadURL(GAMB_DUPLICA_WP_Package_File_Type::Installer);
-            case GAMB_DUPLICA_WP_Package_File_Type::Archive:
-                return file_exists(SnapIO::trailingslashit(GambDuplicaWP_PRO_SSDIR_PATH) . $this->get_archive_filename())
+            case GAMB_WP_MIGRATOR_Package_File_Type::Installer:
+                return $this->getLocalPackageAjaxDownloadURL(GAMB_WP_MIGRATOR_Package_File_Type::Installer);
+            case GAMB_WP_MIGRATOR_Package_File_Type::Archive:
+                return file_exists(SnapIO::trailingslashit(GambWPMigrator_PRO_SSDIR_PATH) . $this->get_archive_filename())
                     ? $this->Archive->getURL()
-                    : $this->getLocalPackageAjaxDownloadURL(GAMB_DUPLICA_WP_Package_File_Type::Archive);
+                    : $this->getLocalPackageAjaxDownloadURL(GAMB_WP_MIGRATOR_Package_File_Type::Archive);
             default:
                 throw new Exception("File type $fileType not supported");
         }
@@ -759,14 +759,14 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Get local Backup ajax download url
      *
-     * @param int $fileType Type of File to be Downloaded (GAMB_DUPLICA_WP_Package_File_Type)
+     * @param int $fileType Type of File to be Downloaded (GAMB_WP_MIGRATOR_Package_File_Type)
      *
      * @return string URL at which the file can be downloaded
      */
     public function getLocalPackageAjaxDownloadURL($fileType)
     {
         return admin_url('admin-ajax.php') . "?" . http_build_query([
-            'action'   => 'gamb-duplica-wp_pro_download_package_file',
+            'action'   => 'gamb-wp-migrator_pro_download_package_file',
             'hash'     =>  $this->Hash,
             'token'    =>  self::getLocalPackageAjaxDownloadToken($this->Hash),
             'fileType' => $fileType,
@@ -793,40 +793,40 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Validates the inputs from the UI for correct data input
      *
-     * @return GAMB_DUPLICA_WP_Validator
+     * @return GAMB_WP_MIGRATOR_Validator
      */
     public function validateInputs()
     {
-        $validator = new GAMB_DUPLICA_WP_Validator();
+        $validator = new GAMB_WP_MIGRATOR_Validator();
 
         if ($this->Archive->FilterOn) {
             $validator->explode_filter_custom(
                 $this->Archive->FilterDirs,
                 ';',
-                GAMB_DUPLICA_WP_Validator::FILTER_VALIDATE_FOLDER_WITH_COMMENT,
+                GAMB_WP_MIGRATOR_Validator::FILTER_VALIDATE_FOLDER_WITH_COMMENT,
                 [
                     'valkey' => 'FilterDirs',
-                    'errmsg' => __('Directory: <b>%1$s</b> is an invalid path. Please remove the value from the Archive > Files Tab > Folders input box and apply only valid paths.', 'gamb-duplica-wp'),
+                    'errmsg' => __('Directory: <b>%1$s</b> is an invalid path. Please remove the value from the Archive > Files Tab > Folders input box and apply only valid paths.', 'gamb-wp-migrator'),
                 ]
             );
 
             $validator->explode_filter_custom(
                 $this->Archive->FilterExts,
                 ';',
-                GAMB_DUPLICA_WP_Validator::FILTER_VALIDATE_FILE_EXT,
+                GAMB_WP_MIGRATOR_Validator::FILTER_VALIDATE_FILE_EXT,
                 [
                     'valkey' => 'FilterExts',
-                    'errmsg' => __('File extension: <b>%1$s</b> is an invalid extension name. Please remove the value from the Archive > Files Tab > File Extensions input box and apply only valid extensions. For example \'jpg\'', 'gamb-duplica-wp'),
+                    'errmsg' => __('File extension: <b>%1$s</b> is an invalid extension name. Please remove the value from the Archive > Files Tab > File Extensions input box and apply only valid extensions. For example \'jpg\'', 'gamb-wp-migrator'),
                 ]
             );
 
             $validator->explode_filter_custom(
                 $this->Archive->FilterFiles,
                 ';',
-                GAMB_DUPLICA_WP_Validator::FILTER_VALIDATE_FILE_WITH_COMMENT,
+                GAMB_WP_MIGRATOR_Validator::FILTER_VALIDATE_FILE_WITH_COMMENT,
                 [
                     'valkey' => 'FilterFiles',
-                    'errmsg' => __('File: <b>%1$s</b> is an invalid file name. Please remove the value from the Archive > Files Tab > Files input box and apply only valid file names.', 'gamb-duplica-wp'),
+                    'errmsg' => __('File: <b>%1$s</b> is an invalid file name. Please remove the value from the Archive > Files Tab > Files input box and apply only valid file names.', 'gamb-wp-migrator'),
                 ]
             );
         }
@@ -836,7 +836,7 @@ class GAMB_DUPLICA_WP_Package
             // phpcs:ignore PHPCompatibility.Constants.NewConstants.filter_validate_domainFound
             $validator->filter_var($this->Installer->OptsDBHost, FILTER_VALIDATE_DOMAIN, [
                 'valkey'   => 'OptsDBHost',
-                'errmsg'   => __('MySQL Server Host: <b>%1$s</b> isn\'t a valid host', 'gamb-duplica-wp'),
+                'errmsg'   => __('MySQL Server Host: <b>%1$s</b> isn\'t a valid host', 'gamb-wp-migrator'),
                 'acc_vals' => [
                     '',
                     'localhost',
@@ -855,9 +855,9 @@ class GAMB_DUPLICA_WP_Package
     public function process_storages()
     {
         //START LOGGING
-        GAMB_DUPLICA_WP_Log::open($this->getNameHash());
-        GAMB_DUPLICA_WP_Log::info("-----------------------------------------");
-        GAMB_DUPLICA_WP_Log::info("STORAGE PROCESSING THREAD INITIATED");
+        GAMB_WP_MIGRATOR_Log::open($this->getNameHash());
+        GAMB_WP_MIGRATOR_Log::info("-----------------------------------------");
+        GAMB_WP_MIGRATOR_Log::info("STORAGE PROCESSING THREAD INITIATED");
         $complete = (count($this->upload_infos) == 0);
         // Indicates if all storages have finished (succeeded or failed all-together)
 
@@ -873,19 +873,19 @@ class GAMB_DUPLICA_WP_Package
                 }
 
                 if ($upload_info->isFailed()) {
-                    GAMB_DUPLICA_WP_Log::trace("The following Upload Info is marked as failed");
-                    GAMB_DUPLICA_WP_Log::traceObject('upload_info var:', $upload_info);
+                    GAMB_WP_MIGRATOR_Log::trace("The following Upload Info is marked as failed");
+                    GAMB_WP_MIGRATOR_Log::traceObject('upload_info var:', $upload_info);
                     $error_present = true;
                 } elseif ($upload_info->has_completed() == false) {
-                    GAMB_DUPLICA_WP_Log::trace("The following Upload Info hasn't completed yet");
-                    GAMB_DUPLICA_WP_Log::traceObject('upload_info var:', $upload_info);
+                    GAMB_WP_MIGRATOR_Log::trace("The following Upload Info hasn't completed yet");
+                    GAMB_WP_MIGRATOR_Log::traceObject('upload_info var:', $upload_info);
                     $complete = false;
-                    GAMB_DUPLICA_WP_Log::trace("Telling storage id {$upload_info->getStorageId()} to process");
+                    GAMB_WP_MIGRATOR_Log::trace("Telling storage id {$upload_info->getStorageId()} to process");
                     if (($storage = AbstractStorageEntity::getById($upload_info->getStorageId())) === false) {
-                        GAMB_DUPLICA_WP_Log::trace('Storage Object is null. Maybe storage is deleted.');
+                        GAMB_WP_MIGRATOR_Log::trace('Storage Object is null. Maybe storage is deleted.');
                     } else {
                         if ($upload_info->has_started() === false) {
-                            GAMB_DUPLICA_WP_Log::trace("Upload Info hasn't started yet, starting it");
+                            GAMB_WP_MIGRATOR_Log::trace("Upload Info hasn't started yet, starting it");
                             $upload_info->start();
                         }
 
@@ -896,7 +896,7 @@ class GAMB_DUPLICA_WP_Package
                 } else {
                     if (($storage = AbstractStorageEntity::getById($upload_info->getStorageId())) !== false) {
                         $storage_type_string = strtoupper($storage->getStypeName());
-                        GAMB_DUPLICA_WP_Log::trace(
+                        GAMB_WP_MIGRATOR_Log::trace(
                             "Upload Info already completed for storage id: " . $upload_info->getStorageId() .
                             ", type: " . $storage_type_string . ", name: " . $storage->getName()
                         );
@@ -904,33 +904,33 @@ class GAMB_DUPLICA_WP_Package
                 }
             }
         } else {
-            GAMB_DUPLICA_WP_Log::trace("No storage ids defined for Backup $this->ID!");
+            GAMB_WP_MIGRATOR_Log::trace("No storage ids defined for Backup $this->ID!");
             $error_present = true;
         }
 
         if ($complete) {
-            GAMB_DUPLICA_WP_Log::info("STORAGE PROCESSING COMPLETED");
+            GAMB_WP_MIGRATOR_Log::info("STORAGE PROCESSING COMPLETED");
             if ($error_present) {
-                GAMB_DUPLICA_WP_Log::trace("Storage error is present");
-                $this->set_status(GAMB_DUPLICA_WP_PackageStatus::COMPLETE);
+                GAMB_WP_MIGRATOR_Log::trace("Storage error is present");
+                $this->set_status(GAMB_WP_MIGRATOR_PackageStatus::COMPLETE);
                 $this->post_scheduled_build_processing(1, false);
                 if ($local_default_present == false) {
-                    GAMB_DUPLICA_WP_Log::trace("Deleting Backup files from default location.");
+                    GAMB_WP_MIGRATOR_Log::trace("Deleting Backup files from default location.");
                     self::delete_default_local_files($this->getNameHash(), true, false);
                 }
             } else {
                 if ($local_default_present == false) {
-                    GAMB_DUPLICA_WP_Log::trace("Deleting Backup files from default location.");
+                    GAMB_WP_MIGRATOR_Log::trace("Deleting Backup files from default location.");
                     self::delete_default_local_files($this->getNameHash(), true, false);
                 } else {
                     $default_local_storage = StoragesUtil::getDefaultStorage();
-                    GAMB_DUPLICA_WP_Log::trace('Purge old default local storage Backups');
+                    GAMB_WP_MIGRATOR_Log::trace('Purge old default local storage Backups');
                     $default_local_storage->purgeOldPackages();
                 }
-                $this->set_status(GAMB_DUPLICA_WP_PackageStatus::COMPLETE);
+                $this->set_status(GAMB_WP_MIGRATOR_PackageStatus::COMPLETE);
                 $this->post_scheduled_build_processing(1, true);
             }
-            do_action('gamb-duplica-wp_pro_package_transfer_completed', $this);
+            do_action('gamb-wp-migrator_pro_package_transfer_completed', $this);
         }
 
         return $complete;
@@ -940,8 +940,8 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions
@@ -986,7 +986,7 @@ class GAMB_DUPLICA_WP_Package
      * @param string $orderBy    default `id` ASC if empty no order
      * @param string $resultType ids => int[], row => row without Backup blob, fullRow => row with Backup blob, objs => DUP_Package objects[]
      *
-     * @return GAMB_DUPLICA_WP_Package[]|object[]|int[]
+     * @return GAMB_WP_MIGRATOR_Package[]|object[]|int[]
      */
     public static function dbSelect(
         $where,
@@ -1044,7 +1044,7 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Execute $callback function foreach Backup result
      *
-     * @param callable $callback function callback(GAMB_DUPLICA_WP_Package $package)
+     * @param callable $callback function callback(GAMB_WP_MIGRATOR_Package $package)
      * @param string   $where    where conditions
      * @param int      $limit    max row numbers if 0 the limit is PHP_INT_MAX
      * @param int      $offset   offset 0 is at begin
@@ -1080,8 +1080,8 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions if empty get all Backups
@@ -1090,7 +1090,7 @@ class GAMB_DUPLICA_WP_Package
      * @param string                                               $orderBy    default `id` ASC if empty no order
      * @param string                                               $resultType ids => int[], row => row without Backup blob, fullRow => row with Backup blob, objs => DUP_Package objects[]
      *
-     * @return GAMB_DUPLICA_WP_Package[]|object[]|int[]
+     * @return GAMB_WP_MIGRATOR_Package[]|object[]|int[]
      */
     public static function get_packages_by_status(
         $conditions = [],
@@ -1108,8 +1108,8 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions if empty get all Backups
@@ -1133,8 +1133,8 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions if empty get all Backups
@@ -1158,8 +1158,8 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions if empty get all Backups
@@ -1180,11 +1180,11 @@ class GAMB_DUPLICA_WP_Package
      * Conditions Example
      * [
      *   relation = 'AND',
-     *   [ 'op' => '>=' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::START ]
-     *   [ 'op' => '<' , 'status' =>  GAMB_DUPLICA_WP_PackageStatus::COMPLETED ]
+     *   [ 'op' => '>=' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::START ]
+     *   [ 'op' => '<' , 'status' =>  GAMB_WP_MIGRATOR_PackageStatus::COMPLETED ]
      * ]
      *
-     * @param callable                                             $callback   function callback(GAMB_DUPLICA_WP_Package $package)
+     * @param callable                                             $callback   function callback(GAMB_WP_MIGRATOR_Package $package)
      * @param array<string|int,string|array{op:string,status:int}> $conditions Conditions if empty get all Backups
      * @param int                                                  $limit      max row numbers if 0 the limit is PHP_INT_MAX
      * @param int                                                  $offset     offset 0 is at begin
@@ -1212,7 +1212,7 @@ class GAMB_DUPLICA_WP_Package
         $pending_cancellations = self::get_pending_cancellations();
         if (!in_array($this->ID, $pending_cancellations)) {
             array_push($pending_cancellations, $this->ID);
-            ExpireOptions::set(GambDuplicaWP_PRO_PENDING_CANCELLATION_TRANSIENT, $pending_cancellations, GambDuplicaWP_PRO_PENDING_CANCELLATION_TIMEOUT);
+            ExpireOptions::set(GambWPMigrator_PRO_PENDING_CANCELLATION_TRANSIENT, $pending_cancellations, GambWPMigrator_PRO_PENDING_CANCELLATION_TIMEOUT);
         }
     }
 
@@ -1223,7 +1223,7 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function get_pending_cancellations()
     {
-        $pending_cancellations = ExpireOptions::get(GambDuplicaWP_PRO_PENDING_CANCELLATION_TRANSIENT);
+        $pending_cancellations = ExpireOptions::get(GambWPMigrator_PRO_PENDING_CANCELLATION_TRANSIENT);
         if ($pending_cancellations === false) {
             $pending_cancellations = [];
         }
@@ -1248,8 +1248,8 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function clear_pending_cancellations()
     {
-        if (ExpireOptions::delete(GambDuplicaWP_PRO_PENDING_CANCELLATION_TRANSIENT) == false) {
-            GAMB_DUPLICA_WP_Log::traceError("Couldn't remove pending cancel transient");
+        if (ExpireOptions::delete(GambWPMigrator_PRO_PENDING_CANCELLATION_TRANSIENT) == false) {
+            GAMB_WP_MIGRATOR_Log::traceError("Couldn't remove pending cancel transient");
         }
     }
 
@@ -1257,7 +1257,7 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param int $id Backup ID
      *
-     * @return false|GAMB_DUPLICA_WP_Package false if fail
+     * @return false|GAMB_WP_MIGRATOR_Package false if fail
      */
     public static function get_by_id($id)
     {
@@ -1269,7 +1269,7 @@ class GAMB_DUPLICA_WP_Package
         $table = self::getTableName();
         $sql   = $wpdb->prepare("SELECT * FROM `{$table}` where ID = %d", $id);
         $row   = $wpdb->get_row($sql);
-        //GAMB_DUPLICA_WP_Log::traceObject('Object row', $row);
+        //GAMB_WP_MIGRATOR_Log::traceObject('Object row', $row);
         if ($row) {
             return self::package_from_row($row);
         } else {
@@ -1281,7 +1281,7 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param string $hash Hash
      *
-     * @return GAMB_DUPLICA_WP_Package|bool false if fail
+     * @return GAMB_WP_MIGRATOR_Package|bool false if fail
      */
     public static function get_by_hash($hash)
     {
@@ -1300,14 +1300,14 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param object $row Database row
      *
-     * @return null|GAMB_DUPLICA_WP_Package
+     * @return null|GAMB_WP_MIGRATOR_Package
      */
     private static function package_from_row($row)
     {
         $package = null;
 
         if (strlen($row->hash) == 0) {
-            GAMB_DUPLICA_WP_Log::trace("Hash is 0 for the Backup $row->id...");
+            GAMB_WP_MIGRATOR_Log::trace("Hash is 0 for the Backup $row->id...");
             return null;
         }
 
@@ -1334,7 +1334,7 @@ class GAMB_DUPLICA_WP_Package
         try {
             $package = self::get_from_json($row->package, $row);
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::traceError("Problem getting Backup from json. msg: " . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError("Problem getting Backup from json. msg: " . $ex->getMessage());
             return null;
         }
 
@@ -1437,9 +1437,9 @@ class GAMB_DUPLICA_WP_Package
     public static function delete_default_local_files($name_hash, $delete_temp, $delete_log_files = true)
     {
         if ($delete_temp) {
-            self::deletePackageFilesInDir($name_hash, GambDuplicaWP_PRO_SSDIR_PATH_TMP, true);
+            self::deletePackageFilesInDir($name_hash, GambWPMigrator_PRO_SSDIR_PATH_TMP, true);
         }
-        self::deletePackageFilesInDir($name_hash, GambDuplicaWP_PRO_SSDIR_PATH, $delete_log_files);
+        self::deletePackageFilesInDir($name_hash, GambWPMigrator_PRO_SSDIR_PATH, $delete_log_files);
     }
 
     /**
@@ -1456,14 +1456,14 @@ class GAMB_DUPLICA_WP_Package
         $globFiles = glob(SnapIO::safePath(SnapIO::untrailingslashit($dir) . "/" . $nameHash . "_*"));
         foreach ($globFiles as $globFile) {
             if (!$deleteLogFiles && SnapString::endsWith($globFile, '_log.txt')) {
-                GAMB_DUPLICA_WP_Log::trace("Skipping purge of $globFile because deleteLogFiles is false.");
+                GAMB_WP_MIGRATOR_Log::trace("Skipping purge of $globFile because deleteLogFiles is false.");
                 continue;
             }
 
             if (SnapIO::unlink($globFile)) {
-                GAMB_DUPLICA_WP_Log::trace("Successful purge of $globFile.");
+                GAMB_WP_MIGRATOR_Log::trace("Successful purge of $globFile.");
             } else {
-                GAMB_DUPLICA_WP_Log::trace("Failed purge of $globFile.");
+                GAMB_WP_MIGRATOR_Log::trace("Failed purge of $globFile.");
             }
         }
     }
@@ -1481,21 +1481,21 @@ class GAMB_DUPLICA_WP_Package
         $map = new JsonUnserializeMap(
             [
                 ''                                           => 'cl:' . self::class,
-                'Archive'                                    => 'cl:' . GAMB_DUPLICA_WP_Archive::class,
+                'Archive'                                    => 'cl:' . GAMB_WP_MIGRATOR_Archive::class,
                 'Archive/Package'                            => 'rf:',
                 'Archive/FileIndexManager'                   => 'cl:' . FileIndexManager::class,
-                'Archive/FilterInfo'                         => 'cl:' . GAMB_DUPLICA_WP_Archive_Filter_Info::class,
-                'Archive/FilterInfo/Dirs'                    => '?cl:' . GAMB_DUPLICA_WP_Archive_Filter_Scope_Directory::class,
-                'Archive/FilterInfo/Files'                   => '?cl:' . GAMB_DUPLICA_WP_Archive_Filter_Scope_File::class,
-                'Archive/FilterInfo/Exts'                    => '?cl:' . GAMB_DUPLICA_WP_Archive_Filter_Scope_Base::class,
-                'Archive/FilterInfo/TreeSize'                => '?cl:' . GAMB_DUPLICA_WP_Tree_files::class,
-                'Multisite'                                  => 'cl:' . GAMB_DUPLICA_WP_Multisite::class,
-                'Installer'                                  => 'cl:' . GAMB_DUPLICA_WP_Installer::class,
+                'Archive/FilterInfo'                         => 'cl:' . GAMB_WP_MIGRATOR_Archive_Filter_Info::class,
+                'Archive/FilterInfo/Dirs'                    => '?cl:' . GAMB_WP_MIGRATOR_Archive_Filter_Scope_Directory::class,
+                'Archive/FilterInfo/Files'                   => '?cl:' . GAMB_WP_MIGRATOR_Archive_Filter_Scope_File::class,
+                'Archive/FilterInfo/Exts'                    => '?cl:' . GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base::class,
+                'Archive/FilterInfo/TreeSize'                => '?cl:' . GAMB_WP_MIGRATOR_Tree_files::class,
+                'Multisite'                                  => 'cl:' . GAMB_WP_MIGRATOR_Multisite::class,
+                'Installer'                                  => 'cl:' . GAMB_WP_MIGRATOR_Installer::class,
                 'Installer/Package'                          => 'rf:',
                 'Installer/origFileManger'                   => '?cl:' . SnapOrigFileManager::class,
                 'Installer/configTransformer'                => '?cl:' . WPConfigTransformer::class,
                 'Installer/archiveDescriptor'                => '?cl:' . ArchiveDescriptor::class,
-                'Database'                                   => 'cl:' . GAMB_DUPLICA_WP_Database::class,
+                'Database'                                   => 'cl:' . GAMB_WP_MIGRATOR_Database::class,
                 'Database/Package'                           => 'rf:',
                 'Database/info'                              => 'cl:' . DatabaseInfo::class,
                 'Database/info/tablesList/*'                 => 'cl:' . DescriptorDBTableInfo::class,
@@ -1510,7 +1510,7 @@ class GAMB_DUPLICA_WP_Package
                 'build_progress/dupExpand/currentFileHeader' => '?cl:' . DupArchiveFileHeader::class,
                 'build_progress/dupExpand/failures/*'        => 'cl:' . DupArchiveProcessingFailure::class,
                 'db_build_progress'                          => 'cl:' . DbBuildProgress::class,
-                'upload_infos/*'                             => 'cl:' . GAMB_DUPLICA_WP_Package_Upload_Info::class,
+                'upload_infos/*'                             => 'cl:' . GAMB_WP_MIGRATOR_Package_Upload_Info::class,
             ]
         );
 
@@ -1570,7 +1570,7 @@ class GAMB_DUPLICA_WP_Package
             }
 
             if (($storage = AbstractStorageEntity::getById($upload_info->getStorageId())) === false) {
-                GAMB_DUPLICA_WP_Log::traceError("Package refers to a storage provider that no longer exists - " . $upload_info->getStorageId());
+                GAMB_WP_MIGRATOR_Log::traceError("Package refers to a storage provider that no longer exists - " . $upload_info->getStorageId());
                 continue;
             }
 
@@ -1719,7 +1719,7 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Get the next active Backup
      *
-     * @return null|GAMB_DUPLICA_WP_Package
+     * @return null|GAMB_WP_MIGRATOR_Package
      */
     public static function get_next_active_package()
     {
@@ -1727,11 +1727,11 @@ class GAMB_DUPLICA_WP_Package
             'relation' => 'AND',
             [
                 'op'     => '>=',
-                'status' => GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS,
+                'status' => GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS,
             ],
             [
                 'op'     => '<',
-                'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
             ]
         ], 1, 0, '`id` ASC');
         if (count($result) > 0) {
@@ -1748,7 +1748,7 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function getNumPackages()
     {
-        $ids = GAMB_DUPLICA_WP_Package::get_ids_by_status();
+        $ids = GAMB_WP_MIGRATOR_Package::get_ids_by_status();
         return count($ids);
     }
 
@@ -1759,11 +1759,11 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function getNumCompletePackages()
     {
-        $ids = GAMB_DUPLICA_WP_Package::get_ids_by_status(
+        $ids = GAMB_WP_MIGRATOR_Package::get_ids_by_status(
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
@@ -1777,15 +1777,15 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function isPackageRunning()
     {
-        $ids = GAMB_DUPLICA_WP_Package::get_ids_by_status(
+        $ids = GAMB_WP_MIGRATOR_Package::get_ids_by_status(
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS,
                 ],
                 [
                     'op'     => '<',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
@@ -1809,14 +1809,14 @@ class GAMB_DUPLICA_WP_Package
      */
     public static function is_active_brand_prepared()
     {
-        $manual_template = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
+        $manual_template = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
         if ($manual_template != null) {
             $brand = BrandEntity::getByIdOrDefault((int) $manual_template->installer_opts_brand);
             if (is_array($brand->attachments)) {
                 $attachments = count($brand->attachments);
                 $exists      = [];
                 if ($attachments > 0) {
-                    $installer = GambDuplicaWP____PATH . '/installer/dup-installer/assets/images/brand';
+                    $installer = GambWPMigrator____PATH . '/installer/dup-installer/assets/images/brand';
                     if (file_exists($installer) && is_dir($installer)) {
                         foreach ($brand->attachments as $attachment) {
                             if (file_exists("{$installer}{$attachment}")) {
@@ -1845,8 +1845,8 @@ class GAMB_DUPLICA_WP_Package
             'LogoFinded'           => 0,
             'LogoImageExists'      => true,
             'LogoImages'           => [],
-            'Name'                 => __('Default', 'gamb-duplica-wp'),
-            'Notes'                => __('The default content used when a brand is not defined.', 'gamb-duplica-wp'),
+            'Name'                 => __('Default', 'gamb-wp-migrator'),
+            'Notes'                => __('The default content used when a brand is not defined.', 'gamb-wp-migrator'),
         ];
     }
 
@@ -1859,28 +1859,28 @@ class GAMB_DUPLICA_WP_Package
     {
         global $wpdb;
         $report = [];
-        GAMB_DUPLICA_WP_Log::trace('Scanning');
+        GAMB_WP_MIGRATOR_Log::trace('Scanning');
         try {
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             self::safe_tmp_cleanup();
-            do_action('gamb-duplica-wp_before_scan_report', $this);
+            do_action('gamb-wp-migrator_before_scan_report', $this);
 
             //Load scan data necessary for report
             $db                        = $this->Database->getScanData();
-            $timerStart                = GAMB_DUPLICA_WP_U::getMicrotime();
+            $timerStart                = GAMB_WP_MIGRATOR_U::getMicrotime();
             $this->ScanFile            = "{$this->getNameHash()}_scan.json";
             $report['RPT']['ScanTime'] = "0";
             $report['RPT']['ScanFile'] = $this->ScanFile;
             //FILES
-            $scanPath              = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/{$this->ScanFile}";
+            $scanPath              = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/{$this->ScanFile}";
             $dirCount              = $this->Archive->DirCount;
             $fileCount             = $this->Archive->FileCount;
             $fullCount             = $dirCount + $fileCount;
             $unreadable            = array_merge($this->Archive->FilterInfo->Files->Unreadable, $this->Archive->FilterInfo->Dirs->Unreadable);
-            $site_warning_size     = $global->archive_build_mode === GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive ?
-                GambDuplicaWP_PRO_SCAN_SITE_ZIP_ARCHIVE_WARNING_SIZE : GambDuplicaWP_PRO_SCAN_SITE_WARNING_SIZE;
+            $site_warning_size     = $global->archive_build_mode === GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive ?
+                GambWPMigrator_PRO_SCAN_SITE_ZIP_ARCHIVE_WARNING_SIZE : GambWPMigrator_PRO_SCAN_SITE_WARNING_SIZE;
             $filteredTables        = ($this->Database->FilterOn ? explode(',', $this->Database->FilterTables) : []);
-            $subsites              = GAMB_DUPLICA_WP_MU::getSubsites($this->Multisite->FilterSites, $filteredTables);
+            $subsites              = GAMB_WP_MIGRATOR_MU::getSubsites($this->Multisite->FilterSites, $filteredTables);
             $hasImportableSites    = SnapUtil::inArrayExtended($subsites, fn($subsite): bool => count($subsite->filteredTables) === 0);
             $hasNotImportableSites = SnapUtil::inArrayExtended($subsites, fn($subsite): bool => count($subsite->filteredTables) > 0);
             $hasFilteredSiteTables = $this->Database->info->tablesBaseCount !== $this->Database->info->tablesFinalCount;
@@ -1909,13 +1909,13 @@ class GAMB_DUPLICA_WP_Package
                 $create                         = $wpdb->get_row("SHOW CREATE FUNCTION `" . $functions[0] . "`", ARRAY_N);
                 $privileges_to_show_create_func = $privileges_to_show_create_func && isset($create[2]);
             }
-            $privileges_to_show_create_func = apply_filters('gamb-duplica-wp_privileges_to_show_create_func', $privileges_to_show_create_func);
+            $privileges_to_show_create_func = apply_filters('gamb-wp-migrator_privileges_to_show_create_func', $privileges_to_show_create_func);
 
             //Add info to report to
             $report = [
                 'Status' => 1,
                 'ARC'    => [
-                    'Size'                => GAMB_DUPLICA_WP_U::byteSize($this->Archive->Size),
+                    'Size'                => GAMB_WP_MIGRATOR_U::byteSize($this->Archive->Size),
                     'DirCount'            => number_format($dirCount),
                     'FileCount'           => number_format($fileCount),
                     'FullCount'           => number_format($fullCount),
@@ -1956,17 +1956,17 @@ class GAMB_DUPLICA_WP_Package
                 'DB'     => [
                     'Status'         => $db['Status'],
                     'SizeInBytes'    => $db['Size'],
-                    'Size'           => GAMB_DUPLICA_WP_U::byteSize($db['Size']),
+                    'Size'           => GAMB_WP_MIGRATOR_U::byteSize($db['Size']),
                     'Rows'           => number_format($db['Rows']),
                     'TableCount'     => $db['TableCount'],
                     'TableList'      => $db['TableList'],
                     'FilteredTables' => ($this->Database->FilterOn ? explode(',', $this->Database->FilterTables) : []),
                     'DBExcluded'     => BuildComponents::isDBExcluded($this->components),
                 ],
-                'SRV'    => GAMB_DUPLICA_WP_Server::getChecks($this)['SRV'],
+                'SRV'    => GAMB_WP_MIGRATOR_Server::getChecks($this)['SRV'],
                 'RPT'    => [
                     'ScanCreated' => @date("Y-m-d H:i:s"),
-                    'ScanTime'    => GAMB_DUPLICA_WP_U::elapsedTime(GAMB_DUPLICA_WP_U::getMicrotime(), $timerStart),
+                    'ScanTime'    => GAMB_WP_MIGRATOR_U::elapsedTime(GAMB_WP_MIGRATOR_U::getMicrotime(), $timerStart),
                     'ScanPath'    => $scanPath,
                     'ScanFile'    => $this->ScanFile,
                 ],
@@ -1988,14 +1988,14 @@ class GAMB_DUPLICA_WP_Package
              * don't save filter info in report scan json.
              */
             $report['ARC']['FilterInfo'] = $this->Archive->FilterInfo;
-            GAMB_DUPLICA_WP_Log::trace("TOTAL SCAN TIME = " . GAMB_DUPLICA_WP_U::elapsedTime(GAMB_DUPLICA_WP_U::getMicrotime(), $timerStart));
+            GAMB_WP_MIGRATOR_Log::trace("TOTAL SCAN TIME = " . GAMB_WP_MIGRATOR_U::elapsedTime(GAMB_WP_MIGRATOR_U::getMicrotime(), $timerStart));
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace("SCAN ERROR: " . $ex->getMessage());
-            GAMB_DUPLICA_WP_Log::trace("SCAN ERROR: " . $ex->getTraceAsString());
-            GAMB_DUPLICA_WP_Log::error("An error has occurred scanning the file system.", $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("SCAN ERROR: " . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("SCAN ERROR: " . $ex->getTraceAsString());
+            GAMB_WP_MIGRATOR_Log::error("An error has occurred scanning the file system.", $ex->getMessage());
         }
 
-        do_action('gamb-duplica-wp_after_scan_report', $this, $report);
+        do_action('gamb-wp-migrator_after_scan_report', $this, $report);
         return $report;
     }
 
@@ -2010,19 +2010,19 @@ class GAMB_DUPLICA_WP_Package
     public function getScanReportFromJson($json_path, $includeLists = false)
     {
         if (!file_exists($json_path)) {
-            $message = sprintf(__("ERROR: Can't find Scanfile %s. Please ensure there no non-English characters in the Backup or schedule name.", 'gamb-duplica-wp'), $json_path);
-            throw new GAMB_DUPLICA_WP_NoScanFileException($message);
+            $message = sprintf(__("ERROR: Can't find Scanfile %s. Please ensure there no non-English characters in the Backup or schedule name.", 'gamb-wp-migrator'), $json_path);
+            throw new GAMB_WP_MIGRATOR_NoScanFileException($message);
         }
 
         $json_contents = file_get_contents($json_path);
 
         $report = json_decode($json_contents);
         if ($report === null) {
-            throw new GAMB_DUPLICA_WP_JsonDecodeException("Couldn't decode scan file.");
+            throw new GAMB_WP_MIGRATOR_JsonDecodeException("Couldn't decode scan file.");
         }
 
         if ($includeLists) {
-            $targetRootPath     = GAMB_DUPLICA_WP_Archive::getTargetRootPath();
+            $targetRootPath     = GAMB_WP_MIGRATOR_Archive::getTargetRootPath();
             $indexManager       = $this->Archive->getIndexManager();
             $report->ARC->Dirs  = $indexManager->getPathArray(FileIndexManager::LIST_TYPE_DIRS, $targetRootPath);
             $report->ARC->Files = $indexManager->getPathArray(FileIndexManager::LIST_TYPE_FILES, $targetRootPath);
@@ -2034,7 +2034,7 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Return Backup flags
      *
-     * @return string[] ENUM of GAMB_DUPLICA_WP_Package::FLAG_* constants
+     * @return string[] ENUM of GAMB_WP_MIGRATOR_Package::FLAG_* constants
      */
     protected function getFlags()
     {
@@ -2048,7 +2048,7 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Check if package have flag
      *
-     * @param string $flag flag to check, ENUM of GAMB_DUPLICA_WP_Package::FLAG_* constants
+     * @param string $flag flag to check, ENUM of GAMB_WP_MIGRATOR_Package::FLAG_* constants
      *
      * @return bool
      */
@@ -2066,13 +2066,13 @@ class GAMB_DUPLICA_WP_Package
     {
         if (empty($this->flags)) {
             switch ($this->Type) {
-                case GAMB_DUPLICA_WP_PackageType::MANUAL:
+                case GAMB_WP_MIGRATOR_PackageType::MANUAL:
                     $this->flags[] = self::FLAG_MANUAL;
                     break;
-                case GAMB_DUPLICA_WP_PackageType::SCHEDULED:
+                case GAMB_WP_MIGRATOR_PackageType::SCHEDULED:
                     $this->flags[] = self::FLAG_SCHEDULE;
                     break;
-                case GAMB_DUPLICA_WP_PackageType::RUN_NOW:
+                case GAMB_WP_MIGRATOR_PackageType::RUN_NOW:
                     $this->flags[] = self::FLAG_SCHEDULE_RUN_NOW;
                     break;
             }
@@ -2102,7 +2102,7 @@ class GAMB_DUPLICA_WP_Package
             ]
         );
 
-        if ($this->Status == GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+        if ($this->Status == GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
             // ONLY for complete Backups
             if ($this->haveLocalStorage()) {
                 $this->flags[] = self::FLAG_HAVE_LOCAL;
@@ -2157,7 +2157,7 @@ class GAMB_DUPLICA_WP_Package
      */
     protected function cleanObjectBeforeSave()
     {
-        if ($this->Status == GAMB_DUPLICA_WP_PackageStatus::COMPLETE || $this->Status < 0) {
+        if ($this->Status == GAMB_WP_MIGRATOR_PackageStatus::COMPLETE || $this->Status < 0) {
             // If complete clean build progress, to clean temp data
             $this->build_progress->reset();
             $this->db_build_progress->reset();
@@ -2177,7 +2177,7 @@ class GAMB_DUPLICA_WP_Package
             /** @var wpdb $wpdb */
             global $wpdb;
 
-            $this->version = GambDuplicaWP_PRO_VERSION;
+            $this->version = GambWPMigrator_PRO_VERSION;
             // Created is set in the constructor
             $this->updated = gmdate("Y-m-d H:i:s");
 
@@ -2211,9 +2211,9 @@ class GAMB_DUPLICA_WP_Package
                 ]
             );
             if ($results === false) {
-                GAMB_DUPLICA_WP_Log::trace("Problem inserting Backup: {$wpdb->last_error}");
+                GAMB_WP_MIGRATOR_Log::trace("Problem inserting Backup: {$wpdb->last_error}");
                 if ($die) {
-                    GAMB_DUPLICA_WP_Log::error("gamb-duplica-wp is unable to insert a Backup record into the database table.", "'{$wpdb->last_error}'");
+                    GAMB_WP_MIGRATOR_Log::error("gamb-wp-migrator is unable to insert a Backup record into the database table.", "'{$wpdb->last_error}'");
                 }
                 return false;
             }
@@ -2228,27 +2228,27 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param bool $closeOnEnd if true the function will close the log and die on error
      *
-     * @return GAMB_DUPLICA_WP_Package
+     * @return GAMB_WP_MIGRATOR_Package
      */
     public function run_build($closeOnEnd = true)
     {
         try {
-            GAMB_DUPLICA_WP_Log::trace('Main build step');
+            GAMB_WP_MIGRATOR_Log::trace('Main build step');
             global $wp_version;
             // START LOGGING
-            GAMB_DUPLICA_WP_Log::open($this->getNameHash());
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            GAMB_WP_MIGRATOR_Log::open($this->getNameHash());
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $this->build_progress->startTimer();
             if ($this->build_progress->initialized == false) {
-                GAMB_DUPLICA_WP_Log::trace("**** START OF BUILD: " . $this->getNameHash());
+                GAMB_WP_MIGRATOR_Log::trace("**** START OF BUILD: " . $this->getNameHash());
 
-                do_action('gamb-duplica-wp_pro_build_before_start', $this);
+                do_action('gamb-wp-migrator_pro_build_before_start', $this);
                 $this->Installer->setFileName($this->getNameHash());
-                $this->timer_start      = GAMB_DUPLICA_WP_U::getMicrotime();
+                $this->timer_start      = GAMB_WP_MIGRATOR_U::getMicrotime();
                 $extension              = strtolower($this->Archive->Format);
                 $this->Archive->File    = "{$this->getNameHash()}_archive.{$extension}";
                 $this->Database->File   = "{$this->getNameHash()}_database.sql";
-                $this->Database->DBMode = GAMB_DUPLICA_WP_DB::getBuildMode();
+                $this->Database->DBMode = GAMB_WP_MIGRATOR_DB::getBuildMode();
                 $this->ziparchive_mode  = $global->ziparchive_mode;
                 if (!License::can(License::CAPABILITY_MULTISITE_PLUS)) {
                     $this->Multisite->FilterSites = [];
@@ -2263,12 +2263,12 @@ class GAMB_DUPLICA_WP_Package
                 $serverSoftware     = SnapUtil::sanitizeTextInput(INPUT_SERVER, 'SERVER_SOFTWARE', 'unknown');
                 $info               = "********************************************************************************\n";
                 $info              .= "********************************************************************************\n";
-                $info              .= "gamb-duplica-wp PRO PACKAGE-LOG: " . @date("Y-m-d H:i:s") . "\n";
+                $info              .= "gamb-wp-migrator PRO PACKAGE-LOG: " . @date("Y-m-d H:i:s") . "\n";
                 $info              .= "NOTICE: Do NOT post to public sites or forums \n";
                 $info              .= "PACKAGE CREATION START\n";
                 $info              .= "********************************************************************************\n";
                 $info              .= "********************************************************************************\n";
-                $info              .= "VERSION:\t" . GambDuplicaWP_PRO_VERSION . "\n";
+                $info              .= "VERSION:\t" . GambWPMigrator_PRO_VERSION . "\n";
                 $info              .= "WORDPRESS:\t{$wp_version}\n";
                 $info              .= "PHP INFO:\t" . phpversion() . ' | ' . 'SAPI: ' . php_sapi_name() . "\n";
                 $info              .= "SERVER:\t\t{$serverSoftware} \n";
@@ -2277,10 +2277,10 @@ class GAMB_DUPLICA_WP_Package
                 $info              .= "PHP TIME LIMIT: {$php_max_time} \n";
                 $info              .= "PHP MAX MEMORY: {$php_max_memory} \n";
                 $info              .= "RUN TYPE:\t" . $this->get_type_string() . "\n";
-                $info              .= "MEMORY STACK:\t" . GAMB_DUPLICA_WP_Server::getPHPMemory() . "\n";
+                $info              .= "MEMORY STACK:\t" . GAMB_WP_MIGRATOR_Server::getPHPMemory() . "\n";
                 $info              .= "ARCHIVE ENGINE: {$archive_engine}\n";
                 $info              .= "PACKAGE COMPONENTS:\n\t" . BuildComponents::displayComponentsList($this->components, ",\n\t");
-                GAMB_DUPLICA_WP_Log::infoTrace($info);
+                GAMB_WP_MIGRATOR_Log::infoTrace($info);
                 // CREATE DB RECORD
                 $this->build_progress->setBuildMode();
 
@@ -2291,30 +2291,30 @@ class GAMB_DUPLICA_WP_Package
                 $this->ID                          = $this->find_hash_key($this->Hash);
                 $this->build_progress->initialized = true;
                 if ($this->ID > 0) {
-                    GAMB_DUPLICA_WP_Log::trace("ID non zero so setting to start");
-                    $this->set_status(GAMB_DUPLICA_WP_PackageStatus::START);
+                    GAMB_WP_MIGRATOR_Log::trace("ID non zero so setting to start");
+                    $this->set_status(GAMB_WP_MIGRATOR_PackageStatus::START);
                 } else {
-                    $this->Status = GAMB_DUPLICA_WP_PackageStatus::START;
+                    $this->Status = GAMB_WP_MIGRATOR_PackageStatus::START;
                     $this->save();
                 }
-                do_action('gamb-duplica-wp_pro_build_start', $this);
+                do_action('gamb-wp-migrator_pro_build_start', $this);
 
                 if (
-                    $this->Type === GAMB_DUPLICA_WP_PackageType::SCHEDULED &&
+                    $this->Type === GAMB_WP_MIGRATOR_PackageType::SCHEDULED &&
                     !License::can(License::CAPABILITY_SCHEDULE)
                 ) {
                     // Prevent scheduled backups from running if the license doesn't support it
-                    throw new Exception("Can't process package schedule " . $this->ID . " because gamb-duplica-wp isn't licensed");
+                    throw new Exception("Can't process package schedule " . $this->ID . " because gamb-wp-migrator isn't licensed");
                 }
             }
 
             // At one point having this as an else as not part of the main logic prevented failure emails from getting sent.
             // Note2: Think that by putting has_completed() at top of check will prevent archive from continuing to build after a failure has hit.
             if ($this->build_progress->hasCompleted()) {
-                $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($this->schedule_id);
-                GAMB_DUPLICA_WP_Log::info("\n********************************************************************************");
-                GAMB_DUPLICA_WP_Log::info("STORAGE:");
-                GAMB_DUPLICA_WP_Log::info("********************************************************************************");
+                $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($this->schedule_id);
+                GAMB_WP_MIGRATOR_Log::info("\n********************************************************************************");
+                GAMB_WP_MIGRATOR_Log::info("STORAGE:");
+                GAMB_WP_MIGRATOR_Log::info("********************************************************************************");
                 foreach ($this->upload_infos as $upload_info) {
                     if (($storage = AbstractStorageEntity::getById($upload_info->getStorageId())) === false) {
                         continue;
@@ -2322,7 +2322,7 @@ class GAMB_DUPLICA_WP_Package
                     // Protection against deleted storage
                     $storage_type_string = strtoupper($storage->getStypeName());
                     $storage_path        = $storage->getLocationString();
-                    GAMB_DUPLICA_WP_Log::info($storage_type_string . ": " . $storage->getName() . ', ' . $storage_path);
+                    GAMB_WP_MIGRATOR_Log::info($storage_type_string . ": " . $storage->getName() . ', ' . $storage_path);
                 }
 
                 if (!$this->build_progress->failed) {
@@ -2330,17 +2330,17 @@ class GAMB_DUPLICA_WP_Package
                     $this->build_integrity_check();
                 }
 
-                $timerEnd      = GAMB_DUPLICA_WP_U::getMicrotime();
-                $timerSum      = GAMB_DUPLICA_WP_U::elapsedTime($timerEnd, $this->timer_start);
+                $timerEnd      = GAMB_WP_MIGRATOR_U::getMicrotime();
+                $timerSum      = GAMB_WP_MIGRATOR_U::elapsedTime($timerEnd, $this->timer_start);
                 $this->Runtime = $timerSum;
                 // FINAL REPORT
                 $info  = "\n********************************************************************************\n";
                 $info .= "RECORD ID:[{$this->ID}]\n";
                 $info .= "TOTAL PROCESS RUNTIME: {$timerSum}\n";
-                $info .= "PEAK PHP MEMORY USED: " . GAMB_DUPLICA_WP_Server::getPHPMemory(true) . "\n";
+                $info .= "PEAK PHP MEMORY USED: " . GAMB_WP_MIGRATOR_Server::getPHPMemory(true) . "\n";
                 $info .= "DONE PROCESSING => {$this->Name} " . @date("Y-m-d H:i:s") . "\n";
-                GAMB_DUPLICA_WP_Log::info($info);
-                GAMB_DUPLICA_WP_Log::trace("Done Backup building");
+                GAMB_WP_MIGRATOR_Log::info($info);
+                GAMB_WP_MIGRATOR_Log::trace("Done Backup building");
 
                 if ($this->build_progress->failed) {
                     throw new Exception("Backup creation failed.");
@@ -2348,14 +2348,14 @@ class GAMB_DUPLICA_WP_Package
                     if ($schedule != null) {
                         //    $schedule->times_run++;
                         //                  $schedule->last_run_time     = time();
-                        //                   $schedule->last_run_status   = GAMB_DUPLICA_WP_Schedule_Entity::RUN_STATUS_SUCCESS;
+                        //                   $schedule->last_run_status   = GAMB_WP_MIGRATOR_Schedule_Entity::RUN_STATUS_SUCCESS;
                         //$schedule->save();
                         // don't send build email for success - rely on storage phase to handle that
                     }
 
                     //File Cleanup
                     $this->build_cleanup();
-                    do_action('gamb-duplica-wp_pro_build_completed', $this);
+                    do_action('gamb-wp-migrator_pro_build_completed', $this);
                 }
             } elseif (!$this->build_progress->database_script_built) {
                 //START BUILD
@@ -2363,7 +2363,7 @@ class GAMB_DUPLICA_WP_Package
                 //for one reason or another so passing the object back in seems to do the trick
 
                 try {
-                    if ((!$global->package_mysqldump) && ($global->package_phpdump_mode == GAMB_DUPLICA_WP_DB::PHPDUMP_MODE_MULTI)) {
+                    if ((!$global->package_mysqldump) && ($global->package_phpdump_mode == GAMB_WP_MIGRATOR_DB::PHPDUMP_MODE_MULTI)) {
                         $this->Database->buildInChunks();
                     } else {
                         $this->Database->build();
@@ -2371,14 +2371,14 @@ class GAMB_DUPLICA_WP_Package
                         $this->update();
                     }
                 } catch (Exception $e) {
-                    do_action('gamb-duplica-wp_pro_build_database_fail', $this);
-                    GAMB_DUPLICA_WP_Log::infoTrace("Runtime error in database dump Message: " . $e->getMessage());
+                    do_action('gamb-wp-migrator_pro_build_database_fail', $this);
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Runtime error in database dump Message: " . $e->getMessage());
                     throw $e;
                 }
 
-                GAMB_DUPLICA_WP_Log::trace("Done building database");
+                GAMB_WP_MIGRATOR_Log::trace("Done building database");
                 if ($this->build_progress->database_script_built) {
-                    GAMB_DUPLICA_WP_Log::trace("Set db built for Backup $this->ID");
+                    GAMB_WP_MIGRATOR_Log::trace("Set db built for Backup $this->ID");
                 }
             } elseif (!$this->build_progress->archive_built) {
                 $this->Archive->buildFile($this, $this->build_progress);
@@ -2404,7 +2404,7 @@ class GAMB_DUPLICA_WP_Package
         }
 
         if ($closeOnEnd) {
-            GAMB_DUPLICA_WP_Log::close();
+            GAMB_WP_MIGRATOR_Log::close();
         }
         return $this;
     }
@@ -2420,10 +2420,10 @@ class GAMB_DUPLICA_WP_Package
     public function buildFail($message, $die = true)
     {
         $this->build_progress->failed = true;
-        $this->set_status(GAMB_DUPLICA_WP_PackageStatus::ERROR);
+        $this->set_status(GAMB_WP_MIGRATOR_PackageStatus::ERROR);
         $this->post_scheduled_build_processing(0, false);
-        do_action('gamb-duplica-wp_pro_build_fail', $this);
-        GAMB_DUPLICA_WP_Log::error($message, '', $die);
+        do_action('gamb-wp-migrator_pro_build_fail', $this);
+        GAMB_WP_MIGRATOR_Log::error($message, '', $die);
     }
 
     /**
@@ -2436,28 +2436,28 @@ class GAMB_DUPLICA_WP_Package
         //INTEGRITY CHECKS
         //We should not rely on data set in the serlized object, we need to manually check each value
         //indepentantly to have a true integrity check.
-        GAMB_DUPLICA_WP_Log::info("\n********************************************************************************");
-        GAMB_DUPLICA_WP_Log::info("INTEGRITY CHECKS:");
-        GAMB_DUPLICA_WP_Log::info("********************************************************************************");
+        GAMB_WP_MIGRATOR_Log::info("\n********************************************************************************");
+        GAMB_WP_MIGRATOR_Log::info("INTEGRITY CHECKS:");
+        GAMB_WP_MIGRATOR_Log::info("********************************************************************************");
         //------------------------
         //SQL CHECK:  File should be at minimum 5K.  A base WP install with only Create tables is about 9K
-        $sql_temp_path = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $this->Database->File);
+        $sql_temp_path = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $this->Database->File);
         $sql_temp_size = @filesize($sql_temp_path);
-        $sql_easy_size = GAMB_DUPLICA_WP_U::byteSize($sql_temp_size);
-        $sql_done_txt  = GAMB_DUPLICA_WP_U::tailFile($sql_temp_path, 3);
+        $sql_easy_size = GAMB_WP_MIGRATOR_U::byteSize($sql_temp_size);
+        $sql_done_txt  = GAMB_WP_MIGRATOR_U::tailFile($sql_temp_path, 3);
 
         // Note: Had to add extra size check of 800 since observed bad sql when filter was on
         if (
             in_array(BuildComponents::COMP_DB, $this->components) &&
-            (!strstr($sql_done_txt, (string) GambDuplicaWP_PRO_DB_EOF_MARKER) ||
-            (!$this->Database->FilterOn && $sql_temp_size < GambDuplicaWP_PRO_MIN_SIZE_DBFILE_WITHOUT_FILTERS) ||
-            ($this->Database->FilterOn && $this->Database->info->tablesFinalCount > 0 && $sql_temp_size < GambDuplicaWP_PRO_MIN_SIZE_DBFILE_WITH_FILTERS))
+            (!strstr($sql_done_txt, (string) GambWPMigrator_PRO_DB_EOF_MARKER) ||
+            (!$this->Database->FilterOn && $sql_temp_size < GambWPMigrator_PRO_MIN_SIZE_DBFILE_WITHOUT_FILTERS) ||
+            ($this->Database->FilterOn && $this->Database->info->tablesFinalCount > 0 && $sql_temp_size < GambWPMigrator_PRO_MIN_SIZE_DBFILE_WITH_FILTERS))
         ) {
             $this->build_progress->failed = true;
             $error_text                   = "ERROR: SQL file not complete.  The file looks too small ($sql_temp_size bytes) or the end of file marker was not found.";
             $system_global                = SystemGlobalEntity::getInstance();
             if ($this->Database->DBMode == 'MYSQLDUMP') {
-                $fix_text = __('Click button to switch database engine to PHP', 'gamb-duplica-wp');
+                $fix_text = __('Click button to switch database engine to PHP', 'gamb-wp-migrator');
                 $system_global->addQuickFix(
                     $error_text,
                     $fix_text,
@@ -2469,7 +2469,7 @@ class GAMB_DUPLICA_WP_Package
                     ]
                 );
             } else {
-                $fix_text = __('Click button to switch database engine to MySQLDump', 'gamb-duplica-wp');
+                $fix_text = __('Click button to switch database engine to MySQLDump', 'gamb-wp-migrator');
                 $system_global->addQuickFix($error_text, $fix_text, [
                     'global' => [
                         'package_mysqldump'      => 1,
@@ -2477,67 +2477,67 @@ class GAMB_DUPLICA_WP_Package
                     ],
                 ]);
             }
-            GAMB_DUPLICA_WP_Log::error("$error_text  **RECOMMENDATION: $fix_text", '', false);
+            GAMB_WP_MIGRATOR_Log::error("$error_text  **RECOMMENDATION: $fix_text", '', false);
             throw new Exception($error_text);
         }
 
-        GAMB_DUPLICA_WP_Log::info("SQL FILE: {$sql_easy_size}");
+        GAMB_WP_MIGRATOR_Log::info("SQL FILE: {$sql_easy_size}");
         //------------------------
         //INSTALLER CHECK:
-        $exe_temp_path = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $this->Installer->getInstallerLocalName());
+        $exe_temp_path = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $this->Installer->getInstallerLocalName());
         $exe_temp_size = @filesize($exe_temp_path);
-        $exe_easy_size = GAMB_DUPLICA_WP_U::byteSize($exe_temp_size);
-        $exe_done_txt  = GAMB_DUPLICA_WP_U::tailFile($exe_temp_path, 10);
-        if (!strstr($exe_done_txt, 'gamb-duplica-wp_PRO_INSTALLER_EOF') && !$this->build_progress->failed) {
+        $exe_easy_size = GAMB_WP_MIGRATOR_U::byteSize($exe_temp_size);
+        $exe_done_txt  = GAMB_WP_MIGRATOR_U::tailFile($exe_temp_path, 10);
+        if (!strstr($exe_done_txt, 'gamb-wp-migrator_PRO_INSTALLER_EOF') && !$this->build_progress->failed) {
             throw new Exception("ERROR: Installer file not complete.  The end of file marker was not found.  Please try to re-create the Backup.");
         }
-        GAMB_DUPLICA_WP_Log::info("INSTALLER FILE: {$exe_easy_size}");
+        GAMB_WP_MIGRATOR_Log::info("INSTALLER FILE: {$exe_easy_size}");
         //------------------------
         //ARCHIVE CHECK:
         // Only performs check if we were able to obtain the count
-        GAMB_DUPLICA_WP_Log::trace("Archive file count is " . $this->Archive->file_count);
+        GAMB_WP_MIGRATOR_Log::trace("Archive file count is " . $this->Archive->file_count);
         if ($this->Archive->file_count != -1) {
-            $zip_easy_size = GAMB_DUPLICA_WP_U::byteSize($this->Archive->Size);
+            $zip_easy_size = GAMB_WP_MIGRATOR_U::byteSize($this->Archive->Size);
             if (!($this->Archive->Size)) {
                 throw new Exception("ERROR: The archive file contains no size. Archive Size: {$zip_easy_size}");
             }
 
-            $scan_filepath = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/{$this->getNameHash()}_scan.json";
+            $scan_filepath = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/{$this->getNameHash()}_scan.json";
             $json          = '';
-            GAMB_DUPLICA_WP_Log::trace("***********Does $scan_filepath exist?");
+            GAMB_WP_MIGRATOR_Log::trace("***********Does $scan_filepath exist?");
             if (file_exists($scan_filepath)) {
                 $json = file_get_contents($scan_filepath);
             } else {
-                $error_message = sprintf(__("Can't find Scanfile %s. Please ensure there no non-English characters in the Backup or schedule name.", 'gamb-duplica-wp'), $scan_filepath);
+                $error_message = sprintf(__("Can't find Scanfile %s. Please ensure there no non-English characters in the Backup or schedule name.", 'gamb-wp-migrator'), $scan_filepath);
                 throw new Exception($error_message);
             }
 
             $scanReport         = json_decode($json);
             $expected_filecount = (int) ($scanReport->ARC->UDirCount + $scanReport->ARC->UFileCount);
-            GAMB_DUPLICA_WP_Log::info("ARCHIVE FILE: {$zip_easy_size} ");
-            GAMB_DUPLICA_WP_Log::info(sprintf(__('EXPECTED FILE/DIRECTORY COUNT: %1$s', 'gamb-duplica-wp'), number_format($expected_filecount)));
-            GAMB_DUPLICA_WP_Log::info(sprintf(__('ACTUAL FILE/DIRECTORY COUNT: %1$s', 'gamb-duplica-wp'), number_format($this->Archive->file_count)));
+            GAMB_WP_MIGRATOR_Log::info("ARCHIVE FILE: {$zip_easy_size} ");
+            GAMB_WP_MIGRATOR_Log::info(sprintf(__('EXPECTED FILE/DIRECTORY COUNT: %1$s', 'gamb-wp-migrator'), number_format($expected_filecount)));
+            GAMB_WP_MIGRATOR_Log::info(sprintf(__('ACTUAL FILE/DIRECTORY COUNT: %1$s', 'gamb-wp-migrator'), number_format($this->Archive->file_count)));
             $this->ExeSize = $exe_easy_size;
             $this->ZipSize = $zip_easy_size;
             /* ------- ZIP Filecount Check -------- */
             // Any zip of over 500 files should be within 2% - this is probably too loose but it will catch gross errors
-            GAMB_DUPLICA_WP_Log::trace("Expected filecount = $expected_filecount and archive filecount=" . $this->Archive->file_count);
+            GAMB_WP_MIGRATOR_Log::trace("Expected filecount = $expected_filecount and archive filecount=" . $this->Archive->file_count);
             if ($expected_filecount > 500) {
                 $straight_ratio = (float) $expected_filecount / (float) $this->Archive->file_count;
                 // RSR NEW
                 $warning_count = $scanReport->ARC->UnreadableFileCount + $scanReport->ARC->UnreadableDirCount;
-                GAMB_DUPLICA_WP_Log::trace("Unread counts) unreadfile:{$scanReport->ARC->UnreadableFileCount} unreaddir:{$scanReport->ARC->UnreadableDirCount}");
+                GAMB_WP_MIGRATOR_Log::trace("Unread counts) unreadfile:{$scanReport->ARC->UnreadableFileCount} unreaddir:{$scanReport->ARC->UnreadableDirCount}");
                 $warning_ratio = ((float) ($expected_filecount + $warning_count)) / (float) $this->Archive->file_count;
-                GAMB_DUPLICA_WP_Log::trace("Straight ratio is $straight_ratio and warning ratio is $warning_ratio. # Expected=$expected_filecount # Warning=$warning_count and #Archive File {$this->Archive->file_count}");
+                GAMB_WP_MIGRATOR_Log::trace("Straight ratio is $straight_ratio and warning ratio is $warning_ratio. # Expected=$expected_filecount # Warning=$warning_count and #Archive File {$this->Archive->file_count}");
                 // Allow the real file count to exceed the expected by 10% but only allow 1% the other way
                 if (($straight_ratio < 0.90) || ($straight_ratio > 1.01)) {
                     // Has to exceed both the straight as well as the warning ratios
                     if (($warning_ratio < 0.90) || ($warning_ratio > 1.01)) {
                         $zip_file_count = $this->Archive->file_count;
                         $error_message  = sprintf('ERROR: File count in archive vs expected suggests a bad archive (%1$d vs %2$d).', $zip_file_count, $expected_filecount);
-                        if ($this->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec) {
+                        if ($this->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec) {
                             // $fix_text = "Go to: Settings > Packages Tab > Archive Engine to ZipArchive.";
-                            $fix_text      = __("Click on button to set archive engine to DupArchive.", 'gamb-duplica-wp');
+                            $fix_text      = __("Click on button to set archive engine to DupArchive.", 'gamb-wp-migrator');
                             $system_global = SystemGlobalEntity::getInstance();
                             $system_global->addQuickFix(
                                 $error_message,
@@ -2546,10 +2546,10 @@ class GAMB_DUPLICA_WP_Package
                                     'global' => ['archive_build_mode' => 3],
                                 ]
                             );
-                            $error_message .= ' **' . sprintf(__("RECOMMENDATION: %s", 'gamb-duplica-wp'), $fix_text);
+                            $error_message .= ' **' . sprintf(__("RECOMMENDATION: %s", 'gamb-wp-migrator'), $fix_text);
                         }
 
-                        GAMB_DUPLICA_WP_Log::trace($error_message);
+                        GAMB_WP_MIGRATOR_Log::trace($error_message);
                         throw new Exception($error_message);
                     }
                 }
@@ -2594,7 +2594,7 @@ class GAMB_DUPLICA_WP_Package
             if ($this->schedule_id == -1) {
                 return;
             }
-            if (($schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($this->schedule_id)) === false) {
+            if (($schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($this->schedule_id)) === false) {
                 throw new Exception("Couldn't get schedule by ID {$this->schedule_id} to start post scheduled build processing.");
             }
 
@@ -2603,15 +2603,15 @@ class GAMB_DUPLICA_WP_Package
             $system_global->save();
             $schedule->times_run++;
             $schedule->last_run_time   = time();
-            $schedule->last_run_status = ($success ? GAMB_DUPLICA_WP_Schedule_Entity::RUN_STATUS_SUCCESS : GAMB_DUPLICA_WP_Schedule_Entity::RUN_STATUS_FAILURE);
+            $schedule->last_run_status = ($success ? GAMB_WP_MIGRATOR_Schedule_Entity::RUN_STATUS_SUCCESS : GAMB_WP_MIGRATOR_Schedule_Entity::RUN_STATUS_FAILURE);
             $schedule->save();
 
             if (!empty($tests) && $tests['RES']['INSTALL'] == 'Fail') {
                 $system_global->addQuickFix(
-                    __('Backup was cancelled because installer files from a previous migration were found.', 'gamb-duplica-wp'),
+                    __('Backup was cancelled because installer files from a previous migration were found.', 'gamb-wp-migrator'),
                     __(
                         'Click the button to remove all installer files.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     [
                         'special' => ['remove_installer_files' => 1],
@@ -2621,7 +2621,7 @@ class GAMB_DUPLICA_WP_Package
 
             $this->sendBuildEmail($stage, $success);
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($ex->getMessage());
         }
     }
 
@@ -2640,13 +2640,13 @@ class GAMB_DUPLICA_WP_Package
                 return;
             }
 
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             switch ($global->send_email_on_build_mode) {
-                case GAMB_DUPLICA_WP_Email_Build_Mode::No_Emails:
+                case GAMB_WP_MIGRATOR_Email_Build_Mode::No_Emails:
                     return;
-                case GAMB_DUPLICA_WP_Email_Build_Mode::Email_On_All_Builds:
+                case GAMB_WP_MIGRATOR_Email_Build_Mode::Email_On_All_Builds:
                     break;
-                case GAMB_DUPLICA_WP_Email_Build_Mode::Email_On_Failure:
+                case GAMB_WP_MIGRATOR_Email_Build_Mode::Email_On_Failure:
                     if ($success) {
                         return;
                     }
@@ -2660,14 +2660,14 @@ class GAMB_DUPLICA_WP_Package
                 throw new Exception("Would normally send a build notification but admin email is empty.");
             }
 
-            if (($schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($this->schedule_id)) === false) {
+            if (($schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($this->schedule_id)) === false) {
                 throw new Exception("Couldn't get schedule by ID {$this->schedule_id} to start post scheduled build processing.");
             }
 
-            GAMB_DUPLICA_WP_Log::trace("Attempting to send build notification to $to");
+            GAMB_WP_MIGRATOR_Log::trace("Attempting to send build notification to $to");
             $data = [
                 'success'      => $success,
-                'messageTitle' => __('BACKUP SUCCEEDED', 'gamb-duplica-wp'),
+                'messageTitle' => __('BACKUP SUCCEEDED', 'gamb-wp-migrator'),
                 'packageID'    => $this->ID,
                 'packageName'  => $this->Name,
                 'scheduleName' => $schedule->name,
@@ -2678,20 +2678,20 @@ class GAMB_DUPLICA_WP_Package
             if ($success) {
                 $data    = array_merge($data, [
                     'fileCount'   => $this->Archive->FileCount,
-                    'packageSize' => GAMB_DUPLICA_WP_U::byteSize($this->Archive->Size),
+                    'packageSize' => GAMB_WP_MIGRATOR_U::byteSize($this->Archive->Size),
                     'tableCount'  => $this->Database->info->tablesFinalCount,
-                    'sqlSize'     => GAMB_DUPLICA_WP_U::byteSize($this->Database->Size),
+                    'sqlSize'     => GAMB_WP_MIGRATOR_U::byteSize($this->Database->Size),
                 ]);
-                $subject = sprintf(__('Backup of %1$s (%2$s) Succeeded', 'gamb-duplica-wp'), home_url(), $schedule->name);
+                $subject = sprintf(__('Backup of %1$s (%2$s) Succeeded', 'gamb-wp-migrator'), home_url(), $schedule->name);
             } else {
-                $data['messageTitle']  = __('BACKUP FAILED', 'gamb-duplica-wp') . ' ';
+                $data['messageTitle']  = __('BACKUP FAILED', 'gamb-wp-migrator') . ' ';
                 $data['messageTitle'] .= $stage !== 0
-                ? __('DURING BUILD PHASE', 'gamb-duplica-wp')
-                : __('DURING STORAGE PHASE. CHECK SITE FOR DETAILS.', 'gamb-duplica-wp');
-                $subject               = sprintf(__('Backup of %1$s (%2$s) Failed', 'gamb-duplica-wp'), home_url(), $schedule->name);
+                ? __('DURING BUILD PHASE', 'gamb-wp-migrator')
+                : __('DURING STORAGE PHASE. CHECK SITE FOR DETAILS.', 'gamb-wp-migrator');
+                $subject               = sprintf(__('Backup of %1$s (%2$s) Failed', 'gamb-wp-migrator'), home_url(), $schedule->name);
             }
 
-            $message     = \GambDuplicaWP\Core\Views\TplMng::getInstance()->render("mail/scheduled-build", $data, false);
+            $message     = \GambWPMigrator\Core\Views\TplMng::getInstance()->render("mail/scheduled-build", $data, false);
             $attachments = $data['logExists'] ? $this->get_safe_log_filepath() : '';
 
             if (!wp_mail($to, $subject, $message, ['Content-Type: text/html; charset=UTF-8'], $attachments)) {
@@ -2700,9 +2700,9 @@ class GAMB_DUPLICA_WP_Package
 
             $this->buildEmailSent = true;
             $this->save();
-            GAMB_DUPLICA_WP_Log::trace('wp_mail reporting send success');
+            GAMB_WP_MIGRATOR_Log::trace('wp_mail reporting send success');
         } catch (Exception | Error $ex) {
-            GAMB_DUPLICA_WP_Log::traceException($ex, "Problem sending build notification email");
+            GAMB_WP_MIGRATOR_Log::traceException($ex, "Problem sending build notification email");
         }
     }
 
@@ -2714,21 +2714,21 @@ class GAMB_DUPLICA_WP_Package
     public function get_type_string()
     {
         switch ($this->Type) {
-            case GAMB_DUPLICA_WP_PackageType::MANUAL:
+            case GAMB_WP_MIGRATOR_PackageType::MANUAL:
                 if ($this->template_id != -1) {
-                    $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($this->template_id);
+                    $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($this->template_id);
                     if (isset($template->is_manual) && !$template->is_manual) {
-                        return __('Template', 'gamb-duplica-wp') . ' ' . $template->name;
+                        return __('Template', 'gamb-wp-migrator') . ' ' . $template->name;
                     }
                 }
 
-                return __('Manual', 'gamb-duplica-wp');
-            case GAMB_DUPLICA_WP_PackageType::SCHEDULED:
-                return __('Schedule', 'gamb-duplica-wp');
-            case GAMB_DUPLICA_WP_PackageType::RUN_NOW:
-                return __('Schedule (Run Now)', 'gamb-duplica-wp');
+                return __('Manual', 'gamb-wp-migrator');
+            case GAMB_WP_MIGRATOR_PackageType::SCHEDULED:
+                return __('Schedule', 'gamb-wp-migrator');
+            case GAMB_WP_MIGRATOR_PackageType::RUN_NOW:
+                return __('Schedule (Run Now)', 'gamb-wp-migrator');
             default:
-                return __('Unknown', 'gamb-duplica-wp');
+                return __('Unknown', 'gamb-wp-migrator');
         }
     }
 
@@ -2741,7 +2741,7 @@ class GAMB_DUPLICA_WP_Package
     {
         if ($this->active_storage_id != -1) {
             if (($storage = AbstractStorageEntity::getById($this->active_storage_id)) === false) {
-                GAMB_DUPLICA_WP_Log::traceError("Active storage for Backup {$this->ID} is {$this->active_storage_id} but it's coming back false so resetting.");
+                GAMB_WP_MIGRATOR_Log::traceError("Active storage for Backup {$this->ID} is {$this->active_storage_id} but it's coming back false so resetting.");
                 $this->active_storage_id = -1;
                 $this->save();
             }
@@ -2826,13 +2826,13 @@ class GAMB_DUPLICA_WP_Package
      *
      *  @return void
      *
-     *  @see GAMB_DUPLICA_WP_Package::GetActive
+     *  @see GAMB_WP_MIGRATOR_Package::GetActive
      **/
     public static function set_manual_template_from_post($post = null)
     {
         if (isset($post)) {
             $post                  = stripslashes_deep($post);
-            $mtemplate             = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
+            $mtemplate             = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
             $mtemplate->components = BuildComponents::getFromInput($post);
 
             if (isset($post['package_name_format'])) {
@@ -2841,8 +2841,8 @@ class GAMB_DUPLICA_WP_Package
 
             if (isset($post['filter-paths'])) {
                 $post_filter_paths               = SnapUtil::sanitizeNSChars($post['filter-paths']);
-                $mtemplate->archive_filter_dirs  = GAMB_DUPLICA_WP_Archive::parseDirectoryFilter($post_filter_paths);
-                $mtemplate->archive_filter_files = GAMB_DUPLICA_WP_Archive::parseFileFilter($post_filter_paths);
+                $mtemplate->archive_filter_dirs  = GAMB_WP_MIGRATOR_Archive::parseDirectoryFilter($post_filter_paths);
+                $mtemplate->archive_filter_files = GAMB_WP_MIGRATOR_Archive::parseFileFilter($post_filter_paths);
             } else {
                 $mtemplate->archive_filter_dirs  = '';
                 $mtemplate->archive_filter_files = '';
@@ -2851,7 +2851,7 @@ class GAMB_DUPLICA_WP_Package
             $filter_sites = !empty($post['mu-exclude']) ? $post['mu-exclude'] : '';
             if (isset($post['filter-exts'])) {
                 $post_filter_exts               = sanitize_text_field($post['filter-exts']);
-                $mtemplate->archive_filter_exts = GAMB_DUPLICA_WP_Archive::parseExtensionFilter($post_filter_exts);
+                $mtemplate->archive_filter_exts = GAMB_WP_MIGRATOR_Archive::parseExtensionFilter($post_filter_exts);
             } else {
                 $mtemplate->archive_filter_exts = '';
             }
@@ -2880,7 +2880,7 @@ class GAMB_DUPLICA_WP_Package
                     $mtemplate->installer_opts_secure_on = $secureOn;
                     break;
                 default:
-                    throw new Exception(__('Select valid secure mode', 'gamb-duplica-wp'));
+                    throw new Exception(__('Select valid secure mode', 'gamb-wp-migrator'));
             }
 
             $mtemplate->installerPassowrd = isset($post['secure-pass']) ? SnapUtil::sanitizeNSCharsNewlineTrim($post['secure-pass']) : '';
@@ -2920,10 +2920,10 @@ class GAMB_DUPLICA_WP_Package
     public static function set_temporary_package_from_template_and_storages($template_id, $storage_ids)
     {
         // Use the manual template for the data while the $template_id is used just to record where it originally came from
-        $manual_template = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
+        $manual_template = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
         if ($manual_template != null) {
             $package = new self(
-                GAMB_DUPLICA_WP_PackageType::MANUAL,
+                GAMB_WP_MIGRATOR_PackageType::MANUAL,
                 $storage_ids,
                 $manual_template
             );
@@ -2940,7 +2940,7 @@ class GAMB_DUPLICA_WP_Package
             self::save_temporary_package($package);
             return $package;
         } else {
-            GAMB_DUPLICA_WP_Log::trace("Manual template doesn't exist!");
+            GAMB_WP_MIGRATOR_Log::trace("Manual template doesn't exist!");
             return null;
         }
     }
@@ -2953,7 +2953,7 @@ class GAMB_DUPLICA_WP_Package
     protected function saveTemporary()
     {
         $this->cleanObjectBeforeSave();
-        $this->version = GambDuplicaWP_PRO_VERSION;
+        $this->version = GambWPMigrator_PRO_VERSION;
         $this->updated = gmdate("Y-m-d H:i:s");
         update_option(
             self::OPT_ACTIVE,
@@ -3005,13 +3005,13 @@ class GAMB_DUPLICA_WP_Package
 
         $package = self::get_temporary_package();
         if ($property == 'Status') {
-            do_action('gamb-duplica-wp_pro_package_before_set_status', $package, $value);
+            do_action('gamb-wp-migrator_pro_package_before_set_status', $package, $value);
         }
         $reflectionClass = new ReflectionClass($package);
         $reflectionClass->getProperty($property)->setValue($package, $value);
         self::save_temporary_package($package, false);
         if ($property == 'Status') {
-            do_action('gamb-duplica-wp_pro_package_after_set_status', $package, $value);
+            do_action('gamb-wp-migrator_pro_package_after_set_status', $package, $value);
         }
     }
 
@@ -3025,18 +3025,18 @@ class GAMB_DUPLICA_WP_Package
     public function set_status($status)
     {
         if (!is_numeric($status) || $status < -6 || $status > 100) {
-            GAMB_DUPLICA_WP_Log::error("Package SetStatus did not receive a proper code.");
+            GAMB_WP_MIGRATOR_Log::error("Package SetStatus did not receive a proper code.");
         }
 
         // execute hooks only if status has changed
         $doHook = ($this->Status !== $status);
         if ($doHook) {
-            do_action('gamb-duplica-wp_pro_package_before_set_status', $this, $status);
+            do_action('gamb-wp-migrator_pro_package_before_set_status', $this, $status);
         }
         $this->Status = $status;
         $this->update(); // alwais update Backup
         if ($doHook) {
-            do_action('gamb-duplica-wp_pro_package_after_set_status', $this, $status);
+            do_action('gamb-wp-migrator_pro_package_after_set_status', $this, $status);
         }
     }
 
@@ -3055,13 +3055,13 @@ class GAMB_DUPLICA_WP_Package
 
         $this->cleanObjectBeforeSave();
         $this->updatePackageFlags();
-        $this->version = GambDuplicaWP_PRO_VERSION;
+        $this->version = GambWPMigrator_PRO_VERSION;
         $this->updated = gmdate("Y-m-d H:i:s");
 
         $packageObj = JsonSerialize::serialize($this, JSON_PRETTY_PRINT | JsonSerialize::JSON_SKIP_CLASS_NAME);
         if (!$packageObj) {
             if ($die) {
-                GAMB_DUPLICA_WP_Log::error("Package SetStatus was unable to serialize Backup object while updating record.");
+                GAMB_WP_MIGRATOR_Log::error("Package SetStatus was unable to serialize Backup object while updating record.");
             }
             return false;
         }
@@ -3100,7 +3100,7 @@ class GAMB_DUPLICA_WP_Package
             ) === false
         ) {
             if ($die) {
-                GAMB_DUPLICA_WP_Log::error("Database update error: " . $wpdb->last_error);
+                GAMB_WP_MIGRATOR_Log::error("Database update error: " . $wpdb->last_error);
             }
             return false;
         }
@@ -3154,11 +3154,11 @@ class GAMB_DUPLICA_WP_Package
      * Gets the active Backup.  The active Backup is defined as the Backup that was lasted saved.
      * Do to cache issues with the built in WP function get_option moved call to a direct DB call.
      *
-     * @see GAMB_DUPLICA_WP_Package::SaveActive
+     * @see GAMB_WP_MIGRATOR_Package::SaveActive
      *
      * @param bool $create_if_not_exists if true create a new Backup if not exists
      *
-     * @return ?GAMB_DUPLICA_WP_Package Retur Backup or null on failure
+     * @return ?GAMB_WP_MIGRATOR_Package Retur Backup or null on failure
      */
     public static function get_temporary_package($create_if_not_exists = true)
     {
@@ -3173,7 +3173,7 @@ class GAMB_DUPLICA_WP_Package
         if (is_object($row)) {
             return self::get_from_json($row->option_value);
         } elseif ($create_if_not_exists) {
-            return new GAMB_DUPLICA_WP_Package();
+            return new GAMB_WP_MIGRATOR_Package();
         } else {
             return null;
         }
@@ -3201,19 +3201,19 @@ class GAMB_DUPLICA_WP_Package
     /**
      * Generate a Backup name from a template
      *
-     * @param ?GAMB_DUPLICA_WP_Package_Template_Entity $template  Template to use
+     * @param ?GAMB_WP_MIGRATOR_Package_Template_Entity $template  Template to use
      * @param int                              $timestamp Timestamp
      *
      * @return string
      */
     protected function getNameFromFormat(
-        ?GAMB_DUPLICA_WP_Package_Template_Entity $template = null,
+        ?GAMB_WP_MIGRATOR_Package_Template_Entity $template = null,
         $timestamp = 0
     ) {
         $nameFormat = new NameFormat();
         $nameFormat->setTimestamp($timestamp);
         $nameFormat->setScheduleId($this->schedule_id);
-        if ($template instanceof GAMB_DUPLICA_WP_Package_Template_Entity) {
+        if ($template instanceof GAMB_WP_MIGRATOR_Package_Template_Entity) {
             $nameFormat->setFormat($template->package_name_format);
             $nameFormat->setTemplateId($template->getId());
         }
@@ -3230,17 +3230,17 @@ class GAMB_DUPLICA_WP_Package
     public static function safe_tmp_cleanup($purge_temp_archives = false)
     {
         if ($purge_temp_archives) {
-            $dir = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/*_archive.zip.*";
+            $dir = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/*_archive.zip.*";
             foreach (glob($dir) as $file_path) {
                 unlink($file_path);
             }
-            $dir = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/*_archive.daf.*";
+            $dir = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/*_archive.daf.*";
             foreach (glob($dir) as $file_path) {
                 unlink($file_path);
             }
         } else {
             //Remove all temp files that are 24 hours old
-            $dir   = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/*";
+            $dir   = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/*";
             $files = glob($dir);
             if ($files !== false) {
                 foreach ($files as $file_path) {
@@ -3248,7 +3248,7 @@ class GAMB_DUPLICA_WP_Package
                         continue;
                     }
                     // Cut back to keeping things around for just 15 min
-                    if (filemtime($file_path) <= time() - GAMB_DUPLICA_WP_Constants::TEMP_CLEANUP_SECONDS) {
+                    if (filemtime($file_path) <= time() - GAMB_WP_MIGRATOR_Constants::TEMP_CLEANUP_SECONDS) {
                         SnapIO::rrmdir($file_path);
                     }
                 }
@@ -3267,7 +3267,7 @@ class GAMB_DUPLICA_WP_Package
     {
         //Delete all files now
         if ($all) {
-            $dir = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/*";
+            $dir = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/*";
             foreach (glob($dir) as $file) {
                 if (basename($file) === 'index.php') {
                     continue;
@@ -3276,23 +3276,23 @@ class GAMB_DUPLICA_WP_Package
             }
         } else {
             // Remove scan files that are 24 hours old
-            $dir = GambDuplicaWP_PRO_SSDIR_PATH_TMP . "/*_scan.json";
+            $dir = GambWPMigrator_PRO_SSDIR_PATH_TMP . "/*_scan.json";
             foreach (glob($dir) as $file) {
-                if (filemtime($file) <= time() - GAMB_DUPLICA_WP_Constants::TEMP_CLEANUP_SECONDS) {
+                if (filemtime($file) <= time() - GAMB_WP_MIGRATOR_Constants::TEMP_CLEANUP_SECONDS) {
                     SnapIO::rrmdir($file);
                 }
             }
         }
 
         // Clean up extras directory if it is still hanging around
-        $extras_directory = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . '/extras';
+        $extras_directory = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP) . '/extras';
         if (file_exists($extras_directory)) {
             try {
                 if (!SnapIO::rrmdir($extras_directory)) {
                     throw new Exception('Failed to delete: ' . $extras_directory);
                 }
             } catch (Exception $ex) {
-                GAMB_DUPLICA_WP_Log::trace("Couldn't recursively delete {$extras_directory}");
+                GAMB_WP_MIGRATOR_Log::trace("Couldn't recursively delete {$extras_directory}");
             }
         }
 
@@ -3306,13 +3306,13 @@ class GAMB_DUPLICA_WP_Package
      */
     private function build_cleanup()
     {
-        $files = SnapIO::regexGlob(GambDuplicaWP_PRO_SSDIR_PATH_TMP);
+        $files = SnapIO::regexGlob(GambWPMigrator_PRO_SSDIR_PATH_TMP);
         if (count($files) > 0) {
             $filesToStore = [
                 $this->Installer->getInstallerLocalName(),
                 $this->Archive->File,
             ];
-            $newPath      = GambDuplicaWP_PRO_SSDIR_PATH;
+            $newPath      = GambWPMigrator_PRO_SSDIR_PATH;
 
             foreach ($files as $file) {
                 $fileName = basename($file);
@@ -3336,7 +3336,7 @@ class GAMB_DUPLICA_WP_Package
                 }
             }
         }
-        $this->set_status(GAMB_DUPLICA_WP_PackageStatus::COPIEDPACKAGE);
+        $this->set_status(GAMB_WP_MIGRATOR_PackageStatus::COPIEDPACKAGE);
     }
 
     /**
@@ -3432,12 +3432,12 @@ class GAMB_DUPLICA_WP_Package
      *
      * @param string $archiveName Archive filename
      *
-     * @return ?GAMB_DUPLICA_WP_Package Return Backup or null on failure
+     * @return ?GAMB_WP_MIGRATOR_Package Return Backup or null on failure
      */
     public static function getByArchiveName($archiveName)
     {
         global $wpdb;
-        if (!preg_match(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, $archiveName, $matches)) {
+        if (!preg_match(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, $archiveName, $matches)) {
             return null;
         }
 
@@ -3471,7 +3471,7 @@ class GAMB_DUPLICA_WP_Package
      * Get recent unique $uploadInfos with giving highest priority to the latest one uploadInfo
      * if two or more uploadInfo of the same storage type exists
      *
-     * @return GAMB_DUPLICA_WP_Package_Upload_Info[]
+     * @return GAMB_WP_MIGRATOR_Package_Upload_Info[]
      */
     private function getRecentUploadInfos(): array
     {
@@ -3494,7 +3494,7 @@ class GAMB_DUPLICA_WP_Package
     public static function getTableName()
     {
         global $wpdb;
-        return $wpdb->base_prefix . "gamb_duplica_wp_backups";
+        return $wpdb->base_prefix . "gamb_wp_migrator_backups";
     }
 
     /**

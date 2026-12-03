@@ -23,6 +23,6 @@
     }
 
     DupProImportInstaller.init();
-    GambDuplicaWPTooltip.load();
+    GambWPMigratorTooltip.load();
 
 })(jQuery);

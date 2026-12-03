@@ -6,7 +6,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
  *
  * @package DupicatorPro\classes
  */
-class GAMB_DUPLICA_WP_Archive_Filter_Scope_Base
+class GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base
 {
     /** @var string[] All internal storage items that we decide to filter */
     public $Core = [];
@@ -40,7 +40,7 @@ class GAMB_DUPLICA_WP_Archive_Filter_Scope_Base
     public function addUnreadableItem($item)
     {
         $this->unreadableCount++;
-        if ($this->unreadableCount <= GambDuplicaWP_PRO_SCAN_MAX_UNREADABLE_COUNT) {
+        if ($this->unreadableCount <= GambWPMigrator_PRO_SCAN_MAX_UNREADABLE_COUNT) {
             $this->Unreadable[] = $item;
         }
     }
@@ -59,7 +59,7 @@ class GAMB_DUPLICA_WP_Archive_Filter_Scope_Base
  *
  * @package DupicatorPro\classes
  */
-class GAMB_DUPLICA_WP_Archive_Filter_Scope_Directory extends GAMB_DUPLICA_WP_Archive_Filter_Scope_Base
+class GAMB_WP_MIGRATOR_Archive_Filter_Scope_Directory extends GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base
 {
     /**
      * @var string[] Directories containing other WordPress installs
@@ -76,7 +76,7 @@ class GAMB_DUPLICA_WP_Archive_Filter_Scope_Directory extends GAMB_DUPLICA_WP_Arc
  *
  * @package DupicatorPro\classes
  */
-class GAMB_DUPLICA_WP_Archive_Filter_Scope_File extends GAMB_DUPLICA_WP_Archive_Filter_Scope_Base
+class GAMB_WP_MIGRATOR_Archive_Filter_Scope_File extends GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base
 {
     /**
      * @var array<array<string,mixed>> Items that are too large
@@ -89,15 +89,15 @@ class GAMB_DUPLICA_WP_Archive_Filter_Scope_File extends GAMB_DUPLICA_WP_Archive_
  *
  * @package DupicatorPro\classes
  */
-class GAMB_DUPLICA_WP_Archive_Filter_Info
+class GAMB_WP_MIGRATOR_Archive_Filter_Info
 {
-    /** @var ?GAMB_DUPLICA_WP_Archive_Filter_Scope_Directory Contains all folder filter info */
+    /** @var ?GAMB_WP_MIGRATOR_Archive_Filter_Scope_Directory Contains all folder filter info */
     public $Dirs;
-    /** @var ?GAMB_DUPLICA_WP_Archive_Filter_Scope_File Contains all folder filter info */
+    /** @var ?GAMB_WP_MIGRATOR_Archive_Filter_Scope_File Contains all folder filter info */
     public $Files;
-    /** @var ?GAMB_DUPLICA_WP_Archive_Filter_Scope_Base Contains all folder filter info */
+    /** @var ?GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base Contains all folder filter info */
     public $Exts;
-    /** @var null|array<string,mixed>|GAMB_DUPLICA_WP_Tree_files tree size structure for client jstree */
+    /** @var null|array<string,mixed>|GAMB_WP_MIGRATOR_Tree_files tree size structure for client jstree */
     public $TreeSize;
 
     /**
@@ -143,20 +143,20 @@ class GAMB_DUPLICA_WP_Archive_Filter_Info
             "Instance",
         ];
         if (is_null($this->Dirs)) {
-            $this->Dirs = new GAMB_DUPLICA_WP_Archive_Filter_Scope_Directory();
+            $this->Dirs = new GAMB_WP_MIGRATOR_Archive_Filter_Scope_Directory();
         } else {
             $this->resetMember($this->Dirs, $exclude);
         }
 
         if (is_null($this->Files)) {
-            $this->Files = new GAMB_DUPLICA_WP_Archive_Filter_Scope_File();
+            $this->Files = new GAMB_WP_MIGRATOR_Archive_Filter_Scope_File();
         } else {
             $this->resetMember($this->Files, $exclude);
         }
 
-        $this->Exts = new GAMB_DUPLICA_WP_Archive_Filter_Scope_Base();
+        $this->Exts = new GAMB_WP_MIGRATOR_Archive_Filter_Scope_Base();
         if ($initTreeObjs) {
-            $this->TreeSize = new GAMB_DUPLICA_WP_Tree_files(ABSPATH, false);
+            $this->TreeSize = new GAMB_WP_MIGRATOR_Tree_files(ABSPATH, false);
         } else {
             $this->TreeSize = null;
         }

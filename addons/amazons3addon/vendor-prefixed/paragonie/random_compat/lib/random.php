@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP;
+namespace VendorGambWPMigrator;
 
 /**
  * Random_* Compatibility Library

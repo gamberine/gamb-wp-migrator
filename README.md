@@ -1,6 +1,6 @@
-# Gamb Duplica WP
+# Gamb WP Migrator
 
-![Gamb Duplica WP](assets/img/gamb-duplica-wp-header-logo.svg)
+![Gamb WP Migrator](assets/img/gamb-wp-migrator-header-logo.svg)
 
 Extensão para WordPress destinada à criação de cópias de segurança e à preparação de pacotes de recuperação e migração. O projeto mantém código, documentação, auditoria e distribuição em repositório independente.
 
@@ -30,19 +30,23 @@ Os serviços comerciais e de tradução associados ao domínio não configurado 
 
 O requisito mínimo validado é **PHP 8.1**. O requisito 7.4 herdado da base foi corrigido porque bibliotecas incorporadas utilizam sintaxe posterior. A homologação local utiliza PHP 8.3.26.
 
+## Identidade e atualização
+
+A renomeação altera também identificadores internos, tabelas, opções, hooks, diretório do plugin e armazenamento. Não há migração automática de instalações anteriores. Valide a transição em homologação e preserve os backups e configurações anteriores. Os pacotes e tags de versões anteriores representam o código histórico, anterior à renomeação.
+
 ## Instalação
 
-1. Baixe o ZIP instalável e `SHA256SUMS` em [Releases](https://github.com/gamberine/gamb-duplica-wp/releases).
+1. Baixe o ZIP instalável e `SHA256SUMS` em [Releases](https://github.com/gamberine/gamb-wp-migrator/releases).
 2. Confira o SHA-256 do pacote.
 3. Instale em ambiente de homologação por **Plugins > Adicionar plugin > Enviar plugin**.
-4. Ative **Gamb Duplica WP**, confira os diagnósticos e defina o mecanismo de arquivamento.
+4. Ative **Gamb WP Migrator**, confira os diagnósticos e defina o mecanismo de arquivamento.
 5. Gere uma cópia, aguarde a conclusão, baixe os arquivos e ensaie a recuperação em ambiente isolado.
 
 A instalação não altera o PHP do servidor. Na ausência de `ZipArchive`, o mecanismo **ZIP PHP** utiliza o PclZip já distribuído pelo WordPress. Requer PHP de 64 bits, zlib, hash e diretório temporário privado gravável. ZIP32 aceita até 65.534 entradas e menos de 4 GiB no arquivo e na soma dos conteúdos descompactados. AES e ZIP64 exigem ZipArchive; solicitações incompatíveis são recusadas. Consulte [ZIP portátil](docs/PORTABLE-ZIP.md).
 
 ## Arquivos e proteção
 
-O diretório padrão desta distribuição é `wp-content/gamb-duplica-wp-backups`. Arquivos anteriores em `backups-dup-pro` não são adotados, migrados nem removidos automaticamente. As tabelas próprias utilizam os sufixos `gamb_duplica_wp_backups` e `gamb_duplica_wp_entities`, além do prefixo definido pelo WordPress.
+O diretório padrão desta distribuição é `wp-content/gamb-wp-migrator-backups`. Arquivos anteriores em `backups-dup-pro` não são adotados, migrados nem removidos automaticamente. As tabelas próprias utilizam os sufixos `gamb_wp_migrator_backups` e `gamb_wp_migrator_entities`, além do prefixo definido pelo WordPress.
 
 Backups podem conter banco de dados, configurações, credenciais e documentos reservados. O diretório deve impedir acesso HTTP direto. O Apache utiliza as regras geradas; outros servidores exigem configuração equivalente. Os downloads assinados utilizam tokens e devem ser tratados como credenciais de acesso temporário. Os cabeçalhos de download impedem armazenamento em cache público.
 
@@ -52,7 +56,7 @@ A conferência ZIP verifica abertura consistente, caminhos relativos, duplicidad
 
 Na auditoria local, um pacote de **32.449.207 bytes** chegou ao estado concluído. Foram conferidos **6.403 arquivos**, distribuídos em **7.514 entradas**, sem falha de CRC. O SQL exportado foi importado em outro banco isolado, com **18 tabelas**; os registros de conteúdo e seus metadados coincidiram com a origem do ensaio. Arquivos selecionados foram extraídos e comparados por SHA-256.
 
-A versão 5.1.0 possui 59 verificações sem ZipArchive e 65 com a extensão nativa, incluindo arquivos corrompidos, caminhos inseguros, duplicidades, continuação do pacote, diretórios, nomes UTF-8 e recusa de criptografia indisponível. Os ensaios anteriores de SQL e recuperação acima permanecem identificados como auditoria da versão 5.0.x. A integração contínua verifica PHP 8.1, 8.2, 8.3 e 8.4; consulte o resultado do commit em [Actions](https://github.com/gamberine/gamb-duplica-wp/actions).
+A versão 5.1.0 possui 59 verificações sem ZipArchive e 65 com a extensão nativa, incluindo arquivos corrompidos, caminhos inseguros, duplicidades, continuação do pacote, diretórios, nomes UTF-8 e recusa de criptografia indisponível. Os ensaios anteriores de SQL e recuperação acima permanecem identificados como auditoria da versão 5.0.x. A integração contínua verifica PHP 8.1, 8.2, 8.3 e 8.4; consulte o resultado do commit em [Actions](https://github.com/gamberine/gamb-wp-migrator/actions).
 
 Consulte [Auditoria](docs/AUDIT.md), [Operação e recuperação](docs/OPERATIONS.md), [Registro de versões](CHANGELOG.md), [Segurança](SECURITY.md) e [Contribuição](CONTRIBUTING.md).
 

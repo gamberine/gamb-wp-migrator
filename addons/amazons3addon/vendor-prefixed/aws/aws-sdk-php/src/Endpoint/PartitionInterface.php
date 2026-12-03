@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint;
 
 /**
  * Represents a section of the AWS cloud.

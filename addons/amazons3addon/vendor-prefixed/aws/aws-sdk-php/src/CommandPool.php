@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromisorInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\EachPromise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromisorInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\EachPromise;
 /**
  * Sends and iterator of commands concurrently using a capped pool size.
  *
@@ -80,7 +80,7 @@ class CommandPool implements PromisorInterface
      * @param array              $config   Configuration options.
      *
      * @return array
-     * @see \VendorGambDuplicaWP\Aws\CommandPool::__construct for available configuration options.
+     * @see \VendorGambWPMigrator\Aws\CommandPool::__construct for available configuration options.
      */
     public static function batch(AwsClientInterface $client, $commands, array $config = [])
     {

@@ -11,15 +11,15 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescUsers;
-use GambDuplicaWP\Libs\Snap\SnapDB;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescUsers;
+use GambWPMigrator\Libs\Snap\SnapDB;
 
 class DUPX_DB_Functions
 {
-    const TABLE_NAME_GambDuplicaWP_PACKAGES = 'gamb_duplica_wp_backups';
-    const TABLE_NAME_DUPLICAT_ENTITIES   = 'gamb_duplica_wp_entities';
+    const TABLE_NAME_GambWPMigrator_PACKAGES = 'gamb_wp_migrator_backups';
+    const TABLE_NAME_DUPLICAT_ENTITIES   = 'gamb_wp_migrator_entities';
     const TABLE_NAME_WP_USERS            = 'users';
     const TABLE_NAME_WP_USERMETA         = 'usermeta';
 
@@ -455,7 +455,7 @@ class DUPX_DB_Functions
         if (is_null($prefix)) {
             $prefix = PrmMng::getInstance()->getValue(PrmMng::PARAM_DB_TABLE_PREFIX);
         }
-        return $prefix . self::TABLE_NAME_GambDuplicaWP_PACKAGES;
+        return $prefix . self::TABLE_NAME_GambWPMigrator_PACKAGES;
     }
 
     /**
@@ -779,16 +779,16 @@ class DUPX_DB_Functions
     }
 
     /**
-     * Returns the gamb-duplica-wp Pro version if it exists, otherwise false
+     * Returns the gamb-wp-migrator Pro version if it exists, otherwise false
      *
      * @param string $prefix table prefix
      *
-     * @return false|string gamb-duplica-wp Pro version
+     * @return false|string gamb-wp-migrator Pro version
      */
-    public function getGambDuplicaWPVersion($prefix)
+    public function getGambWPMigratorVersion($prefix)
     {
         $optionsTable = self::getOptionsTableName($prefix);
-        $sql          = "SELECT `option_value` FROM `{$optionsTable}` WHERE `option_name` = 'gamb-duplica-wp_pro_plugin_version'";
+        $sql          = "SELECT `option_value` FROM `{$optionsTable}` WHERE `option_name` = 'gamb-wp-migrator_pro_plugin_version'";
 
         if (($queryResult = DUPX_DB::mysqli_query($this->dbh, $sql)) === false || $queryResult->num_rows === 0) {
             return false;
@@ -808,7 +808,7 @@ class DUPX_DB_Functions
     public function getUstatIdentifier($prefix)
     {
         $optionsTable = self::getOptionsTableName($prefix);
-        $sql          = "SELECT `option_value` FROM `{$optionsTable}` WHERE `option_name` = 'gamb-duplica-wp_pro_plugin_data_stats'";
+        $sql          = "SELECT `option_value` FROM `{$optionsTable}` WHERE `option_name` = 'gamb-wp-migrator_pro_plugin_data_stats'";
 
         if (($queryResult = DUPX_DB::mysqli_query($this->dbh, $sql)) === false || $queryResult->num_rows === 0) {
             return '';

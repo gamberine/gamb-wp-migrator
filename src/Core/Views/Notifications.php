@@ -1,12 +1,12 @@
 <?php
 
-namespace GambDuplicaWP\Core\Views;
+namespace GambWPMigrator\Core\Views;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Upgrade\UpgradePlugin;
-use GambDuplicaWP\Core\Views\TplMng;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Upgrade\UpgradePlugin;
+use GambWPMigrator\Core\Views\TplMng;
 
 /**
  * Notifications.
@@ -18,28 +18,28 @@ class Notifications
      *
      * @var string
      */
-    const SOURCE_URL = 'https://notifications.gamb-duplica-wp.com/dp-notifications.json';
+    const SOURCE_URL = 'https://notifications.gamb-wp-migrator.com/dp-notifications.json';
 
     /**
      * WordPress option key containing notification data
      *
      * @var string
      */
-    const GambDuplicaWP_PRO_NOTIFICATIONS_OPT_KEY = 'gamb-duplica-wp_pro_notifications';
+    const GambWPMigrator_PRO_NOTIFICATIONS_OPT_KEY = 'gamb-wp-migrator_pro_notifications';
 
     /**
      * WordPress option key containing notification data
      *
      * @var string
      */
-    const GambDuplicaWP_PRO_BEFORE_PACKAGES_HOOK = 'gamb-duplica-wp_pro_before_packages_table_action';
+    const GambWPMigrator_PRO_BEFORE_PACKAGES_HOOK = 'gamb-wp-migrator_pro_before_packages_table_action';
 
     /**
-     * gamb-duplica-wp notifications dismiss nonce key
+     * gamb-wp-migrator notifications dismiss nonce key
      *
      * @var string
      */
-    const GambDuplicaWP_NOTIFICATION_NONCE_KEY = 'gamb-duplica-wp-notification-dismiss';
+    const GambWPMigrator_NOTIFICATION_NONCE_KEY = 'gamb-wp-migrator-notification-dismiss';
 
     /**
      * Option value.
@@ -57,13 +57,13 @@ class Notifications
     {
         if (
             !CapMng::can(CapMng::CAP_LICENSE, false) ||
-            !GAMB_DUPLICA_WP_Global_Entity::getInstance()->isAmNoticesEnabled()
+            !GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isAmNoticesEnabled()
         ) {
             return;
         }
 
         // Add notification count to menu label.
-        add_filter('gamb-duplica-wp_menu_label_gamb-duplica-wp', function ($label) {
+        add_filter('gamb-wp-migrator_menu_label_gamb-wp-migrator', function ($label) {
             if (self::getCount() === 0) {
                 return $label;
             }
@@ -72,7 +72,7 @@ class Notifications
 
         self::update();
 
-        add_action(self::GambDuplicaWP_PRO_BEFORE_PACKAGES_HOOK, [self::class, 'output']);
+        add_action(self::GambWPMigrator_PRO_BEFORE_PACKAGES_HOOK, [self::class, 'output']);
     }
 
     /**
@@ -102,7 +102,7 @@ class Notifications
                 break;
             }
         }
-        return update_option(self::GambDuplicaWP_PRO_NOTIFICATIONS_OPT_KEY, $option);
+        return update_option(self::GambWPMigrator_PRO_NOTIFICATIONS_OPT_KEY, $option);
     }
 
     /**
@@ -118,7 +118,7 @@ class Notifications
             return self::$option;
         }
 
-        self::$option = get_option(self::GambDuplicaWP_PRO_NOTIFICATIONS_OPT_KEY, [
+        self::$option = get_option(self::GambWPMigrator_PRO_NOTIFICATIONS_OPT_KEY, [
             'update'    => 0,
             'feed'      => [],
             'events'    => [],
@@ -177,7 +177,7 @@ class Notifications
             // 2. license type does not match.
             // 3. notification is expired.
             // 4. notification has already been dismissed.
-            // 5. notification existed before installing gamb-duplica-wp.
+            // 5. notification existed before installing gamb-wp-migrator.
             // (Prevents bombarding the user with notifications after activation).
             if (
                 empty($notification['content']) ||
@@ -270,7 +270,7 @@ class Notifications
 
         $notification = self::verify([$notification]);
         update_option(
-            self::GambDuplicaWP_PRO_NOTIFICATIONS_OPT_KEY,
+            self::GambWPMigrator_PRO_NOTIFICATIONS_OPT_KEY,
             [
                 'update'    => $option['update'],
                 'feed'      => $option['feed'],
@@ -348,7 +348,7 @@ class Notifications
     }
 
     /**
-     * Determine if notification existed before installing gamb-duplica-wp Pro.
+     * Determine if notification existed before installing gamb-wp-migrator Pro.
      *
      * @param mixed[] $notification Notification data.
      *
@@ -387,9 +387,9 @@ class Notifications
          *
          * @param array $data New notification data.
          */
-        $data = (array)apply_filters('gamb-duplica-wp_admin_notifications_update_data', $data);
+        $data = (array)apply_filters('gamb-wp-migrator_admin_notifications_update_data', $data);
 
-        update_option(self::GambDuplicaWP_PRO_NOTIFICATIONS_OPT_KEY, $data);
+        update_option(self::GambWPMigrator_PRO_NOTIFICATIONS_OPT_KEY, $data);
     }
 
     /**
@@ -405,9 +405,9 @@ class Notifications
 
         wp_enqueue_script(
             'dup-admin-notifications',
-            GambDuplicaWP_PRO_PLUGIN_URL . "assets/js/admin-notifications.js",
+            GambWPMigrator_PRO_PLUGIN_URL . "assets/js/admin-notifications.js",
             ['jquery'],
-            GambDuplicaWP_PRO_VERSION,
+            GambWPMigrator_PRO_VERSION,
             true
         );
 
@@ -416,7 +416,7 @@ class Notifications
             'dup_admin_notifications',
             [
                 'ajax_url' => admin_url('admin-ajax.php'),
-                'nonce'    => wp_create_nonce(self::GambDuplicaWP_NOTIFICATION_NONCE_KEY),
+                'nonce'    => wp_create_nonce(self::GambWPMigrator_NOTIFICATION_NONCE_KEY),
             ]
         );
     }
@@ -581,6 +581,6 @@ class Notifications
      */
     private static function getUserAgent()
     {
-        return 'WordPress/' . get_bloginfo('version') . '; ' . get_bloginfo('url') . '; gamb-duplica-wp/Lite-' . GambDuplicaWP_PRO_VERSION;
+        return 'WordPress/' . get_bloginfo('version') . '; ' . get_bloginfo('url') . '; gamb-wp-migrator/Lite-' . GambWPMigrator_PRO_VERSION;
     }
 }

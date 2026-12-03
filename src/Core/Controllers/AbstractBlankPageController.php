@@ -4,14 +4,14 @@
  * Abstract class that manages a blank page.
  * The basic render function doesn't handle anything and all content must be generated in the content, including the wrapper.
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 abstract class AbstractBlankPageController extends AbstractSinglePageController
 {

@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils\Crypt;
+namespace GambWPMigrator\Utils\Crypt;
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
-//GAMB_DUPLICA_WP_Crypt
+//GAMB_WP_MIGRATOR_Crypt
 class CryptCustom implements CryptInterface
 {
     const AUTO_SALT_LEN = 32;

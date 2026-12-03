@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Core\Models;
+namespace GambWPMigrator\Core\Models;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\Snap\SnapLog;
 use Error;
 use Exception;
 use wpdb;
@@ -43,7 +43,7 @@ class AbstractEntityList extends AbstractEntity
 
             $result = static::getEntityFromJson($row['data'], $row);
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace(SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::trace(SnapLog::getTextException($e));
             $result = false;
         }
 
@@ -189,7 +189,7 @@ class AbstractEntityList extends AbstractEntity
                 call_user_func($callback, $entity);
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace(SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::trace(SnapLog::getTextException($e));
             return false;
         }
 
@@ -208,7 +208,7 @@ class AbstractEntityList extends AbstractEntity
         $result = self::listCallback(function ($entity) use ($numDeleted): void {
             /** @var static $entity */
             if ($entity->delete() === false) {
-                GAMB_DUPLICA_WP_Log::trace('Can\'t delete entity ' . $entity->getId());
+                GAMB_WP_MIGRATOR_Log::trace('Can\'t delete entity ' . $entity->getId());
             } else {
                 $numDeleted++;
             }

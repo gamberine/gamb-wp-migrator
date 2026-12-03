@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Signature;
+namespace VendorGambWPMigrator\Aws\Signature;
 
-use VendorGambDuplicaWP\Aws\Credentials\Credentials;
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Credentials\Credentials;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 class S3ExpressSignature extends S3SignatureV4
 {
     public function signRequest(RequestInterface $request, CredentialsInterface $credentials, $signingService = 's3express')

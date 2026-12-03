@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointProviderV2;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointV2SerializerTrait;
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetEndpoint;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointProviderV2;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointV2SerializerTrait;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetEndpoint;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Serializes a query protocol request.
  * @internal

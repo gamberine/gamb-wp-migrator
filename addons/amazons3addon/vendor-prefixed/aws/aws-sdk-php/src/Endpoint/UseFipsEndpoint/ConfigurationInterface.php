@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint\UseFipsEndpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint\UseFipsEndpoint;
 
 interface ConfigurationInterface
 {

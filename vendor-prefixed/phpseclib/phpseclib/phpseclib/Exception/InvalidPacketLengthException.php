@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\phpseclib3\Exception;
+namespace VendorGambWPMigrator\phpseclib3\Exception;
 
 /**
  * Indicates an absent or malformed packet length header

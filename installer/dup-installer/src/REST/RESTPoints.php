@@ -1,17 +1,17 @@
 <?php
 
-namespace GambDuplicaWP\Installer\REST;
+namespace GambWPMigrator\Installer\REST;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\WpOrg\Requests\Response;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\WpOrg\Requests\Response;
 
 class RESTPoints
 {
-    const GambDuplicaWP_NAMESPACE = 'gamb-duplica-wp/v1/';
+    const GambWPMigrator_NAMESPACE = 'gamb-wp-migrator/v1/';
 
     /** @var string */
     private $nonce = '';
@@ -210,6 +210,6 @@ class RESTPoints
      */
     private function getRestUrl($subPath = '')
     {
-        return $this->url ? $this->url . '/' . self::GambDuplicaWP_NAMESPACE . $subPath : '';
+        return $this->url ? $this->url . '/' . self::GambWPMigrator_NAMESPACE . $subPath : '';
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
 /**
  * This class contains a list of built-in Guzzle request options.

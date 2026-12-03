@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\ImportPageController;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GambWPMigrator\Controllers\ImportPageController;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -33,10 +33,10 @@ switch ($tplData['viewMode']) {
     <table class="dup-import-avail-packs packages-list">
         <thead>
             <tr>
-                <th class="name"><?php esc_html_e("Backups", 'gamb-duplica-wp'); ?></th>
-                <th class="size"><?php esc_html_e("Size", 'gamb-duplica-wp'); ?></th>
-                <th class="created"><?php esc_html_e("Created", 'gamb-duplica-wp'); ?></th>
-                <th class="funcs"><?php esc_html_e("Status", 'gamb-duplica-wp'); ?></th>
+                <th class="name"><?php esc_html_e("Backups", 'gamb-wp-migrator'); ?></th>
+                <th class="size"><?php esc_html_e("Size", 'gamb-wp-migrator'); ?></th>
+                <th class="created"><?php esc_html_e("Created", 'gamb-wp-migrator'); ?></th>
+                <th class="funcs"><?php esc_html_e("Status", 'gamb-wp-migrator'); ?></th>
             </tr>
         </thead>
         <tbody>

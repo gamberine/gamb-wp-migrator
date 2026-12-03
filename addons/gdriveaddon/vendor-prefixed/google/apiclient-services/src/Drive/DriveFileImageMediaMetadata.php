@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class DriveFileImageMediaMetadata extends \VendorGambDuplicaWP\Google\Model
+class DriveFileImageMediaMetadata extends \VendorGambWPMigrator\Google\Model
 {
     /**
      * @var float
@@ -397,4 +397,4 @@ class DriveFileImageMediaMetadata extends \VendorGambDuplicaWP\Google\Model
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(DriveFileImageMediaMetadata::class, 'VendorGambDuplicaWP\Google_Service_Drive_DriveFileImageMediaMetadata');
+class_alias(DriveFileImageMediaMetadata::class, 'VendorGambWPMigrator\Google_Service_Drive_DriveFileImageMediaMetadata');

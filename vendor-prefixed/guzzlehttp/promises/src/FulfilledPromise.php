@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Promise;
+namespace VendorGambWPMigrator\GuzzleHttp\Promise;
 
 /**
  * A promise that has been fulfilled.

@@ -2,19 +2,19 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\ProBase\License;
+namespace GambWPMigrator\Addons\ProBase\License;
 
-use GambDuplicaWP\Addons\ProBase\DrmHandler;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Views\AdminNotices;
+use GambWPMigrator\Addons\ProBase\DrmHandler;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Views\AdminNotices;
 
 class LicenseNotices
 {
@@ -27,7 +27,7 @@ class LicenseNotices
     {
         add_action('admin_init', [self::class, 'adminInit']);
 
-        $path = plugin_basename(GambDuplicaWP____FILE);
+        $path = plugin_basename(GambWPMigrator____FILE);
 
         // Important to make this priority 11 or greater to ensure the version cache is up to date by EDD
         add_action("after_plugin_row_{$path}", [self::class, 'noLicenseDisplay'], 11, 2);
@@ -57,7 +57,7 @@ class LicenseNotices
         $latest_version = License::getLatestVersion();
 
         // Only display this message when there is no update message
-        if (($latest_version === false) || version_compare(GambDuplicaWP_PRO_VERSION, $latest_version, '>=')) {
+        if (($latest_version === false) || version_compare(GambWPMigrator_PRO_VERSION, $latest_version, '>=')) {
             $error_string = null;
 
             $licenseSettingsUrl = SettingsPageController::getInstance()->getMenuLink(
@@ -69,22 +69,22 @@ class LicenseNotices
                 case LicenseData::STATUS_SITE_INACTIVE:
                     $error_string = sprintf(
                         esc_html_x(
-                            'Your gamb-duplica-wp Pro license key is invalid so you aren\'t getting important updates! 
+                            'Your gamb-wp-migrator Pro license key is invalid so you aren\'t getting important updates!
                             %1$sActivate your license%2$s or %3$spurchase a license%4$s.',
                             '1,3: <a> tag, 2,4: </a> tag',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<a href="' . esc_url($licenseSettingsUrl) . '">',
                         '</a>',
-                        '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL . 'pricing/') . '">',
+                        '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_BLOG_URL . 'pricing/') . '">',
                         '</a>'
                     );
                     break;
                 case LicenseData::STATUS_EXPIRED:
                     $error_string = sprintf(
                         __(
-                            'Your gamb-duplica-wp Pro license key has expired so you aren\'t getting important updates! %1$sRenew your license now%2$s',
-                            'gamb-duplica-wp'
+                            'Your gamb-wp-migrator Pro license key has expired so you aren\'t getting important updates! %1$sRenew your license now%2$s',
+                            'gamb-wp-migrator'
                         ),
                         '<a target="_blank" href="' . esc_url(License::getLicenseCheckoutURL()) . '">',
                         '</a>'
@@ -99,15 +99,15 @@ class LicenseNotices
             } elseif (!CapMng::can(CapMng::CAP_LICENSE, false)) {
                 // Overwrite error message if the user does not have the license capability
                 $error_string =  esc_html__(
-                    'gamb-duplica-wp Pro license key is not activated. Please contact the gamb-duplica-wp license manager to activate it.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator Pro license key is not activated. Please contact the gamb-wp-migrator license manager to activate it.',
+                    'gamb-wp-migrator'
                 );
             }
 
             ob_start();
             ?>
             <script>
-                jQuery("[data-slug=\'gamb-duplica-wp\']").addClass("update");
+                jQuery("[data-slug=\'gamb-wp-migrator\']").addClass("update");
             </script>
             <tr style="border-top-color:black" class="plugin-update-tr active">
                 <td colspan="4" class="plugin-update colspanchange">
@@ -151,7 +151,7 @@ class LicenseNotices
             return;
         }
 
-        if (file_exists(GambDuplicaWP_PRO_SSDIR_PATH . "/ovr.dup")) {
+        if (file_exists(GambWPMigrator_PRO_SSDIR_PATH . "/ovr.dup")) {
             return;
         }
 
@@ -188,7 +188,7 @@ class LicenseNotices
      */
     private static function showInvalidStandardNag()
     {
-        $problem_text = esc_html__('missing', 'gamb-duplica-wp');
+        $problem_text = esc_html__('missing', 'gamb-wp-migrator');
 
         $htmlMsg = TplMng::getInstance()->render(
             'licensing/notices/inactive_message',
@@ -261,7 +261,7 @@ class LicenseNotices
      */
     private static function showMultisiteDRMAlert()
     {
-        $problem_text = esc_html__('missing', 'gamb-duplica-wp');
+        $problem_text = esc_html__('missing', 'gamb-wp-migrator');
 
         $htmlMsg = TplMng::getInstance()->render(
             'licensing/notices/drm_multisite_msg',

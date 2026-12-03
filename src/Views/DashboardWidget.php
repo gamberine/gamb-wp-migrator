@@ -1,15 +1,15 @@
 <?php
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 
 /**
  * Dashboard widget
@@ -19,7 +19,7 @@ class DashboardWidget
     const LAST_PACKAGE_TIME_WARNING            = 86400; // 24 hours
     const LAST_PACKAGES_LIMIT                  = 3;
     const RECOMMENDED_PLUGIN_ENABLED           = false;
-    const RECOMMENDED_PLUGIN_DISMISSED_OPT_KEY = 'gamb-duplica-wp_recommended_plugin_dismissed';
+    const RECOMMENDED_PLUGIN_DISMISSED_OPT_KEY = 'gamb-wp-migrator_recommended_plugin_dismissed';
 
     /**
      * Add the dashboard widget
@@ -47,8 +47,8 @@ class DashboardWidget
         }
 
         wp_add_dashboard_widget(
-            'gamb-duplica-wp_dashboard_widget',
-            __('gamb-duplica-wp', 'gamb-duplica-wp'),
+            'gamb-wp-migrator_dashboard_widget',
+            __('gamb-wp-migrator', 'gamb-wp-migrator'),
             [
                 self::class,
                 'renderContent',
@@ -100,12 +100,12 @@ class DashboardWidget
      */
     protected static function renderRecentlyPackages()
     {
-        /** @var GAMB_DUPLICA_WP_Package[] */
-        $packages = GAMB_DUPLICA_WP_Package::get_packages_by_status(
+        /** @var GAMB_WP_MIGRATOR_Package[] */
+        $packages = GAMB_WP_MIGRATOR_Package::get_packages_by_status(
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ],
             self::LAST_PACKAGES_LIMIT,
@@ -113,16 +113,16 @@ class DashboardWidget
             'created DESC'
         );
 
-        $totalsIds = GAMB_DUPLICA_WP_Package::get_ids_by_status(
+        $totalsIds = GAMB_WP_MIGRATOR_Package::get_ids_by_status(
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
 
-        $failuresIds = GAMB_DUPLICA_WP_Package::get_ids_by_status(
+        $failuresIds = GAMB_WP_MIGRATOR_Package::get_ids_by_status(
             [
                 [
                     'op'     => '<',
@@ -151,13 +151,13 @@ class DashboardWidget
         if (($storages = AbstractStorageEntity::getIds()) === false) {
             $storages = [];
         }
-        if (($templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAllWithoutManualMode()) === false) {
+        if (($templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAllWithoutManualMode()) === false) {
             $templates = [];
         }
-        if (($schedules = GAMB_DUPLICA_WP_Schedule_Entity::getIds()) === false) {
+        if (($schedules = GAMB_WP_MIGRATOR_Schedule_Entity::getIds()) === false) {
             $schedules = [];
         }
-        $schedulesEnabled = GAMB_DUPLICA_WP_Schedule_Entity::get_active();
+        $schedulesEnabled = GAMB_WP_MIGRATOR_Schedule_Entity::get_active();
 
         $nextRunTime = -1;
         foreach ($schedulesEnabled as $schedule) {
@@ -170,7 +170,7 @@ class DashboardWidget
 
         if (
             ($recoverId = RecoveryPackage::getRecoverPackageId()) !== false &&
-            ($recoverPackage = GAMB_DUPLICA_WP_Package::get_by_id($recoverId)) !== false
+            ($recoverPackage = GAMB_WP_MIGRATOR_Package::get_by_id($recoverId)) !== false
         ) {
             $recoverTime       = (int) strtotime($recoverPackage->getCreated());
             $recoverDate       = date_i18n(get_option('date_format'), $recoverTime);
@@ -200,16 +200,16 @@ class DashboardWidget
      */
     public static function getLastBackupString()
     {
-        if (GAMB_DUPLICA_WP_Package::isPackageRunning()) {
-            return '<span class="spinner"></span> <b>' . esc_html__('A Backup Is Currently Running.', 'gamb-duplica-wp') . '</b>';
+        if (GAMB_WP_MIGRATOR_Package::isPackageRunning()) {
+            return '<span class="spinner"></span> <b>' . esc_html__('A Backup Is Currently Running.', 'gamb-wp-migrator') . '</b>';
         }
 
-        /** @var GAMB_DUPLICA_WP_Package[] */
-        $lastPackage = GAMB_DUPLICA_WP_Package::get_packages_by_status(
+        /** @var GAMB_WP_MIGRATOR_Package[] */
+        $lastPackage = GAMB_WP_MIGRATOR_Package::get_packages_by_status(
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ],
             1,
@@ -218,7 +218,7 @@ class DashboardWidget
         );
 
         if (empty($lastPackage)) {
-            return '<b>' . esc_html__('No backups have been created yet.', 'gamb-duplica-wp') . '</b>';
+            return '<b>' . esc_html__('No backups have been created yet.', 'gamb-wp-migrator') . '</b>';
         }
 
         $createdTime = date_i18n(get_option('date_format'), (int) strtotime($lastPackage[0]->getCreated()));
@@ -230,7 +230,7 @@ class DashboardWidget
         }
 
         $timeDiff = sprintf(
-            _x('%s ago', '%s represents the time diff, eg. 2 days', 'gamb-duplica-wp'),
+            _x('%s ago', '%s represents the time diff, eg. 2 days', 'gamb-wp-migrator'),
             $lastPackage[0]->getPackageLife('human')
         );
 
@@ -249,25 +249,25 @@ class DashboardWidget
     {
         $plugins = [
             'google-analytics-for-wordpress/googleanalytics.php' => [
-                'name' => __('MonsterInsights', 'gamb-duplica-wp'),
+                'name' => __('MonsterInsights', 'gamb-wp-migrator'),
                 'slug' => 'google-analytics-for-wordpress',
                 'more' => 'https://www.monsterinsights.com/',
                 'pro'  => ['file' => 'google-analytics-premium/googleanalytics-premium.php'],
             ],
             'all-in-one-seo-pack/all_in_one_seo_pack.php'        => [
-                'name' => __('AIOSEO', 'gamb-duplica-wp'),
+                'name' => __('AIOSEO', 'gamb-wp-migrator'),
                 'slug' => 'all-in-one-seo-pack',
                 'more' => 'https://aioseo.com/',
                 'pro'  => ['file' => 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php'],
             ],
             'coming-soon/coming-soon.php'                        => [
-                'name' => __('SeedProd', 'gamb-duplica-wp'),
+                'name' => __('SeedProd', 'gamb-wp-migrator'),
                 'slug' => 'coming-soon',
                 'more' => 'https://www.seedprod.com/',
                 'pro'  => ['file' => 'seedprod-coming-soon-pro-5/seedprod-coming-soon-pro-5.php'],
             ],
             'wp-mail-smtp/wp_mail_smtp.php'                      => [
-                'name' => __('WP Mail SMTP', 'gamb-duplica-wp'),
+                'name' => __('WP Mail SMTP', 'gamb-wp-migrator'),
                 'slug' => 'wp-mail-smtp',
                 'more' => 'https://wpmailsmtp.com/',
                 'pro'  => ['file' => 'wp-mail-smtp-pro/wp_mail_smtp.php'],

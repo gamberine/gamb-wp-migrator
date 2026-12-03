@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create;
+namespace GambWPMigrator\Package\Create;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Package\Create\DupArchive\PackageDupArchiveCreateState;
-use GambDuplicaWP\Package\Create\DupArchive\PackageDupArchiveExpandState;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Package\Create\DupArchive\PackageDupArchiveCreateState;
+use GambWPMigrator\Package\Create\DupArchive\PackageDupArchiveExpandState;
 
 /**
  * Backup build progress
@@ -63,18 +63,18 @@ class BuildProgress
     /**
      * Set build mode
      *
-     * @return int Return enum GAMB_DUPLICA_WP_Archive_Build_Mode
+     * @return int Return enum GAMB_WP_MIGRATOR_Archive_Build_Mode
      */
     public function setBuildMode()
     {
         if ($this->current_build_mode == -1) {
-            GAMB_DUPLICA_WP_Log::trace('set build mode');
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            GAMB_WP_MIGRATOR_Log::trace('set build mode');
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $global->set_build_mode(true);
             $this->current_build_mode        = $global->getBuildMode();
             $this->current_build_compression = $global->archive_compression;
         } else {
-            GAMB_DUPLICA_WP_Log::trace("Build mode already set to $this->current_build_mode");
+            GAMB_WP_MIGRATOR_Log::trace("Build mode already set to $this->current_build_mode");
         }
 
         return $this->current_build_mode;

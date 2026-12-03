@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Help;
+namespace GambWPMigrator\Utils\Help;
 
 class Category
 {

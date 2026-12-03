@@ -5,7 +5,7 @@
  *
  * @package Requests\Utilities
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
 /**
  * Capability interface declaring the known capabilities.

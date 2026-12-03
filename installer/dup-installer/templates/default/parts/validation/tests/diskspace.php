@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -26,7 +26,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
 <div class="sub-title">DETAILS</div>
 <p>
-    gamb-duplica-wp needs at least enough disk space to be able to host the package file and the extracted files.<br>
+    gamb-wp-migrator needs at least enough disk space to be able to host the package file and the extracted files.<br>
     The available free disk space is <b><?php echo $freeSpace; ?></b>, the required disk space should at least be <b><?php echo $requiredSpace; ?></b>.
 </p>
 

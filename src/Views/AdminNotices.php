@@ -1,20 +1,20 @@
 <?php
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
 use Closure;
-use GAMB_DUPLICA_WP_Server;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Models\RecommendedFix;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Utils\Autoloader;
-use GambDuplicaWP\Utils\Support\SupportToolkit;
+use GAMB_WP_MIGRATOR_Server;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Models\RecommendedFix;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Utils\Autoloader;
+use GambWPMigrator\Utils\Support\SupportToolkit;
 use Exception;
 
 /**
@@ -22,13 +22,13 @@ use Exception;
  */
 class AdminNotices
 {
-    const OPTION_KEY_INSTALLER_HASH_NOTICE          = 'gamb-duplica-wp_pro_inst_hash_notice';
-    const OPTION_KEY_ACTIVATE_PLUGINS_AFTER_INSTALL = 'gamb-duplica-wp_pro_activate_plugins_after_installation';
-    const OPTION_KEY_MIGRATION_SUCCESS_NOTICE       = 'gamb-duplica-wp_pro_migration_success';
-    const OPTION_KEY_S3_CONTENTS_FETCH_FAIL_NOTICE  = 'gamb-duplica-wp_pro_s3_contents_fetch_fail';
-    const OPTION_KEY_FAILED_DOWNLOAD_NOTICE         = 'gamb-duplica-wp_pro_failed_download_notice';
-    const QUICK_FIX_NOTICE                          = 'gamb-duplica-wp_pro_quick_fix_notice';
-    const FAILED_SCHEDULE_NOTICE                    = 'gamb-duplica-wp_pro_failed_schedule_notice';
+    const OPTION_KEY_INSTALLER_HASH_NOTICE          = 'gamb-wp-migrator_pro_inst_hash_notice';
+    const OPTION_KEY_ACTIVATE_PLUGINS_AFTER_INSTALL = 'gamb-wp-migrator_pro_activate_plugins_after_installation';
+    const OPTION_KEY_MIGRATION_SUCCESS_NOTICE       = 'gamb-wp-migrator_pro_migration_success';
+    const OPTION_KEY_S3_CONTENTS_FETCH_FAIL_NOTICE  = 'gamb-wp-migrator_pro_s3_contents_fetch_fail';
+    const OPTION_KEY_FAILED_DOWNLOAD_NOTICE         = 'gamb-wp-migrator_pro_failed_download_notice';
+    const QUICK_FIX_NOTICE                          = 'gamb-wp-migrator_pro_quick_fix_notice';
+    const FAILED_SCHEDULE_NOTICE                    = 'gamb-wp-migrator_pro_failed_schedule_notice';
     const GEN_INFO_NOTICE                           = 0;
     const GEN_SUCCESS_NOTICE                        = 1;
     const GEN_WARNING_NOTICE                        = 2;
@@ -109,7 +109,7 @@ class AdminNotices
      */
     public static function addonInitFailNotice()
     {
-        if (\GambDuplicaWP\Core\Addons\AddonsManager::getInstance()->isAddonsReady()) {
+        if (\GambWPMigrator\Core\Addons\AddonsManager::getInstance()->isAddonsReady()) {
             return;
         }
 
@@ -118,12 +118,12 @@ class AdminNotices
         }
         ob_start();
         ?>
-        <strong>gamb-duplica-wp Pro</strong>
+        <strong>gamb-wp-migrator Pro</strong>
         <hr>
         <p>
             <?php _e(
                 'The plugin cannot be activated due to problems during initialization. Please reinstall the plugin deleting the current installation',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ); ?>
         </p>
         <?php
@@ -141,7 +141,7 @@ class AdminNotices
      */
     public static function unhookThirdPartyNotices($hook)
     {
-        if (!ControllersManager::getInstance()->isGambDuplicaWPPage()) {
+        if (!ControllersManager::getInstance()->isGambWPMigratorPage()) {
             return;
         }
 
@@ -198,18 +198,18 @@ class AdminNotices
         }
 
         $errorMessage = __(
-            '<strong>gamb-duplica-wp Pro</strong> was unable to fetch the contents of the S3 bucket to remove old Backups.',
-            'gamb-duplica-wp'
+            '<strong>gamb-wp-migrator Pro</strong> was unable to fetch the contents of the S3 bucket to remove old Backups.',
+            'gamb-wp-migrator'
         ) . "<hr><br>" .
         sprintf(
             __(
                 '<strong>RECOMMENDATION:</strong> Please make sure your S3 bucket settings are aligned with our 
                 %1$sStep-by-Step guide%2$s and %3$sUser Bucket Policy%4$s.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<a target="_blank" href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'amazon-s3-step-by-step">',
+            '<a target="_blank" href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'amazon-s3-step-by-step">',
             '</a>',
-            '<a target="_blank" href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'amazon-s3-step-by-step">',
+            '<a target="_blank" href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'amazon-s3-step-by-step">',
             '</a>'
         );
 
@@ -232,7 +232,7 @@ class AdminNotices
      */
     public static function orphanedPackagesNotice()
     {
-        $orphan_info = GAMB_DUPLICA_WP_Server::getOrphanedPackageInfo();
+        $orphan_info = GAMB_WP_MIGRATOR_Server::getOrphanedPackageInfo();
         if (
             $orphan_info['count'] < 1 ||
             !ControllersManager::isCurrentPage(ControllersManager::PACKAGES_SUBMENU_SLUG)
@@ -243,7 +243,7 @@ class AdminNotices
         self::displayGeneralAdminNotice(
             TplMng::getInstance()->render('parts/packages/notices/orphaned_packages', [
                 'count' => $orphan_info['count'],
-                'size'  => GAMB_DUPLICA_WP_U::byteSize($orphan_info['size']),
+                'size'  => GAMB_WP_MIGRATOR_U::byteSize($orphan_info['size']),
                 'url'   => ToolsPageController::getInstance()->getMenuLink(
                     ToolsPageController::L2_SLUG_GENERAL,
                     null,
@@ -303,9 +303,9 @@ class AdminNotices
                 'There was a problem downloading the backup, please try downloading it again. If the issue persists, %1$scontact support%2$s
                 with the %3$s attached to the ticket.',
                 '1: open link tag, 2: close link tag, 3: diagnostic data link with label or link to instructions to download the Backup logs',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<a href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL . 'my-account/support/') . '" target="_blank">',
+            '<a href="' . esc_url(GambWPMigrator_PRO_BLOG_URL . 'my-account/support/') . '" target="_blank">',
             '</a>',
             SupportToolkit::getDiagnosticInfoLinks(['package'])
         );
@@ -332,22 +332,22 @@ class AdminNotices
             return;
         }
         $schedulesUrl = ControllersManager::getMenuLink(ControllersManager::SCHEDULES_SUBMENU_SLUG);
-        $img_url      = plugins_url('gamb-duplica-wp/assets/img/warning.png');
+        $img_url      = plugins_url('gamb-wp-migrator/assets/img/warning.png');
         $clear_url    = SnapURL::getCurrentUrl();
         $clear_url    = SnapURL::appendQueryValue($clear_url, 'dup_pro_clear_schedule_failure', 1);
         $clear_url    = SnapURL::appendQueryValue($clear_url, 'nonce', wp_create_nonce('dup_pro_clear_schedule_failure'));
         $html         = "<img src='" . esc_url($img_url) . "' style='float:left; padding:0 10px 0 5px' />" .
-            sprintf(esc_html__('%1$sWarning! A gamb-duplica-wp Pro scheduled backup has failed.%2$s', 'gamb-duplica-wp'), '<b>', '</b> <br/>') .
+            sprintf(esc_html__('%1$sWarning! A gamb-wp-migrator Pro scheduled backup has failed.%2$s', 'gamb-wp-migrator'), '<b>', '</b> <br/>') .
             sprintf(
                 esc_html__(
                     'This message will continue to be displayed until a %1$sscheduled build%2$s successfully runs. ',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 "<a href='" . esc_url($schedulesUrl) . "'>",
                 '</a> '
             ) .
             sprintf(
-                esc_html__('To ignore and clear this message %1$sclick here%2$s', 'gamb-duplica-wp'),
+                esc_html__('To ignore and clear this message %1$sclick here%2$s', 'gamb-wp-migrator'),
                 "<a href='" . esc_url($clear_url) . "'>",
                 '</a>.<br/>'
             );
@@ -379,19 +379,19 @@ class AdminNotices
 
         $system_global = SystemGlobalEntity::getInstance();
         $html          = '<b class="title"><i class="fa fa-exclamation-circle fa-3 color-alert" ></i> ' .
-            __('gamb-duplica-wp Pro Errors Detected', 'gamb-duplica-wp') .
+            __('gamb-wp-migrator Pro Errors Detected', 'gamb-wp-migrator') .
             '</b>';
-        $html         .= '<p>' . __('Backup build error(s) were encountered.  Click the button(s) in the', 'gamb-duplica-wp') .
-            ' <i>' . __('Necessary Actions', 'gamb-duplica-wp') . '</i> ' . __('section to reconfigure gamb-duplica-wp Pro.', 'gamb-duplica-wp') . "</p>";
+        $html         .= '<p>' . __('Backup build error(s) were encountered.  Click the button(s) in the', 'gamb-wp-migrator') .
+            ' <i>' . __('Necessary Actions', 'gamb-wp-migrator') . '</i> ' . __('section to reconfigure gamb-wp-migrator Pro.', 'gamb-wp-migrator') . "</p>";
         $html         .= '<p>';
-        $html         .= '<b>' . __('Error(s):', 'gamb-duplica-wp') . ' </b>';
+        $html         .= '<b>' . __('Error(s):', 'gamb-wp-migrator') . ' </b>';
         $html         .= '</p>';
         $html         .= '<ul style="list-style: disc; padding-left: 40px">';
         foreach ($system_global->recommended_fixes as $fix) {
             $html .= '<li>' . $fix->error_text . '</li>';
         }
         $html .= '</ul>';
-        $html .= '<b>' . __('Necessary Action(s):', 'gamb-duplica-wp') . ' </b>';
+        $html .= '<b>' . __('Necessary Action(s):', 'gamb-wp-migrator') . ' </b>';
         foreach ($system_global->recommended_fixes as $fix) {
             if ($fix->recommended_fix_type == RecommendedFix::TYPE_FIX) {
                 $html .= '<p id ="quick-fix-' . $fix->id . '">'
@@ -400,7 +400,7 @@ class AdminNotices
                     . 'data-param="' . esc_attr((string) json_encode($fix->parameter2)) . '" '
                     . 'data-id="' . $fix->id . '" data-toggle="#quick-fix-' . $fix->id . '">'
                     . "<i class='fa fa-wrench' aria-hidden='true'></i>&nbsp; "
-                    . __('Resolve This', 'gamb-duplica-wp')
+                    . __('Resolve This', 'gamb-wp-migrator')
                     . '</button>'
                     . $fix->parameter1
                     . '</p>';
@@ -536,10 +536,10 @@ class AdminNotices
             update_option(AdminNotices::OPTION_KEY_ACTIVATE_PLUGINS_AFTER_INSTALL, $pluginsToActive);
         }
 
-        $html = "<img src='" . esc_url(plugins_url('gamb-duplica-wp/assets/img/warning.png')) . "' style='float:left; padding:0 10px 0 5px' />" .
+        $html = "<img src='" . esc_url(plugins_url('gamb-wp-migrator/assets/img/warning.png')) . "' style='float:left; padding:0 10px 0 5px' />" .
                 "<div style='margin-left: 70px;'><p><b>" .
-                __('Warning!', 'gamb-duplica-wp') . "</b> " . __('Migration Almost Complete!', 'gamb-duplica-wp') . "<br/>" .
-               __('Plugin(s) listed here must be activated, Please activate them:', 'gamb-duplica-wp') . "</p><ul>";
+                __('Warning!', 'gamb-wp-migrator') . "</b> " . __('Migration Almost Complete!', 'gamb-wp-migrator') . "<br/>" .
+               __('Plugin(s) listed here must be activated, Please activate them:', 'gamb-wp-migrator') . "</p><ul>";
         foreach ($shouldBeActivated as $slug => $title) {
             if (is_multisite()) {
                 $activateURL = network_admin_url('plugins.php?action=activate&plugin=' . $slug);
@@ -547,7 +547,7 @@ class AdminNotices
                 $activateURL = admin_url('plugins.php?action=activate&plugin=' . $slug);
             }
             $activateURL = wp_nonce_url($activateURL, 'activate-plugin_' . $slug);
-            $anchorTitle = sprintf(__('Activate %s', 'gamb-duplica-wp'), $title);
+            $anchorTitle = sprintf(__('Activate %s', 'gamb-wp-migrator'), $title);
             $html       .= '<li><a href="' . esc_attr($activateURL) . '" title="' . esc_attr($anchorTitle) . '">' .
                 esc_attr($title) . '</a></li>';
         }

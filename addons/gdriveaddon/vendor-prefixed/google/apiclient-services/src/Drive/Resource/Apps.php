@@ -15,10 +15,10 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive\Resource;
+namespace VendorGambWPMigrator\Google\Service\Drive\Resource;
 
-use VendorGambDuplicaWP\Google\Service\Drive\App;
-use VendorGambDuplicaWP\Google\Service\Drive\AppList;
+use VendorGambWPMigrator\Google\Service\Drive\App;
+use VendorGambWPMigrator\Google\Service\Drive\AppList;
 /**
  * The "apps" collection of methods.
  * Typical usage is:
@@ -27,7 +27,7 @@ use VendorGambDuplicaWP\Google\Service\Drive\AppList;
  *   $apps = $driveService->apps;
  *  </code>
  */
-class Apps extends \VendorGambDuplicaWP\Google\Service\Resource
+class Apps extends \VendorGambWPMigrator\Google\Service\Resource
 {
     /**
      * Gets a specific app. (apps.get)
@@ -35,7 +35,7 @@ class Apps extends \VendorGambDuplicaWP\Google\Service\Resource
      * @param string $appId The ID of the app.
      * @param array $optParams Optional parameters.
      * @return App
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function get($appId, $optParams = [])
     {
@@ -62,7 +62,7 @@ class Apps extends \VendorGambDuplicaWP\Google\Service\Resource
      * 47, with some extensions from Unicode's LDML format
      * (http://www.unicode.org/reports/tr35/).
      * @return AppList
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function listApps($optParams = [])
     {
@@ -72,4 +72,4 @@ class Apps extends \VendorGambDuplicaWP\Google\Service\Resource
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(Apps::class, 'VendorGambDuplicaWP\Google_Service_Drive_Resource_Apps');
+class_alias(Apps::class, 'VendorGambWPMigrator\Google_Service_Drive_Resource_Apps');

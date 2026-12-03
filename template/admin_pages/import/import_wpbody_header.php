@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\SubMenuItem;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\SubMenuItem;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string,mixed> $tplData
  * @var string $pageTitle
  */
@@ -35,7 +35,7 @@ $importSettingsUrl = $ctrlMng->getMenuLink(
 $items            = [];
 $item             = new SubMenuItem(
     'mode-upload-tab',
-    __('Import File', 'gamb-duplica-wp'),
+    __('Import File', 'gamb-wp-migrator'),
     '',
     true
 );
@@ -46,7 +46,7 @@ $items[]          = $item;
 
 $item             = new SubMenuItem(
     'mode-remote-tab',
-    __('Import Link', 'gamb-duplica-wp'),
+    __('Import Link', 'gamb-wp-migrator'),
     '',
     true
 );
@@ -57,7 +57,7 @@ $items[]          = $item;
 
 $item         = new SubMenuItem(
     'import-settings',
-    __('Settings', 'gamb-duplica-wp'),
+    __('Settings', 'gamb-wp-migrator'),
     '',
     true
 );

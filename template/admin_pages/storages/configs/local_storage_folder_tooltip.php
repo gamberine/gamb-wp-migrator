@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var LocalStorage $storage
  */
@@ -30,18 +30,18 @@ $storageFolder = $tplData["storageFolder"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 
-<?php esc_html_e("Where to store on the server hosting this site.", 'gamb-duplica-wp'); ?><br>
+<?php esc_html_e("Where to store on the server hosting this site.", 'gamb-wp-migrator'); ?><br>
 <?php
     printf(
         esc_html_x(
             'The folder can be either a child of the home directory (%1$s) or be outside it as well.',
             '%1$s represents the home directory path',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<b>' . esc_html(GambDuplicaWP_pro_get_home_path()) . '</b>'
+        '<b>' . esc_html(GambWPMigrator_pro_get_home_path()) . '</b>'
     ); ?><br>
-<?php esc_html_e("On Linux servers start with '/' (e.g. /mypath). On Windows use drive letters (e.g. E:/mypath).", 'gamb-duplica-wp'); ?><br>
-<?php esc_html_e("If you are unsure of the path, contact your hosting provider.", 'gamb-duplica-wp'); ?><br>
+<?php esc_html_e("On Linux servers start with '/' (e.g. /mypath). On Windows use drive letters (e.g. E:/mypath).", 'gamb-wp-migrator'); ?><br>
+<?php esc_html_e("If you are unsure of the path, contact your hosting provider.", 'gamb-wp-migrator'); ?><br>
 <br>
-<b><?php esc_html_e('Note: This will not store to your local computer unless that is where this web-site is hosted.', 'gamb-duplica-wp'); ?></b><br>
+<b><?php esc_html_e('Note: This will not store to your local computer unless that is where this web-site is hosted.', 'gamb-wp-migrator'); ?></b><br>
 

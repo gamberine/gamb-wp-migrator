@@ -1,27 +1,27 @@
 jQuery(document).ready(function ($) {
-    if (typeof GambDuplicaWP === 'undefined') {
-        GambDuplicaWP = {};
-        GambDuplicaWP.Help = {};
+    if (typeof GambWPMigrator === 'undefined') {
+        GambWPMigrator = {};
+        GambWPMigrator.Help = {};
     }
 
-    GambDuplicaWP.Help.Data = null;
+    GambWPMigrator.Help.Data = null;
 
-    GambDuplicaWP.Help.isDataLoaded = function() {
-        return GambDuplicaWP.Help.Data !== null;
+    GambWPMigrator.Help.isDataLoaded = function() {
+        return GambWPMigrator.Help.Data !== null;
     };
 
-    GambDuplicaWP.Help.ToggleCategory = function(categoryHeader) {
+    GambWPMigrator.Help.ToggleCategory = function(categoryHeader) {
         $(categoryHeader).find(".fa-angle-right").toggleClass("fa-rotate-90");
-        $(categoryHeader).siblings(".gamb-duplica-wp-help-article-list").slideToggle();
-        $(categoryHeader).siblings(".gamb-duplica-wp-help-category-list").slideToggle();
+        $(categoryHeader).siblings(".gamb-wp-migrator-help-article-list").slideToggle();
+        $(categoryHeader).siblings(".gamb-wp-migrator-help-category-list").slideToggle();
     };
 
-    GambDuplicaWP.Help.Search = function(search) {
-        let results   = $("#gamb-duplica-wp-help-search-results");
-        let noResults = $("#gamb-duplica-wp-help-search-results-empty");
-        let context   = $("#gamb-duplica-wp-context-articles");
-        let articles  = $(".gamb-duplica-wp-help-article");
-        let regex     = GambDuplicaWP.Help.GetRegex(search);
+    GambWPMigrator.Help.Search = function(search) {
+        let results   = $("#gamb-wp-migrator-help-search-results");
+        let noResults = $("#gamb-wp-migrator-help-search-results-empty");
+        let context   = $("#gamb-wp-migrator-context-articles");
+        let articles  = $(".gamb-wp-migrator-help-article");
+        let regex     = GambWPMigrator.Help.GetRegex(search);
 
         if (search.length === 0 && regex === null) {
             context.show();
@@ -57,8 +57,8 @@ jQuery(document).ready(function ($) {
         }
     };
 
-    GambDuplicaWP.Help.Load = function(url) {
-        if (GambDuplicaWP.Help.isDataLoaded()) {
+    GambWPMigrator.Help.Load = function(url) {
+        if (GambWPMigrator.Help.isDataLoaded()) {
             return;
         }
 
@@ -66,34 +66,34 @@ jQuery(document).ready(function ($) {
             type: 'GET',
             url: url,
             beforeSend: function(xhr) {
-                GambDuplicaWP.Util.ajaxProgressShow();
+                GambWPMigrator.Util.ajaxProgressShow();
             },
             success: function (result) {
-                GambDuplicaWP.Help.Data = result;
+                GambWPMigrator.Help.Data = result;
                 //because ajax is async we need to open the modal here for first time
-                GambDuplicaWP.Help.Display();
+                GambWPMigrator.Help.Display();
             },
             error: function (result) {
                 DupPro.addAdminMessage(l10nDupDynamicHelp.failedLoad, 'error');
             },
             complete: function () {
-                GambDuplicaWP.Util.ajaxProgressHide();
+                GambWPMigrator.Util.ajaxProgressHide();
             },
         });
     };
 
-    GambDuplicaWP.Help.Display = function() {
-        if (!GambDuplicaWP.Help.isDataLoaded()) {
-            throw 'gamb-duplica-wp.Help.Data is null';
+    GambWPMigrator.Help.Display = function() {
+        if (!GambWPMigrator.Help.isDataLoaded()) {
+            throw 'gamb-wp-migrator.Help.Data is null';
         }
 
-        let box = new GambDuplicaWPModalBox({
-            htmlContent: GambDuplicaWP.Help.Data,
+        let box = new GambWPMigratorModalBox({
+            htmlContent: GambWPMigrator.Help.Data,
         });
         box.open();
     };
 
-    GambDuplicaWP.Help.GetRegex = function(search = '') {
+    GambWPMigrator.Help.GetRegex = function(search = '') {
         let regexStr = '';
         let regex = null;
 
@@ -115,11 +115,11 @@ jQuery(document).ready(function ($) {
     };
 
 
-    $("body").on("click", ".gamb-duplica-wp-help-category header", function() {
-        GambDuplicaWP.Help.ToggleCategory(this);
+    $("body").on("click", ".gamb-wp-migrator-help-category header", function() {
+        GambWPMigrator.Help.ToggleCategory(this);
     });
 
-    $("body").on("keyup", "#gamb-duplica-wp-help-search input", function() {
-        GambDuplicaWP.Help.Search($(this).val().toLowerCase());
+    $("body").on("keyup", "#gamb-wp-migrator-help-search input", function() {
+        GambWPMigrator.Help.Search($(this).val().toLowerCase());
     });
 });

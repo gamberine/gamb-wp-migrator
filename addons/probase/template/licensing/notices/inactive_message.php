@@ -1,25 +1,25 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Views\ViewHelper;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$img_url           = plugins_url('gamb-duplica-wp/assets/img/warning.png');
+$img_url           = plugins_url('gamb-wp-migrator/assets/img/warning.png');
 $problem_text      = $tplData['problem'];
 $licensing_tab_url = ControllersManager::getMenuLink(
     ControllersManager::SETTINGS_SUBMENU_SLUG,
@@ -31,21 +31,21 @@ $licensing_tab_url = ControllersManager::getMenuLink(
     <h3>
         <?php
         printf(
-            esc_html_x('Your gamb-duplica-wp Pro license key is %1$s ...', '%1$s represent the license status', 'gamb-duplica-wp'),
+            esc_html_x('Your gamb-wp-migrator Pro license key is %1$s ...', '%1$s represent the license status', 'gamb-wp-migrator'),
             esc_html($tplData['problem'])
         );
         ?>
     </h3>
-    <?php esc_html_e('You\'re currently missing:', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('You\'re currently missing:', 'gamb-wp-migrator'); ?>
     <ul class="dup-pro-simple-style-disc" >
-        <li><?php esc_html_e('Access to Advanced Features', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Scheduled Backups', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Storages Management', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Templates Management', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('New Features', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Important Updates for Security Patches', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Bug Fixes', 'gamb-duplica-wp'); ?></li>
-        <li><?php esc_html_e('Support Requests', 'gamb-duplica-wp'); ?></li>
+        <li><?php esc_html_e('Access to Advanced Features', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Scheduled Backups', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Storages Management', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Templates Management', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('New Features', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Important Updates for Security Patches', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Bug Fixes', 'gamb-wp-migrator'); ?></li>
+        <li><?php esc_html_e('Support Requests', 'gamb-wp-migrator'); ?></li>
     </ul>
 
     <?php
@@ -53,21 +53,21 @@ $licensing_tab_url = ControllersManager::getMenuLink(
         printf(
             wp_kses(
                 _x(
-                    '<b>Please %1$sActivate Your License%2$s</b>. If you do not have a license key go to %3$sgamb-duplica-wp.com%4$s to get it.',
+                    '<b>Please %1$sActivate Your License%2$s</b>. If you do not have a license key go to %3$sgamb-wp-migrator.com%4$s to get it.',
                     '1 and 2 are opening and 3 and 4 are closing anchor tags (<a> and </a>)',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 ViewHelper::GEN_KSES_TAGS
             ),
             '<a href="' . esc_url($licensing_tab_url) . '">',
             '</a>',
-            '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL . 'my-account') . '">',
+            '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_BLOG_URL . 'my-account') . '">',
             '</a>'
         );
     } else {
         echo '<b>' . esc_html__(
-            'Please contact the gamb-duplica-wp license manager to activate it.',
-            'gamb-duplica-wp'
+            'Please contact the gamb-wp-migrator license manager to activate it.',
+            'gamb-wp-migrator'
         ) . '</b>';
     }
     ?>

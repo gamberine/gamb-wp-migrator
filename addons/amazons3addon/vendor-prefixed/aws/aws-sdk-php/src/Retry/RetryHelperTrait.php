@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Retry;
+namespace VendorGambWPMigrator\Aws\Retry;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\ResultInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\ResultInterface;
 trait RetryHelperTrait
 {
     private function addRetryHeader($request, $retries, $delayBy)

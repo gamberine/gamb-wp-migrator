@@ -3,18 +3,18 @@
 /**
  * Auloader calsses
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /**
- * Autoloader calss, dont user gamb-duplica-wp library here
+ * Autoloader calss, dont user gamb-wp-migrator library here
  */
 final class Autoloader extends AbstractAutoloader
 {
-    const VENDOR_PATH = GambDuplicaWP____PATH . '/vendor-prefixed/';
+    const VENDOR_PATH = GambWPMigrator____PATH . '/vendor-prefixed/';
 
     /**
      * Register autoloader function
@@ -68,7 +68,7 @@ final class Autoloader extends AbstractAutoloader
                 }
             }
         } else {
-            // @todo remove legacy logic in autoloading when gamb-duplica-wp is fully converted.
+            // @todo remove legacy logic in autoloading when gamb-wp-migrator is fully converted.
             $legacyMappging = self::customLegacyMapping();
             $legacyClass    = strtolower(ltrim($className, '\\'));
             if (array_key_exists($legacyClass, $legacyMappging)) {
@@ -108,8 +108,8 @@ final class Autoloader extends AbstractAutoloader
     {
         // the order is important, it is necessary to insert the longest namespaces first
         return [
-            self::ROOT_INSTALLER_NAMESPACE => GambDuplicaWP____PATH . '/installer/dup-installer/src/',
-            self::ROOT_NAMESPACE           => GambDuplicaWP____PATH . '/src/',
+            self::ROOT_INSTALLER_NAMESPACE => GambWPMigrator____PATH . '/installer/dup-installer/src/',
+            self::ROOT_NAMESPACE           => GambWPMigrator____PATH . '/src/',
         ];
     }
 
@@ -147,38 +147,38 @@ final class Autoloader extends AbstractAutoloader
     protected static function customLegacyMapping()
     {
         return [
-            'gamb_duplica_wp_u'                       => GambDuplicaWP____PATH . '/classes/utilities/class.u.php',
-            'gamb_duplica_wp_str'                     => GambDuplicaWP____PATH . '/classes/utilities/class.u.string.php',
-            'gamb_duplica_wp_date'                    => GambDuplicaWP____PATH . '/classes/utilities/class.u.date.php',
-            'gamb_duplica_wp_zip_u'                   => GambDuplicaWP____PATH . '/classes/utilities/class.u.zip.php',
-            'gamb_duplica_wp_validator'               => GambDuplicaWP____PATH . '/classes/utilities/class.u.validator.php',
-            'gamb_duplica_wp_tree_files'              => GambDuplicaWP____PATH . '/classes/utilities/class.u.tree.files.php',
-            'gamb_duplica_wp_mu'                      => GambDuplicaWP____PATH . '/classes/utilities/class.u.multisite.php',
-            'gamb_duplica_wp_global_entity'           => GambDuplicaWP____PATH . '/classes/entities/class.global.entity.php',
-            'gamb_duplica_wp_package_template_entity' => GambDuplicaWP____PATH . '/classes/entities/class.package.template.entity.php',
-            'gamb_duplica_wp_schedule_entity'         => GambDuplicaWP____PATH . '/classes/entities/class.schedule.entity.php',
-            'gamb_duplica_wp_schedule_repeat_types'   => GambDuplicaWP____PATH . '/classes/entities/class.schedule.entity.php',
-            'gamb_duplica_wp_schedule_days'           => GambDuplicaWP____PATH . '/classes/entities/class.schedule.entity.php',
-            'gamb_duplica_wp_secure_global_entity'    => GambDuplicaWP____PATH . '/classes/entities/class.secure.global.entity.php',
-            'gamb_duplica_wp_storage_entity'          => GambDuplicaWP____PATH . '/classes/entities/class.storage.entity.php',
-            'gamb_duplica_wp_package_runner'          => GambDuplicaWP____PATH . '/classes/package/class.pack.runner.php',
-            'gamb_duplica_wp_package'                 => GambDuplicaWP____PATH . '/classes/package/class.pack.php',
-            'gamb_duplica_wp_packagetype'             => GambDuplicaWP____PATH . '/classes/package/class.pack.php',
-            'gamb_duplica_wp_archive'                 => GambDuplicaWP____PATH . '/classes/package/class.pack.archive.php',
-            'gamb_duplica_wp_database'                => GambDuplicaWP____PATH . '/classes/package/class.pack.database.php',
-            'gamb_duplica_wp_installer'               => GambDuplicaWP____PATH . '/classes/package/class.pack.installer.php',
-            'gamb_duplica_wp_custom_host_manager'     => GambDuplicaWP____PATH . '/classes/host/class.custom.host.manager.php',
-            'gamb_duplica_wp_ui_viewstate'            => GambDuplicaWP____PATH . '/classes/ui/class.ui.viewstate.php',
-            'gamb_duplica_wp_ui_dialog'               => GambDuplicaWP____PATH . '/classes/ui/class.ui.dialog.php',
-            'gamb_duplica_wp_ui_messages'             => GambDuplicaWP____PATH . '/classes/ui/class.ui.messages.php',
-            'gamb_duplica_wp_php_log'                 => GambDuplicaWP____PATH . '/classes/class.php.log.php',
-            'gamb_duplica_wp_constants'               => GambDuplicaWP____PATH . '/classes/class.constants.php',
-            'gamb_duplica_wp_db'                      => GambDuplicaWP____PATH . '/classes/class.db.php',
-            'gamb_duplica_wp_log'                     => GambDuplicaWP____PATH . '/classes/class.logging.php',
-            'gamb_duplica_wp_handler'                 => GambDuplicaWP____PATH . '/classes/class.logging.php',
-            'gamb_duplica_wp_server'                  => GambDuplicaWP____PATH . '/classes/class.server.php',
-            'gamb_duplica_wp_package_pagination'      => GambDuplicaWP____PATH . '/classes/class.package.pagination.php',
-            'gamb_duplica_wp_scanvalidator'           => GambDuplicaWP____PATH . '/classes/class.scan.check.php',
+            'gamb_wp_migrator_u'                       => GambWPMigrator____PATH . '/classes/utilities/class.u.php',
+            'gamb_wp_migrator_str'                     => GambWPMigrator____PATH . '/classes/utilities/class.u.string.php',
+            'gamb_wp_migrator_date'                    => GambWPMigrator____PATH . '/classes/utilities/class.u.date.php',
+            'gamb_wp_migrator_zip_u'                   => GambWPMigrator____PATH . '/classes/utilities/class.u.zip.php',
+            'gamb_wp_migrator_validator'               => GambWPMigrator____PATH . '/classes/utilities/class.u.validator.php',
+            'gamb_wp_migrator_tree_files'              => GambWPMigrator____PATH . '/classes/utilities/class.u.tree.files.php',
+            'gamb_wp_migrator_mu'                      => GambWPMigrator____PATH . '/classes/utilities/class.u.multisite.php',
+            'gamb_wp_migrator_global_entity'           => GambWPMigrator____PATH . '/classes/entities/class.global.entity.php',
+            'gamb_wp_migrator_package_template_entity' => GambWPMigrator____PATH . '/classes/entities/class.package.template.entity.php',
+            'gamb_wp_migrator_schedule_entity'         => GambWPMigrator____PATH . '/classes/entities/class.schedule.entity.php',
+            'gamb_wp_migrator_schedule_repeat_types'   => GambWPMigrator____PATH . '/classes/entities/class.schedule.entity.php',
+            'gamb_wp_migrator_schedule_days'           => GambWPMigrator____PATH . '/classes/entities/class.schedule.entity.php',
+            'gamb_wp_migrator_secure_global_entity'    => GambWPMigrator____PATH . '/classes/entities/class.secure.global.entity.php',
+            'gamb_wp_migrator_storage_entity'          => GambWPMigrator____PATH . '/classes/entities/class.storage.entity.php',
+            'gamb_wp_migrator_package_runner'          => GambWPMigrator____PATH . '/classes/package/class.pack.runner.php',
+            'gamb_wp_migrator_package'                 => GambWPMigrator____PATH . '/classes/package/class.pack.php',
+            'gamb_wp_migrator_packagetype'             => GambWPMigrator____PATH . '/classes/package/class.pack.php',
+            'gamb_wp_migrator_archive'                 => GambWPMigrator____PATH . '/classes/package/class.pack.archive.php',
+            'gamb_wp_migrator_database'                => GambWPMigrator____PATH . '/classes/package/class.pack.database.php',
+            'gamb_wp_migrator_installer'               => GambWPMigrator____PATH . '/classes/package/class.pack.installer.php',
+            'gamb_wp_migrator_custom_host_manager'     => GambWPMigrator____PATH . '/classes/host/class.custom.host.manager.php',
+            'gamb_wp_migrator_ui_viewstate'            => GambWPMigrator____PATH . '/classes/ui/class.ui.viewstate.php',
+            'gamb_wp_migrator_ui_dialog'               => GambWPMigrator____PATH . '/classes/ui/class.ui.dialog.php',
+            'gamb_wp_migrator_ui_messages'             => GambWPMigrator____PATH . '/classes/ui/class.ui.messages.php',
+            'gamb_wp_migrator_php_log'                 => GambWPMigrator____PATH . '/classes/class.php.log.php',
+            'gamb_wp_migrator_constants'               => GambWPMigrator____PATH . '/classes/class.constants.php',
+            'gamb_wp_migrator_db'                      => GambWPMigrator____PATH . '/classes/class.db.php',
+            'gamb_wp_migrator_log'                     => GambWPMigrator____PATH . '/classes/class.logging.php',
+            'gamb_wp_migrator_handler'                 => GambWPMigrator____PATH . '/classes/class.logging.php',
+            'gamb_wp_migrator_server'                  => GambWPMigrator____PATH . '/classes/class.server.php',
+            'gamb_wp_migrator_package_pagination'      => GambWPMigrator____PATH . '/classes/class.package.pagination.php',
+            'gamb_wp_migrator_scanvalidator'           => GambWPMigrator____PATH . '/classes/class.scan.check.php',
         ];
     }
 }

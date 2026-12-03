@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GambDuplicaWP\Core\Views\TplMng;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GambWPMigrator\Core\Views\TplMng;
 
 class UnknownStorage extends AbstractStorageEntity
 {
@@ -84,7 +84,7 @@ class UnknownStorage extends AbstractStorageEntity
      */
     public static function getStypeName()
     {
-        return __('Unknown', 'gamb-duplica-wp');
+        return __('Unknown', 'gamb-wp-migrator');
     }
 
     /**
@@ -94,7 +94,7 @@ class UnknownStorage extends AbstractStorageEntity
      */
     public function getLocationString()
     {
-        return __('Unknown', 'gamb-duplica-wp');
+        return __('Unknown', 'gamb-wp-migrator');
     }
 
     /**
@@ -104,7 +104,7 @@ class UnknownStorage extends AbstractStorageEntity
      */
     public function getHtmlLocationLink()
     {
-        return '<span>' . __('Unknown', 'gamb-duplica-wp') . '</span>';
+        return '<span>' . __('Unknown', 'gamb-wp-migrator') . '</span>';
     }
 
     /**
@@ -150,7 +150,7 @@ class UnknownStorage extends AbstractStorageEntity
         ob_start();
         ?>
         <div>
-            <label><?php esc_html_e('Unknown storage type', 'gamb-duplica-wp') ?></label>
+            <label><?php esc_html_e('Unknown storage type', 'gamb-wp-migrator') ?></label>
         </div>
         <?php
         if ($echo) {
@@ -164,15 +164,15 @@ class UnknownStorage extends AbstractStorageEntity
     /**
      * Copy from default
      *
-     * @param GAMB_DUPLICA_WP_Package             $package     the Backup
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $upload_info the upload info
+     * @param GAMB_WP_MIGRATOR_Package             $package     the Backup
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info the upload info
      *
      * @return void
      */
-    public function copyFromDefault(GAMB_DUPLICA_WP_Package $package, GAMB_DUPLICA_WP_Package_Upload_Info $upload_info)
+    public function copyFromDefault(GAMB_WP_MIGRATOR_Package $package, GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info)
     {
-        GAMB_DUPLICA_WP_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . static::getStypeName());
-        GAMB_DUPLICA_WP_Log::infoTrace('Do nothing sot unknown storage type');
+        GAMB_WP_MIGRATOR_Log::infoTrace("Copyng to Storage " . $this->name . '[ID: ' . $this->id . '] type:' . static::getStypeName());
+        GAMB_WP_MIGRATOR_Log::infoTrace('Do nothing sot unknown storage type');
     }
 
     /**
@@ -188,8 +188,8 @@ class UnknownStorage extends AbstractStorageEntity
             return [];
         }
 
-        GAMB_DUPLICA_WP_Log::infoTrace("Attempting to purge old Backups at " . $this->name . '[ID: ' . $this->id . '] type:' . static::getSTypeName());
-        GAMB_DUPLICA_WP_Log::infoTrace('Do nothing sot unknown storage type');
+        GAMB_WP_MIGRATOR_Log::infoTrace("Attempting to purge old Backups at " . $this->name . '[ID: ' . $this->id . '] type:' . static::getSTypeName());
+        GAMB_WP_MIGRATOR_Log::infoTrace('Do nothing sot unknown storage type');
 
         return false;
     }

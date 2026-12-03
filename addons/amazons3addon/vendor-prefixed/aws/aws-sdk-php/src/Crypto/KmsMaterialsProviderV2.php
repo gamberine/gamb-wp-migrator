@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\Aws\Exception\CryptoException;
-use VendorGambDuplicaWP\Aws\Kms\KmsClient;
+use VendorGambWPMigrator\Aws\Exception\CryptoException;
+use VendorGambWPMigrator\Aws\Kms\KmsClient;
 /**
  * Uses KMS to supply materials for encrypting and decrypting data. This
  * V2 implementation should be used with the V2 encryption clients (i.e.

@@ -1,26 +1,26 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\SubMenuItem;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\SubMenuItem;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string,mixed> $tplData
  * @var string $pageTitle
  */
 $pageTitle = $tplData['pageTitle'];
-/** @var GAMB_DUPLICA_WP_Package $package */
+/** @var GAMB_WP_MIGRATOR_Package $package */
 $package = $tplData['package'];
 /** @var string */
 $templateSecondaryPart = ($tplData['templateSecondaryPart'] ?? '');
@@ -33,7 +33,7 @@ $innerPage = $tplData['currentInnerPage'];
 $items        = [];
 $item         = new SubMenuItem(
     PackagesPageController::LIST_INNER_PAGE_LIST,
-    __('Backups', 'gamb-duplica-wp'),
+    __('Backups', 'gamb-wp-migrator'),
     '',
     true
 );
@@ -43,7 +43,7 @@ $items[]      = $item;
 
 $item         = new SubMenuItem(
     PackagesPageController::LIST_INNER_PAGE_DETAILS,
-    __('Details', 'gamb-duplica-wp'),
+    __('Details', 'gamb-wp-migrator'),
     '',
     true
 );
@@ -53,7 +53,7 @@ $items[]      = $item;
 
 $item         = new SubMenuItem(
     PackagesPageController::LIST_INNER_PAGE_TRANSFER,
-    __('Transfer', 'gamb-duplica-wp'),
+    __('Transfer', 'gamb-wp-migrator'),
     '',
     CapMng::can(CapMng::CAP_CREATE, false)
 );
@@ -76,7 +76,7 @@ $items[]      = $item;
 <h1>
     <?php echo esc_html($pageTitle); ?>
 </h1>
-<?php if ($package->Status == GAMB_DUPLICA_WP_PackageStatus::ERROR) { ?>
+<?php if ($package->Status == GAMB_WP_MIGRATOR_PackageStatus::ERROR) { ?>
 <div id='dpro-error' class="error">
     <p>
         <b>
@@ -85,7 +85,7 @@ $items[]      = $item;
                     esc_html_x(
                         'Error encountered building Backup, please review %1$sBackup log%2$s for details.',
                         '1 and 2 are opening and closing anchor tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a target="_blank" href="' . esc_url($package->get_log_url()) . '">',
                     '</a>'
@@ -98,11 +98,11 @@ $items[]      = $item;
                 esc_html_x(
                     'For more help read the %1$sFAQ pages%2$s or submit a %3$shelp ticket%4$s.',
                     '1 and 3 are opening, 2 and 4 are closing anchor/link tags',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_TECH_FAQ_URL) . '">',
+                '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_TECH_FAQ_URL) . '">',
                 '</a>',
-                '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL . 'my-account/support/') . '">',
+                '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_BLOG_URL . 'my-account/support/') . '">',
                 '</a>'
             );
         ?>
@@ -111,9 +111,9 @@ $items[]      = $item;
     <?php
 }
 
-$alertTransferDisabled          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alertTransferDisabled->title   = __('Transfer Error', 'gamb-duplica-wp');
-$alertTransferDisabled->message = __('No Backup in default location so transfer is disabled.', 'gamb-duplica-wp');
+$alertTransferDisabled          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alertTransferDisabled->title   = __('Transfer Error', 'gamb-wp-migrator');
+$alertTransferDisabled->message = __('No Backup in default location so transfer is disabled.', 'gamb-wp-migrator');
 $alertTransferDisabled->initAlert();
 ?>
 <script>

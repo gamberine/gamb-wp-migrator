@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class CommentList extends \VendorGambDuplicaWP\Google\Collection
+class CommentList extends \VendorGambWPMigrator\Google\Collection
 {
     protected $collection_key = 'comments';
     protected $commentsType = Comment::class;
@@ -74,4 +74,4 @@ class CommentList extends \VendorGambDuplicaWP\Google\Collection
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(CommentList::class, 'VendorGambDuplicaWP\Google_Service_Drive_CommentList');
+class_alias(CommentList::class, 'VendorGambWPMigrator\Google_Service_Drive_CommentList');

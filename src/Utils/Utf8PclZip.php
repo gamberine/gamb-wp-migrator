@@ -1,5 +1,5 @@
 <?php
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /** Preserva nomes UTF-8 conforme o sinalizador padrão do formato ZIP. */
 final class Utf8PclZip extends \PclZip

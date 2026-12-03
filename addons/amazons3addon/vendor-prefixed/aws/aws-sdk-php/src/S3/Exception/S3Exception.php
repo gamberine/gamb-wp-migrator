@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Exception;
+namespace VendorGambWPMigrator\Aws\S3\Exception;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
 /**
  * Represents an error interacting with the Amazon Simple Storage Service.
  */

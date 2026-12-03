@@ -1,27 +1,27 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Ajax\ServicesStorage;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Ajax\ServicesStorage;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Schedule_Entity $schedule
+ * @var GAMB_WP_MIGRATOR_Schedule_Entity $schedule
  * @var bool $blur
  */
 
@@ -64,11 +64,11 @@ $baseCopyUrl = ControllersManager::getMenuLink(
     <label for="bulk_action" class="screen-reader-text">Select bulk action</label>
     <select id="bulk_action" class="small" >
         <option value="-1" selected>
-            <?php esc_html_e("Bulk Actions", 'gamb-duplica-wp') ?>
+            <?php esc_html_e("Bulk Actions", 'gamb-wp-migrator') ?>
         </option>
         <?php if (CapMng::can(CapMng::CAP_STORAGE, false)) { ?>
         <option value="<?php echo (int) ServicesStorage::STORAGE_BULK_DELETE; ?>" title="Delete selected storage endpoint(s)">
-            <?php esc_html_e('Delete', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Delete', 'gamb-wp-migrator'); ?>
         </option>
         <?php } ?>
     </select>
@@ -76,14 +76,14 @@ $baseCopyUrl = ControllersManager::getMenuLink(
         type="button"
         id="dup-pack-bulk-apply" 
         class="button hollow secondary small"
-        value="<?php esc_attr_e("Apply", 'gamb-duplica-wp') ?>"
+        value="<?php esc_attr_e("Apply", 'gamb-wp-migrator') ?>"
         onclick="DupPro.Storage.BulkAction()" 
     >
     <span class="separator"></span>
     <?php if (CapMng::can(CapMng::CAP_SETTINGS, false)) { ?>
     <a href="<?php echo esc_url($settingsStorageUrl); ?>"
         class="button hollow secondary small dpro-toolbar-settings"
-        title="<?php esc_attr_e("Storage Settings", 'gamb-duplica-wp'); ?>" 
+        title="<?php esc_attr_e("Storage Settings", 'gamb-wp-migrator'); ?>"
     >
         <i class="fas fa-sliders-h fa-fw"></i>
     </a>
@@ -111,7 +111,7 @@ $baseCopyUrl = ControllersManager::getMenuLink(
                     >
                 </th>
                 <th style='width:275px;'>Name</th>
-                <th><?php esc_html_e('Type', 'gamb-duplica-wp'); ?></th>
+                <th><?php esc_html_e('Type', 'gamb-wp-migrator'); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -131,7 +131,7 @@ $baseCopyUrl = ControllersManager::getMenuLink(
         <tfoot>
             <tr>
                 <th colspan="8" style="text-align:right; font-size:12px">                       
-                    <?php echo esc_html__('Total', 'gamb-duplica-wp') . ': ' . (int) $numStorages; ?>
+                    <?php echo esc_html__('Total', 'gamb-wp-migrator') . ': ' . (int) $numStorages; ?>
                 </th>
             </tr>
         </tfoot>
@@ -140,25 +140,25 @@ $baseCopyUrl = ControllersManager::getMenuLink(
 </form>
 <?php
     //Select Action Alert
-    $alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert1->title   = __('Bulk Action Required', 'gamb-duplica-wp');
-    $alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-duplica-wp');
+    $alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert1->title   = __('Bulk Action Required', 'gamb-wp-migrator');
+    $alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-wp-migrator');
     $alert1->initAlert();
 
     //Select Storage Alert
-    $alert2          = new GAMB_DUPLICA_WP_UI_Dialog();
-    $alert2->title   = __('Selection Required', 'gamb-duplica-wp');
-    $alert2->message = __('Please select at least one storage to delete!', 'gamb-duplica-wp');
+    $alert2          = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $alert2->title   = __('Selection Required', 'gamb-wp-migrator');
+    $alert2->message = __('Please select at least one storage to delete!', 'gamb-wp-migrator');
     $alert2->initAlert();
 
     //Delete Dialog
-    $dlgDelete               = new GAMB_DUPLICA_WP_UI_Dialog();
+    $dlgDelete               = new GAMB_WP_MIGRATOR_UI_Dialog();
     $dlgDelete->height       = 525;
-    $dlgDelete->title        = __('Delete Storage(s)?', 'gamb-duplica-wp');
-    $dlgDelete->progressText = __('Removing Storages, Please Wait...', 'gamb-duplica-wp');
+    $dlgDelete->title        = __('Delete Storage(s)?', 'gamb-wp-migrator');
+    $dlgDelete->progressText = __('Removing Storages, Please Wait...', 'gamb-wp-migrator');
     $dlgDelete->jsCallback   = 'DupPro.Storage.deleteAjax()';
     $dlgDelete->initConfirm();
-    $storage_bulk_action_nonce = wp_create_nonce("gamb-duplica-wp_pro_storage_bulk_actions");
+    $storage_bulk_action_nonce = wp_create_nonce("gamb-wp-migrator_pro_storage_bulk_actions");
 ?>
 <script>
 jQuery(document).ready(function($) {
@@ -232,8 +232,8 @@ jQuery(document).ready(function($) {
         var $content    = $(`#${dlgID}_message`);
 
         html =  (isSingle)
-                ? "<i><?php esc_html_e('Are you sure you want to delete this storage item?', 'gamb-duplica-wp')?></i>"
-                : `<i><?php esc_html_e('Are you sure you want to delete these ${storeCount} storage items?', 'gamb-duplica-wp')?></i>`;
+                ? "<i><?php esc_html_e('Are you sure you want to delete this storage item?', 'gamb-wp-migrator')?></i>"
+                : `<i><?php esc_html_e('Are you sure you want to delete these ${storeCount} storage items?', 'gamb-wp-migrator')?></i>`;
 
         // Build storage item html
         html += '<div class="store-items">';
@@ -246,20 +246,20 @@ jQuery(document).ready(function($) {
         <?php $dlgDelete->showConfirm(); ?>
 
         html  = `<div class="schedule-area">
-                    <b><?php esc_html_e('Linked Schedules', 'gamb-duplica-wp')?>:</b><br/>
-                    <small><?php esc_html_e("Schedules linked to the storage items above", 'gamb-duplica-wp');  ?>:</small>
+                    <b><?php esc_html_e('Linked Schedules', 'gamb-wp-migrator')?>:</b><br/>
+                    <small><?php esc_html_e("Schedules linked to the storage items above", 'gamb-wp-migrator');  ?>:</small>
                     <div class="schedule-progress" id="${dlgID}-schedule-progress">
                         <i class="fas fa-circle-notch fa-spin"></i>
-                        <?php esc_html_e('Finding Schedule Links...  Please wait', 'gamb-duplica-wp')?>
+                        <?php esc_html_e('Finding Schedule Links...  Please wait', 'gamb-wp-migrator')?>
                     </div>
                     <small>
                         <?php
-                            esc_html_e("To remove storage items and unlink schedules click OK. ", 'gamb-duplica-wp');
+                            esc_html_e("To remove storage items and unlink schedules click OK. ", 'gamb-wp-migrator');
                             printf(
                                 esc_html_x(
                                     'Schedules with asterisk%1$s will be deactivated if storage is removed.',
                                     '%1$s is an asterisk symbol',
-                                    'gamb-duplica-wp'
+                                    'gamb-wp-migrator'
                                 ),
                                 '<span class="maroon">*</span>'
                             );
@@ -272,7 +272,7 @@ jQuery(document).ready(function($) {
             let result = DupPro.Storage.getScheduleData(idList);
             (result != null)
                 ? $(`#${dlgID}-schedule-progress`).html(result)
-                : $(`#${dlgID}-schedule-progress`).html("<?php esc_html_e('- No linked schedules found -', 'gamb-duplica-wp')?>");
+                : $(`#${dlgID}-schedule-progress`).html("<?php esc_html_e('- No linked schedules found -', 'gamb-wp-migrator')?>");
         }
         setTimeout(loadSchedules, 100, idList, dlgID);
     };
@@ -289,7 +289,7 @@ jQuery(document).ready(function($) {
              async: false,
             dataType: "json",
             data: {
-                action: 'gamb-duplica-wp_pro_storage_bulk_actions',
+                action: 'gamb-wp-migrator_pro_storage_bulk_actions',
                 perform: <?php echo (int) ServicesStorage::STORAGE_GET_SCHEDULES; ?>,
                 storage_ids: storageIDs,
                 nonce: '<?php echo esc_js($storage_bulk_action_nonce); ?>'
@@ -310,7 +310,7 @@ jQuery(document).ready(function($) {
            }
         })
         .fail(function() {
-            result =  '<i class="fas fa-exclamation-triangle"></i> <?php esc_html_e('Unable to get schedule data.', 'GambDuplicaWP')?>';
+            result =  '<i class="fas fa-exclamation-triangle"></i> <?php esc_html_e('Unable to get schedule data.', 'GambWPMigrator')?>';
         });
         return result;
     };
@@ -335,7 +335,7 @@ jQuery(document).ready(function($) {
             url: ajaxurl,
             dataType: "json",
             data: {
-                action: 'gamb-duplica-wp_pro_storage_bulk_actions',
+                action: 'gamb-wp-migrator_pro_storage_bulk_actions',
                 perform: <?php echo (int) ServicesStorage::STORAGE_BULK_DELETE; ?>,
                 storage_ids: list,
                 nonce: '<?php echo esc_js($storage_bulk_action_nonce); ?>'

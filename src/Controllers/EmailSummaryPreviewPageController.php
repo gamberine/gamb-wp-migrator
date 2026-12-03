@@ -3,16 +3,16 @@
 /**
  * Impost installer page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\AbstractBlankPageController;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Utils\Email\EmailSummary;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\AbstractBlankPageController;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Utils\Email\EmailSummary;
 
 class EmailSummaryPreviewPageController extends AbstractBlankPageController
 {
@@ -24,7 +24,7 @@ class EmailSummaryPreviewPageController extends AbstractBlankPageController
         $this->pageSlug     = EmailSummary::PREVIEW_SLUG;
         $this->capatibility = CapMng::CAP_SETTINGS;
 
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
     }
 
     /**

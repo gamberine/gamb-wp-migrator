@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -18,7 +18,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
         <meta name="robots" content="noindex,nofollow">
-        <title>WordPress gamb-duplica-wp</title>
+        <title>WordPress gamb-wp-migrator</title>
         <style>
             div#content {width:950px !important}
             div#api-area {margin:auto; line-height:21px }
@@ -62,7 +62,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
             <table cellspacing="0" class="header-wizard">
                 <tr>
                     <td style="width:100%;">
-                        <div style="font-size:22px; padding:5px 0px 0px 0px">&nbsp; gamb-duplica-wp Pro - Installer - API</div>
+                        <div style="font-size:22px; padding:5px 0px 0px 0px">&nbsp; gamb-wp-migrator Pro - Installer - API</div>
                     </td>
                     <td style="white-space:nowrap; text-align:right"></td>
                 </tr>

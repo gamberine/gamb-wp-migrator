@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Package\Create\Scan;
+namespace GambWPMigrator\Package\Create\Scan;
 
-use GambDuplicaWP\Libs\Scan\ScanIterator;
+use GambWPMigrator\Libs\Scan\ScanIterator;
 
 class ScanOptions
 {

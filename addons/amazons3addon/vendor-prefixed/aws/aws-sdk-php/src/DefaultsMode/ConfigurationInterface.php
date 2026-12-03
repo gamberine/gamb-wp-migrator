@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\DefaultsMode;
+namespace VendorGambWPMigrator\Aws\DefaultsMode;
 
 /**
  * Provides access to defaultsMode configuration

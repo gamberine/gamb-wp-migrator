@@ -15,10 +15,10 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive\Resource;
+namespace VendorGambWPMigrator\Google\Service\Drive\Resource;
 
-use VendorGambDuplicaWP\Google\Service\Drive\Comment;
-use VendorGambDuplicaWP\Google\Service\Drive\CommentList;
+use VendorGambWPMigrator\Google\Service\Drive\Comment;
+use VendorGambWPMigrator\Google\Service\Drive\CommentList;
 /**
  * The "comments" collection of methods.
  * Typical usage is:
@@ -27,7 +27,7 @@ use VendorGambDuplicaWP\Google\Service\Drive\CommentList;
  *   $comments = $driveService->comments;
  *  </code>
  */
-class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
+class Comments extends \VendorGambWPMigrator\Google\Service\Resource
 {
     /**
      * Creates a comment on a file. (comments.create)
@@ -36,7 +36,7 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
      * @param Comment $postBody
      * @param array $optParams Optional parameters.
      * @return Comment
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function create($fileId, Comment $postBody, $optParams = [])
     {
@@ -50,7 +50,7 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
      * @param string $fileId The ID of the file.
      * @param string $commentId The ID of the comment.
      * @param array $optParams Optional parameters.
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function delete($fileId, $commentId, $optParams = [])
     {
@@ -68,7 +68,7 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
      * @opt_param bool includeDeleted Whether to return deleted comments. Deleted
      * comments will not include their original content.
      * @return Comment
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function get($fileId, $commentId, $optParams = [])
     {
@@ -91,7 +91,7 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
      * @opt_param string startModifiedTime The minimum value of 'modifiedTime' for
      * the result comments (RFC 3339 date-time).
      * @return CommentList
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function listComments($fileId, $optParams = [])
     {
@@ -107,7 +107,7 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
      * @param Comment $postBody
      * @param array $optParams Optional parameters.
      * @return Comment
-     * @throws \VendorGambDuplicaWP\Google\Service\Exception
+     * @throws \VendorGambWPMigrator\Google\Service\Exception
      */
     public function update($fileId, $commentId, Comment $postBody, $optParams = [])
     {
@@ -117,4 +117,4 @@ class Comments extends \VendorGambDuplicaWP\Google\Service\Resource
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(Comments::class, 'VendorGambDuplicaWP\Google_Service_Drive_Resource_Comments');
+class_alias(Comments::class, 'VendorGambWPMigrator\Google_Service_Drive_Resource_Comments');

@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Exception;
+namespace VendorGambWPMigrator\Aws\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
-use VendorGambDuplicaWP\Aws\Multipart\UploadState;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\Multipart\UploadState;
 class MultipartUploadException extends \RuntimeException implements MonitoringEventsInterface
 {
     use HasMonitoringEventsTrait;

@@ -2,10 +2,10 @@
 
 defined("DUPXABSPATH") or die("");
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
 /**
  * DUPX_cPanel
@@ -37,7 +37,7 @@ class DUPX_Server
     public static function get_unzip_filepath()
     {
         $filepath = null;
-        if (Shell::runCommand('echo gamb-duplica-wp', Shell::AVAILABLE_COMMANDS) !== false) {
+        if (Shell::runCommand('echo gamb-wp-migrator', Shell::AVAILABLE_COMMANDS) !== false) {
             $shellOutput = Shell::runCommand('hash unzip 2>&1', Shell::AVAILABLE_COMMANDS);
             if ($shellOutput !== false && $shellOutput->isEmpty()) {
                 $filepath = 'unzip';

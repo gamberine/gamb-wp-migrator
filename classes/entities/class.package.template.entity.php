@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Core\Models\AbstractEntityList;
-use GambDuplicaWP\Core\Models\UpdateFromInputInterface;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\NameFormat;
-use GambDuplicaWP\Package\Recovery\RecoveryStatus;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\Settings\ModelMigrateSettingsInterface;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Core\Models\AbstractEntityList;
+use GambWPMigrator\Core\Models\UpdateFromInputInterface;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\NameFormat;
+use GambWPMigrator\Package\Recovery\RecoveryStatus;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\Settings\ModelMigrateSettingsInterface;
 
-class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList implements UpdateFromInputInterface, ModelMigrateSettingsInterface
+class GAMB_WP_MIGRATOR_Package_Template_Entity extends AbstractEntityList implements UpdateFromInputInterface, ModelMigrateSettingsInterface
 {
     /** @var string */
     public $name = '';
@@ -100,7 +100,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
      */
     public function __construct()
     {
-        $this->name       = __('New Template', 'gamb-duplica-wp');
+        $this->name       = __('New Template', 'gamb-wp-migrator');
         $this->components = BuildComponents::COMPONENTS_DEFAULT;
     }
 
@@ -111,7 +111,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_Package_Template_Entity';
+        return 'GAMB_WP_MIGRATOR_Package_Template_Entity';
     }
 
     /**
@@ -212,15 +212,15 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
         if (self::get_default_template() == null) {
             $template = new self();
 
-            $template->name       = __('Default', 'gamb-duplica-wp');
-            $template->notes      = __('The default template.', 'gamb-duplica-wp');
+            $template->name       = __('Default', 'gamb-wp-migrator');
+            $template->notes      = __('The default template.', 'gamb-wp-migrator');
             $template->is_default = true;
 
             $template->save();
-            GAMB_DUPLICA_WP_Log::trace('Created default template');
+            GAMB_WP_MIGRATOR_Log::trace('Created default template');
         } else {
             // Update it
-            GAMB_DUPLICA_WP_Log::trace('Default template already exists so not creating');
+            GAMB_WP_MIGRATOR_Log::trace('Default template already exists so not creating');
         }
     }
 
@@ -234,15 +234,15 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
         if (self::get_manual_template() == null) {
             $template = new self();
 
-            $template->name      = __('[Manual Mode]', 'gamb-duplica-wp');
+            $template->name      = __('[Manual Mode]', 'gamb-wp-migrator');
             $template->notes     = '';
             $template->is_manual = true;
 
             // Copy over the old temporary template settings into this - required for legacy manual
-            $temp_package = GAMB_DUPLICA_WP_Package::get_temporary_package(false);
+            $temp_package = GAMB_WP_MIGRATOR_Package::get_temporary_package(false);
 
             if ($temp_package != null) {
-                GAMB_DUPLICA_WP_Log::trace('SET TEMPLATE FROM TEMP PACKAGE pwd ' . $temp_package->Installer->passowrd);
+                GAMB_WP_MIGRATOR_Log::trace('SET TEMPLATE FROM TEMP PACKAGE pwd ' . $temp_package->Installer->passowrd);
                 $template->components           = $temp_package->components;
                 $template->filter_sites         = $temp_package->Multisite->FilterSites;
                 $template->archive_filter_on    = $temp_package->Archive->FilterOn;
@@ -266,7 +266,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
                 $template->installerPassowrd        = $temp_package->Installer->passowrd;
                 $template->installer_opts_skip_scan = $temp_package->Installer->OptsSkipScan;
 
-                $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+                $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
                 $storageIds = [];
                 foreach ($temp_package->get_storages() as $storage) {
@@ -277,10 +277,10 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
             }
 
             $template->save();
-            GAMB_DUPLICA_WP_Log::trace('Created manual mode template');
+            GAMB_WP_MIGRATOR_Log::trace('Created manual mode template');
         } else {
             // Update it
-            GAMB_DUPLICA_WP_Log::trace('Manual mode template already exists so not creating');
+            GAMB_WP_MIGRATOR_Log::trace('Manual mode template already exists so not creating');
         }
     }
 
@@ -334,8 +334,8 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
 
         if (isset($input['filter-paths'])) {
             $filterPaths                = SnapUtil::sanitizeNSChars($input['filter-paths']);
-            $this->archive_filter_dirs  = GAMB_DUPLICA_WP_Archive::parseDirectoryFilter($filterPaths);
-            $this->archive_filter_files = GAMB_DUPLICA_WP_Archive::parseFileFilter($filterPaths);
+            $this->archive_filter_dirs  = GAMB_WP_MIGRATOR_Archive::parseDirectoryFilter($filterPaths);
+            $this->archive_filter_files = GAMB_WP_MIGRATOR_Archive::parseFileFilter($filterPaths);
         } else {
             $this->archive_filter_dirs  = '';
             $this->archive_filter_files = '';
@@ -343,7 +343,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
 
         if (isset($input['filter-exts'])) {
             $post_filter_exts          = SnapUtil::sanitizeNSCharsNewlineTrim($input['filter-exts']);
-            $this->archive_filter_exts = GAMB_DUPLICA_WP_Archive::parseExtensionFilter($post_filter_exts);
+            $this->archive_filter_exts = GAMB_WP_MIGRATOR_Archive::parseExtensionFilter($post_filter_exts);
         } else {
             $this->archive_filter_exts = '';
         }
@@ -366,7 +366,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
             case ArchiveDescriptor::SECURE_MODE_ARC_ENCRYPT:
                 break;
             default:
-                throw new Exception(__('Select valid secure mode', 'gamb-duplica-wp'));
+                throw new Exception(__('Select valid secure mode', 'gamb-wp-migrator'));
         }
         $this->installer_opts_skip_scan   = isset($input['_installer_opts_skip_scan']);
         $this->installer_opts_cpnl_enable = isset($input['installer_opts_cpnl_enable']);
@@ -411,9 +411,9 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
             $prop->setValue($this, $prop->getValue($source));
         }
 
-        $source_template_name = $source->is_manual ? __("Active Build Settings", 'gamb-duplica-wp') : $source->name;
+        $source_template_name = $source->is_manual ? __("Active Build Settings", 'gamb-wp-migrator') : $source->name;
         if ($this->getId() < 0) {
-            $this->name = sprintf(__('%1$s - Copy', 'gamb-duplica-wp'), $source_template_name);
+            $this->name = sprintf(__('%1$s - Copy', 'gamb-wp-migrator'), $source_template_name);
         }
     }
 
@@ -424,7 +424,7 @@ class GAMB_DUPLICA_WP_Package_Template_Entity extends AbstractEntityList impleme
      */
     public function getWordPressCoreFilteredFoldersList()
     {
-        return array_intersect(explode(';', $this->archive_filter_dirs), GAMB_DUPLICA_WP_U::getWPCoreDirs());
+        return array_intersect(explode(';', $this->archive_filter_dirs), GAMB_WP_MIGRATOR_U::getWPCoreDirs());
     }
 
     /**

@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Models;
+namespace GambWPMigrator\Installer\Models;
 
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 
 class MigrateData
 {

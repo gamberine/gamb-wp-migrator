@@ -2,20 +2,20 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Installer\Package\DescriptorSubsite;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Installer\Package\DescriptorSubsite;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
-class GAMB_DUPLICA_WP_MU_Generations
+class GAMB_WP_MIGRATOR_MU_Generations
 {
     const NotMultisite  = 0;
     const PreThreeFive  = 1;
     const ThreeFivePlus = 2;
 }
 
-class GAMB_DUPLICA_WP_MU
+class GAMB_WP_MIGRATOR_MU
 {
     /**
      * return multisite mode
@@ -48,14 +48,14 @@ class GAMB_DUPLICA_WP_MU
     public static function getGeneration(): int
     {
         if (self::getMode() == 0) {
-            return GAMB_DUPLICA_WP_MU_Generations::NotMultisite;
+            return GAMB_WP_MIGRATOR_MU_Generations::NotMultisite;
         } else {
             $sitesDir = WP_CONTENT_DIR . '/uploads/sites';
 
             if (file_exists($sitesDir)) {
-                return GAMB_DUPLICA_WP_MU_Generations::ThreeFivePlus;
+                return GAMB_WP_MIGRATOR_MU_Generations::ThreeFivePlus;
             } else {
-                return GAMB_DUPLICA_WP_MU_Generations::PreThreeFive;
+                return GAMB_WP_MIGRATOR_MU_Generations::PreThreeFive;
             }
         }
     }
@@ -78,7 +78,7 @@ class GAMB_DUPLICA_WP_MU
         $site_array    = [];
         $filteredSites = is_array($filteredSites) ? $filteredSites : [];
 
-        GAMB_DUPLICA_WP_Log::trace("NETWORK SITES");
+        GAMB_WP_MIGRATOR_Log::trace("NETWORK SITES");
 
         foreach (SnapWP::getSitesIds() as $siteId) {
             if (in_array($siteId, $filteredSites)) {
@@ -88,7 +88,7 @@ class GAMB_DUPLICA_WP_MU
                 continue;
             }
             array_push($site_array, $siteInfo);
-            GAMB_DUPLICA_WP_Log::trace("Multisite subsite detected. ID={$siteInfo->id} Domain={$siteInfo->domain} Path={$siteInfo->path} Blogname={$siteInfo->blogname}");
+            GAMB_WP_MIGRATOR_Log::trace("Multisite subsite detected. ID={$siteInfo->id} Domain={$siteInfo->domain} Path={$siteInfo->path} Blogname={$siteInfo->blogname}");
         }
 
         return $site_array;
@@ -127,7 +127,7 @@ class GAMB_DUPLICA_WP_MU
         } else {
             $siteId                = 1;
             $siteDetails           = new stdClass();
-            $home                  = GAMB_DUPLICA_WP_Archive::getOriginalUrls('home');
+            $home                  = GAMB_WP_MIGRATOR_Archive::getOriginalUrls('home');
             $parsedHome            = SnapURL::parseUrl($home);
             $siteDetails->domain   = $parsedHome['host'];
             $siteDetails->path     = trailingslashit($parsedHome['path']);
@@ -156,12 +156,12 @@ class GAMB_DUPLICA_WP_MU
 
         $uploadData                   = wp_upload_dir();
         $uploadPath                   = $uploadData['basedir'];
-        $siteInfo->uploadPath         = SnapIO::getRelativePath($uploadPath, GAMB_DUPLICA_WP_Archive::getTargetRootPath(), true);
+        $siteInfo->uploadPath         = SnapIO::getRelativePath($uploadPath, GAMB_WP_MIGRATOR_Archive::getTargetRootPath(), true);
         $siteInfo->fullUploadPath     = untrailingslashit($uploadPath);
         $siteInfo->fullUploadSafePath = SnapIO::safePathUntrailingslashit($uploadPath);
         $siteInfo->fullUploadUrl      = $uploadData['baseurl'];
         if (count($filteredPaths)) {
-            $globalDirFilters        = GAMB_DUPLICA_WP_Archive::getDefaultGlobalDirFilter();
+            $globalDirFilters        = GAMB_WP_MIGRATOR_Archive::getDefaultGlobalDirFilter();
             $siteInfo->filteredPaths = array_values(array_filter($filteredPaths, function ($path) use ($uploadPath, $subsiteID, $globalDirFilters) {
                 if (
                     ($relativeUpload = SnapIO::getRelativePath($path, $uploadPath)) === false ||

@@ -1,12 +1,12 @@
 <?php
 
-namespace GambDuplicaWP\Addons\FtpAddon\Models;
+namespace GambWPMigrator\Addons\FtpAddon\Models;
 
 use CurlHandle;
-use GambDuplicaWP\Addons\FtpAddon\Utils\FTPUtils;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Addons\FtpAddon\Utils\FTPUtils;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class FTPCurlStorageAdapter extends AbstractStorageAdapter
 {
@@ -232,7 +232,7 @@ class FTPCurlStorageAdapter extends AbstractStorageAdapter
                 return false;
             }
 
-            $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-duplica-wp-');
+            $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-wp-migrator-');
             if (($bytesWritten = file_put_contents($tmpFile, $content)) === false) {
                 return false;
             }
@@ -939,7 +939,7 @@ class FTPCurlStorageAdapter extends AbstractStorageAdapter
             @unlink($this->lastTempFilePath);
         }
 
-        $this->lastTempFilePath = tempnam(sys_get_temp_dir(), 'gamb-duplica-wp_ftp_curl_tmpfile_');
+        $this->lastTempFilePath = tempnam(sys_get_temp_dir(), 'gamb-wp-migrator_ftp_curl_tmpfile_');
         if (($this->tempFileHandle = @fopen($this->lastTempFilePath, 'r+')) === false) {
             return false;
         }

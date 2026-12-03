@@ -1,16 +1,16 @@
 <?php
 
-namespace GambDuplicaWP\Package\Create\Scan;
+namespace GambWPMigrator\Package\Create\Scan;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Libs\Chunking\ChunkingManager;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Scan\ScanIterator;
-use GambDuplicaWP\Libs\Scan\ScanNodeInfo;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Libs\Chunking\ChunkingManager;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Scan\ScanIterator;
+use GambWPMigrator\Libs\Scan\ScanNodeInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
 
 /**
@@ -20,7 +20,7 @@ class ScanChunker extends ChunkingManager
 {
     /** @var ScanNodeInfo[] */
     protected $position = [];
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     protected $package;
     /** @var string[] */
     protected $pathsToScan = [];
@@ -34,7 +34,7 @@ class ScanChunker extends ChunkingManager
     /**
      * Class contructor
      *
-     * @template T of array{package:GAMB_DUPLICA_WP_Package,pathsToScan:string[],indexManager:FileIndexManager,scanOpts:ScanOptions}
+     * @template T of array{package:GAMB_WP_MIGRATOR_Package,pathsToScan:string[],indexManager:FileIndexManager,scanOpts:ScanOptions}
      *
      * @param T   $extraData    extra data for manager used on extended classes
      * @param int $maxIteration max number of iterations, 0 for no limit
@@ -45,7 +45,7 @@ class ScanChunker extends ChunkingManager
      */
     public function __construct($extraData, $maxIteration = 0, $timeOut = 0, $throttling = 0)
     {
-        if (!isset($extraData['package']) || !($extraData['package'] instanceof GAMB_DUPLICA_WP_Package)) {
+        if (!isset($extraData['package']) || !($extraData['package'] instanceof GAMB_WP_MIGRATOR_Package)) {
             throw new Exception('Package object not set or set incorrectly.');
         }
         $this->package = $extraData['package'];
@@ -123,7 +123,7 @@ class ScanChunker extends ChunkingManager
                     break;
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::error("Error while scanning: {$key} - {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::error("Error while scanning: {$key} - {$e->getMessage()}");
             return false;
         }
 
@@ -141,7 +141,7 @@ class ScanChunker extends ChunkingManager
     {
         $filePath     = $node->getPath();
         $relativePath = SnapIO::getRelativePath($filePath, $this->scanOpts->rootPath);
-        if (!$this->scanOpts->skipSizeWarning && $node->getSize() > GambDuplicaWP_PRO_SCAN_WARN_FILE_SIZE) {
+        if (!$this->scanOpts->skipSizeWarning && $node->getSize() > GambWPMigrator_PRO_SCAN_WARN_FILE_SIZE) {
             $this->scanResult->bigFiles[] = [
                 'path'         => $filePath,
                 'relativePath' => $relativePath,
@@ -168,7 +168,7 @@ class ScanChunker extends ChunkingManager
         $relativePath = SnapIO::getRelativePath($dirPath, $this->scanOpts->rootPath);
         // is relative path is empty is the root path
         if ($relativePath !== '' && !$this->scanOpts->skipSizeWarning) {
-            if ($node->getSize() > GambDuplicaWP_PRO_SCAN_WARN_DIR_SIZE) {
+            if ($node->getSize() > GambWPMigrator_PRO_SCAN_WARN_DIR_SIZE) {
                 $this->scanResult->bigDirs[] = [
                     'path'         => $dirPath,
                     'relativePath' => $relativePath,
@@ -180,7 +180,7 @@ class ScanChunker extends ChunkingManager
 
         // Check for other WordPress installs
         if (
-            !GAMB_DUPLICA_WP_Archive::isCurrentWordpressInstallPath($node->getPath()) &&
+            !GAMB_WP_MIGRATOR_Archive::isCurrentWordpressInstallPath($node->getPath()) &&
             SnapWP::isWpHomeFolder($node->getPath())
         ) {
             $this->scanResult->addonSites[] = $node->getPath();

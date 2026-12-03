@@ -2,21 +2,21 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Package\Recovery\RecoveryStatus;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Package\Recovery\RecoveryStatus;
+use GambWPMigrator\Views\ViewHelper;
 
 /**
  * Variables
  *
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Package_Template_Entity $template
- * @var GAMB_DUPLICA_WP_Schedule_Entity|null $schedule
+ * @var GAMB_WP_MIGRATOR_Package_Template_Entity $template
+ * @var GAMB_WP_MIGRATOR_Schedule_Entity|null $schedule
  * @var bool $isList
  */
 
@@ -31,13 +31,13 @@ if (isset($schedule)) {
 }
 
 $isRecoveable          = $recoveryStatus->isRecoveable();
-$templareRecoveryAlter = new GAMB_DUPLICA_WP_UI_Dialog();
+$templareRecoveryAlter = new GAMB_WP_MIGRATOR_UI_Dialog();
 
 if (!$isRecoveable) {
     $templareRecoveryAlter->title        = (
         isset($schedule) ?
-            __('Schedule: Recovery Point', 'gamb-duplica-wp') :
-            __('Template: Recovery Point', 'gamb-duplica-wp')
+            __('Schedule: Recovery Point', 'gamb-wp-migrator') :
+            __('Template: Recovery Point', 'gamb-wp-migrator')
         );
     $templareRecoveryAlter->width        = 600;
     $templareRecoveryAlter->height       = 600;
@@ -60,14 +60,14 @@ if (!$isRecoveable) {
     <?php
     if ($isRecoveable) {
         ?>
-            <?php esc_html_e('Available', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Available', 'gamb-wp-migrator'); ?>
             <sup><?php ViewHelper::disasterIcon(); ?></sup>
         <?php
     } else {
         ?>
         <a href="javascript:void(0)"
             id="dup-template-recoveable-info-<?php echo (int) $templareRecoveryAlter->getUniqueIdCounter(); ?>" 
-            class="dup-template-recoveable-info"><u><?php esc_html_e('Disabled', 'gamb-duplica-wp'); ?></u></a>
+            class="dup-template-recoveable-info"><u><?php esc_html_e('Disabled', 'gamb-wp-migrator'); ?></u></a>
         <?php
     }
 
@@ -75,21 +75,21 @@ if (!$isRecoveable) {
         ?>
         &nbsp;
         <i class="fa-solid fa-question-circle fa-sm dark-gray-color"
-            data-tooltip-title="<?php esc_attr_e("Recovery Status", 'gamb-duplica-wp'); ?>" 
+            data-tooltip-title="<?php esc_attr_e("Recovery Status", 'gamb-wp-migrator'); ?>"
             data-tooltip="<?php
             if (!isset($schedule)) {
                 esc_html_e(
                     "The Recovery Status can be either 'Available' or 'Disabled'. 
                     An 'Available' status allows the templates archive to be restored through the recovery point wizard. 
                     A 'Disabled' status means the archive can still be used but just not ran as a rapid recovery point.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             } else {
                 esc_html_e(
                     "The Recovery Status can be either 'Available' or 'Disabled'. 
                     An 'Available' status allows the schedules archive to be restored through the recovery point wizard. 
                     A 'Disabled' status means the archive can still be used but just not ran as a rapid recovery point.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             }
             ?>"

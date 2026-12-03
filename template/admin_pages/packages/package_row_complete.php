@@ -1,33 +1,33 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Views\UserUIOptions;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Views\UserUIOptions;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var ?GAMB_DUPLICA_WP_Package $package
+ * @var ?GAMB_WP_MIGRATOR_Package $package
  */
 $package = $tplData['package'];
 
 /** @var int */
 $status = $tplData['status'];
 
-if ($status < GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+if ($status < GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
     return;
 }
 
-$global            = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global            = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 $isRecoveable      = RecoveryPackage::isPackageIdRecoveable($package->ID);
 $isRecoverPoint    = (RecoveryPackage::getRecoverPackageId() === $package->ID);
 $pack_name         = $package->getName();
@@ -37,8 +37,8 @@ $brand             = $package->Brand;
 
 //Links
 $uniqueid         = $package->getNameHash();
-$archive_exists   = ($package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive) != false);
-$installer_exists = ($package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Installer) != false);
+$archive_exists   = ($package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive) != false);
+$installer_exists = ($package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Installer) != false);
 $progress_error   = '';
 
 //ROW CSS
@@ -51,29 +51,29 @@ $rowCSS       = trim(implode(' ', $rowClasses));
 
 //ArchiveInfo
 $archive_name         = $package->Archive->File;
-$archiveDownloadURL   = $package->getLocalPackageFileURL(GAMB_DUPLICA_WP_Package_File_Type::Archive);
-$installerDownloadURL = $package->getLocalPackageFileURL(GAMB_DUPLICA_WP_Package_File_Type::Installer);
+$archiveDownloadURL   = $package->getLocalPackageFileURL(GAMB_WP_MIGRATOR_Package_File_Type::Archive);
+$installerDownloadURL = $package->getLocalPackageFileURL(GAMB_WP_MIGRATOR_Package_File_Type::Installer);
 $installerFullName    = $package->Installer->getInstallerName();
 $isBackupAvailable    = ($package->haveRemoteStorage() || $package->haveLocalStorage());
 
 //Lang Values
-$txt_DatabaseOnly       = __('Database Only', 'gamb-duplica-wp');
-$txt_BackupNotAvailable = __('Backup doesn\'t exist', 'gamb-duplica-wp');
+$txt_DatabaseOnly       = __('Database Only', 'gamb-wp-migrator');
+$txt_BackupNotAvailable = __('Backup doesn\'t exist', 'gamb-wp-migrator');
 
 switch ($package->Type) {
-    case GAMB_DUPLICA_WP_PackageType::MANUAL:
-        $package_type_string = __('Manual', 'gamb-duplica-wp');
+    case GAMB_WP_MIGRATOR_PackageType::MANUAL:
+        $package_type_string = __('Manual', 'gamb-wp-migrator');
         break;
-    case GAMB_DUPLICA_WP_PackageType::SCHEDULED:
-        $package_type_string = __('Schedule', 'gamb-duplica-wp');
+    case GAMB_WP_MIGRATOR_PackageType::SCHEDULED:
+        $package_type_string = __('Schedule', 'gamb-wp-migrator');
         break;
-    case GAMB_DUPLICA_WP_PackageType::RUN_NOW:
-        $lang_schedule       = __('Schedule', 'gamb-duplica-wp');
-        $lang_title          = __('This Backup was started manually from the schedules page.', 'gamb-duplica-wp');
+    case GAMB_WP_MIGRATOR_PackageType::RUN_NOW:
+        $lang_schedule       = __('Schedule', 'gamb-wp-migrator');
+        $lang_title          = __('This Backup was started manually from the schedules page.', 'gamb-wp-migrator');
         $package_type_string = "{$lang_schedule}<span><sup>&nbsp;<i class='fas fa-cog fa-sm pointer' title='{$lang_title}'></i>&nbsp;</sup><span>";
         break;
     default:
-        $package_type_string = __('Unknown', 'gamb-duplica-wp');
+        $package_type_string = __('Unknown', 'gamb-wp-migrator');
         break;
 }
 
@@ -107,10 +107,10 @@ $createdFormat     = UserUIOptions::getInstance()->get(UserUIOptions::VAL_CREATE
         <?php $tplMng->render('admin_pages/packages/row_parts/falgs_cell'); ?>
     </td>
     <td class="dup-size-column" >
-        <?php echo esc_html(GAMB_DUPLICA_WP_U::byteSize($pack_archive_size)); ?>
+        <?php echo esc_html(GAMB_WP_MIGRATOR_U::byteSize($pack_archive_size)); ?>
     </td>
     <td class="dup-created-column" >
-        <?php echo esc_html(GAMB_DUPLICA_WP_Package::format_and_get_local_date_time($package->getCreated(), $createdFormat)); ?>
+        <?php echo esc_html(GAMB_WP_MIGRATOR_Package::format_and_get_local_date_time($package->getCreated(), $createdFormat)); ?>
     </td>
     <td class="dup-age-column">
         <?php echo esc_html($package->getPackageLife('human')); ?>

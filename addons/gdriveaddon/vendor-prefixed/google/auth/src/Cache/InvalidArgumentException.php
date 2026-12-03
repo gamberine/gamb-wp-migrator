@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Cache;
+namespace VendorGambWPMigrator\Google\Auth\Cache;
 
-use VendorGambDuplicaWP\Psr\Cache\InvalidArgumentException as PsrInvalidArgumentException;
+use VendorGambWPMigrator\Psr\Cache\InvalidArgumentException as PsrInvalidArgumentException;
 class InvalidArgumentException extends \InvalidArgumentException implements PsrInvalidArgumentException
 {
 }

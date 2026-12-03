@@ -15,20 +15,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
 use DomainException;
-use VendorGambDuplicaWP\Google\Auth\Credentials\AppIdentityCredentials;
-use VendorGambDuplicaWP\Google\Auth\Credentials\GCECredentials;
-use VendorGambDuplicaWP\Google\Auth\Credentials\ServiceAccountCredentials;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\Google\Auth\Middleware\AuthTokenMiddleware;
-use VendorGambDuplicaWP\Google\Auth\Middleware\ProxyAuthTokenMiddleware;
-use VendorGambDuplicaWP\Google\Auth\Subscriber\AuthTokenSubscriber;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
+use VendorGambWPMigrator\Google\Auth\Credentials\AppIdentityCredentials;
+use VendorGambWPMigrator\Google\Auth\Credentials\GCECredentials;
+use VendorGambWPMigrator\Google\Auth\Credentials\ServiceAccountCredentials;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\Google\Auth\Middleware\AuthTokenMiddleware;
+use VendorGambWPMigrator\Google\Auth\Middleware\ProxyAuthTokenMiddleware;
+use VendorGambWPMigrator\Google\Auth\Subscriber\AuthTokenSubscriber;
+use VendorGambWPMigrator\GuzzleHttp\Client;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 /**
  * ApplicationDefaultCredentials obtains the default credentials for
  * authorizing a request to a Google service.

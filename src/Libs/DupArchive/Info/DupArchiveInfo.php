@@ -2,15 +2,15 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\Info;
+namespace GambWPMigrator\Libs\DupArchive\Info;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
 
 class DupArchiveInfo
 {

@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto\Cipher;
+namespace VendorGambWPMigrator\Aws\Crypto\Cipher;
 
-use VendorGambDuplicaWP\Aws\Exception\CryptoException;
+use VendorGambWPMigrator\Aws\Exception\CryptoException;
 trait CipherBuilderTrait
 {
     /**
