@@ -210,7 +210,7 @@ jQuery(document).ready(function ($)
                         type="button" 
                         class="button secondary hollow tiny margin-0" 
                         id="dup-refresh" 
-                        value="<?php esc_attr_e("Refresh", 'gamb-wp-migrator') ?>" 
+                        value="<?php esc_attr_e("Refresh", 'gamb-wp-migrator') ?>"
                     > &nbsp;
                     <div style="display:inline-block;margin-top:1px;">
                         <input type='checkbox' id="dup-auto-refresh" class="margin-0" />

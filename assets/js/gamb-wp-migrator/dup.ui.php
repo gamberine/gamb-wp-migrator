@@ -19,7 +19,7 @@
                 url: ajaxurl,
                 dataType: "json",
                 data: {
-                    action: 'GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost', 
+                    action: 'GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost',
                     key: key, 
                     value: value, 
                     nonce: '<?php echo esc_js(wp_create_nonce('GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost')); ?>'
