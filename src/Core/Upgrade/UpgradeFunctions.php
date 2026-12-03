@@ -1,36 +1,36 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Upgrade;
+namespace GambWPMigrator\Core\Upgrade;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GAMB_DUPLICA_WP_Secure_Global_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Core\Models\AbstractEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\DefaultLocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Utils\Email\EmailSummary;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GAMB_WP_MIGRATOR_Secure_Global_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Core\Models\AbstractEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\DefaultLocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Utils\Email\EmailSummary;
 use Error;
 use Exception;
 
 /**
  * Utility class managing when the plugin is updated
  *
- * GAMB_DUPLICA_WP_Upgrade_U
+ * GAMB_WP_MIGRATOR_Upgrade_U
  */
 class UpgradeFunctions
 {
@@ -41,15 +41,15 @@ class UpgradeFunctions
     const FIRST_VERSION_DEFAULT_PURGE         = '4.5.20-beta1';
     const FIRST_VERSION_WITH_MULTISITE_DRM    = '4.5.21-beta1';
 
-    const LEGACY_DB_PACKAGES_TABLE_NAME = 'gamb-duplica-wp_pro_packages';
-    const LEGACY_DB_ENTITIES_TABLE_NAME = 'gamb-duplica-wp_pro_entities';
+    const LEGACY_DB_PACKAGES_TABLE_NAME = 'gamb-wp-migrator_pro_packages';
+    const LEGACY_DB_ENTITIES_TABLE_NAME = 'gamb-wp-migrator_pro_entities';
 
     /**
      * This function is executed when the plugin is activated and
      * every time the version saved in the wp_options is different from the plugin version both in upgrade and downgrade.
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version, false if is first installation
-     * @param string       $newVersion     new gamb-duplica-wp Version
+     * @param false|string $currentVersion current gamb-wp-migrator version, false if is first installation
+     * @param string       $newVersion     new gamb-wp-migrator Version
      *
      * @return void
      */
@@ -69,16 +69,16 @@ class UpgradeFunctions
         //important to run after updateStorages
         self::updateBackupRecordPurgeSettings($currentVersion);
 
-        do_action('gamb-duplica-wp_pro_on_upgrade_version', $currentVersion, $newVersion);
+        do_action('gamb-wp-migrator_pro_on_upgrade_version', $currentVersion, $newVersion);
 
         // Schedule custom cron event for cleanup of installer files if it should be scheduled
-        GAMB_DUPLICA_WP_Global_Entity::cleanupScheduleSetup();
+        GAMB_WP_MIGRATOR_Global_Entity::cleanupScheduleSetup();
     }
 
     /**
      * Update database.
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version, false if is first installation
+     * @param false|string $currentVersion current gamb-wp-migrator version, false if is first installation
      *
      * @return void
      */
@@ -87,18 +87,18 @@ class UpgradeFunctions
         self::renameLegacyTablesName($currentVersion);
 
         AbstractEntity::initTable();
-        GAMB_DUPLICA_WP_Package::initTable();
-        GAMB_DUPLICA_WP_Global_Entity::getInstance()->save();
-        GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance()->save();
+        GAMB_WP_MIGRATOR_Package::initTable();
+        GAMB_WP_MIGRATOR_Global_Entity::getInstance()->save();
+        GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance()->save();
         StoragesUtil::initDefaultStorage();
-        GAMB_DUPLICA_WP_Package_Template_Entity::create_default();
-        GAMB_DUPLICA_WP_Package_Template_Entity::create_manual();
+        GAMB_WP_MIGRATOR_Package_Template_Entity::create_default();
+        GAMB_WP_MIGRATOR_Package_Template_Entity::create_manual();
     }
 
     /**
      * Upate endpoints
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -126,7 +126,7 @@ class UpgradeFunctions
         $oldDefaultId = DefaultLocalStorage::OLD_VIRTUAL_STORAGE_ID;
         $newDefaultId = StoragesUtil::getDefaultStorageId();
 
-        $global     = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global     = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $storageIds = $global->getManualModeStorageIds();
 
         if (in_array($oldDefaultId, $storageIds)) {
@@ -137,7 +137,7 @@ class UpgradeFunctions
             $global->save();
         }
 
-        GAMB_DUPLICA_WP_Schedule_Entity::listCallback(function (GAMB_DUPLICA_WP_Schedule_Entity $schedule) use ($oldDefaultId, $newDefaultId): void {
+        GAMB_WP_MIGRATOR_Schedule_Entity::listCallback(function (GAMB_WP_MIGRATOR_Schedule_Entity $schedule) use ($oldDefaultId, $newDefaultId): void {
             if (!in_array($oldDefaultId, $schedule->storage_ids)) {
                 return;
             }
@@ -147,8 +147,8 @@ class UpgradeFunctions
             $schedule->save();
         });
 
-        GAMB_DUPLICA_WP_Package::by_status_callback(
-            function (GAMB_DUPLICA_WP_Package $package) use ($oldDefaultId, $newDefaultId): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(
+            function (GAMB_WP_MIGRATOR_Package $package) use ($oldDefaultId, $newDefaultId): void {
                 $save = false;
 
                 if ($package->active_storage_id == $oldDefaultId) {
@@ -170,7 +170,7 @@ class UpgradeFunctions
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
@@ -189,7 +189,7 @@ class UpgradeFunctions
             return;
         }
 
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $global->setEmailSummaryRecipients(EmailSummary::getDefaultRecipients());
         $global->save();
     }
@@ -207,7 +207,7 @@ class UpgradeFunctions
             return;
         }
 
-        GAMB_DUPLICA_WP_Package_Template_Entity::listCallback(function (GAMB_DUPLICA_WP_Package_Template_Entity $template): void {
+        GAMB_WP_MIGRATOR_Package_Template_Entity::listCallback(function (GAMB_WP_MIGRATOR_Package_Template_Entity $template): void {
             if (count($template->components) > 0) {
                 return;
             }
@@ -219,7 +219,7 @@ class UpgradeFunctions
             $template->save();
         });
 
-        GAMB_DUPLICA_WP_Package::by_status_callback(function (GAMB_DUPLICA_WP_Package $package): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(function (GAMB_WP_MIGRATOR_Package $package): void {
             if (count($package->components) > 0) {
                 return;
             }
@@ -235,7 +235,7 @@ class UpgradeFunctions
     /**
      * Upate templates
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -246,7 +246,7 @@ class UpgradeFunctions
             return;
         }
 
-        $templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAll();
+        $templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAll();
         if (!is_array($templates)) {
             return;
         }
@@ -259,7 +259,7 @@ class UpgradeFunctions
     /**
      * Save DUP SECURE KEY
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -275,7 +275,7 @@ class UpgradeFunctions
     /**
      * Rename legacy tables
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -292,7 +292,7 @@ class UpgradeFunctions
 
         // RENAME OLD TABLES BEFORE 4.5.14
         $mapping = [
-            $wpdb->base_prefix . self::LEGACY_DB_PACKAGES_TABLE_NAME => GAMB_DUPLICA_WP_Package::getTableName(),
+            $wpdb->base_prefix . self::LEGACY_DB_PACKAGES_TABLE_NAME => GAMB_WP_MIGRATOR_Package::getTableName(),
             $wpdb->base_prefix . self::LEGACY_DB_ENTITIES_TABLE_NAME => AbstractEntity::getTableName(),
         ];
 
@@ -315,10 +315,10 @@ class UpgradeFunctions
      */
     protected static function moveDataToSecureGlobal()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if (($global->lkp !== '') || ($global->basic_auth_password !== '')) {
             SnapUtil::errorLog('setting sglobal');
-            $sglobal                      = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+            $sglobal                      = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
             $sglobal->lkp                 = $global->lkp;
             $sglobal->basic_auth_password = $global->basic_auth_password;
             $global->lkp                  = '';
@@ -335,7 +335,7 @@ class UpgradeFunctions
      */
     protected static function moveStorageSettingsToDynamicEntity()
     {
-        $global  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $keys    = [
             'dropbox_upload_chunksize_in_kb',
             'dropbox_transfer_mode',
@@ -380,8 +380,8 @@ class UpgradeFunctions
             }
 
             // Auto assign references to the correct default storage
-            GAMB_DUPLICA_WP_Schedule_Entity::listCallback(
-                function (GAMB_DUPLICA_WP_Schedule_Entity $schedule) use ($defaultStorageId, $doubleStorageIds): void {
+            GAMB_WP_MIGRATOR_Schedule_Entity::listCallback(
+                function (GAMB_WP_MIGRATOR_Schedule_Entity $schedule) use ($defaultStorageId, $doubleStorageIds): void {
                     $save = false;
                     foreach ($schedule->storage_ids as $key => $storageId) {
                         if (!in_array($storageId, $doubleStorageIds)) {
@@ -397,8 +397,8 @@ class UpgradeFunctions
                 }
             );
 
-            GAMB_DUPLICA_WP_Package::by_status_callback(
-                function (GAMB_DUPLICA_WP_Package $package) use ($defaultStorageId, $doubleStorageIds): void {
+            GAMB_WP_MIGRATOR_Package::by_status_callback(
+                function (GAMB_WP_MIGRATOR_Package $package) use ($defaultStorageId, $doubleStorageIds): void {
                     $save = false;
                     if (in_array($package->active_storage_id, $doubleStorageIds)) {
                         $package->active_storage_id = $defaultStorageId;
@@ -418,12 +418,12 @@ class UpgradeFunctions
                 [
                     [
                         'op'     => '>=',
-                        'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                        'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                     ],
                 ]
             );
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error fixing remove double storage: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error fixing remove double storage: " . $e->getMessage());
             return;
         }
     }
@@ -431,7 +431,7 @@ class UpgradeFunctions
     /**
      * Sets the correct backup purge setting based on previous default local storage settings
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -441,7 +441,7 @@ class UpgradeFunctions
             return;
         }
 
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if (StoragesUtil::getDefaultStorage()->isPurgeEnabled()) {
             $global->setPurgeBackupRecords(AbstractStorageEntity::BACKUP_RECORDS_REMOVE_DEFAULT);
         } else {

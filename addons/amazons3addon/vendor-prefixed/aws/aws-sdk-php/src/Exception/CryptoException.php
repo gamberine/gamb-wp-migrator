@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Exception;
+namespace VendorGambWPMigrator\Aws\Exception;
 
 /**
  * This class represents exceptions related to logic surrounding client-side

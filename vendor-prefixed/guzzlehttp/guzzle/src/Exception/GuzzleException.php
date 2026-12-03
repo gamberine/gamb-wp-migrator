@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Exception;
+namespace VendorGambWPMigrator\GuzzleHttp\Exception;
 
-use VendorGambDuplicaWP\Psr\Http\Client\ClientExceptionInterface;
+use VendorGambWPMigrator\Psr\Http\Client\ClientExceptionInterface;
 interface GuzzleException extends ClientExceptionInterface
 {
 }

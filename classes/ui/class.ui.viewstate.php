@@ -14,10 +14,10 @@ defined("ABSPATH") or die("");
  * @license    https://opensource.org/licenses/GPL-3.0 GNU Public License
  * @since      3.3.0
  */
-class GAMB_DUPLICA_WP_UI_ViewState
+class GAMB_WP_MIGRATOR_UI_ViewState
 {
     /** @var string The key used in the wp_options table */
-    private static $optionsTableKey = 'gamb-duplica-wp_pro_ui_view_state';
+    private static $optionsTableKey = 'gamb-wp-migrator_pro_ui_view_state';
 
     /**
      * Save the view state of UI elements
@@ -44,7 +44,7 @@ class GAMB_DUPLICA_WP_UI_ViewState
      * DupPro.UI.SaveViewStateByPost('dup-pack-archive-panel', 1);
      *
      * //Call PHP Code
-     * $view_state       = GAMB_DUPLICA_WP_UI_ViewState::getValue('dup-pack-archive-panel');
+     * $view_state       = GAMB_WP_MIGRATOR_UI_ViewState::getValue('dup-pack-archive-panel');
      * $ui_css_archive   = ($view_state == 1)   ? 'display:block' : 'display:none';
      * </code>
      *
@@ -52,8 +52,8 @@ class GAMB_DUPLICA_WP_UI_ViewState
      */
     public static function saveByPost()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('GAMB_DUPLICA_WP_UI_ViewState_SaveByPost', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('GAMB_WP_MIGRATOR_UI_ViewState_SaveByPost', 'nonce');
         $json      = [
             'update-success' => false,
             'error-message'  => '',

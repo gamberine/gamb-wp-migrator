@@ -14,35 +14,35 @@
  * @since      1.0.0
  *
  * @notes: Trace process time
- *  $timer01 = GAMB_DUPLICA_WP_U::getMicrotime();
- *  GAMB_DUPLICA_WP_Log::trace("SCAN TIME-B = " . GAMB_DUPLICA_WP_U::elapsedTime(GAMB_DUPLICA_WP_U::getMicrotime(), $timer01));
+ *  $timer01 = GAMB_WP_MIGRATOR_U::getMicrotime();
+ *  GAMB_WP_MIGRATOR_Log::trace("SCAN TIME-B = " . GAMB_WP_MIGRATOR_U::elapsedTime(GAMB_WP_MIGRATOR_U::getMicrotime(), $timer01));
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Snap\SnapOS;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
-use GambDuplicaWP\Package\Create\BuildProgress;
-use GambDuplicaWP\Package\Create\DupArchive\PackageDupArchive;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Create\Scan\ScanChunker;
-use GambDuplicaWP\Libs\Scan\ScanIterator;
-use GambDuplicaWP\Package\Create\Scan\ScanOptions;
-use GambDuplicaWP\Package\Create\Scan\ScanResult;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapOS;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Package\Create\BuildProgress;
+use GambWPMigrator\Package\Create\DupArchive\PackageDupArchive;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Create\Scan\ScanChunker;
+use GambWPMigrator\Libs\Scan\ScanIterator;
+use GambWPMigrator\Package\Create\Scan\ScanOptions;
+use GambWPMigrator\Package\Create\Scan\ScanResult;
 
-require_once(GambDuplicaWP____PATH . '/classes/package/class.pack.archive.filters.php');
-require_once(GambDuplicaWP____PATH . '/classes/package/class.pack.archive.zip.php');
-require_once(GambDuplicaWP____PATH . '/classes/package/class.pack.archive.shellzip.php');
-require_once(GambDuplicaWP____PATH . '/classes/class.exceptions.php');
+require_once(GambWPMigrator____PATH . '/classes/package/class.pack.archive.filters.php');
+require_once(GambWPMigrator____PATH . '/classes/package/class.pack.archive.zip.php');
+require_once(GambWPMigrator____PATH . '/classes/package/class.pack.archive.shellzip.php');
+require_once(GambWPMigrator____PATH . '/classes/class.exceptions.php');
 
-class GAMB_DUPLICA_WP_Archive
+class GAMB_WP_MIGRATOR_Archive
 {
     /** @var int */
     const SCAN_CHUNK_MAX_ITERATIONS = 50000;
@@ -85,11 +85,11 @@ class GAMB_DUPLICA_WP_Archive
     public $FileCount = 0;
     /** @var int<-2, max> */
     public $file_count = -1;
-    /** @var GAMB_DUPLICA_WP_Archive_Filter_Info */
+    /** @var GAMB_WP_MIGRATOR_Archive_Filter_Info */
     public $FilterInfo;
     /** @var string */
     public $ListDelimiter = "\n";
-    /** @var GAMB_DUPLICA_WP_Package */
+    /** @var GAMB_WP_MIGRATOR_Package */
     public $Package;
     /** @var string[] */
     private $tmpFilterDirsAll = [];
@@ -99,21 +99,21 @@ class GAMB_DUPLICA_WP_Archive
     /**
      * Class constructor
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup to build
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup to build
      */
-    public function __construct(GAMB_DUPLICA_WP_Package $package)
+    public function __construct(GAMB_WP_MIGRATOR_Package $package)
     {
         $this->Package    = $package;
         $this->FilterOn   = false;
-        $this->FilterInfo = new GAMB_DUPLICA_WP_Archive_Filter_Info();
+        $this->FilterInfo = new GAMB_WP_MIGRATOR_Archive_Filter_Info();
         $this->PackDir    = static::getTargetRootPath();
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->archive_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->archive_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
             $this->Format = 'DAF';
         } else {
             $this->Format = 'ZIP';
         }
 
-        $indexPath          = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $this->Package->getIndexFileName();
+        $indexPath          = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $this->Package->getIndexFileName();
         $this->indexManager = new FileIndexManager($indexPath);
     }
 
@@ -145,7 +145,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public function __wakeup()
     {
-        $path               = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/' . $this->Package->getIndexFileName();
+        $path               = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/' . $this->Package->getIndexFileName();
         $this->indexManager = new FileIndexManager($path);
     }
 
@@ -192,14 +192,14 @@ class GAMB_DUPLICA_WP_Archive
     /**
      * Builds the archive file
      *
-     * @param GAMB_DUPLICA_WP_Package $package        The Backup to build
+     * @param GAMB_WP_MIGRATOR_Package $package        The Backup to build
      * @param BuildProgress   $build_progress The build progress object
      *
      * @return void
      */
-    public function buildFile(GAMB_DUPLICA_WP_Package $package, BuildProgress $build_progress)
+    public function buildFile(GAMB_WP_MIGRATOR_Package $package, BuildProgress $build_progress)
     {
-        GAMB_DUPLICA_WP_Log::trace("Building archive");
+        GAMB_WP_MIGRATOR_Log::trace("Building archive");
         try {
             $this->Package = $package;
             if (strlen($this->PackDir) > 0 && !is_dir($this->PackDir)) {
@@ -220,11 +220,11 @@ class GAMB_DUPLICA_WP_Archive
                     break;
                 default:
                     $this->Format = 'ZIP';
-                    if ($build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec) {
-                        GAMB_DUPLICA_WP_Log::trace('Doing shell exec zip');
-                        $completed = GAMB_DUPLICA_WP_ShellZip::create($this->Package, $build_progress);
+                    if ($build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec) {
+                        GAMB_WP_MIGRATOR_Log::trace('Doing shell exec zip');
+                        $completed = GAMB_WP_MIGRATOR_ShellZip::create($this->Package, $build_progress);
                     } else {
-                        $zipArchive = new GAMB_DUPLICA_WP_ZipArchive($this->Package);
+                        $zipArchive = new GAMB_WP_MIGRATOR_ZipArchive($this->Package);
                         $completed  = $zipArchive->create($build_progress);
                     }
                     $this->Package->Update();
@@ -237,12 +237,12 @@ class GAMB_DUPLICA_WP_Archive
                 } else {
                     $filepath   = SnapIO::safePath("{$this->Package->StorePath}/{$this->File}");
                     $this->Size = @filesize($filepath);
-                    $this->Package->set_status(GAMB_DUPLICA_WP_PackageStatus::ARCDONE);
-                    GAMB_DUPLICA_WP_Log::trace("filesize of archive = {$this->Size}");
-                    GAMB_DUPLICA_WP_Log::trace("Done building archive");
+                    $this->Package->set_status(GAMB_WP_MIGRATOR_PackageStatus::ARCDONE);
+                    GAMB_WP_MIGRATOR_Log::trace("filesize of archive = {$this->Size}");
+                    GAMB_WP_MIGRATOR_Log::trace("Done building archive");
                 }
             } else {
-                GAMB_DUPLICA_WP_Log::trace("Archive chunk completed");
+                GAMB_WP_MIGRATOR_Log::trace("Archive chunk completed");
             }
         } catch (\Throwable $e) {
             $build_progress->failed = true;
@@ -297,20 +297,20 @@ class GAMB_DUPLICA_WP_Archive
             $this->createFilterInfo();
         }
 
-        if (($rootPath = GAMB_DUPLICA_WP_Archive::getTargetRootPath()) === '') {
+        if (($rootPath = GAMB_WP_MIGRATOR_Archive::getTargetRootPath()) === '') {
             $rootPath = '/';
         }
 
         //If the root directory is a filter then skip it all
         if (in_array($rootPath, $this->FilterDirsAll) || $this->Package->isDBOnly()) {
-            GAMB_DUPLICA_WP_Log::trace('SKIP ALL FILES');
+            GAMB_WP_MIGRATOR_Log::trace('SKIP ALL FILES');
             $this->indexManager->save();
             return true;
         }
 
         $scanOpts = new ScanOptions([
             'rootPath'             => $rootPath,
-            'skipSizeWarning'      => \GAMB_DUPLICA_WP_Global_Entity::getInstance()->skip_archive_scan,
+            'skipSizeWarning'      => \GAMB_WP_MIGRATOR_Global_Entity::getInstance()->skip_archive_scan,
             'filterBadEncoding'    => $this->FilterNames,
             'filterDirs'           => $this->FilterDirsAll,
             'filterFiles'          => $this->FilterFilesAll,
@@ -318,7 +318,7 @@ class GAMB_DUPLICA_WP_Archive
             'sort'                 => ScanIterator::SORT_ASC,
         ]);
 
-        $scanChunkTimeout = GAMB_DUPLICA_WP_Global_Entity::getInstance()->php_max_worker_time_in_sec;
+        $scanChunkTimeout = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->php_max_worker_time_in_sec;
         $pathsToScan      = self::getScanPaths();
         $scanChunker      = new ScanChunker(
             [
@@ -335,12 +335,12 @@ class GAMB_DUPLICA_WP_Archive
         $result = $scanChunker->start($reset);
         switch ($result) {
             case ScanChunker::CHUNK_STOP:
-                GAMB_DUPLICA_WP_Log::infoTrace("Scan chunk continues.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("Scan chunk continues.");
                 break;
             case ScanChunker::CHUNK_COMPLETE:
                 $this->setFilterInfo($scanChunker->getScanResult());
                 $this->setBuildFilters();
-                GAMB_DUPLICA_WP_Log::infoTrace("Scan chunk complete.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("Scan chunk complete.");
                 break;
             case ScanChunker::CHUNK_ERROR:
                 throw new Exception('Error on scan');
@@ -363,7 +363,7 @@ class GAMB_DUPLICA_WP_Archive
             $this->FilterInfo->Dirs->Size = array_map(
                 fn($item): array => [
                     'ubytes' => $item['size'],
-                    'bytes'  => GAMB_DUPLICA_WP_U::byteSize($item['size']),
+                    'bytes'  => GAMB_WP_MIGRATOR_U::byteSize($item['size']),
                     'nodes'  => $item['nodes'],
                     'name'   => basename($item['path']),
                     'dir'    => pathinfo($item['relativePath'], PATHINFO_DIRNAME),
@@ -377,7 +377,7 @@ class GAMB_DUPLICA_WP_Archive
             $this->FilterInfo->Files->Size = array_map(
                 fn($item): array => [
                     'ubytes' => $item['size'],
-                    'bytes'  => GAMB_DUPLICA_WP_U::byteSize($item['size']),
+                    'bytes'  => GAMB_WP_MIGRATOR_U::byteSize($item['size']),
                     'nodes'  => 1,
                     'name'   => basename($item['path']),
                     'dir'    => pathinfo($item['relativePath'], PATHINFO_DIRNAME),
@@ -414,7 +414,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     protected function setBuildFilters()
     {
-        GAMB_DUPLICA_WP_Log::trace('set filters all');
+        GAMB_WP_MIGRATOR_Log::trace('set filters all');
         $this->FilterDirsAll  = array_merge($this->FilterDirsAll, $this->RecursiveLinks, $this->FilterInfo->Dirs->Unreadable);
         $this->FilterFilesAll = array_merge($this->FilterFilesAll, $this->FilterInfo->Files->Unreadable);
         sort($this->FilterDirsAll);
@@ -453,7 +453,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public function getSafeFilePath()
     {
-        return SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH . "/{$this->File}");
+        return SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH . "/{$this->File}");
     }
 
     /**
@@ -463,7 +463,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public function getURL()
     {
-        return GambDuplicaWP_PRO_SSDIR_URL . "/{$this->File}";
+        return GambWPMigrator_PRO_SSDIR_URL . "/{$this->File}";
     }
 
     /**
@@ -544,7 +544,7 @@ class GAMB_DUPLICA_WP_Archive
         if (!empty($extensions) && $extensions != ";") {
             $filter_exts = str_replace([' ', '.'], '', $extensions);
             $filter_exts = str_replace(",", ";", $filter_exts);
-            $filter_exts = GAMB_DUPLICA_WP_STR::appendOnce($extensions, ";");
+            $filter_exts = GAMB_WP_MIGRATOR_STR::appendOnce($extensions, ";");
         }
         return $filter_exts;
     }
@@ -575,7 +575,7 @@ class GAMB_DUPLICA_WP_Archive
     }
 
     /**
-     * return true if path is child of gamb-duplica-wp backup path
+     * return true if path is child of gamb-wp-migrator backup path
      *
      * @param string $path The path to check
      *
@@ -583,7 +583,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public static function isBackupPathChild($path)
     {
-        return (preg_match('/[\/]' . preg_quote(GambDuplicaWP_PRO_SSDIR_NAME, '/') . '[\/][^\/]+$/', $path) === 1);
+        return (preg_match('/[\/]' . preg_quote(GambWPMigrator_PRO_SSDIR_NAME, '/') . '[\/][^\/]+$/', $path) === 1);
     }
 
     /**
@@ -597,7 +597,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     private function createFilterInfo()
     {
-        GAMB_DUPLICA_WP_Log::traceObject('Filter files', $this->FilterFiles);
+        GAMB_WP_MIGRATOR_Log::traceObject('Filter files', $this->FilterFiles);
         $this->FilterInfo->Dirs->Core = [];
         //FILTER: INSTANCE ITEMS
         if ($this->FilterOn) {
@@ -609,12 +609,12 @@ class GAMB_DUPLICA_WP_Archive
         }
 
         //FILTER: GLOBAL ITMES
-        if ($GLOBALS['gamb-duplica-wp_PRO_GLOBAL_DIR_FILTERS_ON']) {
+        if ($GLOBALS['gamb-wp-migrator_PRO_GLOBAL_DIR_FILTERS_ON']) {
             $this->FilterInfo->Dirs->Global = self::getDefaultGlobalDirFilter();
         }
-        GAMB_DUPLICA_WP_Log::traceObject('FILTER INFO GLOBAL DIR ', $this->FilterInfo->Dirs->Global);
+        GAMB_WP_MIGRATOR_Log::traceObject('FILTER INFO GLOBAL DIR ', $this->FilterInfo->Dirs->Global);
 
-        if ($GLOBALS['gamb-duplica-wp_PRO_GLOBAL_FILE_FILTERS_ON']) {
+        if ($GLOBALS['gamb-wp-migrator_PRO_GLOBAL_FILE_FILTERS_ON']) {
             $this->FilterInfo->Files->Global = static::getDefaultGlobalFileFilter();
         } else {
             $this->FilterInfo->Files->Global = [];
@@ -627,9 +627,9 @@ class GAMB_DUPLICA_WP_Archive
         $this->FilterInfo->Files->Global[] = static::getArchiveListPaths('home') . '/web.config';
         $this->FilterInfo->Files->Global[] = static::getArchiveListPaths('wpcontent') . '/debug.log';
         $this->FilterInfo->Files->Global[] = SnapWP::getWPConfigPath();
-        GAMB_DUPLICA_WP_Log::traceObject('FILTER INFO GLOBAL FILES ', $this->FilterInfo->Files->Global);
+        GAMB_WP_MIGRATOR_Log::traceObject('FILTER INFO GLOBAL FILES ', $this->FilterInfo->Files->Global);
         //FILTER: CORE ITMES
-        //Filters gamb-duplica-wp free Backups & All pro local directories
+        //Filters gamb-wp-migrator free Backups & All pro local directories
         $storages = AbstractStorageEntity::getAll();
 
         foreach ($storages as $storage) {
@@ -676,7 +676,7 @@ class GAMB_DUPLICA_WP_Archive
                 }
             }
         }
-        GAMB_DUPLICA_WP_Log::trace('Filter files Ok');
+        GAMB_WP_MIGRATOR_Log::trace('Filter files Ok');
     }
 
     /**
@@ -698,7 +698,7 @@ class GAMB_DUPLICA_WP_Archive
                 'wpcontent' => [
                     'backups-dup-lite',
                     'backups-dup-pro',
-                    'gamb-duplica-wp-backups',
+                    'gamb-wp-migrator-backups',
                     'ai1wm-backups',
                     'backupwordpress',
                     'content/cache',
@@ -741,7 +741,7 @@ class GAMB_DUPLICA_WP_Archive
                 }
             }
         }
-        return apply_filters('gamb-duplica-wp_pro_global_dir_filters', $dirFiltersLits);
+        return apply_filters('gamb-wp-migrator_pro_global_dir_filters', $dirFiltersLits);
     }
 
     /**
@@ -763,7 +763,7 @@ class GAMB_DUPLICA_WP_Archive
                 '.DS_Store',
             ];
         }
-        return apply_filters('gamb-duplica-wp_pro_global_file_filters', $fileFiltersLits);
+        return apply_filters('gamb-wp-migrator_pro_global_file_filters', $fileFiltersLits);
     }
 
     /**
@@ -774,12 +774,12 @@ class GAMB_DUPLICA_WP_Archive
      */
     private function setTreeFilters(): bool
     {
-        GAMB_DUPLICA_WP_Log::trace('BUILD: File Size tree');
+        GAMB_WP_MIGRATOR_Log::trace('BUILD: File Size tree');
         $rootPath  = static::getTargetRootPath();
         $scanPaths = static::getScanPaths();
 
         if (count($this->FilterInfo->Dirs->Size) || count($this->FilterInfo->Files->Size)) {
-            $treeObj = new GAMB_DUPLICA_WP_Tree_files($scanPaths, false);
+            $treeObj = new GAMB_WP_MIGRATOR_Tree_files($scanPaths, false);
             foreach ($this->FilterInfo->Dirs->Size as $fileData) {
                 $data = [
                     'is_warning' => true,
@@ -790,7 +790,7 @@ class GAMB_DUPLICA_WP_Archive
                 try {
                     $treeObj->addElement($rootPath . '/' . $fileData['path'], $data);
                 } catch (Exception $e) {
-                    GAMB_DUPLICA_WP_Log::trace('Add filter dir size error MSG: ' . $e->getMessage());
+                    GAMB_WP_MIGRATOR_Log::trace('Add filter dir size error MSG: ' . $e->getMessage());
                 }
             }
 
@@ -804,27 +804,27 @@ class GAMB_DUPLICA_WP_Archive
                 try {
                     $treeObj->addElement($rootPath . '/' . $fileData['path'], $data);
                 } catch (Exception $e) {
-                    GAMB_DUPLICA_WP_Log::trace('Add filter file size error MSG: ' . $e->getMessage());
+                    GAMB_WP_MIGRATOR_Log::trace('Add filter file size error MSG: ' . $e->getMessage());
                 }
             }
 
             $treeObj->uasort([self::class, 'sortTreeByFolderWarningName']);
             $treeObj->treeTraverseCallback([$this, 'checkTreeNodesFolder']);
         } else {
-            $treeObj = new GAMB_DUPLICA_WP_Tree_files($scanPaths, false);
+            $treeObj = new GAMB_WP_MIGRATOR_Tree_files($scanPaths, false);
         }
 
 
-        $this->FilterInfo->TreeSize = self::getJsTreeStructure($treeObj, esc_html__('No large files found during this scan.', 'gamb-duplica-wp'), true);
-        GAMB_DUPLICA_WP_Log::trace(' END');
+        $this->FilterInfo->TreeSize = self::getJsTreeStructure($treeObj, esc_html__('No large files found during this scan.', 'gamb-wp-migrator'), true);
+        GAMB_WP_MIGRATOR_Log::trace(' END');
         return true;
     }
 
     /**
      * Three sort function
      *
-     * @param GAMB_DUPLICA_WP_Tree_files_node $a Node
-     * @param GAMB_DUPLICA_WP_Tree_files_node $b Node
+     * @param GAMB_WP_MIGRATOR_Tree_files_node $a Node
+     * @param GAMB_WP_MIGRATOR_Tree_files_node $b Node
      *
      * @return int<-1,1>
      */
@@ -857,7 +857,7 @@ class GAMB_DUPLICA_WP_Archive
     /**
      * Check tree node
      *
-     * @param GAMB_DUPLICA_WP_Tree_files_node $node Tree node
+     * @param GAMB_WP_MIGRATOR_Tree_files_node $node Tree node
      *
      * @return void
      */
@@ -873,7 +873,7 @@ class GAMB_DUPLICA_WP_Archive
 
             $relPath = SnapIO::getRelativePath($node->fullPath, self::getTargetRootPath());
             if (($info = $this->indexManager->findByPath(FileIndexManager::LIST_TYPE_DIRS, $relPath)) !== null) {
-                $node->data['size']  = GAMB_DUPLICA_WP_U::byteSize($info->getSize());
+                $node->data['size']  = GAMB_WP_MIGRATOR_U::byteSize($info->getSize());
                 $node->data['nodes'] = $info->getNodes();
             }
         } else {
@@ -889,7 +889,7 @@ class GAMB_DUPLICA_WP_Archive
     /**
      * Get tree structure for jsTree
      *
-     * @param GAMB_DUPLICA_WP_Tree_files $treeObj       Tree object
+     * @param GAMB_WP_MIGRATOR_Tree_files $treeObj       Tree object
      * @param string             $notFoundText  Text for empty tree
      * @param bool               $addFullLoaded Add full loaded flag
      *
@@ -940,7 +940,7 @@ class GAMB_DUPLICA_WP_Archive
     /**
      * Get jsTree node from tree node
      *
-     * @param GAMB_DUPLICA_WP_Tree_files_node $node          Tree node
+     * @param GAMB_WP_MIGRATOR_Tree_files_node $node          Tree node
      * @param bool                    $root          Is root node
      * @param string                  $notFoundText  Text for empty tree
      * @param bool                    $addFullLoaded Add full loaded flag
@@ -970,7 +970,7 @@ class GAMB_DUPLICA_WP_Archive
         if ($isCore) {
             $li_classes .= ' core-node';
             if ($node->isDir) {
-                $a_attr['title'] = esc_attr__('Core WordPress directories should not be filtered. Use caution when excluding files.', 'gamb-duplica-wp');
+                $a_attr['title'] = esc_attr__('Core WordPress directories should not be filtered. Use caution when excluding files.', 'gamb-wp-migrator');
             }
             $isWraning = false;
 // never warings for cores files
@@ -985,9 +985,9 @@ class GAMB_DUPLICA_WP_Archive
         if ($isFiltered) {
             $li_classes .= ' filtered-node';
             if ($node->isDir) {
-                $a_attr['title'] = esc_attr__('This dir is filtered.', 'gamb-duplica-wp');
+                $a_attr['title'] = esc_attr__('This dir is filtered.', 'gamb-wp-migrator');
             } else {
-                $a_attr['title'] = esc_attr__('This file is filtered.', 'gamb-duplica-wp');
+                $a_attr['title'] = esc_attr__('This file is filtered.', 'gamb-wp-migrator');
             }
         }
 
@@ -1088,7 +1088,7 @@ class GAMB_DUPLICA_WP_Archive
                 $wpConfigDir = dirname($wpConfigDir);
             }
 
-            if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->homepath_as_abspath) {
+            if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->homepath_as_abspath) {
                 $homeUrl = site_url();
             } else {
                 $homeUrl   = home_url();
@@ -1133,7 +1133,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public function filterWpCoreFoldersList()
     {
-        return array_intersect($this->FilterDirsAll, GAMB_DUPLICA_WP_U::getWPCoreDirs());
+        return array_intersect($this->FilterDirsAll, GAMB_WP_MIGRATOR_U::getWPCoreDirs());
     }
 
     /**
@@ -1155,7 +1155,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public static function getOriginalPaths($pathKey = null)
     {
-        return SnapWP::getWpPaths($pathKey, GAMB_DUPLICA_WP_Global_Entity::getInstance()->homepath_as_abspath);
+        return SnapWP::getWpPaths($pathKey, GAMB_WP_MIGRATOR_Global_Entity::getInstance()->homepath_as_abspath);
     }
 
     /**
@@ -1167,7 +1167,7 @@ class GAMB_DUPLICA_WP_Archive
      */
     public static function getArchiveListPaths($pathKey = null)
     {
-        return SnapWP::getNormalizedWpPaths($pathKey, GAMB_DUPLICA_WP_Global_Entity::getInstance()->homepath_as_abspath);
+        return SnapWP::getNormalizedWpPaths($pathKey, GAMB_WP_MIGRATOR_Global_Entity::getInstance()->homepath_as_abspath);
     }
 
     /**

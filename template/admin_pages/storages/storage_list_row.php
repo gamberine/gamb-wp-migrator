@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Core\Views\TplMng;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var gamb-duplica-wp\Models\Storages\AbstractStorageEntity $storage
+ * @var gamb-wp-migrator\Models\Storages\AbstractStorageEntity $storage
  */
 $storage = $tplData['storage'];
 /** @var int */
@@ -40,20 +40,20 @@ $type_id   = $storage->getSType();
         </a>
         <div class="sub-menu">
             <a href="javascript:void(0);" onclick="DupPro.Storage.Edit('<?php echo (int) $storage->getId(); ?>')">
-                <?php esc_html_e('Edit', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Edit', 'gamb-wp-migrator'); ?>
             </a> 
             |
             <a href="javascript:void(0);" onclick="DupPro.Storage.View('<?php echo (int) $storage->getId(); ?>');">
-                <?php esc_html_e('Quick View', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Quick View', 'gamb-wp-migrator'); ?>
             </a> 
             <?php if (!$storage->isDefault()) : ?>    
                 |
                 <a href="javascript:void(0);" onclick="DupPro.Storage.CopyEdit('<?php echo (int) $storage->getId(); ?>');">
-                    <?php esc_html_e('Copy', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Copy', 'gamb-wp-migrator'); ?>
                 </a>
                 |
                 <a href="javascript:void(0);" onclick="DupPro.Storage.deleteSingle('<?php echo (int) $storage->getId(); ?>');">
-                    <?php esc_html_e('Delete', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Delete', 'gamb-wp-migrator'); ?>
                 </a>
             <?php endif; ?>
         </div>
@@ -83,22 +83,22 @@ ob_start();
 try { ?>
     <tr id='quick-view-<?php echo (int) $storage->getId(); ?>' class='<?php echo ($index % 2) ? 'alternate' : ''; ?> storage-detail'>
         <td colspan="3">
-            <b><?php esc_html_e('QUICK VIEW', 'gamb-duplica-wp') ?></b> <br/>
+            <b><?php esc_html_e('QUICK VIEW', 'gamb-wp-migrator') ?></b> <br/>
             <div>
-                <label><?php esc_html_e('Name', 'gamb-duplica-wp') ?>:</label>
+                <label><?php esc_html_e('Name', 'gamb-wp-migrator') ?>:</label>
                 <?php echo esc_html($storage->getName()); ?>
             </div>
             <div>
-                <label><?php esc_html_e('Notes', 'gamb-duplica-wp') ?>:</label>
-                <?php echo (strlen($storage->getNotes())) ? esc_html($storage->getNotes()) : esc_html__('(no notes)', 'gamb-duplica-wp'); ?>
+                <label><?php esc_html_e('Notes', 'gamb-wp-migrator') ?>:</label>
+                <?php echo (strlen($storage->getNotes())) ? esc_html($storage->getNotes()) : esc_html__('(no notes)', 'gamb-wp-migrator'); ?>
             </div>
             <div>
-                <label><?php esc_html_e('Type', 'gamb-duplica-wp') ?>:</label>
+                <label><?php esc_html_e('Type', 'gamb-wp-migrator') ?>:</label>
                 <?php echo esc_html($storage->getStypeName()); ?>
             </div>
             <?php $storage->getListQuickView(); ?>
             <button type="button" class="button secondary hollow tiny" onclick="DupPro.Storage.View('<?php echo (int) $storage->getId(); ?>');">
-                <?php esc_html_e('Close', 'gamb-duplica-wp') ?>
+                <?php esc_html_e('Close', 'gamb-wp-migrator') ?>
             </button>
         </td>
     </tr>
@@ -113,7 +113,7 @@ try { ?>
             ); ?>
             <br><br>
             <button type="button" class="button" onclick="DupPro.Storage.View('<?php echo intval($storage->getId()); ?>');">
-            <?php esc_html_e('Close', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Close', 'gamb-wp-migrator') ?>
             </button>
         </td>
     </tr>

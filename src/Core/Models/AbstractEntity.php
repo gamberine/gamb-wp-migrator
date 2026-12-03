@@ -1,16 +1,16 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Models;
+namespace GambWPMigrator\Core\Models;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapWP;
 use Error;
 use Exception;
 use ReflectionClass;
@@ -35,7 +35,7 @@ abstract class AbstractEntity
     /** @var string generic indexed value */
     protected $value5 = '';
     /** @var string plugin version on update */
-    protected $version = GambDuplicaWP_PRO_VERSION;
+    protected $version = GambWPMigrator_PRO_VERSION;
     /** @var string timestamp YYYY-MM-DD HH:MM:SS UTC */
     protected $created = '';
     /** @var string timestamp YYYY-MM-DD HH:MM:SS UTC */
@@ -176,7 +176,7 @@ abstract class AbstractEntity
         }
 
         $this->updated = $this->created = gmdate("Y-m-d H:i:s");
-        $this->version = GambDuplicaWP_PRO_VERSION;
+        $this->version = GambWPMigrator_PRO_VERSION;
 
         $result = $wpdb->insert(
             self::getTableName(),
@@ -222,7 +222,7 @@ abstract class AbstractEntity
         }
 
         $this->updated = gmdate("Y-m-d H:i:s");
-        $this->version = GambDuplicaWP_PRO_VERSION;
+        $this->version = GambWPMigrator_PRO_VERSION;
 
         return ($wpdb->update(
             self::getTableName(),
@@ -294,7 +294,7 @@ abstract class AbstractEntity
     {
         /** @var wpdb $wpdb */
         global $wpdb;
-        $res = $wpdb->base_prefix . 'gamb_duplica_wp_entities';
+        $res = $wpdb->base_prefix . 'gamb_wp_migrator_entities';
         return ($escape ? esc_sql($res) : $res);
     }
 
@@ -354,7 +354,7 @@ abstract class AbstractEntity
                 $instances = array_values($instances);
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceError(SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::traceError(SnapLog::getTextException($e));
             return false;
         }
 
@@ -417,7 +417,7 @@ abstract class AbstractEntity
                 $ids = array_values($ids);
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceError(SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::traceError(SnapLog::getTextException($e));
             return false;
         }
 
@@ -444,7 +444,7 @@ abstract class AbstractEntity
                 throw new Exception('Get item query fail');
             }
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::traceError(SnapLog::getTextException($e));
+            GAMB_WP_MIGRATOR_Log::traceError(SnapLog::getTextException($e));
             return false;
         }
 

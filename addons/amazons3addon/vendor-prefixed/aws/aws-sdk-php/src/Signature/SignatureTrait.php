@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Signature;
+namespace VendorGambWPMigrator\Aws\Signature;
 
 /**
  * Provides signature calculation for SignatureV4.

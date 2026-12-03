@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint;
 
 /**
  * Provides endpoints based on an endpoint pattern configuration array.

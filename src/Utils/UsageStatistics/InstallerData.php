@@ -1,11 +1,11 @@
 <?php
 
-namespace GambDuplicaWP\Utils\UsageStatistics;
+namespace GambWPMigrator\Utils\UsageStatistics;
 
-use GAMB_DUPLICA_WP_DB;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_DB;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use wpdb;
 
 class InstallerData
@@ -57,7 +57,7 @@ class InstallerData
             'template'        => StatsUtil::getTemplate($data->template),
             'wp_version'      => get_bloginfo('version'),
             'db_engine'       => SnapDB::getDBEngine($wpdb->dbh), // @phpstan-ignore-line
-            'db_version'      => GAMB_DUPLICA_WP_DB::getVersion(),
+            'db_version'      => GAMB_WP_MIGRATOR_DB::getVersion(),
             // SOURCE SITE INFO
             'source_phpv'     => SnapUtil::getVersion($data->phpVersion, 3),
             // TARGET SITE INFO

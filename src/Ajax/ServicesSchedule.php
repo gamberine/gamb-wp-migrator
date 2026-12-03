@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Runner;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Core\CapMng;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Runner;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Core\CapMng;
 use Error;
 use Exception;
 use stdClass;
@@ -31,9 +31,9 @@ class ServicesSchedule extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_schedule_bulk_action', 'bulkAction');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_schedule_infos', 'getScheduleInfo');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_run_schedule_now', 'runScheduleNow');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_schedule_bulk_action', 'bulkAction');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_schedule_infos', 'getScheduleInfo');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_run_schedule_now', 'runScheduleNow');
     }
 
     /**
@@ -43,8 +43,8 @@ class ServicesSchedule extends AbstractAjaxService
      */
     public function bulkAction()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_schedule_bulk_action', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_schedule_bulk_action', 'nonce');
 
         $isValid     = true;
         $json        = [
@@ -74,16 +74,16 @@ class ServicesSchedule extends AbstractAjaxService
             CapMng::can(CapMng::CAP_SCHEDULE);
 
             if (!$isValid) {
-                throw new Exception(__("Invalid Request.", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid Request.", 'gamb-wp-migrator'));
             }
 
             foreach ($scheduleIDs as $id) {
                 switch ($action) {
                     case self::SCHEDULE_BULK_DELETE:
-                        GAMB_DUPLICA_WP_Schedule_Entity::deleteById($id);
+                        GAMB_WP_MIGRATOR_Schedule_Entity::deleteById($id);
                         break;
                     case self::SCHEDULE_BULK_ACTIVATE:
-                        $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($id);
+                        $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($id);
                         if (count($schedule->storage_ids) === 0) {
                             $json['success']  = false;
                             $json['message'] .= "Could not activate schedule with ID " . $schedule->getId() .
@@ -94,7 +94,7 @@ class ServicesSchedule extends AbstractAjaxService
                         }
                         break;
                     case self::SCHEDULE_BULK_DEACTIVATE:
-                        $schedule         = GAMB_DUPLICA_WP_Schedule_Entity::getById($id);
+                        $schedule         = GAMB_WP_MIGRATOR_Schedule_Entity::getById($id);
                         $schedule->active = false;
                         $schedule->save();
                         break;
@@ -119,14 +119,14 @@ class ServicesSchedule extends AbstractAjaxService
      */
     public function getScheduleInfo()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_get_schedule_infos', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_get_schedule_infos', 'nonce');
         CapMng::can(CapMng::CAP_SCHEDULE);
-        $schedules      = GAMB_DUPLICA_WP_Schedule_Entity::getAll();
+        $schedules      = GAMB_WP_MIGRATOR_Schedule_Entity::getAll();
         $schedule_infos = [];
 
         if (count($schedules) > 0) {
-            $package = GAMB_DUPLICA_WP_Package::get_next_active_package();
+            $package = GAMB_WP_MIGRATOR_Package::get_next_active_package();
 
             foreach ($schedules as $schedule) {
                 $schedule_info = new stdClass();
@@ -154,8 +154,8 @@ class ServicesSchedule extends AbstractAjaxService
      */
     public function runScheduleNow()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_run_schedule_now', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_run_schedule_now', 'nonce');
 
         $json = [
             'success' => false,
@@ -167,20 +167,20 @@ class ServicesSchedule extends AbstractAjaxService
             $schedule_id = filter_input(INPUT_POST, 'schedule_id', FILTER_VALIDATE_INT);
 
             if ($schedule_id === false) {
-                throw new Exception(__("Invalid schedule id", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid schedule id", 'gamb-wp-migrator'));
             }
 
-            $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($schedule_id);
+            $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($schedule_id);
 
             if ($schedule == false) {
-                GAMB_DUPLICA_WP_Log::trace("Attempted to queue up a job for non existent schedule $schedule_id");
-                throw new Exception(__("Invalid schedule id", 'gamb-duplica-wp'));
+                GAMB_WP_MIGRATOR_Log::trace("Attempted to queue up a job for non existent schedule $schedule_id");
+                throw new Exception(__("Invalid schedule id", 'gamb-wp-migrator'));
             }
 
-            GAMB_DUPLICA_WP_Log::trace("Inserting new Backup for schedule $schedule->name due to manual request");
+            GAMB_WP_MIGRATOR_Log::trace("Inserting new Backup for schedule $schedule->name due to manual request");
             // Just inserting it is enough since init() will automatically pick it up and schedule a cron in the near future.
             $schedule->insert_new_package(true);
-            GAMB_DUPLICA_WP_Package_Runner::kick_off_worker();
+            GAMB_WP_MIGRATOR_Package_Runner::kick_off_worker();
 
             $json = [
                 'success' => true,

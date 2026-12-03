@@ -1,11 +1,11 @@
 <?php
 
 /*
-  gamb-duplica-wp Pro Plugin
+  gamb-wp-migrator Pro Plugin
   Copyright (C) 2016, Snap Creek LLC
   website: snapcreek.com
 
-  gamb-duplica-wp Pro Plugin is distributed under the GNU General Public License, Version 3,
+  gamb-wp-migrator Pro Plugin is distributed under the GNU General Public License, Version 3,
   June 2007. Copyright (C) 2007 Free Software Foundation, Inc., 51 Franklin
   St, Fifth Floor, Boston, MA 02110, USA
 
@@ -23,15 +23,15 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Utils\LockUtil;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Utils\LockUtil;
 
-class GAMB_DUPLICA_WP_Package_Runner
+class GAMB_WP_MIGRATOR_Package_Runner
 {
     const DEFAULT_MAX_BUILD_TIME_IN_MIN = 270;
     const PACKAGE_STUCK_TIME_IN_SEC     = 375; // 75 x 5;
@@ -48,38 +48,38 @@ class GAMB_DUPLICA_WP_Package_Runner
     public static function init()
     {
         $kick_off_worker = false;
-        $global          = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global          = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $system_global   = SystemGlobalEntity::getInstance();
 
         if ($global->clientside_kickoff === false) {
-            if ((time() - $system_global->package_check_ts) < GAMB_DUPLICA_WP_Constants::PACKAGE_CHECK_TIME_IN_SEC) {
+            if ((time() - $system_global->package_check_ts) < GAMB_WP_MIGRATOR_Constants::PACKAGE_CHECK_TIME_IN_SEC) {
                 return;
             }
         }
 
-        GAMB_DUPLICA_WP_Log::trace('Running Backup runner init');
+        GAMB_WP_MIGRATOR_Log::trace('Running Backup runner init');
 
         if (!LockUtil::lockProcess()) {
             return;
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Acquired lock so executing Backup runner init core code");
+        GAMB_WP_MIGRATOR_Log::trace("Acquired lock so executing Backup runner init core code");
         $system_global->package_check_ts = time();
         $system_global->save();
 
-        $pending_cancellations = GAMB_DUPLICA_WP_Package::get_pending_cancellations();
+        $pending_cancellations = GAMB_WP_MIGRATOR_Package::get_pending_cancellations();
 
         self::cancel_long_running($pending_cancellations);
 
         if (count($pending_cancellations) > 0) {
             foreach ($pending_cancellations as $package_id_to_cancel) {
-                GAMB_DUPLICA_WP_Log::trace("looking to cancel $package_id_to_cancel");
-                $package_to_cancel = GAMB_DUPLICA_WP_Package::get_by_id((int) $package_id_to_cancel);
+                GAMB_WP_MIGRATOR_Log::trace("looking to cancel $package_id_to_cancel");
+                $package_to_cancel = GAMB_WP_MIGRATOR_Package::get_by_id((int) $package_id_to_cancel);
                 if ($package_to_cancel == false) {
                     continue;
                 }
 
-                if ($package_to_cancel->Status == GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) {
+                if ($package_to_cancel->Status == GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) {
                     $isDownloadInProgress = $package_to_cancel->isDownloadInProgress();
                     $lastInfo             = end($package_to_cancel->upload_infos);
                     $lastIsDownload       = $lastInfo->isDownloadFromRemote();
@@ -88,33 +88,33 @@ class GAMB_DUPLICA_WP_Package_Runner
                     $package_to_cancel->process_storages();
 
                     if (!$isDownloadInProgress && !$lastIsDownload) {
-                        $package_to_cancel->set_status(GAMB_DUPLICA_WP_PackageStatus::STORAGE_CANCELLED);
+                        $package_to_cancel->set_status(GAMB_WP_MIGRATOR_PackageStatus::STORAGE_CANCELLED);
                     } else {
-                        GAMB_DUPLICA_WP_Package::delete_default_local_files($package_to_cancel->getNameHash(), true, false);
-                        $package_to_cancel->set_status(GAMB_DUPLICA_WP_PackageStatus::COMPLETE);
+                        GAMB_WP_MIGRATOR_Package::delete_default_local_files($package_to_cancel->getNameHash(), true, false);
+                        $package_to_cancel->set_status(GAMB_WP_MIGRATOR_PackageStatus::COMPLETE);
                     }
                 } else {
-                    $package_to_cancel->set_status(GAMB_DUPLICA_WP_PackageStatus::BUILD_CANCELLED);
+                    $package_to_cancel->set_status(GAMB_WP_MIGRATOR_PackageStatus::BUILD_CANCELLED);
                 }
 
                 $package_to_cancel->post_scheduled_build_failure();
             }
 
-            GAMB_DUPLICA_WP_Package::clear_pending_cancellations();
+            GAMB_WP_MIGRATOR_Package::clear_pending_cancellations();
         }
 
         $action = ControllersManager::getInstance()->getAction();
-        if ($action === false || $action !== 'gamb-duplica-wp_pro_process_worker') {
+        if ($action === false || $action !== 'gamb-wp-migrator_pro_process_worker') {
             self::process_schedules();
-            $kick_off_worker = GAMB_DUPLICA_WP_Package::isPackageRunning();
+            $kick_off_worker = GAMB_WP_MIGRATOR_Package::isPackageRunning();
         }
 
         LockUtil::unlockProcess();
 
         if ($kick_off_worker || self::$delayed_exit_and_kickoff) {
             self::kick_off_worker();
-        } elseif (is_admin() && ControllersManager::getInstance()->isGambDuplicaWPPage()) {
-            GAMB_DUPLICA_WP_Log::trace("************kicking off slug worker");
+        } elseif (is_admin() && ControllersManager::getInstance()->isGambWPMigratorPage()) {
+            GAMB_WP_MIGRATOR_Log::trace("************kicking off slug worker");
             // If it's one of our pages force it to kick off the client
             self::kick_off_worker(true);
         }
@@ -132,18 +132,18 @@ class GAMB_DUPLICA_WP_Package_Runner
      */
     public static function add_kickoff_worker_javascript()
     {
-        $global                   = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                   = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $custom_url               = strtolower($global->custom_ajax_url);
         $CLIENT_CALL_PERIOD_IN_MS = 20000;
         // How often client calls into the service
 
         if ($global->ajax_protocol == 'custom') {
-            if (GAMB_DUPLICA_WP_STR::startsWith($custom_url, 'http')) {
+            if (GAMB_WP_MIGRATOR_STR::startsWith($custom_url, 'http')) {
                 $ajax_url = $custom_url;
             } else {
                 // Revert to http standard if they don't have the url correct
                 $ajax_url = admin_url('admin-ajax.php', 'http');
-                GAMB_DUPLICA_WP_Log::trace("Even though custom ajax url configured, incorrect url set so reverting to $ajax_url");
+                GAMB_WP_MIGRATOR_Log::trace("Even though custom ajax url configured, incorrect url set so reverting to $ajax_url");
             }
         } else {
             $ajax_url = admin_url('admin-ajax.php', $global->ajax_protocol);
@@ -152,11 +152,11 @@ class GAMB_DUPLICA_WP_Package_Runner
         $gateway = [
             'ajaxurl'                             => $ajax_url,
             'client_call_frequency'               => $CLIENT_CALL_PERIOD_IN_MS,
-            'gamb-duplica-wp_pro_process_worker_nonce' => wp_create_nonce('gamb-duplica-wp_pro_process_worker'),
+            'gamb-wp-migrator_pro_process_worker_nonce' => wp_create_nonce('gamb-wp-migrator_pro_process_worker'),
         ];
-        wp_register_script('dup-pro-kick', GambDuplicaWP_PRO_PLUGIN_URL . 'assets/js/dp-kick.js', ['jquery'], GambDuplicaWP_PRO_VERSION);
+        wp_register_script('dup-pro-kick', GambWPMigrator_PRO_PLUGIN_URL . 'assets/js/dp-kick.js', ['jquery'], GambWPMigrator_PRO_VERSION);
         wp_localize_script('dup-pro-kick', 'dp_gateway', $gateway);
-        GAMB_DUPLICA_WP_Log::trace('KICKOFF: Client Side');
+        GAMB_WP_MIGRATOR_Log::trace('KICKOFF: Client Side');
         wp_enqueue_script('dup-pro-kick');
     }
 
@@ -169,13 +169,13 @@ class GAMB_DUPLICA_WP_Package_Runner
      */
     protected static function cancel_long_running(&$pending_cancellations)
     {
-        if (!GAMB_DUPLICA_WP_Package::isPackageRunning()) {
+        if (!GAMB_WP_MIGRATOR_Package::isPackageRunning()) {
             return;
         }
 
-        $active_package = GAMB_DUPLICA_WP_Package::get_next_active_package();
+        $active_package = GAMB_WP_MIGRATOR_Package::get_next_active_package();
         if ($active_package === null) {
-            GAMB_DUPLICA_WP_Log::trace("Active Backup returned null");
+            GAMB_WP_MIGRATOR_Log::trace("Active Backup returned null");
             return;
         }
 
@@ -187,52 +187,52 @@ class GAMB_DUPLICA_WP_Package_Runner
      * Checks if the active Backup has been building for too long and adds it for cancelling
      *
      * @param int[]           $pending_cancellations List of Backup ids to be cancelled
-     * @param GAMB_DUPLICA_WP_Package $active_package        The active Backup
+     * @param GAMB_WP_MIGRATOR_Package $active_package        The active Backup
      *
      * @return void
      */
     protected static function cancel_max_build_time_reached(&$pending_cancellations, $active_package)
     {
-        if ($active_package->Status == GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) {
+        if ($active_package->Status == GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) {
             return;
         }
 
-        $global                      = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                      = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $system_global               = SystemGlobalEntity::getInstance();
         $buildStarted                = $active_package->timer_start > 0;
-        $active_package->timer_start = $buildStarted ? $active_package->timer_start : GAMB_DUPLICA_WP_U::getMicrotime();
-        $elapsed_sec                 = $buildStarted ? GAMB_DUPLICA_WP_U::getMicrotime() - $active_package->timer_start : 0;
+        $active_package->timer_start = $buildStarted ? $active_package->timer_start : GAMB_WP_MIGRATOR_U::getMicrotime();
+        $elapsed_sec                 = $buildStarted ? GAMB_WP_MIGRATOR_U::getMicrotime() - $active_package->timer_start : 0;
         $elapsed_minutes             = $elapsed_sec / 60;
         $addedForCancelling          = false;
 
         // If build has started & we are not uploading yet, we will consider the max build time.
         if ($global->max_package_runtime_in_min > 0 && $elapsed_minutes > $global->max_package_runtime_in_min) {
-            if ($active_package->build_progress->current_build_mode != GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
+            if ($active_package->build_progress->current_build_mode != GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
                 $system_global->addQuickFix(
-                    __('Backup was cancelled because it exceeded Max Build Time.', 'gamb-duplica-wp'),
+                    __('Backup was cancelled because it exceeded Max Build Time.', 'gamb-wp-migrator'),
                     sprintf(
                         __(
                             'Click button to switch to the DupArchive engine. Please see this %1$sFAQ%2$s for other possible solutions.',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
+                        '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
                         '</a>'
                     ),
                     [
                         'global' => [
-                            'archive_build_mode' => GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive,
+                            'archive_build_mode' => GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive,
                         ],
                     ]
                 );
             } elseif ($global->max_package_runtime_in_min < self::DEFAULT_MAX_BUILD_TIME_IN_MIN) {
                 $system_global->addQuickFix(
-                    __('Backup was cancelled because it exceeded Max Build Time.', 'gamb-duplica-wp'),
+                    __('Backup was cancelled because it exceeded Max Build Time.', 'gamb-wp-migrator'),
                     sprintf(
                         __(
                             'Click button to increase Max Build Time. Please see this %1$sFAQ%2$s for other possible solutions.',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
+                        '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
                         '</a>'
                     ),
                     [
@@ -243,20 +243,20 @@ class GAMB_DUPLICA_WP_Package_Runner
                 );
             }
 
-            GAMB_DUPLICA_WP_Log::infoTrace("Package $active_package->ID has been going for $elapsed_minutes minutes so cancelling. ($elapsed_sec)");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Package $active_package->ID has been going for $elapsed_minutes minutes so cancelling. ($elapsed_sec)");
             array_push($pending_cancellations, $active_package->ID);
             $addedForCancelling = true;
         }
 
-        if ((($active_package->Status == GAMB_DUPLICA_WP_PackageStatus::AFTER_SCAN) || ($active_package->Status == GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS)) && ($global->clientside_kickoff == false)) {
+        if ((($active_package->Status == GAMB_WP_MIGRATOR_PackageStatus::AFTER_SCAN) || ($active_package->Status == GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS)) && ($global->clientside_kickoff == false)) {
             // Traditionally Backup considered stuck if > 75 but that was with time % 5 so multiplying by 5 to compensate now
             if ($elapsed_sec > self::PACKAGE_STUCK_TIME_IN_SEC) {
-                GAMB_DUPLICA_WP_Log::trace("*** STUCK");
+                GAMB_WP_MIGRATOR_Log::trace("*** STUCK");
                 $showDefault = true;
                 if (isset($_SERVER['AUTH_TYPE']) && $_SERVER['AUTH_TYPE'] == 'Basic' && !$global->basic_auth_enabled) {
                     $system_global->addQuickFix(
-                        __('Set authentication username and password', 'gamb-duplica-wp'),
-                        __('Automatically set basic auth username and password', 'gamb-duplica-wp'),
+                        __('Set authentication username and password', 'gamb-wp-migrator'),
+                        __('Automatically set basic auth username and password', 'gamb-wp-migrator'),
                         [
                             'special' => ['set_basic_auth' => 1],
                         ]
@@ -266,40 +266,40 @@ class GAMB_DUPLICA_WP_Package_Runner
 
                 if (SnapURL::isCurrentUrlSSL() && $global->ajax_protocol == 'http') {
                     $system_global->addQuickFix(
-                        __('Communication to AJAX is blocked.', 'gamb-duplica-wp'),
-                        __('Click button to configure plugin to use HTTPS.', 'gamb-duplica-wp'),
+                        __('Communication to AJAX is blocked.', 'gamb-wp-migrator'),
+                        __('Click button to configure plugin to use HTTPS.', 'gamb-wp-migrator'),
                         [
                             'special' => ['stuck_5percent_pending_fix' => 1],
                         ]
                     );
                 } elseif (!SnapURL::isCurrentUrlSSL() && $global->ajax_protocol == 'https') {
                     $system_global->addQuickFix(
-                        __('Communication to AJAX is blocked.', 'gamb-duplica-wp'),
-                        __('Click button to configure plugin to use HTTP.', 'gamb-duplica-wp'),
+                        __('Communication to AJAX is blocked.', 'gamb-wp-migrator'),
+                        __('Click button to configure plugin to use HTTP.', 'gamb-wp-migrator'),
                         [
                             'special' => ['stuck_5percent_pending_fix' => 1],
                         ]
                     );
                 } elseif ($global->ajax_protocol == 'custom') {
                     $system_global->addQuickFix(
-                        __('Communication to AJAX is blocked.', 'gamb-duplica-wp'),
-                        __('Click button to fix the admin-ajax URL setting.', 'gamb-duplica-wp'),
+                        __('Communication to AJAX is blocked.', 'gamb-wp-migrator'),
+                        __('Click button to fix the admin-ajax URL setting.', 'gamb-wp-migrator'),
                         [
                             'special' => ['stuck_5percent_pending_fix' => 1],
                         ]
                     );
                 } elseif ($showDefault) {
                     $system_global->addTextFix(
-                        __('Communication to AJAX is blocked.', 'gamb-duplica-wp'),
+                        __('Communication to AJAX is blocked.', 'gamb-wp-migrator'),
                         sprintf(
-                            "%s <a href='" . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . "how-to-resolve-builds-getting-stuck-at-a-certain-point/' target='_blank'>%s</a>",
-                            __('See FAQ:', 'gamb-duplica-wp'),
-                            __('Why is the Backup build stuck at 5%?', 'gamb-duplica-wp')
+                            "%s <a href='" . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . "how-to-resolve-builds-getting-stuck-at-a-certain-point/' target='_blank'>%s</a>",
+                            __('See FAQ:', 'gamb-wp-migrator'),
+                            __('Why is the Backup build stuck at 5%?', 'gamb-wp-migrator')
                         )
                     );
                 }
 
-                GAMB_DUPLICA_WP_Log::infoTrace("Package $active_package->ID has been stuck for $elapsed_minutes minutes so cancelling. ($elapsed_sec)");
+                GAMB_WP_MIGRATOR_Log::infoTrace("Package $active_package->ID has been stuck for $elapsed_minutes minutes so cancelling. ($elapsed_sec)");
                 array_push($pending_cancellations, $active_package->ID);
                 $addedForCancelling = true;
             }
@@ -319,13 +319,13 @@ class GAMB_DUPLICA_WP_Package_Runner
      * Checks if the active Backup has been transferring for too long and adds it for cancelling
      *
      * @param int[]           $pending_cancellations List of Backup ids to be cancelled
-     * @param GAMB_DUPLICA_WP_Package $active_package        The active Backup
+     * @param GAMB_WP_MIGRATOR_Package $active_package        The active Backup
      *
      * @return void
      */
     protected static function cancel_max_transfer_time_reached(&$pending_cancellations, $active_package)
     {
-        if ($active_package->Status != GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) {
+        if ($active_package->Status != GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) {
             return;
         }
 
@@ -339,23 +339,23 @@ class GAMB_DUPLICA_WP_Package_Runner
         }
 
         // We consider the Backup is in "uploading state" if it's in STORAGE_PROCESSING status and has more than one upload_infos (i.e. the default storage processing done)
-        $global               = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global               = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $system_global        = SystemGlobalEntity::getInstance();
         $uploadStartedAt      = $uploadInfo->started_timestamp;
-        $uploadStartedAt      = $uploadStartedAt > 0 ? $uploadStartedAt : GAMB_DUPLICA_WP_U::getMicrotime();
-        $uploadElapsedSec     = GAMB_DUPLICA_WP_U::getMicrotime() - $uploadStartedAt;
+        $uploadStartedAt      = $uploadStartedAt > 0 ? $uploadStartedAt : GAMB_WP_MIGRATOR_U::getMicrotime();
+        $uploadElapsedSec     = GAMB_WP_MIGRATOR_U::getMicrotime() - $uploadStartedAt;
         $uploadElapsedMinutes = $uploadElapsedSec / 60;
 
         // If we are uploading the Backup, we consider the max Backup transfer time.
         if ($global->max_package_transfer_time_in_min < $uploadElapsedMinutes) {
             $system_global->addQuickFix(
-                __('Backup transfer was cancelled because it exceeded Max Transfer Time.', 'gamb-duplica-wp'),
+                __('Backup transfer was cancelled because it exceeded Max Transfer Time.', 'gamb-wp-migrator'),
                 sprintf(
                     __(
                         'Click button to increase Max Transfer Time. Please see this %1$sFAQ%2$s for other possible solutions.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
+                    '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-schedule-build-failures" target="_blank">',
                     '</a>'
                 ),
                 [
@@ -365,7 +365,7 @@ class GAMB_DUPLICA_WP_Package_Runner
                 ]
             );
 
-            GAMB_DUPLICA_WP_Log::infoTrace("Package $active_package->ID has been transferring for $uploadElapsedMinutes minutes so cancelling. ($uploadElapsedSec)");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Package $active_package->ID has been transferring for $uploadElapsedMinutes minutes so cancelling. ($uploadElapsedSec)");
             array_push($pending_cancellations, $active_package->ID);
         }
     }
@@ -379,38 +379,38 @@ class GAMB_DUPLICA_WP_Package_Runner
      */
     public static function kick_off_worker($run_only_if_client = false)
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if (!$run_only_if_client || $global->clientside_kickoff) {
             $calling_function_name = SnapUtil::getCallingFunctionName();
-            GAMB_DUPLICA_WP_Log::trace("Kicking off worker process as requested by $calling_function_name");
+            GAMB_WP_MIGRATOR_Log::trace("Kicking off worker process as requested by $calling_function_name");
             $custom_url = strtolower($global->custom_ajax_url);
             if ($global->ajax_protocol == 'custom') {
-                if (GAMB_DUPLICA_WP_STR::startsWith($custom_url, 'http')) {
+                if (GAMB_WP_MIGRATOR_STR::startsWith($custom_url, 'http')) {
                     $ajax_url = $custom_url;
                 } else {
                     // Revert to http standard if they don't have the url correct
                     $ajax_url = admin_url('admin-ajax.php', 'http');
-                    GAMB_DUPLICA_WP_Log::trace("Even though custom ajax url configured, incorrect url set so reverting to $ajax_url");
+                    GAMB_WP_MIGRATOR_Log::trace("Even though custom ajax url configured, incorrect url set so reverting to $ajax_url");
                 }
             } else {
                 $ajax_url = admin_url('admin-ajax.php', $global->ajax_protocol);
             }
 
-            GAMB_DUPLICA_WP_Log::trace("Attempting to use ajax url $ajax_url");
+            GAMB_WP_MIGRATOR_Log::trace("Attempting to use ajax url $ajax_url");
             if ($global->clientside_kickoff) {
-                add_action('wp_enqueue_scripts', 'GAMB_DUPLICA_WP_Package_Runner::add_kickoff_worker_javascript');
-                add_action('admin_enqueue_scripts', 'GAMB_DUPLICA_WP_Package_Runner::add_kickoff_worker_javascript');
+                add_action('wp_enqueue_scripts', 'GAMB_WP_MIGRATOR_Package_Runner::add_kickoff_worker_javascript');
+                add_action('admin_enqueue_scripts', 'GAMB_WP_MIGRATOR_Package_Runner::add_kickoff_worker_javascript');
             } else {
                 // Server-side kickoff
-                $ajax_url = SnapURL::appendQueryValue($ajax_url, 'action', 'gamb-duplica-wp_pro_process_worker');
+                $ajax_url = SnapURL::appendQueryValue($ajax_url, 'action', 'gamb-wp-migrator_pro_process_worker');
                 $ajax_url = SnapURL::appendQueryValue($ajax_url, 'now', time());
-                // $gamb-duplica-wp_pro_process_worker_nonce = wp_create_nonce('gamb-duplica-wp_pro_process_worker');
+                // $gamb-wp-migrator_pro_process_worker_nonce = wp_create_nonce('gamb-wp-migrator_pro_process_worker');
                 //require_once(ABSPATH.'wp-includes/pluggable.php');
-                //$ajax_url = wp_nonce_url($ajax_url, 'gamb-duplica-wp_pro_process_worker', 'nonce');
+                //$ajax_url = wp_nonce_url($ajax_url, 'gamb-wp-migrator_pro_process_worker', 'nonce');
 
-                GAMB_DUPLICA_WP_Log::trace('KICKOFF: Server Side');
+                GAMB_WP_MIGRATOR_Log::trace('KICKOFF: Server Side');
                 if ($global->basic_auth_enabled) {
-                    $sglobal = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+                    $sglobal = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
                     $args    = [
                         'blocking' => false,
                         'headers'  => ['Authorization' => 'Basic ' . base64_encode($global->basic_auth_user . ':' . $sglobal->basic_auth_password)],
@@ -422,7 +422,7 @@ class GAMB_DUPLICA_WP_Package_Runner
                 wp_remote_get($ajax_url, $args);
             }
 
-            GAMB_DUPLICA_WP_Log::trace("after sent kickoff request");
+            GAMB_WP_MIGRATOR_Log::trace("after sent kickoff request");
         }
     }
 
@@ -453,39 +453,39 @@ class GAMB_DUPLICA_WP_Package_Runner
             // 2 Hours
         }
 
-        /* @var $global GAMB_DUPLICA_WP_Global_Entity */
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        /* @var $global GAMB_WP_MIGRATOR_Global_Entity */
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($global->clientside_kickoff) {
-            GAMB_DUPLICA_WP_Log::trace("PROCESS: From client");
+            GAMB_WP_MIGRATOR_Log::trace("PROCESS: From client");
             session_write_close();
         } else {
-            GAMB_DUPLICA_WP_Log::trace("PROCESS: From server");
+            GAMB_WP_MIGRATOR_Log::trace("PROCESS: From server");
         }
 
         if (!LockUtil::lockProcess()) {
             // File locked so another cron already running so just skip
-            GAMB_DUPLICA_WP_Log::trace("Process locked so skipping");
+            GAMB_WP_MIGRATOR_Log::trace("Process locked so skipping");
             return;
         }
 
         // Here we know that $acquired_lock == true
         self::process_schedules();
-        $package = GAMB_DUPLICA_WP_Package::get_next_active_package();
+        $package = GAMB_WP_MIGRATOR_Package::get_next_active_package();
 
         if ($package != null) {
             StoragesUtil::getDefaultStorage()->initStorageDirectory(true);
             $dup_tests = self::get_requirements_tests();
             if ($dup_tests['Success'] == true) {
                 $start_time = time();
-                GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID:PROCESSING");
+                GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID:PROCESSING");
                 SnapUtil::ignoreUserAbort(true);
-                if ($package->Status < GAMB_DUPLICA_WP_PackageStatus::AFTER_SCAN) {
+                if ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::AFTER_SCAN) {
                     // Scan step built into Backup build - used by schedules - NOT manual build where scan is done in web service.
-                    GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID:SCANNING");
+                    GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID:SCANNING");
                     $fileScanDone = false;
-                    if ($package->Status < GAMB_DUPLICA_WP_PackageStatus::SCANNING) {
+                    if ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::SCANNING) {
                         $fileScanDone = $package->Archive->scanFiles(true);
-                        $package->set_status(GAMB_DUPLICA_WP_PackageStatus::SCANNING);
+                        $package->set_status(GAMB_WP_MIGRATOR_PackageStatus::SCANNING);
                     } else {
                         $fileScanDone = $package->Archive->scanFiles();
                     }
@@ -493,66 +493,66 @@ class GAMB_DUPLICA_WP_Package_Runner
                     //After scanner runs.  Save FilterInfo (unreadable, warnings, globals etc)
                     if ($fileScanDone) {
                         $package->createScanReport();
-                        $package->set_status(GAMB_DUPLICA_WP_PackageStatus::AFTER_SCAN);
+                        $package->set_status(GAMB_WP_MIGRATOR_PackageStatus::AFTER_SCAN);
                     }
 
                     // Save the package after each scan chunk
                     $package->update();
 
                     $scan_time = time() - $start_time;
-                    GAMB_DUPLICA_WP_Log::trace("SCAN CHUNK TIME=$scan_time seconds");
-                } elseif ($package->Status < GAMB_DUPLICA_WP_PackageStatus::COPIEDPACKAGE) {
-                    GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID:BUILDING");
+                    GAMB_WP_MIGRATOR_Log::trace("SCAN CHUNK TIME=$scan_time seconds");
+                } elseif ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::COPIEDPACKAGE) {
+                    GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID:BUILDING");
                     $package->run_build();
                     $end_time   = time();
                     $build_time = $end_time - $start_time;
-                    GAMB_DUPLICA_WP_Log::trace("BUILD TIME=$build_time seconds");
-                } elseif ($package->Status < GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
-                    GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID:STORAGE PROCESSING");
-                    $package->set_status(GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING);
+                    GAMB_WP_MIGRATOR_Log::trace("BUILD TIME=$build_time seconds");
+                } elseif ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
+                    GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID:STORAGE PROCESSING");
+                    $package->set_status(GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING);
                     $package->process_storages();
                     $end_time   = time();
                     $build_time = $end_time - $start_time;
-                    GAMB_DUPLICA_WP_Log::trace("STORAGE CHUNK PROCESSING TIME=$build_time seconds");
-                    if ($package->Status == GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
-                        GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID COMPLETE");
-                    } elseif ($package->Status == GAMB_DUPLICA_WP_PackageStatus::ERROR) {
-                        GAMB_DUPLICA_WP_Log::trace("PACKAGE $package->ID IN ERROR STATE");
+                    GAMB_WP_MIGRATOR_Log::trace("STORAGE CHUNK PROCESSING TIME=$build_time seconds");
+                    if ($package->Status == GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
+                        GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID COMPLETE");
+                    } elseif ($package->Status == GAMB_WP_MIGRATOR_PackageStatus::ERROR) {
+                        GAMB_WP_MIGRATOR_Log::trace("PACKAGE $package->ID IN ERROR STATE");
                     }
 
                     $packageCompleteStatuses = [
-                        GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
-                        GAMB_DUPLICA_WP_PackageStatus::ERROR,
+                        GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
+                        GAMB_WP_MIGRATOR_PackageStatus::ERROR,
                     ];
                     if (in_array($package->Status, $packageCompleteStatuses)) {
                         $info  = "\n";
                         $info .= "********************************************************************************\n";
                         $info .= "********************************************************************************\n";
-                        $info .= "gamb-duplica-wp PRO PACKAGE CREATION OR MANUAL STORAGE TRANSFER END: " . @date("Y-m-d H:i:s") . "\n";
+                        $info .= "gamb-wp-migrator PRO PACKAGE CREATION OR MANUAL STORAGE TRANSFER END: " . @date("Y-m-d H:i:s") . "\n";
                         $info .= "NOTICE: Do NOT post to public sites or forums \n";
                         $info .= "********************************************************************************\n";
                         $info .= "********************************************************************************\n";
-                        GAMB_DUPLICA_WP_Log::infoTrace($info);
+                        GAMB_WP_MIGRATOR_Log::infoTrace($info);
                     }
                 }
 
                 SnapUtil::ignoreUserAbort(false);
             } else {
-                GAMB_DUPLICA_WP_Log::open($package->getNameHash());
+                GAMB_WP_MIGRATOR_Log::open($package->getNameHash());
 
                 if ($dup_tests['RES']['INSTALL'] == 'Fail') {
-                    GAMB_DUPLICA_WP_Log::info('Installer files still present on site. Remove using Tools > Stored Data > "Remove Installer Files".');
+                    GAMB_WP_MIGRATOR_Log::info('Installer files still present on site. Remove using Tools > Stored Data > "Remove Installer Files".');
                 }
 
-                GAMB_DUPLICA_WP_Log::error(__('Requirements Failed', 'gamb-duplica-wp'), print_r($dup_tests, true), false);
-                GAMB_DUPLICA_WP_Log::traceError('Requirements didn\'t pass so can\'t perform backup!');
+                GAMB_WP_MIGRATOR_Log::error(__('Requirements Failed', 'gamb-wp-migrator'), print_r($dup_tests, true), false);
+                GAMB_WP_MIGRATOR_Log::traceError('Requirements didn\'t pass so can\'t perform backup!');
                 $package->post_scheduled_build_failure($dup_tests);
-                $package->set_status(GAMB_DUPLICA_WP_PackageStatus::REQUIREMENTS_FAILED);
+                $package->set_status(GAMB_WP_MIGRATOR_PackageStatus::REQUIREMENTS_FAILED);
             }
         }
 
-        //$kick_off_worker = (GAMB_DUPLICA_WP_Package::get_next_active_package() != null);
-        $kick_off_worker = GAMB_DUPLICA_WP_Package::isPackageRunning();
+        //$kick_off_worker = (GAMB_WP_MIGRATOR_Package::get_next_active_package() != null);
+        $kick_off_worker = GAMB_WP_MIGRATOR_Package::isPackageRunning();
 
         LockUtil::unlockProcess();
 
@@ -568,9 +568,9 @@ class GAMB_DUPLICA_WP_Package_Runner
      */
     public static function get_requirements_tests(): array
     {
-        $dup_tests = GAMB_DUPLICA_WP_Server::getRequirments();
+        $dup_tests = GAMB_WP_MIGRATOR_Server::getRequirments();
         if ($dup_tests['Success'] != true) {
-            GAMB_DUPLICA_WP_Log::traceObject('requirements', $dup_tests);
+            GAMB_WP_MIGRATOR_Log::traceObject('requirements', $dup_tests);
         }
 
         return $dup_tests;
@@ -584,7 +584,7 @@ class GAMB_DUPLICA_WP_Package_Runner
     public static function calculate_earliest_schedule_run_time()
     {
         $next_run_time = PHP_INT_MAX;
-        $schedules     = GAMB_DUPLICA_WP_Schedule_Entity::get_active();
+        $schedules     = GAMB_WP_MIGRATOR_Schedule_Entity::get_active();
         foreach ($schedules as $schedule) {
             if ($schedule->next_run_time == -1) {
                 $schedule->updateNextRuntime();
@@ -612,7 +612,7 @@ class GAMB_DUPLICA_WP_Package_Runner
         // Hack fix - observed issue on a machine where schedule process bombs
         $next_run_time = self::calculate_earliest_schedule_run_time();
         if ($next_run_time != -1 && ($next_run_time <= time())) {
-            $schedules = GAMB_DUPLICA_WP_Schedule_Entity::get_active();
+            $schedules = GAMB_WP_MIGRATOR_Schedule_Entity::get_active();
             foreach ($schedules as $schedule) {
                 $schedule->process();
             }

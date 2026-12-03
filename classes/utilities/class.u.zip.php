@@ -14,14 +14,14 @@
  * @since      3.3.0
  */
 
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Shell\Shell;
 
 /**
  * Helper class for reporting problems with zipping
  *
- * @see GAMB_DUPLICA_WP_Zip_U
+ * @see GAMB_WP_MIGRATOR_Zip_U
  */
-class GAMB_DUPLICA_WP_Problem_Fix
+class GAMB_WP_MIGRATOR_Problem_Fix
 {
     /** @var string The detected problem */
     public $problem = '';
@@ -29,7 +29,7 @@ class GAMB_DUPLICA_WP_Problem_Fix
     public $fix = '';
 }
 
-class GAMB_DUPLICA_WP_Zip_U
+class GAMB_WP_MIGRATOR_Zip_U
 {
     /**
      * Gets an array of possible ZipArchive problems on the server
@@ -53,7 +53,7 @@ class GAMB_DUPLICA_WP_Zip_U
     /**
      * Gets an array of possible ShellExec Zip problems on the server
      *
-     * @return GAMB_DUPLICA_WP_Problem_Fix[]
+     * @return GAMB_WP_MIGRATOR_Problem_Fix[]
      */
     public static function getShellExecZipProblems(): array
     {
@@ -69,35 +69,35 @@ class GAMB_DUPLICA_WP_Zip_U
             }
 
             if ($filepath == null) {
-                $problem_fix          = new GAMB_DUPLICA_WP_Problem_Fix();
-                $problem_fix->problem = __('Zip executable not present', 'gamb-duplica-wp');
-                $problem_fix->fix     = __('Install the zip executable and make it accessible to PHP.', 'gamb-duplica-wp');
+                $problem_fix          = new GAMB_WP_MIGRATOR_Problem_Fix();
+                $problem_fix->problem = __('Zip executable not present', 'gamb-wp-migrator');
+                $problem_fix->fix     = __('Install the zip executable and make it accessible to PHP.', 'gamb-wp-migrator');
                 $problem_fixes[]      = $problem_fix;
             }
 
             if (Shell::isSuhosinEnabled()) {
                 $fixDisabled = __(
                     'Remove any of the following from the disable_functions or suhosin.executor.func.blacklist setting in the php.ini files: %1$s',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             } else {
                 $fixDisabled = __(
                     'Remove any of the following from the disable_functions setting in the php.ini files: %1$s',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
             }
 
             //Function disabled at server level
             if (Shell::hasDisabledFunctions(['escapeshellarg', 'escapeshellcmd', 'extension_loaded'])) {
-                $problem_fix          = new GAMB_DUPLICA_WP_Problem_Fix();
-                $problem_fix->problem = __('Required functions disabled in the php.ini.', 'gamb-duplica-wp');
+                $problem_fix          = new GAMB_WP_MIGRATOR_Problem_Fix();
+                $problem_fix->problem = __('Required functions disabled in the php.ini.', 'gamb-wp-migrator');
                 $problem_fix->fix     = sprintf($fixDisabled, 'escapeshellarg, escapeshellcmd, extension_loaded.');
                 $problem_fixes[]      = $problem_fix;
             }
 
             if (Shell::hasDisabledFunctions(['popen', 'pclose', 'exec', 'shell_exec'])) {
-                $problem_fix          = new GAMB_DUPLICA_WP_Problem_Fix();
-                $problem_fix->problem = __('Required functions disabled in the php.ini.', 'gamb-duplica-wp');
+                $problem_fix          = new GAMB_WP_MIGRATOR_Problem_Fix();
+                $problem_fix->problem = __('Required functions disabled in the php.ini.', 'gamb-wp-migrator');
                 $problem_fix->fix     = sprintf($fixDisabled, 'popen, pclose or exec or shell_exec.');
                 $problem_fixes[]      = $problem_fix;
             }
@@ -115,8 +115,8 @@ class GAMB_DUPLICA_WP_Zip_U
     public static function getShellExecZipPath()
     {
         $filepath = null;
-        if (apply_filters('gamb-duplica-wp_pro_is_shellzip_available', Shell::test(Shell::AVAILABLE_COMMANDS))) {
-            $scanPath = GAMB_DUPLICA_WP_Archive::getScanPaths();
+        if (apply_filters('gamb-wp-migrator_pro_is_shellzip_available', Shell::test(Shell::AVAILABLE_COMMANDS))) {
+            $scanPath = GAMB_WP_MIGRATOR_Archive::getScanPaths();
             if (count($scanPath) > 1) {
                 return null;
             }

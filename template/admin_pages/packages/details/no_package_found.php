@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,8 +9,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -20,7 +20,7 @@ defined("ABSPATH") or die("");
         <?php echo sprintf(
             esc_html__(
                 "Unable to find Backup id %d.  The Backup does not exist or was deleted.",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             esc_html($tplData['packageId'])
         ); ?>

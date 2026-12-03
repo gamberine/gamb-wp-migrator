@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\AwsClientInterface;
-use VendorGambDuplicaWP\Aws\S3\Exception\DeleteMultipleObjectsException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromisorInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Aws\AwsClientInterface;
+use VendorGambWPMigrator\Aws\S3\Exception\DeleteMultipleObjectsException;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromisorInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 /**
  * Efficiently deletes many objects from a single Amazon S3 bucket using an
  * iterator that yields keys. Deletes are made using the DeleteObjects API

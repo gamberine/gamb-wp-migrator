@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Utils\ReplaceEngine;
+namespace GambWPMigrator\Installer\Utils\ReplaceEngine;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\Log;
 
 /**
  * Search and replace manager

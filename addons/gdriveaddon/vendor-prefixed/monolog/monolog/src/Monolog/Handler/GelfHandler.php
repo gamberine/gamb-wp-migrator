@@ -9,12 +9,12 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
-use VendorGambDuplicaWP\Gelf\PublisherInterface;
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\Formatter\GelfMessageFormatter;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Gelf\PublisherInterface;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Formatter\GelfMessageFormatter;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
 /**
  * Handler to send messages to a Graylog2 (http://www.graylog2.org) server
  *

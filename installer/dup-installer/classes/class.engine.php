@@ -13,14 +13,14 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Deploy\Multisite;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\Log\LogHandler;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\ReplaceEngine\ReplaceMng;
-use GambDuplicaWP\Libs\Snap\SnapDB;
+use GambWPMigrator\Installer\Core\Deploy\Multisite;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\LogHandler;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\ReplaceEngine\ReplaceMng;
+use GambWPMigrator\Libs\Snap\SnapDB;
 
 class DUPX_UpdateEngine
 {

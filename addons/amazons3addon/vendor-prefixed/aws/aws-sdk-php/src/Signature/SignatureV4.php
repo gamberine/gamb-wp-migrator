@@ -1,20 +1,20 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Signature;
+namespace VendorGambWPMigrator\Aws\Signature;
 
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\AWS\CRT\Auth\Signable;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SignatureType;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SignedBodyHeaderType;
-use VendorGambDuplicaWP\AWS\CRT\Auth\Signing;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SigningAlgorithm;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SigningConfigAWS;
-use VendorGambDuplicaWP\AWS\CRT\Auth\StaticCredentialsProvider;
-use VendorGambDuplicaWP\AWS\CRT\HTTP\Request;
-use VendorGambDuplicaWP\Aws\Exception\CommonRuntimeException;
-use VendorGambDuplicaWP\Aws\Exception\CouldNotCreateChecksumException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\AWS\CRT\Auth\Signable;
+use VendorGambWPMigrator\AWS\CRT\Auth\SignatureType;
+use VendorGambWPMigrator\AWS\CRT\Auth\SignedBodyHeaderType;
+use VendorGambWPMigrator\AWS\CRT\Auth\Signing;
+use VendorGambWPMigrator\AWS\CRT\Auth\SigningAlgorithm;
+use VendorGambWPMigrator\AWS\CRT\Auth\SigningConfigAWS;
+use VendorGambWPMigrator\AWS\CRT\Auth\StaticCredentialsProvider;
+use VendorGambWPMigrator\AWS\CRT\HTTP\Request;
+use VendorGambWPMigrator\Aws\Exception\CommonRuntimeException;
+use VendorGambWPMigrator\Aws\Exception\CouldNotCreateChecksumException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Signature Version 4
  * @link http://docs.aws.amazon.com/general/latest/gr/signature-version-4.html

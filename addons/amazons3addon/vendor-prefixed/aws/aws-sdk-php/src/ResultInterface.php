@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
 /**
  * Represents an AWS result object that is returned from executing an operation.

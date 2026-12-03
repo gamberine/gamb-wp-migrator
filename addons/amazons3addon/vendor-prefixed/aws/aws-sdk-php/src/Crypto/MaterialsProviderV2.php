@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
 abstract class MaterialsProviderV2 implements MaterialsProviderInterfaceV2
 {

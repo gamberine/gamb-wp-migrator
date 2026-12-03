@@ -3,15 +3,15 @@
 /**
  * Main page menu controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
 
 class MainPageController extends AbstractMenuPageController
 {
@@ -21,12 +21,12 @@ class MainPageController extends AbstractMenuPageController
     protected function __construct()
     {
         $this->pageSlug     = ControllersManager::MAIN_MENU_SLUG;
-        $this->pageTitle    = 'gamb-duplica-wp Plugin';
+        $this->pageTitle    = 'gamb-wp-migrator Plugin';
         $this->menuPos      = 100;
-        $this->menuLabel    = apply_filters('gamb-duplica-wp_main_menu_label', 'gamb-duplica-wp');
+        $this->menuLabel    = apply_filters('gamb-wp-migrator_main_menu_label', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_BASIC;
         $this->iconUrl      = 'data:image/svg+xml;base64,' . base64_encode(
-            file_get_contents(GambDuplicaWP____PATH . '/assets/img/gamb-duplica-wp-logo-icon-menu.svg')
+            file_get_contents(GambWPMigrator____PATH . '/assets/img/gamb-wp-migrator-logo-icon-menu.svg')
         );
     }
 

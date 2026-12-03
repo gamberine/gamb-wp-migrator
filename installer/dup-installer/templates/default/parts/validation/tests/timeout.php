@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -34,7 +34,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
     time to finish running before the process is killed causing a timeout.
 </p>
 <p>
-    gamb-duplica-wp Pro attempts to turn off the timeout by using the
+    gamb-wp-migrator Pro attempts to turn off the timeout by using the
     <a href="http://php.net/manual/en/function.set-time-limit.php" target="_blank">set_time_limit</a> setting.   
     If this notice shows as a warning then it is still safe to continue with the install.  
     However, if a timeout occurs then you will need to consider working with the max_execution_time setting or extracting the

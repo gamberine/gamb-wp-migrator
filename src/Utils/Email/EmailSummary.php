@@ -1,16 +1,16 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Email;
+namespace GambWPMigrator\Utils\Email;
 
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Controllers\EmailSummaryPreviewPageController;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\EmailSummaryPreviewPageController;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 /**
  * Email Summary
@@ -22,7 +22,7 @@ class EmailSummary extends AbstractEntitySingleton
     const SEND_FREQ_WEEKLY  = 'weekly';
     const SEND_FREQ_MONTHLY = 'monthly';
 
-    const PREVIEW_SLUG = 'gamb-duplica-wp-email-summary-preview';
+    const PREVIEW_SLUG = 'gamb-wp-migrator-email-summary-preview';
 
     /** @var int[] Manual Backup ids */
     private $manualPackageIds = [];
@@ -98,9 +98,9 @@ class EmailSummary extends AbstractEntitySingleton
             $this->storageIds[] = $storageId;
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding storage to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding storage to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding storage to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding storage to email summary: " . $e->getMessage());
         }
     }
 
@@ -120,28 +120,28 @@ class EmailSummary extends AbstractEntitySingleton
             }
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error removing storage from email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error removing storage from email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception removing storage from email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception removing storage from email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add schedule id
      *
-     * @param GAMB_DUPLICA_WP_Schedule_Entity $schedule Storage entity
+     * @param GAMB_WP_MIGRATOR_Schedule_Entity $schedule Storage entity
      *
      * @return void
      */
-    public function addSchedule(GAMB_DUPLICA_WP_Schedule_Entity $schedule)
+    public function addSchedule(GAMB_WP_MIGRATOR_Schedule_Entity $schedule)
     {
         try {
             $this->scheduleIds[] = $schedule->getId();
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding schedule to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding schedule to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding schedule to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding schedule to email summary: " . $e->getMessage());
         }
     }
 
@@ -161,20 +161,20 @@ class EmailSummary extends AbstractEntitySingleton
             }
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error removing schedule from email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error removing schedule from email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception removing schedule from email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception removing schedule from email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add Backup id
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup
      *
      * @return void
      */
-    public function addPackage(GAMB_DUPLICA_WP_Package $package)
+    public function addPackage(GAMB_WP_MIGRATOR_Package $package)
     {
         try {
             if ($package->schedule_id > 0) {
@@ -184,39 +184,39 @@ class EmailSummary extends AbstractEntitySingleton
             }
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding Backup to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding Backup to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding Backup to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding Backup to email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add Backup id
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup
      *
      * @return void
      */
-    public function addFailed(GAMB_DUPLICA_WP_Package $package)
+    public function addFailed(GAMB_WP_MIGRATOR_Package $package)
     {
         try {
             $this->failedPackageIds[] = $package->ID;
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding failed Backup to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding failed Backup to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding failed Backup to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding failed Backup to email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add cancelled uploads info
      *
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo The upload info
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo The upload info
      *
      * @return void
      */
-    public function addCancelledUpload(GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo)
+    public function addCancelledUpload(GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo)
     {
         try {
             if (isset($this->cancelledUploads[$uploadInfo->getStorageId()])) {
@@ -226,20 +226,20 @@ class EmailSummary extends AbstractEntitySingleton
             }
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding cancelled upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding cancelled upload to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding cancelled upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding cancelled upload to email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add failed uploads info
      *
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo The upload info
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo The upload info
      *
      * @return void
      */
-    public function addFailedUpload(GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo)
+    public function addFailedUpload(GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo)
     {
         try {
             if (isset($this->failedUploads[$uploadInfo->getStorageId()])) {
@@ -249,20 +249,20 @@ class EmailSummary extends AbstractEntitySingleton
             }
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding failed upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding failed upload to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding failed upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding failed upload to email summary: " . $e->getMessage());
         }
     }
 
     /**
      * Add successful uploads info
      *
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo The upload info
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo The upload info
      *
      * @return void
      */
-    public function addSuccessfulUpload(GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo)
+    public function addSuccessfulUpload(GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo)
     {
         try {
             if (!isset($this->successfulUploads[$uploadInfo->getStorageId()])) {
@@ -273,9 +273,9 @@ class EmailSummary extends AbstractEntitySingleton
 
             $this->save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error adding successful upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error adding successful upload to email summary: " . $e->getMessage());
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception adding successful upload to email summary: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception adding successful upload to email summary: " . $e->getMessage());
         }
     }
 
@@ -290,8 +290,8 @@ class EmailSummary extends AbstractEntitySingleton
         foreach ($this->scheduledPackageIds as $scheduleId => $packageIds) {
             if (($scheduleInfo = $this->getSingleScheduleInfo($scheduleId)) === false) {
                 $scheduleInfo = [
-                    'name'     => __('[Schedule Deleted]', 'gamb-duplica-wp'),
-                    'storages' => __('N/A', 'gamb-duplica-wp'),
+                    'name'     => __('[Schedule Deleted]', 'gamb-wp-migrator'),
+                    'storages' => __('N/A', 'gamb-wp-migrator'),
                 ];
             }
 
@@ -300,16 +300,16 @@ class EmailSummary extends AbstractEntitySingleton
 
         if (count($this->manualPackageIds) > 0) {
             $packagesInfo['manual'] = [
-                'name'     => __('Manual', 'gamb-duplica-wp'),
-                'storages' => __('N/A', 'gamb-duplica-wp'),
+                'name'     => __('Manual', 'gamb-wp-migrator'),
+                'storages' => __('N/A', 'gamb-wp-migrator'),
                 'count'    => count($this->manualPackageIds),
             ];
         }
 
         if (count($this->failedPackageIds) > 0) {
             $packagesInfo['failed'] = [
-                'name'     => __('Failed', 'gamb-duplica-wp'),
-                'storages' => __('N/A', 'gamb-duplica-wp'),
+                'name'     => __('Failed', 'gamb-wp-migrator'),
+                'storages' => __('N/A', 'gamb-wp-migrator'),
                 'count'    => count($this->failedPackageIds),
             ];
         }
@@ -339,7 +339,7 @@ class EmailSummary extends AbstractEntitySingleton
         if (count($this->failedUploads) > 0) {
             $count                      = array_sum($this->failedUploads);
             $uploadInfo['failedUpload'] = [
-                'name'  => __('Failed', 'gamb-duplica-wp'),
+                'name'  => __('Failed', 'gamb-wp-migrator'),
                 'count' => (int) $count,
             ];
         }
@@ -347,7 +347,7 @@ class EmailSummary extends AbstractEntitySingleton
         if (count($this->cancelledUploads) > 0) {
             $count                         = array_sum($this->cancelledUploads);
             $uploadInfo['cancelledUpload'] = [
-                'name'  => __('Cancelled', 'gamb-duplica-wp'),
+                'name'  => __('Cancelled', 'gamb-wp-migrator'),
                 'count' => (int) $count,
             ];
         }
@@ -366,7 +366,7 @@ class EmailSummary extends AbstractEntitySingleton
         $schedulesInfo = [];
         foreach ($this->scheduleIds as $scheduleId) {
             if (($scheduleInfo = $this->getSingleScheduleInfo($scheduleId)) === false) {
-                GAMB_DUPLICA_WP_Log::trace("A Schedule with the ID {$scheduleId} was not found.");
+                GAMB_WP_MIGRATOR_Log::trace("A Schedule with the ID {$scheduleId} was not found.");
                 continue;
             }
 
@@ -385,7 +385,7 @@ class EmailSummary extends AbstractEntitySingleton
      */
     private function getSingleScheduleInfo($scheduleId)
     {
-        if (($schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($scheduleId)) === false) {
+        if (($schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($scheduleId)) === false) {
             return false;
         }
 
@@ -414,7 +414,7 @@ class EmailSummary extends AbstractEntitySingleton
         $storagesInfo = [];
         foreach ($this->storageIds as $storageId) {
             if (($storageInfo = $this->getSingleStorageInfo($storageId)) === false) {
-                GAMB_DUPLICA_WP_Log::trace("A Storage with the ID {$storageId} was not found.");
+                GAMB_WP_MIGRATOR_Log::trace("A Storage with the ID {$storageId} was not found.");
                 continue;
             }
 
@@ -469,7 +469,7 @@ class EmailSummary extends AbstractEntitySingleton
     {
         $recipients = [];
         foreach (self::getDefaultRecipients() as $recipient) {
-            if (in_array($recipient, GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryRecipients())) {
+            if (in_array($recipient, GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryRecipients())) {
                 continue;
             }
 
@@ -487,10 +487,10 @@ class EmailSummary extends AbstractEntitySingleton
     public static function getAllFrequencyOptions()
     {
         return [
-            self::SEND_FREQ_NEVER   => esc_html__('Never', 'gamb-duplica-wp'),
-            self::SEND_FREQ_DAILY   => esc_html__('Daily', 'gamb-duplica-wp'),
-            self::SEND_FREQ_WEEKLY  => esc_html__('Weekly', 'gamb-duplica-wp'),
-            self::SEND_FREQ_MONTHLY => esc_html__('Monthly', 'gamb-duplica-wp'),
+            self::SEND_FREQ_NEVER   => esc_html__('Never', 'gamb-wp-migrator'),
+            self::SEND_FREQ_DAILY   => esc_html__('Daily', 'gamb-wp-migrator'),
+            self::SEND_FREQ_WEEKLY  => esc_html__('Weekly', 'gamb-wp-migrator'),
+            self::SEND_FREQ_MONTHLY => esc_html__('Monthly', 'gamb-wp-migrator'),
         ];
     }
 
@@ -501,14 +501,14 @@ class EmailSummary extends AbstractEntitySingleton
      */
     public static function getFrequencyText()
     {
-        switch (GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryFrequency()) {
+        switch (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryFrequency()) {
             case self::SEND_FREQ_DAILY:
-                return esc_html__('day', 'gamb-duplica-wp');
+                return esc_html__('day', 'gamb-wp-migrator');
             case self::SEND_FREQ_MONTHLY:
-                return esc_html__('month', 'gamb-duplica-wp');
+                return esc_html__('month', 'gamb-wp-migrator');
             case self::SEND_FREQ_WEEKLY:
             default:
-                return esc_html__('week', 'gamb-duplica-wp');
+                return esc_html__('week', 'gamb-wp-migrator');
         }
     }
 
@@ -522,10 +522,10 @@ class EmailSummary extends AbstractEntitySingleton
         try {
             return parent::save();
         } catch (\Error $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error saving email summary info: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error saving email summary info: " . $e->getMessage());
             return false;
         } catch (\Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Exception saving email summary info: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Exception saving email summary info: " . $e->getMessage());
             return false;
         }
     }

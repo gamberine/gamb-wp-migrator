@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\HashingStream;
-use VendorGambDuplicaWP\Aws\Multipart\AbstractUploader;
-use VendorGambDuplicaWP\Aws\PhpHash;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface as Stream;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3MultipartUploadException;
+use VendorGambWPMigrator\Aws\HashingStream;
+use VendorGambWPMigrator\Aws\Multipart\AbstractUploader;
+use VendorGambWPMigrator\Aws\PhpHash;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface as Stream;
+use VendorGambWPMigrator\Aws\S3\Exception\S3MultipartUploadException;
 /**
  * Encapsulates the execution of a multipart upload to S3 or Glacier.
  */

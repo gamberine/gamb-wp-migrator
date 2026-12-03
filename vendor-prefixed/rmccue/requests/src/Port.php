@@ -6,10 +6,10 @@
  * @package Requests\Utilities
  * @since   2.0.0
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument;
+use VendorGambWPMigrator\WpOrg\Requests\Exception;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument;
 /**
  * Find the correct port depending on the Request type.
  *
@@ -51,8 +51,8 @@ final class Port
      *
      * @return int
      *
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception\InvalidArgument When a non-string input has been passed.
-     * @throws \VendorGambDuplicaWP\WpOrg\Requests\Exception                 When a non-supported port is requested ('portnotsupported').
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception\InvalidArgument When a non-string input has been passed.
+     * @throws \VendorGambWPMigrator\WpOrg\Requests\Exception                 When a non-supported port is requested ('portnotsupported').
      */
     public static function get($type)
     {

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Cookie;
+namespace VendorGambWPMigrator\GuzzleHttp\Cookie;
 
 /**
  * Set-Cookie object

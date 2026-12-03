@@ -1,33 +1,33 @@
 <?php
 
 /**
- * Interface that collects the functions of initial gamb-duplica-wp Bootstrap
+ * Interface that collects the functions of initial gamb-wp-migrator Bootstrap
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core;
+namespace GambWPMigrator\Installer\Core;
 
-use GambDuplicaWP\Installer\Bootstrap\BootstrapRunner;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Core\Descriptors\ArchiveConfig;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Bootstrap\BootstrapRunner;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Descriptors\ArchiveConfig;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_ArchiveConfig;
 use DUPX_Ctrl_ajax;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use Exception;
 
 /**
  * singleton class
  *
  * In this class all installer security checks are performed. If the security checks are not passed, an exception is thrown and the installer is stopped.
- * This happens before anything else so the class must work without the initialization of all global gamb-duplica-wp variables.
+ * This happens before anything else so the class must work without the initialization of all global gamb-wp-migrator variables.
  */
 class Security
 {

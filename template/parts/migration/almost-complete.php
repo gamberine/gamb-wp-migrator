@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\MigrationMng;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\MigrationMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -28,24 +28,24 @@ $url     = $ctrlMng->getMenuLink(ControllersManager::TOOLS_SUBMENU_SLUG, ToolsPa
     <p>
         <b><?php
         if (MigrationMng::getMigrationData()->restoreBackupMode) {
-            esc_html_e('Restore Backup Almost Complete!', 'gamb-duplica-wp');
+            esc_html_e('Restore Backup Almost Complete!', 'gamb-wp-migrator');
         } else {
-            esc_html_e('Migration Almost Complete!', 'gamb-duplica-wp');
+            esc_html_e('Migration Almost Complete!', 'gamb-wp-migrator');
         }
         ?></b>
     </p>
     <p>
         <?php
         esc_html_e(
-            'Reserved gamb-duplica-wp Pro installation files have been detected in the root directory. 
+            'Reserved gamb-wp-migrator Pro installation files have been detected in the root directory.
             Please delete these installation files to avoid security issues.',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>
         <br/>
-        <?php esc_html_e('Go to: Tools > General > Data Cleanup and click the "Delete Installation Files" button', 'gamb-duplica-wp'); ?><br>
+        <?php esc_html_e('Go to: Tools > General > Data Cleanup and click the "Delete Installation Files" button', 'gamb-wp-migrator'); ?><br>
         <a id="dpro-notice-action-general-site-page" href="<?php echo esc_url($url); ?>">
-            <?php esc_html_e('Take me there now!', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Take me there now!', 'gamb-wp-migrator'); ?>
         </a>
     </p>
     <?php if (strlen($safeMsg) > 0) { ?>
@@ -58,7 +58,7 @@ $url     = $ctrlMng->getMenuLink(ControllersManager::TOOLS_SUBMENU_SLUG, ToolsPa
             esc_html_e(
                 'If an archive.zip/daf file was intentially added to the root directory 
                 to perform an overwrite install of this site then you can ignore this message.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </i>

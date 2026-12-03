@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Core\Addons\AddonsManager;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Core\Addons\AddonsManager;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
@@ -49,7 +49,7 @@ if ($storage->getId() < 0) {
     <?php
     if (count($supportedNotices) > 0) { ?>
         <div class="margin-top-1" >
-        <small class="dpro-store-type-notice"><b><?php esc_html_e('Unsupported storages: ', 'gamb-duplica-wp'); ?></b></small><br>
+        <small class="dpro-store-type-notice"><b><?php esc_html_e('Unsupported storages: ', 'gamb-wp-migrator'); ?></b></small><br>
         <?php foreach ($supportedNotices as $notice) { ?>
             <small class="dpro-store-type-notice">
                 <?php
@@ -110,15 +110,15 @@ if ($storage->getId() < 0) {
         DupPro.Storage.Autofill = function (mode) {
         <?php if (AddonsManager::getInstance()->isAddonEnabled('AmazonS3Addon')) : ?>
             switch (parseInt(mode)) {
-                case <?php echo (int) \GambDuplicaWP\Addons\AmazonS3Addon\Models\BackblazeStorage::getSType(); ?>:
+                case <?php echo (int) \GambWPMigrator\Addons\AmazonS3Addon\Models\BackblazeStorage::getSType(); ?>:
                     autoFillRegion(mode, 1);
                     break;
-                case <?php echo (int) \GambDuplicaWP\Addons\AmazonS3Addon\Models\DreamStorage::getSType(); ?>:
-                case <?php echo (int) \GambDuplicaWP\Addons\AmazonS3Addon\Models\VultrStorage::getSType(); ?>:
-                case <?php echo (int) \GambDuplicaWP\Addons\AmazonS3Addon\Models\DigitalOceanStorage::getSType(); ?>:
+                case <?php echo (int) \GambWPMigrator\Addons\AmazonS3Addon\Models\DreamStorage::getSType(); ?>:
+                case <?php echo (int) \GambWPMigrator\Addons\AmazonS3Addon\Models\VultrStorage::getSType(); ?>:
+                case <?php echo (int) \GambWPMigrator\Addons\AmazonS3Addon\Models\DigitalOceanStorage::getSType(); ?>:
                     autoFillRegion(mode, 0);
                     break;
-                case <?php echo (int) \GambDuplicaWP\Addons\AmazonS3Addon\Models\WasabiStorage::getSType(); ?>:
+                case <?php echo (int) \GambWPMigrator\Addons\AmazonS3Addon\Models\WasabiStorage::getSType(); ?>:
                     let wasabiRegion   = $("#s3_region_" + mode);
                     let wasabiEndpoint = $("#s3_endpoint_" + mode);
 

@@ -1,23 +1,23 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\PackagesPageController;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Package[] $packages
+ * @var GAMB_WP_MIGRATOR_Package[] $packages
  */
 $packages = $tplData['packages'];
 
@@ -25,7 +25,7 @@ $packages = $tplData['packages'];
 <hr class="separator" >
 <div class="dup-section-last-packages">
     <p>
-        <b><?php esc_html_e('Recently Backups', 'gamb-duplica-wp'); ?></b>
+        <b><?php esc_html_e('Recently Backups', 'gamb-wp-migrator'); ?></b>
     </p>
     <?php if (count($packages) > 0) { ?>
     <ul>
@@ -44,6 +44,6 @@ $packages = $tplData['packages'];
     </ul>
     <?php } ?>
     <p class="dup-packages-counts">
-        <?php printf(esc_html__('Backups: %1$d, Failures: %2$d', 'gamb-duplica-wp'), (int) $tplData['totalPackages'], (int) $tplData['totalFailures']); ?>
+        <?php printf(esc_html__('Backups: %1$d, Failures: %2$d', 'gamb-wp-migrator'), (int) $tplData['totalPackages'], (int) $tplData['totalFailures']); ?>
     </p>
 </div>

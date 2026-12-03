@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_ScanValidator;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Support\SupportToolkit;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_ScanValidator;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Support\SupportToolkit;
 use Exception;
 
 class ServicesTools extends AbstractAjaxService
@@ -31,10 +31,10 @@ class ServicesTools extends AbstractAjaxService
         if (!License::can(License::CAPABILITY_PRO_BASE)) {
             return;
         }
-        $this->addAjaxCall('wp_ajax_GAMB_DUPLICA_WP_CTRL_Tools_runScanValidator', 'runScanValidator');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_download_support_toolkit', 'downloadSupportToolkit');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_purge_backup_records', 'purgeBackupRecords');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_invalid_backup_records', 'getInvalidBackupRecords');
+        $this->addAjaxCall('wp_ajax_GAMB_WP_MIGRATOR_CTRL_Tools_runScanValidator', 'runScanValidator');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_download_support_toolkit', 'downloadSupportToolkit');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_purge_backup_records', 'purgeBackupRecords');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_invalid_backup_records', 'getInvalidBackupRecords');
     }
 
     /**
@@ -44,8 +44,8 @@ class ServicesTools extends AbstractAjaxService
      */
     public function runScanValidator()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('GAMB_DUPLICA_WP_CTRL_Tools_runScanValidator', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('GAMB_WP_MIGRATOR_CTRL_Tools_runScanValidator', 'nonce');
 
         // Let's setup execution time on proper way (multiserver supported)
         try {
@@ -90,12 +90,12 @@ class ServicesTools extends AbstractAjaxService
 
         try {
             if (!$isValid) {
-                throw new Exception(__("Invalid Request.", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid Request.", 'gamb-wp-migrator'));
             }
 
-            $scanner            = new GAMB_DUPLICA_WP_ScanValidator();
+            $scanner            = new GAMB_WP_MIGRATOR_ScanValidator();
             $scanner->recursion = $inputData['scan-recursive'];
-            $result['scanData'] = $scanner->run(GAMB_DUPLICA_WP_Archive::getScanPaths());
+            $result['scanData'] = $scanner->run(GAMB_WP_MIGRATOR_Archive::getScanPaths());
             $result['success']  = ($result['scanData']->fileCount > 0);
         } catch (Exception $exc) {
             $result['success'] = false;
@@ -117,7 +117,7 @@ class ServicesTools extends AbstractAjaxService
                 self::class,
                 'downloadSupportToolkitCallback',
             ],
-            'gamb-duplica-wp_download_support_toolkit',
+            'gamb-wp-migrator_download_support_toolkit',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce'),
             CapMng::CAP_BASIC
         );
@@ -136,7 +136,7 @@ class ServicesTools extends AbstractAjaxService
             'path' => SupportToolkit::getToolkit(),
             'name' => SupportToolkit::SUPPORT_TOOLKIT_PREFIX .
                 substr(sanitize_file_name($domain), 0, 12) . '_' .
-                date(GAMB_DUPLICA_WP_Package::PACKAGE_HASH_DATE_FORMAT) . '.zip',
+                date(GAMB_WP_MIGRATOR_Package::PACKAGE_HASH_DATE_FORMAT) . '.zip',
         ];
     }
 
@@ -152,7 +152,7 @@ class ServicesTools extends AbstractAjaxService
                 self::class,
                 'getInvalidBackupRecordsCallback',
             ],
-            'gamb-duplica-wp_pro_get_invalid_backup_records',
+            'gamb-wp-migrator_pro_get_invalid_backup_records',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_CREATE
         );
@@ -169,8 +169,8 @@ class ServicesTools extends AbstractAjaxService
             'total'   => 0,
             'invalid' => 0,
         ];
-        GAMB_DUPLICA_WP_Package::by_status_callback(
-            function (GAMB_DUPLICA_WP_Package $package) use (&$stats): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(
+            function (GAMB_WP_MIGRATOR_Package $package) use (&$stats): void {
                 $stats['total']++;
                 if ($package->hasValidStorage()) {
                     return;
@@ -181,7 +181,7 @@ class ServicesTools extends AbstractAjaxService
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
@@ -191,7 +191,7 @@ class ServicesTools extends AbstractAjaxService
                 _x(
                     '%1$d of %2$d backup records don\'t exist in any of their storages.',
                     '%1$d is the number of invalid records, %2$d is the total number of records',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $stats['invalid'],
                 $stats['total']
@@ -212,7 +212,7 @@ class ServicesTools extends AbstractAjaxService
                 self::class,
                 'purgeBackupRecordsCallback',
             ],
-            'gamb-duplica-wp_purge_backup_records',
+            'gamb-wp-migrator_purge_backup_records',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_CREATE
         );
@@ -229,14 +229,14 @@ class ServicesTools extends AbstractAjaxService
             'deleted' => 0,
             'failed'  => 0,
         ];
-        GAMB_DUPLICA_WP_Package::by_status_callback(
-            function (GAMB_DUPLICA_WP_Package $package) use (&$stats): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(
+            function (GAMB_WP_MIGRATOR_Package $package) use (&$stats): void {
                 if ($package->hasValidStorage()) {
                     return;
                 }
 
                 if (!$package->delete()) {
-                    \GAMB_DUPLICA_WP_Log::info("Purging backup records: Failed to delete package with ID: {$package->ID}");
+                    \GAMB_WP_MIGRATOR_Log::info("Purging backup records: Failed to delete package with ID: {$package->ID}");
                     $stats['failed']++;
                 } else {
                     $stats['deleted']++;
@@ -245,7 +245,7 @@ class ServicesTools extends AbstractAjaxService
             [
                 [
                     'op'     => '>=',
-                    'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                    'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                 ],
             ]
         );
@@ -256,7 +256,7 @@ class ServicesTools extends AbstractAjaxService
                     '%1$d backup record was deleted. Failed to delete %2$d.',
                     '%1$d backup records were deleted. Failed to delete %2$d.',
                     $stats['deleted'],
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $stats['deleted'],
                 $stats['failed']
@@ -267,7 +267,7 @@ class ServicesTools extends AbstractAjaxService
                     '%d backup record was deleted.',
                     '%d backup records were deleted.',
                     $stats['deleted'],
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $stats['deleted']
             );

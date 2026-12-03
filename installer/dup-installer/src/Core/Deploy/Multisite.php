@@ -1,17 +1,17 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy;
+namespace GambWPMigrator\Installer\Core\Deploy;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescMultisite;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\REST\RESTPoints;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescMultisite;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\REST\RESTPoints;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapURL;
 use DUPX_ArchiveConfig;
 use DUPX_Ctrl_Params;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use DUPX_U;
 use Exception;
 

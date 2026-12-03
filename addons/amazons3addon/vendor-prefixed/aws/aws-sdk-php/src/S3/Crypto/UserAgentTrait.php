@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\AwsClientInterface;
-use VendorGambDuplicaWP\Aws\Middleware;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\AwsClientInterface;
+use VendorGambWPMigrator\Aws\Middleware;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 trait UserAgentTrait
 {
     private function appendUserAgent(AwsClientInterface $client, $agentString)

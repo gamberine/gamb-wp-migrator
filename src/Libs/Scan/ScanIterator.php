@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Libs\Scan;
+namespace GambWPMigrator\Libs\Scan;
 
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapOS;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapOS;
 
 class ScanIterator implements GenericSeekableIteratorInterface
 {

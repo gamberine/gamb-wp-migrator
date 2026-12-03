@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\AWS\CRT\CRT;
-use VendorGambDuplicaWP\Aws\Exception\CommonRuntimeException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\AWS\CRT\CRT;
+use VendorGambWPMigrator\Aws\Exception\CommonRuntimeException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 use InvalidArgumentException;
 trait CalculatesChecksumTrait
 {

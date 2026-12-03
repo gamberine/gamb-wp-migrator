@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class LabelList extends \VendorGambDuplicaWP\Google\Collection
+class LabelList extends \VendorGambWPMigrator\Google\Collection
 {
     protected $collection_key = 'labels';
     /**
@@ -74,4 +74,4 @@ class LabelList extends \VendorGambDuplicaWP\Google\Collection
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(LabelList::class, 'VendorGambDuplicaWP\Google_Service_Drive_LabelList');
+class_alias(LabelList::class, 'VendorGambWPMigrator\Google_Service_Drive_LabelList');

@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\States;
+namespace GambWPMigrator\Libs\DupArchive\States;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
 
 /**
  * Dup archive expand state

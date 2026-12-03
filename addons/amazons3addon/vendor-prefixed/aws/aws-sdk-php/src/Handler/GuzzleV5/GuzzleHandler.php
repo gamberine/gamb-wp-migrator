@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Handler\GuzzleV5;
+namespace VendorGambWPMigrator\Aws\Handler\GuzzleV5;
 
 use Exception;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Event\EndEvent;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\ConnectException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\Message\ResponseInterface as GuzzleResponse;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Response as Psr7Response;
-use VendorGambDuplicaWP\GuzzleHttp\Stream\Stream;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface as Psr7Request;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface as Psr7StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\Event\EndEvent;
+use VendorGambWPMigrator\GuzzleHttp\Exception\ConnectException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\Message\ResponseInterface as GuzzleResponse;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Response as Psr7Response;
+use VendorGambWPMigrator\GuzzleHttp\Stream\Stream;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface as Psr7Request;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface as Psr7StreamInterface;
 /**
  * A request handler that sends PSR-7-compatible requests with Guzzle 5.
  *
@@ -39,7 +39,7 @@ class GuzzleHandler
      * @param Psr7Request $request
      * @param array $options
      * @return Promise\Promise|Promise\PromiseInterface
-     * @throws \VendorGambDuplicaWP\GuzzleHttp\Exception\GuzzleException
+     * @throws \VendorGambWPMigrator\GuzzleHttp\Exception\GuzzleException
      */
     public function __invoke(Psr7Request $request, array $options = [])
     {

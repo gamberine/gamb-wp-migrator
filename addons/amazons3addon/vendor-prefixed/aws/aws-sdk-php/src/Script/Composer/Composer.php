@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Script\Composer;
+namespace VendorGambWPMigrator\Aws\Script\Composer;
 
-use VendorGambDuplicaWP\Composer\Script\Event;
-use VendorGambDuplicaWP\Symfony\Component\Filesystem\Exception\IOException;
-use VendorGambDuplicaWP\Symfony\Component\Filesystem\Filesystem;
+use VendorGambWPMigrator\Composer\Script\Event;
+use VendorGambWPMigrator\Symfony\Component\Filesystem\Exception\IOException;
+use VendorGambWPMigrator\Symfony\Component\Filesystem\Filesystem;
 class Composer
 {
     public static function removeUnusedServicesInDev(Event $event, ?Filesystem $filesystem = null)

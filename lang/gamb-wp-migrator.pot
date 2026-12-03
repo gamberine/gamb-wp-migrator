@@ -1,43 +1,43 @@
-# Copyright (C) 2025 gamb-duplica-wp
+# Copyright (C) 2025 gamb-wp-migrator
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: gamb-duplica-wp Pro\n"
-"Report-Msgid-Bugs-To: https://gamb-duplica-wp.com/my-account/support/\n"
-"Last-Translator: John Turner <john@gamb-duplica-wp.com>\n"
-"Language-Team: gamb-duplica-wp <support@gamb-duplica-wp.com>\n"
+"Project-Id-Version: gamb-wp-migrator Pro\n"
+"Report-Msgid-Bugs-To: https://gamb-wp-migrator.com/my-account/support/\n"
+"Last-Translator: John Turner <john@gamb-wp-migrator.com>\n"
+"Language-Team: gamb-wp-migrator <support@gamb-wp-migrator.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2025-03-07T14:10:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
-"X-Domain: gamb-duplica-wp\n"
+"X-Domain: gamb-wp-migrator\n"
 
 #. Plugin Name of the plugin
-#: gamb-duplica-wp.php
+#: gamb-wp-migrator.php
 #: classes/entities/class.global.entity.php:1007
 #: classes/entities/class.global.entity.php:1062
 #: template/mail/email_summary.php:35
-msgid "gamb-duplica-wp Pro"
+msgid "gamb-wp-migrator Pro"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: gamb-duplica-wp.php
-msgid "https://gamb-duplica-wp.com/"
+#: gamb-wp-migrator.php
+msgid "https://gamb-wp-migrator.com/"
 msgstr ""
 
 #. Description of the plugin
-#: gamb-duplica-wp.php
+#: gamb-wp-migrator.php
 msgid "Create, schedule and transfer a copy of your WordPress files and database. Duplicate and move a site from one location to another quickly."
 msgstr ""
 
 #. Author of the plugin
-#: gamb-duplica-wp.php
+#: gamb-wp-migrator.php
 #: src/Views/DashboardWidget.php:51
 #: template/admin_pages/import/import-package-details.php:120
-msgid "gamb-duplica-wp"
+msgid "gamb-wp-migrator"
 msgstr ""
 
 #: addons/amazons3addon/src/Models/AmazonS3CompatibleStorage.php:43
@@ -365,7 +365,7 @@ msgstr ""
 #: addons/ftpaddon/template/ftpaddon/configs/ftp.php:156
 #: addons/gdriveaddon/template/gdriveaddon/configs/google_drive.php:176
 #: addons/onedriveaddon/template/onedriveaddon/configs/onedrive.php:196
-msgid "Folder where backups will be stored. This should be unique for each web-site using gamb-duplica-wp."
+msgid "Folder where backups will be stored. This should be unique for each web-site using gamb-wp-migrator."
 msgstr ""
 
 #: addons/amazons3addon/template/amazons3addon/configs/all_s3_compatible.php:272
@@ -392,7 +392,7 @@ msgid "Number of Backups to keep in folder."
 msgstr ""
 
 #: addons/amazons3addon/template/amazons3addon/configs/all_s3_compatible.php:309
-msgid "Give bucket owner full control (ACL) to all files uploaded by gamb-duplica-wp Pro."
+msgid "Give bucket owner full control (ACL) to all files uploaded by gamb-wp-migrator Pro."
 msgstr ""
 
 #: addons/amazons3addon/template/amazons3addon/configs/amazon_s3.php:51
@@ -513,7 +513,7 @@ msgid "Step 1:"
 msgstr ""
 
 #: addons/dropboxaddon/template/dropboxaddon/configs/dropbox.php:60
-msgid " gamb-duplica-wp needs to authorize at the Dropbox.com website."
+msgid " gamb-wp-migrator needs to authorize at the Dropbox.com website."
 msgstr ""
 
 #: addons/dropboxaddon/template/dropboxaddon/configs/dropbox.php:63
@@ -565,7 +565,7 @@ msgid "Dropbox Account"
 msgstr ""
 
 #: addons/dropboxaddon/template/dropboxaddon/configs/dropbox.php:113
-msgid "gamb-duplica-wp has been authorized to access this user's Dropbox account"
+msgid "gamb-wp-migrator has been authorized to access this user's Dropbox account"
 msgstr ""
 
 #: addons/dropboxaddon/template/dropboxaddon/configs/dropbox.php:117
@@ -896,7 +896,7 @@ msgstr ""
 msgctxt "%1$s representes the opening and %2$s the closing bold (<b>) tag"
 msgid ""
 "Folder where backups will be stored. This should be %1$san absolute path, not a relative path%2$s \n"
-"                            and be unique for each web-site using gamb-duplica-wp."
+"                            and be unique for each web-site using gamb-wp-migrator."
 msgstr ""
 
 #: addons/gdriveaddon/src/Models/GDriveAdapter.php:126
@@ -999,7 +999,7 @@ msgid "Getting Google Drive Request Token..."
 msgstr ""
 
 #: addons/gdriveaddon/template/gdriveaddon/configs/google_drive.php:66
-msgid "gamb-duplica-wp needs to authorize Google Drive. Make sure to allow all required permissions."
+msgid "gamb-wp-migrator needs to authorize Google Drive. Make sure to allow all required permissions."
 msgstr ""
 
 #: addons/gdriveaddon/template/gdriveaddon/configs/google_drive.php:72
@@ -1024,7 +1024,7 @@ msgid "Google Drive Account"
 msgstr ""
 
 #: addons/gdriveaddon/template/gdriveaddon/configs/google_drive.php:119
-msgid "gamb-duplica-wp has been authorized to access this user's Google Drive account"
+msgid "gamb-wp-migrator has been authorized to access this user's Google Drive account"
 msgstr ""
 
 #: addons/gdriveaddon/template/gdriveaddon/configs/google_drive.php:129
@@ -1126,7 +1126,7 @@ msgid "Connect to OneDrive"
 msgstr ""
 
 #: addons/onedriveaddon/template/onedriveaddon/configs/onedrive.php:81
-msgid " gamb-duplica-wp needs to authorize at OneDrive."
+msgid " gamb-wp-migrator needs to authorize at OneDrive."
 msgstr ""
 
 #: addons/onedriveaddon/template/onedriveaddon/configs/onedrive.php:99
@@ -1146,7 +1146,7 @@ msgid "OneDrive Account"
 msgstr ""
 
 #: addons/onedriveaddon/template/onedriveaddon/configs/onedrive.php:133
-msgid "gamb-duplica-wp has been authorized to access this user's OneDrive account"
+msgid "gamb-wp-migrator has been authorized to access this user's OneDrive account"
 msgstr ""
 
 #: addons/onedriveaddon/template/onedriveaddon/configs/onedrive.php:151
@@ -1184,22 +1184,22 @@ msgid "This process helps to ensure that licenses are not stolen or abused for u
 msgstr ""
 
 #: addons/probase/src/License/License.php:284
-msgid "Use the link above to login to your gamb-duplica-wp.com dashboard to manage your licenses or upgrade to a higher license."
+msgid "Use the link above to login to your gamb-wp-migrator.com dashboard to manage your licenses or upgrade to a higher license."
 msgstr ""
 
 #: addons/probase/src/License/LicenseNotices.php:71
 msgctxt "1,3: <a> tag, 2,4: </a> tag"
 msgid ""
-"Your gamb-duplica-wp Pro license key is invalid so you aren't getting important updates! \n"
+"Your gamb-wp-migrator Pro license key is invalid so you aren't getting important updates! \n"
 "                            %1$sActivate your license%2$s or %3$spurchase a license%4$s."
 msgstr ""
 
 #: addons/probase/src/License/LicenseNotices.php:85
-msgid "Your gamb-duplica-wp Pro license key has expired so you aren't getting important updates! %1$sRenew your license now%2$s"
+msgid "Your gamb-wp-migrator Pro license key has expired so you aren't getting important updates! %1$sRenew your license now%2$s"
 msgstr ""
 
 #: addons/probase/src/License/LicenseNotices.php:101
-msgid "gamb-duplica-wp Pro license key is not activated. Please contact the gamb-duplica-wp license manager to activate it."
+msgid "gamb-wp-migrator Pro license key is not activated. Please contact the gamb-wp-migrator license manager to activate it."
 msgstr ""
 
 #: addons/probase/src/License/LicenseNotices.php:191
@@ -1359,7 +1359,7 @@ msgstr ""
 
 #: addons/probase/template/licensing/activation_issue_message.php:48
 msgctxt "1 and 2 represent opening and closing anchor tags (<a> and </a>)"
-msgid "- To upgrade or renew your license visit %1$sgamb-duplica-wp.com%2$s."
+msgid "- To upgrade or renew your license visit %1$sgamb-wp-migrator.com%2$s."
 msgstr ""
 
 #: addons/probase/template/licensing/activation_issue_message.php:58
@@ -1402,7 +1402,7 @@ msgstr ""
 
 #: addons/probase/template/licensing/license_info.php:75
 msgctxt "1: <a> tag, 2: </a> tag"
-msgid "Your gamb-duplica-wp Pro license key has expired so you aren't getting important updates! %1$sRenew your license now%2$s"
+msgid "Your gamb-wp-migrator Pro license key has expired so you aren't getting important updates! %1$sRenew your license now%2$s"
 msgstr ""
 
 #: addons/probase/template/licensing/license_info.php:90
@@ -1512,7 +1512,7 @@ msgid "Upgrade Now!"
 msgstr ""
 
 #: addons/probase/template/licensing/notices/drm_multisite_msg.php:48
-msgid "Please contact the gamb-duplica-wp license manager to update it."
+msgid "Please contact the gamb-wp-migrator license manager to update it."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/drm_schedules_msg.php:30
@@ -1534,7 +1534,7 @@ msgid "Scheduled Backups."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/expired.php:24
-msgid "Warning! Your gamb-duplica-wp Pro license has expired..."
+msgid "Warning! Your gamb-wp-migrator Pro license has expired..."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/expired.php:26
@@ -1592,12 +1592,12 @@ msgstr ""
 #: addons/probase/template/licensing/notices/expired.php:43
 #: addons/probase/template/licensing/notices/inactive_message.php:68
 #: addons/probase/template/licensing/notices/no_activation_left.php:66
-msgid "Please contact the gamb-duplica-wp license manager to activate it."
+msgid "Please contact the gamb-wp-migrator license manager to activate it."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/inactive_message.php:34
 msgctxt "%1$s represent the license status"
-msgid "Your gamb-duplica-wp Pro license key is %1$s ..."
+msgid "Your gamb-wp-migrator Pro license key is %1$s ..."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/inactive_message.php:42
@@ -1607,17 +1607,17 @@ msgstr ""
 
 #: addons/probase/template/licensing/notices/inactive_message.php:55
 msgctxt "1 and 2 are opening and 3 and 4 are closing anchor tags (<a> and </a>)"
-msgid "<b>Please %1$sActivate Your License%2$s</b>. If you do not have a license key go to %3$sgamb-duplica-wp.com%4$s to get it."
+msgid "<b>Please %1$sActivate Your License%2$s</b>. If you do not have a license key go to %3$sgamb-wp-migrator.com%4$s to get it."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/no_activation_left.php:33
-msgid "gamb-duplica-wp Pro's license is deactivated because you're out of site activations."
+msgid "gamb-wp-migrator Pro's license is deactivated because you're out of site activations."
 msgstr ""
 
 #: addons/probase/template/licensing/notices/no_activation_left.php:50
 msgctxt "1 and 2 are opening and 3 and 4 are closing anchor tags (<a> and </a>)"
 msgid ""
-"Upgrade your license using the %1$sgamb-duplica-wp Dashboard%2$s or deactivate plugin on old sites.<br/>\n"
+"Upgrade your license using the %1$sgamb-wp-migrator Dashboard%2$s or deactivate plugin on old sites.<br/>\n"
 "                    After making necessary changes %3$srefresh the license status%4$s."
 msgstr ""
 
@@ -1651,15 +1651,15 @@ msgstr ""
 msgid "Change Visibility"
 msgstr ""
 
-#: assets/js/gamb-duplica-wp/dup.util.php:69
+#: assets/js/gamb-wp-migrator/dup.util.php:69
 msgid "RESPONSE SUCCESS"
 msgstr ""
 
-#: assets/js/gamb-duplica-wp/dup.util.php:83
+#: assets/js/gamb-wp-migrator/dup.util.php:83
 msgid "RESPONSE ERROR!"
 msgstr ""
 
-#: assets/js/gamb-duplica-wp/dup.util.php:92
+#: assets/js/gamb-wp-migrator/dup.util.php:92
 msgid "AJAX ERROR! <br> Ajax request error"
 msgstr ""
 
@@ -1742,7 +1742,7 @@ msgstr ""
 
 #: classes/class.server.php:688
 #: classes/class.server.php:757
-msgid "gamb-duplica-wp Version"
+msgid "gamb-wp-migrator Version"
 msgstr ""
 
 #: classes/class.server.php:692
@@ -2002,7 +2002,7 @@ msgstr ""
 
 #: classes/entities/class.global.entity.php:993
 #: classes/entities/class.global.entity.php:1042
-msgid "This email is sent by your Wordpress plugin \"gamb-duplica-wp Pro\" from website: %1$s. "
+msgid "This email is sent by your Wordpress plugin \"gamb-wp-migrator Pro\" from website: %1$s. "
 msgstr ""
 
 #: classes/entities/class.global.entity.php:994
@@ -2028,7 +2028,7 @@ msgstr ""
 
 #: classes/entities/class.global.entity.php:1003
 #: classes/entities/class.global.entity.php:1059
-msgid "WordPress Admin > gamb-duplica-wp Pro > Settings > Backups Tab > Cleanup."
+msgid "WordPress Admin > gamb-wp-migrator Pro > Settings > Backups Tab > Cleanup."
 msgstr ""
 
 #: classes/entities/class.global.entity.php:1004
@@ -3155,7 +3155,7 @@ msgid "Server Info"
 msgstr ""
 
 #: src/Controllers/ToolsPageController.php:164
-msgid "gamb-duplica-wp Logs"
+msgid "gamb-wp-migrator Logs"
 msgstr ""
 
 #: src/Controllers/ToolsPageController.php:165
@@ -3229,7 +3229,7 @@ msgstr ""
 
 #: src/Core/Bootstrap.php:716
 msgctxt "%1$s represents 5 start symbols linked to wordpress.org review page, %2$s,%2$s represents one,close link"
-msgid "Please rate <strong>gamb-duplica-wp</strong> %1$s on %2$sWordPress.org%3$s to help us spread the word."
+msgid "Please rate <strong>gamb-wp-migrator</strong> %1$s on %2$sWordPress.org%3$s to help us spread the word."
 msgstr ""
 
 #: src/Core/Bootstrap.php:779
@@ -3270,7 +3270,7 @@ msgid "The capability to read the list of Backups and their characteristics."
 msgstr ""
 
 #: src/Core/CapMng.php:565
-msgid "Without this capability, gamb-duplica-wp is not visible. This is the basis of all the other capabilities listed below."
+msgid "Without this capability, gamb-wp-migrator is not visible. This is the basis of all the other capabilities listed below."
 msgstr ""
 
 #: src/Core/CapMng.php:573
@@ -3414,7 +3414,7 @@ msgid "The default content used when a brand is not defined"
 msgstr ""
 
 #: src/Models/BrandEntity.php:205
-msgid "%s gamb-duplica-wp Pro"
+msgid "%s gamb-wp-migrator Pro"
 msgstr ""
 
 #: src/Models/Storages/AbstractStorageEntity.php:60
@@ -3723,7 +3723,7 @@ msgid "Invalid password"
 msgstr ""
 
 #: src/Package/Import/PackageImporter.php:612
-msgid "gamb-duplica-wp cannot launch Import because on this Server it isn't possible to determine installer path:"
+msgid "gamb-wp-migrator cannot launch Import because on this Server it isn't possible to determine installer path:"
 msgstr ""
 
 #: src/Package/Import/PackageImporter.php:635
@@ -3740,7 +3740,7 @@ msgstr ""
 
 #: src/Package/Import/PackageImporter.php:1077
 msgid ""
-"This error can be caused by importing a backup made with a new version of gamb-duplica-wp Pro to an \n"
+"This error can be caused by importing a backup made with a new version of gamb-wp-migrator Pro to an \n"
 "                    older version of the plugin. Please update the plugin to the latest version and try again."
 msgstr ""
 
@@ -3755,7 +3755,7 @@ msgid "In this server is possible to import only Backups created on the same ser
 msgstr ""
 
 #: src/Package/Import/PackageImporter.php:1118
-msgid "Backup is incompatible or too old. Only Backups created with gamb-duplica-wp Pro v%s or higher can be imported."
+msgid "Backup is incompatible or too old. Only Backups created with gamb-wp-migrator Pro v%s or higher can be imported."
 msgstr ""
 
 #: src/Package/Import/PackageImporter.php:1126
@@ -3776,7 +3776,7 @@ msgstr ""
 #: src/Package/Import/PackageImporter.php:1169
 msgid ""
 "This Backup is importable but the installation type \"import subsite in multisite\" isn't available \n"
-"                    because it was created with a version of gamb-duplica-wp prior to %s"
+"                    because it was created with a version of gamb-wp-migrator prior to %s"
 msgstr ""
 
 #: src/Package/Import/PackageImporter.php:1178
@@ -3836,7 +3836,7 @@ msgid "The Backup is missing some of the site tables."
 msgstr ""
 
 #: src/Package/Recovery/RecoveryPackage.php:393
-msgid "gamb-duplica-wp can't set Recovery Point because on this Server it isn't possible to determine the installer path %s"
+msgid "gamb-wp-migrator can't set Recovery Point because on this Server it isn't possible to determine the installer path %s"
 msgstr ""
 
 #: src/Package/SettingsUtils.php:32
@@ -3865,21 +3865,21 @@ msgstr ""
 #: src/Pro/Requirements.php:50
 msgctxt "%1$s and %2$s represents the opening and closing HTML tags for an anchor or link"
 msgid ""
-"Sorry, you cannot activate the gamb-duplica-wp PRO plugin while the gamb-duplica-wp LITE version is active. <br>\n"
-"                    Please deactivate the gamb-duplica-wp LITE plugin, then reactivate the gamb-duplica-wp PRO Plugin from the %1$splugins page%2$s."
+"Sorry, you cannot activate the gamb-wp-migrator PRO plugin while the gamb-wp-migrator LITE version is active. <br>\n"
+"                    Please deactivate the gamb-wp-migrator LITE plugin, then reactivate the gamb-wp-migrator PRO Plugin from the %1$splugins page%2$s."
 msgstr ""
 
 #: src/Pro/Requirements.php:146
-msgid "gamb-duplica-wp Pro Notice:"
+msgid "gamb-wp-migrator Pro Notice:"
 msgstr ""
 
 #: src/Pro/Requirements.php:147
-msgid "The \"gamb-duplica-wp Lite\" and \"gamb-duplica-wp Pro\" plugins cannot both be active at the same time.  "
+msgid "The \"gamb-wp-migrator Lite\" and \"gamb-wp-migrator Pro\" plugins cannot both be active at the same time.  "
 msgstr ""
 
 #: src/Pro/Requirements.php:152
 msgctxt "%1$s and %2$s represents the opening and closing HTML tags for an anchor or link"
-msgid "To use \"gamb-duplica-wp PRO\" please deactivate \"gamb-duplica-wp LITE\" from the %1$splugins page%2$s."
+msgid "To use \"gamb-wp-migrator PRO\" please deactivate \"gamb-wp-migrator LITE\" from the %1$splugins page%2$s."
 msgstr ""
 
 #: src/RESTPoints/SubsiteActions.php:66
@@ -3907,25 +3907,25 @@ msgstr ""
 msgid "Once a Month"
 msgstr ""
 
-#: src/Utils/gamb-duplica-wpPhpVersionCheck.php:65
-msgid "gamb-duplica-wp PRO: Action Required - <b>PHP Version Update Needed</b>, Your site is running PHP version %s."
+#: src/Utils/gamb-wp-migratorPhpVersionCheck.php:65
+msgid "gamb-wp-migrator PRO: Action Required - <b>PHP Version Update Needed</b>, Your site is running PHP version %s."
 msgstr ""
 
-#: src/Utils/gamb-duplica-wpPhpVersionCheck.php:79
-msgid "Starting from <b>gamb-duplica-wp PRO %1$s</b>, gamb-duplica-wp will require <b>PHP %2$s or higher</b> to receive new updates."
+#: src/Utils/gamb-wp-migratorPhpVersionCheck.php:79
+msgid "Starting from <b>gamb-wp-migrator PRO %1$s</b>, gamb-wp-migrator will require <b>PHP %2$s or higher</b> to receive new updates."
 msgstr ""
 
-#: src/Utils/gamb-duplica-wpPhpVersionCheck.php:92
+#: src/Utils/gamb-wp-migratorPhpVersionCheck.php:92
 msgid ""
-"While your current version of gamb-duplica-wp will continue to work, \n"
+"While your current version of gamb-wp-migrator will continue to work, \n"
 "                        you'll need to upgrade your PHP version to receive future features, improvements, and security updates."
 msgstr ""
 
-#: src/Utils/gamb-duplica-wpPhpVersionCheck.php:99
+#: src/Utils/gamb-wp-migratorPhpVersionCheck.php:99
 msgid "Please contact your hosting provider to upgrade your PHP version."
 msgstr ""
 
-#: src/Utils/gamb-duplica-wpPhpVersionCheck.php:107
+#: src/Utils/gamb-wp-migratorPhpVersionCheck.php:107
 msgid "Learn more about this change and how to upgrade"
 msgstr ""
 
@@ -3952,7 +3952,7 @@ msgstr ""
 
 #: src/Utils/Email/EmailSummaryBootstrap.php:239
 msgctxt "%s is the site domain"
-msgid "Your Weekly gamb-duplica-wp Summary for %s"
+msgid "Your Weekly gamb-wp-migrator Summary for %s"
 msgstr ""
 
 #: src/Utils/Settings/MigrateSettings.php:108
@@ -4010,7 +4010,7 @@ msgid "The plugin cannot be activated due to problems during initialization. Ple
 msgstr ""
 
 #: src/Views/AdminNotices.php:200
-msgid "<strong>gamb-duplica-wp Pro</strong> was unable to fetch the contents of the S3 bucket to remove old Backups."
+msgid "<strong>gamb-wp-migrator Pro</strong> was unable to fetch the contents of the S3 bucket to remove old Backups."
 msgstr ""
 
 #: src/Views/AdminNotices.php:205
@@ -4027,7 +4027,7 @@ msgid ""
 msgstr ""
 
 #: src/Views/AdminNotices.php:340
-msgid "%1$sWarning! A gamb-duplica-wp Pro scheduled backup has failed.%2$s"
+msgid "%1$sWarning! A gamb-wp-migrator Pro scheduled backup has failed.%2$s"
 msgstr ""
 
 #: src/Views/AdminNotices.php:342
@@ -4039,7 +4039,7 @@ msgid "To ignore and clear this message %1$sclick here%2$s"
 msgstr ""
 
 #: src/Views/AdminNotices.php:382
-msgid "gamb-duplica-wp Pro Errors Detected"
+msgid "gamb-wp-migrator Pro Errors Detected"
 msgstr ""
 
 #: src/Views/AdminNotices.php:384
@@ -4051,7 +4051,7 @@ msgid "Necessary Actions"
 msgstr ""
 
 #: src/Views/AdminNotices.php:385
-msgid "section to reconfigure gamb-duplica-wp Pro."
+msgid "section to reconfigure gamb-wp-migrator Pro."
 msgstr ""
 
 #: src/Views/AdminNotices.php:387
@@ -4290,7 +4290,7 @@ msgstr ""
 
 #: template/admin_pages/import/import-scripts.php:30
 msgid ""
-"<b>Invalid archive name:</b> The archive name must follow the gamb-duplica-wp Backup name pattern\n"
+"<b>Invalid archive name:</b> The archive name must follow the gamb-wp-migrator Backup name pattern\n"
 "        e.g. BACKUP_NAME_[HASH]_[YYYYMMDDHHSS]_archive.zip (or with a .daf extension). \n"
 "        <br>Please make sure not to rename the archive after downloading it and try again!"
 msgstr ""
@@ -4473,7 +4473,7 @@ msgid "No archive files found!"
 msgstr ""
 
 #: template/admin_pages/import/step1/package-row-no-found.php:23
-msgid "Please upload a gamb-duplica-wp archive.zip/daf in the area above."
+msgid "Please upload a gamb-wp-migrator archive.zip/daf in the area above."
 msgstr ""
 
 #: template/admin_pages/import/step1/package-row-no-found.php:24
@@ -5100,7 +5100,7 @@ msgid "Transfer Failure!"
 msgstr ""
 
 #: template/admin_pages/packages/details/transfer.php:190
-msgid "Transfer failure when calling gamb-duplica-wp_pro_manual_transfer_storage."
+msgid "Transfer failure when calling gamb-wp-migrator_pro_manual_transfer_storage."
 msgstr ""
 
 #: template/admin_pages/packages/details/transfer.php:194
@@ -5155,7 +5155,7 @@ msgid "Click 'Add New' to Backup Site"
 msgstr ""
 
 #: template/admin_pages/packages/no_elements_row.php:28
-msgid "New to gamb-duplica-wp?"
+msgid "New to gamb-wp-migrator?"
 msgstr ""
 
 #: template/admin_pages/packages/no_elements_row.php:33
@@ -5224,7 +5224,7 @@ msgid "Disaster Recovery Unavailable"
 msgstr ""
 
 #: template/admin_pages/packages/packages_scripts.php:128
-msgid "gamb-duplica-wp Pro Tutorial"
+msgid "gamb-wp-migrator Pro Tutorial"
 msgstr ""
 
 #: template/admin_pages/packages/packages_scripts.php:196
@@ -5256,7 +5256,7 @@ msgstr ""
 #: template/admin_pages/packages/packages_table_foot.php:25
 msgid ""
 "The number of Backups to keep is set at [%d]. To change this setting go to \n"
-"        gamb-duplica-wp Pro > Storage > Default > Max Backups and change the value, otherwise this note can be ignored."
+"        gamb-wp-migrator Pro > Storage > Default > Max Backups and change the value, otherwise this note can be ignored."
 msgstr ""
 
 #: template/admin_pages/packages/packages_table_foot.php:38
@@ -6032,7 +6032,7 @@ msgstr ""
 msgctxt "1$s and 2$s represent opening and closing anchor tags"
 msgid ""
 "If you encounter any issues with mysqldump please change the setting SQL Mode to PHP Code. \n"
-"                        You can do that by opening %1$sgamb-duplica-wp Pro > Settings > Backups.%2$s"
+"                        You can do that by opening %1$sgamb-wp-migrator Pro > Settings > Backups.%2$s"
 msgstr ""
 
 #: template/admin_pages/packages/scan/items/database/mysqldump.php:66
@@ -6055,7 +6055,7 @@ msgstr ""
 msgctxt "%1$s and %2$s represent opening and closing anchor tags"
 msgid ""
 "Please change the setting SQL Mode to PHP Code.\n"
-"                            You can do that by opening %1$sgamb-duplica-wp Pro > Settings > Backups.%2$s"
+"                            You can do that by opening %1$sgamb-wp-migrator Pro > Settings > Backups.%2$s"
 msgstr ""
 
 #: template/admin_pages/packages/scan/items/database/mysqldump.php:104
@@ -6175,7 +6175,7 @@ msgstr ""
 #: template/admin_pages/packages/scan/items/setup/restore.php:34
 msgid ""
 "The Drag and Drop import method is a way to migrate Backups.\n"
-"                                                                    You can find it under gamb-duplica-wp Pro > Import."
+"                                                                    You can find it under gamb-wp-migrator Pro > Import."
 msgstr ""
 
 #: template/admin_pages/packages/scan/items/setup/restore.php:36
@@ -6286,7 +6286,7 @@ msgstr ""
 
 #: template/admin_pages/packages/scan/items/setup/system.php:113
 msgid ""
-"The minimum PHP version supported by gamb-duplica-wp is %1$s, however it is highly \n"
+"The minimum PHP version supported by gamb-wp-migrator is %1$s, however it is highly \n"
 "                        recommended to use PHP %2$s or higher for improved stability."
 msgstr ""
 
@@ -6381,7 +6381,7 @@ msgid "This license level has full access to all Multisite Plus+ features."
 msgstr ""
 
 #: template/admin_pages/packages/scan/items/setup/wordpress.php:110
-msgid "gamb-duplica-wp Pro is at the %1$s license level which allows for backups and migrations of an entire Multisite network.&nbsp;"
+msgid "gamb-wp-migrator Pro is at the %1$s license level which allows for backups and migrations of an entire Multisite network.&nbsp;"
 msgstr ""
 
 #: template/admin_pages/packages/scan/items/setup/wordpress.php:119
@@ -6681,7 +6681,7 @@ msgid "Requirements:"
 msgstr ""
 
 #: template/admin_pages/packages/setup/section-requirements.php:39
-msgid "System requirements must pass for the gamb-duplica-wp to work properly.  Click each link for details."
+msgid "System requirements must pass for the gamb-wp-migrator to work properly.  Click each link for details."
 msgstr ""
 
 #: template/admin_pages/packages/setup/section-requirements.php:45
@@ -6730,7 +6730,7 @@ msgid ""
 "                    2) Check the owner/group settings for both files and directories. \n"
 "                    The PHP script owner and the process owner are different. The script owner owns the PHP script but the process owner \n"
 "                    is the user the script is running as, thus determining its capabilities/privileges in the file system. \n"
-"                    For more details contact your host or server administrator or visit the 'Help' menu under gamb-duplica-wp for additional online resources."
+"                    For more details contact your host or server administrator or visit the 'Help' menu under gamb-wp-migrator for additional online resources."
 msgstr ""
 
 #: template/admin_pages/packages/setup/section-requirements.php:155
@@ -7389,7 +7389,7 @@ msgid "Client-side Kickoff"
 msgstr ""
 
 #: template/admin_pages/settings/backup/advanced_settings.php:256
-msgid "Initiate Backup build from client. Only check this if instructed to by gamb-duplica-wp support."
+msgid "Initiate Backup build from client. Only check this if instructed to by gamb-wp-migrator support."
 msgstr ""
 
 #: template/admin_pages/settings/backup/advanced_settings.php:261
@@ -7402,7 +7402,7 @@ msgstr ""
 
 #: template/admin_pages/settings/backup/advanced_settings.php:277
 msgid ""
-"When HTTP Basic authentication is applied gamb-duplica-wp needs to attach the login credentials to each request to the server.\n"
+"When HTTP Basic authentication is applied gamb-wp-migrator needs to attach the login credentials to each request to the server.\n"
 "                        This is required for the build process to work properly. If you see a browser popup login window when accessing the admin area, \n"
 "                        then basic authentication should be enabled. If you are not sure, please consult your hosting provider."
 msgstr ""
@@ -7440,7 +7440,7 @@ msgid "Archive Engine"
 msgstr ""
 
 #: template/admin_pages/settings/backup/archive_settings.php:114
-msgid "This option creates a custom gamb-duplica-wp Archive Format (.daf) archive file."
+msgid "This option creates a custom gamb-wp-migrator Archive Format (.daf) archive file."
 msgstr ""
 
 #: template/admin_pages/settings/backup/archive_settings.php:116
@@ -7882,7 +7882,7 @@ msgid "Roles and Permissions"
 msgstr ""
 
 #: template/admin_pages/settings/capabilities/capabilites.php:33
-msgid "Select the user roles and/or users that are allowed to manage different aspects of gamb-duplica-wp."
+msgid "Select the user roles and/or users that are allowed to manage different aspects of gamb-wp-migrator."
 msgstr ""
 
 #: template/admin_pages/settings/capabilities/capabilites.php:38
@@ -7971,7 +7971,7 @@ msgid "Disable"
 msgstr ""
 
 #: template/admin_pages/settings/general/advanced_settings.php:72
-msgid "Check this option if JavaScript from the theme or other plugins conflicts with gamb-duplica-wp Pro pages."
+msgid "Check this option if JavaScript from the theme or other plugins conflicts with gamb-wp-migrator Pro pages."
 msgstr ""
 
 #: template/admin_pages/settings/general/advanced_settings.php:82
@@ -7979,7 +7979,7 @@ msgid "Foreign CSS"
 msgstr ""
 
 #: template/admin_pages/settings/general/advanced_settings.php:96
-msgid "Check this option if CSS from the theme or other plugins conflicts with gamb-duplica-wp Pro pages."
+msgid "Check this option if CSS from the theme or other plugins conflicts with gamb-wp-migrator Pro pages."
 msgstr ""
 
 #: template/admin_pages/settings/general/debug_settings.php:37
@@ -8122,7 +8122,7 @@ msgstr ""
 
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:27
 msgid ""
-"Usage tracking for gamb-duplica-wp helps us better understand our users and their website needs by looking \n"
+"Usage tracking for gamb-wp-migrator helps us better understand our users and their website needs by looking \n"
 "            at a range of server and website environments."
 msgstr ""
 
@@ -8131,7 +8131,7 @@ msgid "This allows us to continuously improve our product as well as our Q&A / t
 msgstr ""
 
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:36
-msgid "Below is the list of information that gamb-duplica-wp collects as part of the usage tracking:"
+msgid "Below is the list of information that gamb-wp-migrator collects as part of the usage tracking:"
 msgstr ""
 
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:42
@@ -8152,13 +8152,13 @@ msgstr ""
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:81
 msgctxt "%1$s and %2$s are are opening and closing bold (<b></b>) tags"
 msgid ""
-"%1$sgamb-duplica-wp Version:%2$s So we know which versions of gamb-duplica-wp are potentially responsible for issues when we get bug reports, \n"
+"%1$sgamb-wp-migrator Version:%2$s So we know which versions of gamb-wp-migrator are potentially responsible for issues when we get bug reports, \n"
 "                allowing us to identify issues and release solutions much faster."
 msgstr ""
 
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:95
 msgctxt "%1$s and %2$s are are opening and closing bold (<b></b>) tags"
-msgid "%1$sPlugins and Themes infos:%2$s So we can figure out which ones can generate compatibility errors with gamb-duplica-wp."
+msgid "%1$sPlugins and Themes infos:%2$s So we can figure out which ones can generate compatibility errors with gamb-wp-migrator."
 msgstr ""
 
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:108
@@ -8193,9 +8193,9 @@ msgstr ""
 #: template/admin_pages/settings/general/usage_tracking_tooltip.php:175
 msgctxt "%1$s and %2$s are are opening and closing bold (<b></b>) tags"
 msgid ""
-"%1$sLicense key and email and url:%2$s If you're a gamb-duplica-wp customer, then we use this to determine if there's an issue \n"
+"%1$sLicense key and email and url:%2$s If you're a gamb-wp-migrator customer, then we use this to determine if there's an issue \n"
 "                with your specific license key, and to link the profile of your site with the configuration of authentication to allow us to \n"
-"                determine if there are issues with your gamb-duplica-wp authentication."
+"                determine if there are issues with your gamb-wp-migrator authentication."
 msgstr ""
 
 #: template/admin_pages/settings/import/import.php:45
@@ -8227,13 +8227,13 @@ msgid "Setting a custom path changes the location the recovery points are genera
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:23
-msgid "Export gamb-duplica-wp Settings"
+msgid "Export gamb-wp-migrator Settings"
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:28
 msgid ""
-"Exports all schedules, storage locations, templates and settings from this gamb-duplica-wp Pro instance into a downloadable export file.\n"
-"                The export file can then be used to import data settings from this instance of gamb-duplica-wp Pro into another plugin instance of gamb-duplica-wp Pro."
+"Exports all schedules, storage locations, templates and settings from this gamb-wp-migrator Pro instance into a downloadable export file.\n"
+"                The export file can then be used to import data settings from this instance of gamb-wp-migrator Pro into another plugin instance of gamb-wp-migrator Pro."
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:36
@@ -8245,7 +8245,7 @@ msgid "Export Data"
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:53
-msgid "Export schedules, storage and templates to a file for import into another gamb-duplica-wp instance."
+msgid "Export schedules, storage and templates to a file for import into another gamb-wp-migrator instance."
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:56
@@ -8261,16 +8261,16 @@ msgid "Generate and Download the Export File."
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/export.php:85
-msgid "Export gamb-duplica-wp Pro Data ?"
+msgid "Export gamb-wp-migrator Pro Data ?"
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/import.php:29
-msgid "Import gamb-duplica-wp Settings"
+msgid "Import gamb-wp-migrator Settings"
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/import.php:34
 msgid ""
-"Import settings from another gamb-duplica-wp Pro plugin into this instance of gamb-duplica-wp Pro. \n"
+"Import settings from another gamb-wp-migrator Pro plugin into this instance of gamb-wp-migrator Pro. \n"
 "                Schedule, storage and template data will be appended to current data, while existing settings will be replaced. \n"
 "                For security reasons, capabilities, license data and license visibility will not be imported. \n"
 "                Schedules depend on storage and templates so importing schedules will require that storage and templates be checked."
@@ -8309,18 +8309,18 @@ msgid "Process the Import File."
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/import.php:157
-msgid "Import gamb-duplica-wp Pro Data?"
+msgid "Import gamb-wp-migrator Pro Data?"
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/no_capatibily.php:22
-msgid "The migrate settings screen allows you to import or export gamb-duplica-wp Pro settings from one site to another."
+msgid "The migrate settings screen allows you to import or export gamb-wp-migrator Pro settings from one site to another."
 msgstr ""
 
 #: template/admin_pages/settings/migrate_settings/no_capatibily.php:28
 msgid ""
 "For example, if you have several storage locations that you use on multiple WordPress sites such as Google Drive or \n"
-"            Dropbox and you simply want to copy the profiles from this instance of gamb-duplica-wp Pro to another instance then simply \n"
-"            export the data here and import it on the other instance of gamb-duplica-wp Pro."
+"            Dropbox and you simply want to copy the profiles from this instance of gamb-wp-migrator Pro to another instance then simply \n"
+"            export the data here and import it on the other instance of gamb-wp-migrator Pro."
 msgstr ""
 
 #: template/admin_pages/settings/schedule/schedule.php:29
@@ -8424,7 +8424,7 @@ msgstr ""
 #: template/admin_pages/settings/storage/storage_ssl.php:46
 msgid ""
 "To use server's SSL certificates please enable it. \n"
-"            By default gamb-duplica-wp Pro uses its own store of SSL certificates to verify the identity of remote storage sites."
+"            By default gamb-wp-migrator Pro uses its own store of SSL certificates to verify the identity of remote storage sites."
 msgstr ""
 
 #: template/admin_pages/settings/storage/storage_ssl.php:63
@@ -8550,7 +8550,7 @@ msgstr ""
 #: template/admin_pages/storages/parts/storage_error.php:45
 msgid ""
 "If such a plugin is doing this then either disable the key changing functionality \n"
-"                    in the security plugin or go to %1$sgamb-duplica-wp Pro > Settings%2$s and disable settings encryption."
+"                    in the security plugin or go to %1$sgamb-wp-migrator Pro > Settings%2$s and disable settings encryption."
 msgstr ""
 
 #: template/admin_pages/storages/parts/storage_error.php:56
@@ -8963,7 +8963,7 @@ msgid "View Documentation"
 msgstr ""
 
 #: template/parts/help/main.php:45
-msgid "Browse documentation, reference material, and tutorials for gamb-duplica-wp."
+msgid "Browse documentation, reference material, and tutorials for gamb-wp-migrator."
 msgstr ""
 
 #: template/parts/help/main.php:52
@@ -8990,7 +8990,7 @@ msgstr ""
 
 #: template/parts/migration/almost-complete.php:39
 msgid ""
-"Reserved gamb-duplica-wp Pro installation files have been detected in the root directory. \n"
+"Reserved gamb-wp-migrator Pro installation files have been detected in the root directory. \n"
 "            Please delete these installation files to avoid security issues."
 msgstr ""
 
@@ -9014,7 +9014,7 @@ msgid "Installation cleanup ran!"
 msgstr ""
 
 #: template/parts/migration/clean-installation-files.php:32
-msgid "No gamb-duplica-wp files were found on this WordPress Site."
+msgid "No gamb-wp-migrator files were found on this WordPress Site."
 msgstr ""
 
 #: template/parts/migration/clean-installation-files.php:38
@@ -9054,11 +9054,11 @@ msgid "For more details please visit the FAQ link %1$sWhich files need to be rem
 msgstr ""
 
 #: template/parts/migration/clean-installation-files.php:92
-msgid "Help Support gamb-duplica-wp"
+msgid "Help Support gamb-wp-migrator"
 msgstr ""
 
 #: template/parts/migration/clean-installation-files.php:94
-msgid "The gamb-duplica-wp team has worked many years to make moving a WordPress site a much easier process. "
+msgid "The gamb-wp-migrator team has worked many years to make moving a WordPress site a much easier process. "
 msgstr ""
 
 #: template/parts/migration/clean-installation-files.php:102
@@ -9702,7 +9702,7 @@ msgid ""
 msgstr ""
 
 #: template/parts/settings/shellZipMessage.php:17
-msgid "The \"Shell Zip\" mode allows gamb-duplica-wp to use the server's internal zip command."
+msgid "The \"Shell Zip\" mode allows gamb-wp-migrator to use the server's internal zip command."
 msgstr ""
 
 #: template/parts/settings/shellZipMessage.php:21

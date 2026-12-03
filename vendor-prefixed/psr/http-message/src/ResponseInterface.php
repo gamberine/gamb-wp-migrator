@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Message;
+namespace VendorGambWPMigrator\Psr\Http\Message;
 
 /**
  * Representation of an outgoing, server-side response.

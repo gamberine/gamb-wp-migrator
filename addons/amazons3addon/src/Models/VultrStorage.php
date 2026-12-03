@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class VultrStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class VultrStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Vultr', 'gamb-duplica-wp');
+        return __('Vultr', 'gamb-wp-migrator');
     }
 
     /**
@@ -37,7 +37,7 @@ class VultrStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/vultr.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/vultr.svg';
     }
 
     /**
@@ -67,7 +67,7 @@ class VultrStorage extends AmazonS3CompatibleStorage
      */
     protected function getLocationLabel()
     {
-        return __('Bucket List', 'gamb-duplica-wp');
+        return __('Bucket List', 'gamb-wp-migrator');
     }
 
     /**
@@ -79,7 +79,7 @@ class VultrStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Vultr Object Storage', 'gamb-duplica-wp'),
+                'label' => __('Vultr Object Storage', 'gamb-wp-migrator'),
                 'url'   => 'https://www.vultr.com/docs/vultr-object-storage/',
             ],
         ];

@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Auth;
+namespace VendorGambWPMigrator\Aws\Auth;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\CommandInterface;
 use Closure;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\Promise;
 /**
  * Handles auth scheme resolution. If a service models and auth scheme using
  * the `auth` trait and the operation or metadata levels, this middleware will

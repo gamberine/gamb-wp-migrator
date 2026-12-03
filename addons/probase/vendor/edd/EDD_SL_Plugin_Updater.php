@@ -1,14 +1,14 @@
 <?php
 
-namespace GambDuplicaWP\Addons\ProBase\Vendor\EDD;
+namespace GambWPMigrator\Addons\ProBase\Vendor\EDD;
 
 /**
- * gamb-duplica-wp Changes
+ * gamb-wp-migrator Changes
  * 
  * wp_remote_post => wp_remote_get
  */
 
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapLog;
 use stdClass;
 
 // Exit if accessed directly
@@ -232,18 +232,18 @@ class EDD_SL_Plugin_Updater {
 
 		printf(
 			/* translators: the plugin name. */
-			esc_html__( 'There is a new version of %1$s available.', 'easy-digital-downloads', 'gamb-duplica-wp' ),
+			esc_html__( 'There is a new version of %1$s available.', 'easy-digital-downloads', 'gamb-wp-migrator' ),
 			esc_html( $plugin['Name'] )
 		);
 
 		if ( ! current_user_can( 'update_plugins' ) ) {
 			echo ' ';
-			esc_html_e( 'Contact your network administrator to install the update.', 'easy-digital-downloads', 'gamb-duplica-wp' );
+			esc_html_e( 'Contact your network administrator to install the update.', 'easy-digital-downloads', 'gamb-wp-migrator' );
 		} elseif ( empty( $update_cache->response[ $this->name ]->package ) && ! empty( $changelog_link ) ) {
 			echo ' ';
 			printf(
 				/* translators: 1. opening anchor tag, do not translate 2. the new plugin version 3. closing anchor tag, do not translate. */
-				__( '%1$sView version %2$s details%3$s.', 'easy-digital-downloads', 'gamb-duplica-wp' ),
+				__( '%1$sView version %2$s details%3$s.', 'easy-digital-downloads', 'gamb-wp-migrator' ),
 				'<a target="_blank" class="thickbox open-plugin-details-modal" href="' . esc_url( $changelog_link ) . '">',
 				esc_html( $update_cache->response[ $this->name ]->new_version ),
 				'</a>'
@@ -251,7 +251,7 @@ class EDD_SL_Plugin_Updater {
 		} elseif ( ! empty( $changelog_link ) ) {
 			echo ' ';
 			printf(
-				__( '%1$sView version %2$s details%3$s or %4$supdate now%5$s.', 'easy-digital-downloads', 'gamb-duplica-wp' ),
+				__( '%1$sView version %2$s details%3$s or %4$supdate now%5$s.', 'easy-digital-downloads', 'gamb-wp-migrator' ),
 				'<a target="_blank" class="thickbox open-plugin-details-modal" href="' . esc_url( $changelog_link ) . '">',
 				esc_html( $update_cache->response[ $this->name ]->new_version ),
 				'</a>',
@@ -262,7 +262,7 @@ class EDD_SL_Plugin_Updater {
 			printf(
 				' %1$s%2$s%3$s',
 				'<a target="_blank" class="update-link" href="' . esc_url( wp_nonce_url( $update_link, 'upgrade-plugin_' . $file ) ) . '">',
-				esc_html__( 'Update now.', 'easy-digital-downloads', 'gamb-duplica-wp' ),
+				esc_html__( 'Update now.', 'easy-digital-downloads', 'gamb-wp-migrator' ),
 				'</a>'
 			);
 		}
@@ -494,7 +494,7 @@ class EDD_SL_Plugin_Updater {
 		}
 
 		if ( ! current_user_can( 'update_plugins' ) ) {
-			wp_die( esc_html__( 'You do not have permission to install plugin updates', 'easy-digital-downloads', 'gamb-duplica-wp' ), esc_html__( 'Error', 'easy-digital-downloads', 'gamb-duplica-wp' ), array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to install plugin updates', 'easy-digital-downloads', 'gamb-wp-migrator' ), esc_html__( 'Error', 'easy-digital-downloads', 'gamb-wp-migrator' ), array( 'response' => 403 ) );
 		}
 
 		$version_info = $this->get_repo_api_data();

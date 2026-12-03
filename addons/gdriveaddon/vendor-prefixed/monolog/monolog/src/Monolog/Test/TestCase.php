@@ -9,11 +9,11 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Test;
+namespace VendorGambWPMigrator\Monolog\Test;
 
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\DateTimeImmutable;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\DateTimeImmutable;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
 /**
  * Lets you easily generate log records and a dummy formatter for testing purposes
  *

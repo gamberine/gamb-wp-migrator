@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Multipart\UploadState;
-use VendorGambDuplicaWP\Aws\ResultInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Multipart\UploadState;
+use VendorGambWPMigrator\Aws\ResultInterface;
 trait MultipartUploadingTrait
 {
     /**

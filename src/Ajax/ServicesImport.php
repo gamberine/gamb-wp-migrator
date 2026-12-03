@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Ajax\AjaxWrapper;
-use GambDuplicaWP\Ajax\FileTransfer\ImportUpload;
-use GambDuplicaWP\Controllers\ImportPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Ajax\AjaxWrapper;
+use GambWPMigrator\Ajax\FileTransfer\ImportUpload;
+use GambWPMigrator\Controllers\ImportPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
 use Exception;
 
 class ServicesImport extends AbstractAjaxService
@@ -28,11 +28,11 @@ class ServicesImport extends AbstractAjaxService
         if (!License::can(License::CAPABILITY_PRO_BASE)) {
             return;
         }
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_import_upload', 'importUpload');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_import_package_delete', 'deletePackage');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_import_set_view_mode', 'setViewMode');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_import_remote_download', 'remoteDownload');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_import_set_archive_password', 'setArchivePassword');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_import_upload', 'importUpload');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_import_package_delete', 'deletePackage');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_import_set_view_mode', 'setViewMode');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_import_remote_download', 'remoteDownload');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_import_set_archive_password', 'setArchivePassword');
     }
 
     /**
@@ -58,7 +58,7 @@ class ServicesImport extends AbstractAjaxService
                 self::class,
                 'importUploadCallback',
             ],
-            'gamb-duplica-wp_pro_import_upload',
+            'gamb-wp-migrator_pro_import_upload',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_IMPORT
         );
@@ -87,7 +87,7 @@ class ServicesImport extends AbstractAjaxService
                 self::class,
                 'remoteDownloadCallback',
             ],
-            'gamb-duplica-wp_pro_remote_download',
+            'gamb-wp-migrator_pro_remote_download',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_IMPORT
         );
@@ -109,12 +109,12 @@ class ServicesImport extends AbstractAjaxService
         ]);
 
         if (empty($inputData['path'])) {
-            throw new Exception(__("Invalid Request!", 'gamb-duplica-wp'));
+            throw new Exception(__("Invalid Request!", 'gamb-wp-migrator'));
         }
 
         if (in_array($inputData['path'], PackageImporter::getArchiveList())) {
             if (unlink($inputData['path']) == false) {
-                throw new Exception(__("Can\'t remove archive!", 'gamb-duplica-wp'));
+                throw new Exception(__("Can\'t remove archive!", 'gamb-wp-migrator'));
             }
             PackageImporter::cleanFolder();
         }
@@ -134,7 +134,7 @@ class ServicesImport extends AbstractAjaxService
                 self::class,
                 'deletePackageCallback',
             ],
-            'gamb-duplica-wp_pro_import_package_delete',
+            'gamb-wp-migrator_pro_import_package_delete',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_IMPORT
         );
@@ -154,11 +154,11 @@ class ServicesImport extends AbstractAjaxService
             case ImportPageController::VIEW_MODE_BASIC:
                 break;
             default:
-                throw new Exception(__('Invalid view mode', 'gamb-duplica-wp'));
+                throw new Exception(__('Invalid view mode', 'gamb-wp-migrator'));
         }
 
         if (!($userId = get_current_user_id())) {
-            throw new Exception(__('Invalid current user id', 'gamb-duplica-wp'));
+            throw new Exception(__('Invalid current user id', 'gamb-wp-migrator'));
         }
 
         $archives = PackageImporter::getArchiveList();
@@ -166,15 +166,15 @@ class ServicesImport extends AbstractAjaxService
             update_user_meta($userId, ImportPageController::USER_META_VIEW_MODE, ImportPageController::VIEW_MODE_ADVANCED);
             $message = __(
                 'It is not possible to set the view mode to basic if the number of Backups is more than one.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ) . ' ' .
-            __('Remove Backups before performing this action.', 'gamb-duplica-wp');
+            __('Remove Backups before performing this action.', 'gamb-wp-migrator');
             throw new Exception($message);
         }
 
         if ($viewMode != ImportPageController::getViewMode()) {
             if (update_user_meta($userId, ImportPageController::USER_META_VIEW_MODE, $viewMode) == false) {
-                throw new Exception(__('Can\'t update user meta value', 'gamb-duplica-wp'));
+                throw new Exception(__('Can\'t update user meta value', 'gamb-wp-migrator'));
             }
         }
 
@@ -193,7 +193,7 @@ class ServicesImport extends AbstractAjaxService
                 self::class,
                 'setViewModeCallback',
             ],
-            'gamb-duplica-wp_pro_import_set_view_mode',
+            'gamb-wp-migrator_pro_import_set_view_mode',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_IMPORT
         );
@@ -242,7 +242,7 @@ class ServicesImport extends AbstractAjaxService
                 self::class,
                 'setArchivePasswordCallback',
             ],
-            'gamb-duplica-wp_pro_import_set_archive_password',
+            'gamb-wp-migrator_pro_import_set_archive_password',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_IMPORT
         );

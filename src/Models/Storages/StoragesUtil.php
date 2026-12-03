@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\Local\DefaultLocalStorage;
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
-use GambDuplicaWP\Views\AdminNotices;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\Local\DefaultLocalStorage;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Views\AdminNotices;
 use Exception;
 
 class StoragesUtil
@@ -31,11 +31,11 @@ class StoragesUtil
     {
         $storage = self::getDefaultStorage();
         if ($storage->save() === false) {
-            GAMB_DUPLICA_WP_Log::trace("Error saving default storage");
+            GAMB_WP_MIGRATOR_Log::trace("Error saving default storage");
             return false;
         }
         if ($storage->initStorageDirectory() === false) {
-            GAMB_DUPLICA_WP_Log::trace("Error init default storage directory");
+            GAMB_WP_MIGRATOR_Log::trace("Error init default storage directory");
             return false;
         }
         return true;
@@ -94,20 +94,20 @@ class StoragesUtil
     /**
      * Process the Backup
      *
-     * @param GAMB_DUPLICA_WP_Package             $package     The Backup to process
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $upload_info The upload info
+     * @param GAMB_WP_MIGRATOR_Package             $package     The Backup to process
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info The upload info
      *
      * @return void
      */
-    public static function processPackage(GAMB_DUPLICA_WP_Package $package, GAMB_DUPLICA_WP_Package_Upload_Info $upload_info)
+    public static function processPackage(GAMB_WP_MIGRATOR_Package $package, GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info)
     {
         $package->active_storage_id = $upload_info->getStorageId();
         if (($storage = AbstractStorageEntity::getById($package->active_storage_id)) === false) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Storage id " . $package->active_storage_id . "not found for Backup $package->ID");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Storage id " . $package->active_storage_id . "not found for Backup $package->ID");
             return;
         }
 
-        GAMB_DUPLICA_WP_Log::infoTrace('** ' . strtoupper($storage->getStypeName()) . " [Name: {$storage->getName()}] [ID: $package->active_storage_id] **");
+        GAMB_WP_MIGRATOR_Log::infoTrace('** ' . strtoupper($storage->getStypeName()) . " [Name: {$storage->getName()}] [ID: $package->active_storage_id] **");
 
         if (!$upload_info->isDownloadFromRemote()) {
             $storage->copyFromDefault($package, $upload_info);
@@ -125,7 +125,7 @@ class StoragesUtil
             $defaultStorage = StoragesUtil::getDefaultStorage();
             $defaultStorage->purgeOldPackages([$package->Archive->getArchiveName()]);
 
-            $defaultLocalUploadInfo                   = new GAMB_DUPLICA_WP_Package_Upload_Info($defaultStorage->getId());
+            $defaultLocalUploadInfo                   = new GAMB_WP_MIGRATOR_Package_Upload_Info($defaultStorage->getId());
             $defaultLocalUploadInfo->copied_installer = true;
             $defaultLocalUploadInfo->copied_archive   = true;
 
@@ -241,10 +241,10 @@ class StoragesUtil
         LocalStorage::registerType();
         DefaultLocalStorage::registerType();
         /** @todo move types on hook action */
-        do_action('gamb-duplica-wp_pro_register_storage_types');
+        do_action('gamb-wp-migrator_pro_register_storage_types');
 
-        add_action('gamb-duplica-wp_before_update_crypt_setting', [self::class, 'beforeCryptUpdateSettings']);
-        add_action('gamb-duplica-wp_after_update_crypt_setting', [self::class, 'afterCryptUpdateSettings']);
+        add_action('gamb-wp-migrator_before_update_crypt_setting', [self::class, 'beforeCryptUpdateSettings']);
+        add_action('gamb-wp-migrator_after_update_crypt_setting', [self::class, 'afterCryptUpdateSettings']);
     }
 
     /**
@@ -313,7 +313,7 @@ class StoragesUtil
                 }
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error removing double default storages: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error removing double default storages: " . $e->getMessage());
             return [];
         }
 

@@ -12,8 +12,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 class DUPX_Validation_test_recovery extends DUPX_Validation_abstract_item
 {

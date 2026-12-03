@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils\HTTP;
+namespace GambWPMigrator\Utils\HTTP;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\WpOrg\Requests\Response;
-use VendorGambDuplicaWP\WpOrg\Requests\Response\Headers;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\WpOrg\Requests\Response;
+use VendorGambWPMigrator\WpOrg\Requests\Response\Headers;
 
 class DynamicChunkRequests extends AbstractJsonSerializable
 {
@@ -103,11 +103,11 @@ class DynamicChunkRequests extends AbstractJsonSerializable
         }
 
         $headers['Range'] = 'bytes=' . $range;
-        \GAMB_DUPLICA_WP_Log::trace('REQUEST HEADERS ' . SnapLog::v2str($headers));
+        \GAMB_WP_MIGRATOR_Log::trace('REQUEST HEADERS ' . SnapLog::v2str($headers));
         $startTime          = microtime(true);
         $options['timeout'] = ($this->chunkTime * 100); // make sure avoid the request timeout
         // $options['protocol_version'] = 1.1;
-        // $options['transport'] = "\\Vendorgamb-duplica-wp\\WpOrg\\Requests\\Transport\\Fsockopen";
+        // $options['transport'] = "\\Vendorgamb-wp-migrator\\WpOrg\\Requests\\Transport\\Fsockopen";
 
         try {
             $response = Requests::request($this->downloadUrl, $headers, $data, $type, $options);
@@ -141,7 +141,7 @@ class DynamicChunkRequests extends AbstractJsonSerializable
             $dashPos        = (int)strpos($range, '-');
             $this->lastSize = (int)substr($range, $dashPos + 1) - (int)substr($range, 0, $dashPos) + 1;
         }
-        \GAMB_DUPLICA_WP_Log::trace('REMOTE RESPONSE CONTENT LEN ' . SnapLog::v2str($this->lastSize));
+        \GAMB_WP_MIGRATOR_Log::trace('REMOTE RESPONSE CONTENT LEN ' . SnapLog::v2str($this->lastSize));
 
         if ($response->status_code == 200) {
             $this->fullSize = $this->lastSize;
@@ -152,7 +152,7 @@ class DynamicChunkRequests extends AbstractJsonSerializable
 
         $matches      = [];
         $contentRange = self::getLastHeaderValue($response->headers, 'content-range', '');
-        \GAMB_DUPLICA_WP_Log::trace('REMOTE RESPONSE CONTENT RANGE ' . SnapLog::v2str($contentRange) . "\n");
+        \GAMB_WP_MIGRATOR_Log::trace('REMOTE RESPONSE CONTENT RANGE ' . SnapLog::v2str($contentRange) . "\n");
 
         if (
             $response->status_code != 206 ||
@@ -201,7 +201,7 @@ class DynamicChunkRequests extends AbstractJsonSerializable
      */
     protected function getRequestRange()
     {
-        \GAMB_DUPLICA_WP_Log::trace('LAST SIZE ' . SnapLog::v2str($this->lastSize) . ' TIME ' . SnapLog::v2str($this->lastTime) . ' CHUNK TIME ' . $this->chunkTime);
+        \GAMB_WP_MIGRATOR_Log::trace('LAST SIZE ' . SnapLog::v2str($this->lastSize) . ' TIME ' . SnapLog::v2str($this->lastTime) . ' CHUNK TIME ' . $this->chunkTime);
 
         if ($this->fullSize >= 0 && $this->offset >= $this->fullSize) {
             return false;
@@ -217,7 +217,7 @@ class DynamicChunkRequests extends AbstractJsonSerializable
             self::CHUNK_SIZE_MAX
         );
 
-        \GAMB_DUPLICA_WP_Log::trace('NEW SIZE ' . SnapLog::v2str($size));
+        \GAMB_WP_MIGRATOR_Log::trace('NEW SIZE ' . SnapLog::v2str($size));
         if (($this->offset + $size) >= $this->fullSize) {
             // It is important to explicitly specify right side of range, because range
             // might be parsed in caller's function, so numbers are expected

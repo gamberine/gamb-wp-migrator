@@ -2,18 +2,18 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create;
+namespace GambWPMigrator\Package\Create;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_STR;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Installer\Package\PComponents;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_STR;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Installer\Package\PComponents;
+use GambWPMigrator\Libs\Snap\SnapWP;
 use Exception;
 
 class BuildComponents extends PComponents
@@ -60,7 +60,7 @@ class BuildComponents extends PComponents
         }
         $this->components = array_values($this->components);
 
-        GAMB_DUPLICA_WP_Log::infoTrace("Components: " . implode(', ', $this->components));
+        GAMB_WP_MIGRATOR_Log::infoTrace("Components: " . implode(', ', $this->components));
         $this->generateFilters();
     }
 
@@ -156,12 +156,12 @@ class BuildComponents extends PComponents
             'files' => [],
         ];
         $absRootPaths  = SnapWP::getWpCoreFilesListInFolder();
-        $paths['dirs'] = array_map(fn($item): string => GAMB_DUPLICA_WP_Archive::getArchiveListPaths('abs') . '/' . $item, $absRootPaths['dirs']) ;
+        $paths['dirs'] = array_map(fn($item): string => GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('abs') . '/' . $item, $absRootPaths['dirs']) ;
 
-        $paths['files'] = array_map(fn($item): string => GAMB_DUPLICA_WP_Archive::getArchiveListPaths('abs') . '/' . $item, $absRootPaths['files']) ;
+        $paths['files'] = array_map(fn($item): string => GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('abs') . '/' . $item, $absRootPaths['files']) ;
 
         foreach (SnapWP::getWPContentCoreDirs() as $dir) {
-            $paths['dirs'][] = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent') . '/' . $dir;
+            $paths['dirs'][] = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent') . '/' . $dir;
         }
         return $paths;
     }
@@ -190,16 +190,16 @@ class BuildComponents extends PComponents
     {
         $paths         = [
             'dirs'  => [
-                GAMB_DUPLICA_WP_Archive::getArchiveListPaths('plugins'),
-                GAMB_DUPLICA_WP_Archive::getArchiveListPaths('muplugins'),
+                GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('plugins'),
+                GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('muplugins'),
             ],
             'files' => [],
         ];
         $excludePaths  = [
-            GAMB_DUPLICA_WP_Archive::getArchiveListPaths('themes'),
-            GAMB_DUPLICA_WP_Archive::getArchiveListPaths('uploads'),
+            GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('themes'),
+            GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('uploads'),
         ];
-        $wpContentPath = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent');
+        $wpContentPath = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent');
         foreach (scandir($wpContentPath) as $basename) {
             $tmpPath = $wpContentPath . '/' . $basename;
             if (
@@ -234,13 +234,13 @@ class BuildComponents extends PComponents
         ];
 
         foreach (SnapWP::getPluginsInfo(SnapWP::PLUGIN_INFO_INACTIVE) as $slug => $info) {
-            if (GAMB_DUPLICA_WP_STR::contains($slug, '/')) {
-                $paths['dirs'][] = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('plugins') . '/' . dirname($slug);
+            if (GAMB_WP_MIGRATOR_STR::contains($slug, '/')) {
+                $paths['dirs'][] = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('plugins') . '/' . dirname($slug);
             } else {
-                $paths['files'][] = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('plugins') . '/' . $slug;
+                $paths['files'][] = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('plugins') . '/' . $slug;
             }
         }
-        GAMB_DUPLICA_WP_Log::traceObject("Inactive plugins:", $paths);
+        GAMB_WP_MIGRATOR_Log::traceObject("Inactive plugins:", $paths);
 
         return $paths;
     }
@@ -253,7 +253,7 @@ class BuildComponents extends PComponents
     private function getThemesComponentPaths()
     {
         return [
-            'dirs'  => [GAMB_DUPLICA_WP_Archive::getArchiveListPaths('themes')],
+            'dirs'  => [GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('themes')],
             'files' => [],
         ];
     }
@@ -274,7 +274,7 @@ class BuildComponents extends PComponents
                 continue;
             }
 
-            $inactiveThemes['dirs'][] = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('themes') . '/' . $info['slug'];
+            $inactiveThemes['dirs'][] = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('themes') . '/' . $info['slug'];
         }
 
         return $inactiveThemes;
@@ -288,7 +288,7 @@ class BuildComponents extends PComponents
     private function getMediaComponentPaths()
     {
         return [
-            'dirs'  => [GAMB_DUPLICA_WP_Archive::getArchiveListPaths('uploads')],
+            'dirs'  => [GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('uploads')],
             'files' => [],
         ];
     }
@@ -305,7 +305,7 @@ class BuildComponents extends PComponents
             'files' => [],
         ];
 
-        $absPath   = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('abs');
+        $absPath   = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('abs');
         $corePaths = SnapWP::getWpCoreFilesListInFolder();
         foreach (scandir($absPath) as $basename) {
             $tmpPath = $absPath . '/' . $basename;
@@ -314,7 +314,7 @@ class BuildComponents extends PComponents
                 || $basename === '..'
                 || in_array($basename, $corePaths['dirs'])
                 || in_array($basename, $corePaths['files'])
-                || $tmpPath === GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent')
+                || $tmpPath === GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent')
             ) {
                 continue;
             }
@@ -340,21 +340,21 @@ class BuildComponents extends PComponents
     {
         switch ($component) {
             case self::COMP_DB:
-                return __('Database', 'gamb-duplica-wp');
+                return __('Database', 'gamb-wp-migrator');
             case self::COMP_CORE:
-                return __('Core', 'gamb-duplica-wp');
+                return __('Core', 'gamb-wp-migrator');
             case self::COMP_PLUGINS:
-                return __('Plugins', 'gamb-duplica-wp');
+                return __('Plugins', 'gamb-wp-migrator');
             case self::COMP_PLUGINS_ACTIVE:
-                return __('Only Active Plugins', 'gamb-duplica-wp');
+                return __('Only Active Plugins', 'gamb-wp-migrator');
             case self::COMP_THEMES:
-                return __('Themes', 'gamb-duplica-wp');
+                return __('Themes', 'gamb-wp-migrator');
             case self::COMP_THEMES_ACTIVE:
-                return __('Only Active Themes', 'gamb-duplica-wp');
+                return __('Only Active Themes', 'gamb-wp-migrator');
             case self::COMP_UPLOADS:
-                return __('Media', 'gamb-duplica-wp');
+                return __('Media', 'gamb-wp-migrator');
             case self::COMP_OTHER:
-                return __('Other', 'gamb-duplica-wp');
+                return __('Other', 'gamb-wp-migrator');
             default:
                 throw new Exception('Invalid component: ' . $component);
         }
@@ -393,16 +393,16 @@ class BuildComponents extends PComponents
 
         switch ($componentAction) {
             case self::COMP_ACTION_ALL:
-                $result .= __('Full Site', 'gamb-duplica-wp');
+                $result .= __('Full Site', 'gamb-wp-migrator');
                 break;
             case self::COMP_ACTION_DB:
-                $result .= __('Database Only', 'gamb-duplica-wp');
+                $result .= __('Database Only', 'gamb-wp-migrator');
                 break;
             case self::COMP_ACTION_MEDIA:
-                $result .= __('Media Only', 'gamb-duplica-wp');
+                $result .= __('Media Only', 'gamb-wp-migrator');
                 break;
             case self::COMP_ACTION_CUSTOM:
-                $result .= __('Custom', 'gamb-duplica-wp');
+                $result .= __('Custom', 'gamb-wp-migrator');
                 break;
             default:
                 throw new Exception('Invalid component action' . $componentAction);

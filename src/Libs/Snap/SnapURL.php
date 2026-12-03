@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Snap;
+namespace GambWPMigrator\Libs\Snap;
 
 class SnapURL
 {

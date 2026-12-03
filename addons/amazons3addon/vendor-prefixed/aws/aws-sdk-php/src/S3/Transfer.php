@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\MetricsBuilder;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromisorInterface;
+use VendorGambWPMigrator\Aws;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\MetricsBuilder;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromisorInterface;
 use Iterator;
 /**
  * Transfers files from the local filesystem to S3 or from S3 to the local
@@ -237,7 +237,7 @@ class Transfer implements PromisorInterface
     private function createUploadPromise()
     {
         // Map each file into a promise that performs the actual transfer.
-        $files = \VendorGambDuplicaWP\Aws\map($this->getUploadsIterator(), function ($file) {
+        $files = \VendorGambWPMigrator\Aws\map($this->getUploadsIterator(), function ($file) {
             return filesize($file) >= $this->mupThreshold ? $this->uploadMultipart($file) : $this->upload($file);
         });
         // Create an EachPromise, that will concurrently handle the upload

@@ -12,16 +12,16 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 class DUPX_U
 {
-    const MAINTENANCE_INDEX_MARKER = '<!-- gamb-duplica-wp INSTALLER MAINTENANCE -->';
+    const MAINTENANCE_INDEX_MARKER = '<!-- gamb-wp-migrator INSTALLER MAINTENANCE -->';
 
     /**
      * Adds a slash to the end of a file or directory path

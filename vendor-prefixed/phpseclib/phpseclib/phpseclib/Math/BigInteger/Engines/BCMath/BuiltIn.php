@@ -10,9 +10,9 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Math\BigInteger\Engines\BCMath;
+namespace VendorGambWPMigrator\phpseclib3\Math\BigInteger\Engines\BCMath;
 
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger\Engines\BCMath;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger\Engines\BCMath;
 /**
  * Built-In BCMath Modular Exponentiation Engine
  *

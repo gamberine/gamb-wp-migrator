@@ -1,27 +1,27 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\Models\AbstractEntityList;
-use GambDuplicaWP\Core\Models\UpdateFromInputInterface;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Utils\Settings\ModelMigrateSettingsInterface;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use VendorGambDuplicaWP\Cron\CronExpression;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\Models\AbstractEntityList;
+use GambWPMigrator\Core\Models\UpdateFromInputInterface;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Utils\Settings\ModelMigrateSettingsInterface;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Cron\CronExpression;
 
 /**
  * Schedule entity
  */
-class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements UpdateFromInputInterface, ModelMigrateSettingsInterface
+class GAMB_WP_MIGRATOR_Schedule_Entity extends AbstractEntityList implements UpdateFromInputInterface, ModelMigrateSettingsInterface
 {
     const RUN_STATUS_SUCCESS = 0;
     const RUN_STATUS_FAILURE = 1;
@@ -73,7 +73,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
      */
     public function __construct()
     {
-        $this->name        = __('New Schedule', 'gamb-duplica-wp');
+        $this->name        = __('New Schedule', 'gamb-wp-migrator');
         $this->storage_ids = [StoragesUtil::getDefaultStorageId()];
     }
 
@@ -84,7 +84,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_Schedule_Entity';
+        return 'GAMB_WP_MIGRATOR_Schedule_Entity';
     }
 
     /**
@@ -95,11 +95,11 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
     public function delete(): bool
     {
         $id = $this->id;
-        do_action('gamb-duplica-wp_pro_before_schedule_delete', $this);
+        do_action('gamb-wp-migrator_pro_before_schedule_delete', $this);
         if (!parent::delete()) {
             return false;
         }
-        do_action('gamb-duplica-wp_pro_after_schedule_delete', $id);
+        do_action('gamb-wp-migrator_pro_after_schedule_delete', $id);
 
         return true;
     }
@@ -111,11 +111,11 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
      */
     public function insert(): bool
     {
-        do_action('gamb-duplica-wp_pro_before_schedule_create', $this);
+        do_action('gamb-wp-migrator_pro_before_schedule_create', $this);
         if (!parent::insert()) {
             return false;
         }
-        do_action('gamb-duplica-wp_pro_after_schedule_create', $this);
+        do_action('gamb-wp-migrator_pro_after_schedule_create', $this);
 
         return true;
     }
@@ -142,31 +142,31 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
         );
 
         if (strlen($this->name) == 0) {
-            throw new Exception(__('Schedule name can\'t be empty', 'gamb-duplica-wp'));
+            throw new Exception(__('Schedule name can\'t be empty', 'gamb-wp-migrator'));
         }
         $this->template_id = intval($this->template_id);
 
-        if (GAMB_DUPLICA_WP_Package_Template_Entity::getById($this->template_id) === false) {
-            throw new Exception(__('Invalid template id', 'gamb-duplica-wp'));
+        if (GAMB_WP_MIGRATOR_Package_Template_Entity::getById($this->template_id) === false) {
+            throw new Exception(__('Invalid template id', 'gamb-wp-migrator'));
         }
 
         $this->repeat_type  = intval($this->repeat_type);
         $this->day_of_month = intval($this->day_of_month);
 
         switch ($this->repeat_type) {
-            case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_HOURLY:
+            case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_HOURLY:
                 $this->run_every = intval($input['_run_every_hours']);
-                GAMB_DUPLICA_WP_Log::trace("run every hours: " . $input['_run_every_hours']);
+                GAMB_WP_MIGRATOR_Log::trace("run every hours: " . $input['_run_every_hours']);
                 break;
-            case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_DAILY:
+            case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_DAILY:
                 $this->run_every = intval($input['_run_every_days']);
-                GAMB_DUPLICA_WP_Log::trace("run every days: " . $input['_run_every_days']);
+                GAMB_WP_MIGRATOR_Log::trace("run every days: " . $input['_run_every_days']);
                 break;
-            case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_MONTHLY:
+            case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_MONTHLY:
                 $this->run_every = intval($input['_run_every_months']);
-                GAMB_DUPLICA_WP_Log::trace("run every months: " . $input['_run_every_months']);
+                GAMB_WP_MIGRATOR_Log::trace("run every months: " . $input['_run_every_months']);
                 break;
-            case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_WEEKLY:
+            case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_WEEKLY:
                 $this->set_weekdays_from_request($input);
                 break;
         }
@@ -252,7 +252,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
      */
     public function process()
     {
-        GAMB_DUPLICA_WP_Log::trace("process");
+        GAMB_WP_MIGRATOR_Log::trace("process");
         $now = time();
 
         if ($this->next_run_time == -1) {
@@ -262,18 +262,18 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
         if ($this->active && ($this->next_run_time <= $now)) {
             $exception = null;
             try {
-                $next_run_time_string = GAMB_DUPLICA_WP_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
-                $now_string           = GAMB_DUPLICA_WP_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
+                $next_run_time_string = GAMB_WP_MIGRATOR_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
+                $now_string           = GAMB_WP_MIGRATOR_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
 
-                GAMB_DUPLICA_WP_Log::trace("NEXT RUN IS NOW! $next_run_time_string <= $now_string so trying to queue Backup");
+                GAMB_WP_MIGRATOR_Log::trace("NEXT RUN IS NOW! $next_run_time_string <= $now_string so trying to queue Backup");
 
                 $this->insert_new_package();
 
                 $this->next_run_time = $this->get_next_run_time();
                 $this->save();
 
-                $next_run_time_string = GAMB_DUPLICA_WP_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
-                GAMB_DUPLICA_WP_Log::trace("******PACKAGE JUST CREATED. UPDATED NEXT RUN TIME TO $next_run_time_string");
+                $next_run_time_string = GAMB_WP_MIGRATOR_DATE::getLocalTimeFromGMTTicks($this->next_run_time);
+                GAMB_WP_MIGRATOR_Log::trace("******PACKAGE JUST CREATED. UPDATED NEXT RUN TIME TO $next_run_time_string");
             } catch (Exception | Error $e) {
                 $exception = $e;
             }
@@ -282,13 +282,13 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
                 $msg  = "Start schedule error " . $exception->getMessage() . "\n";
                 $msg .= SnapLog::getTextException($exception);
                 SnapUtil::errorLog($msg);
-                \GAMB_DUPLICA_WP_Log::trace($msg);
+                \GAMB_WP_MIGRATOR_Log::trace($msg);
                 $system_global                  = SystemGlobalEntity::getInstance();
                 $system_global->schedule_failed = true;
                 $system_global->save();
             }
         } else {
-            GAMB_DUPLICA_WP_Log::trace("active and runtime=$this->next_run_time >= $now");
+            GAMB_WP_MIGRATOR_Log::trace("active and runtime=$this->next_run_time >= $now");
         }
     }
 
@@ -323,7 +323,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
             $prop->setValue($this, $prop->getValue($source));
         }
 
-        $this->name = sprintf(__('%1$s - Copy', 'gamb-duplica-wp'), $source->name);
+        $this->name = sprintf(__('%1$s - Copy', 'gamb-wp-migrator'), $source->name);
     }
 
     /**
@@ -335,27 +335,27 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
      */
     public function insert_new_package($run_now = false)
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
-        GAMB_DUPLICA_WP_Log::trace("NEW PACKAGE FROM SCHEDULE ID: " . $this->getId() . " Name: " . $this->name);
-        GAMB_DUPLICA_WP_Log::trace("Archive build mode before calling insert new Backup, build mode:" . $global->getBuildMode());
+        GAMB_WP_MIGRATOR_Log::trace("NEW PACKAGE FROM SCHEDULE ID: " . $this->getId() . " Name: " . $this->name);
+        GAMB_WP_MIGRATOR_Log::trace("Archive build mode before calling insert new Backup, build mode:" . $global->getBuildMode());
 
-        if (($template = GAMB_DUPLICA_WP_Package_Template_Entity::getById((int) $this->template_id)) === false) {
-            GAMB_DUPLICA_WP_Log::traceError("No settings object exists for schedule {$this->name}!");
+        if (($template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById((int) $this->template_id)) === false) {
+            GAMB_WP_MIGRATOR_Log::traceError("No settings object exists for schedule {$this->name}!");
             return;
         }
 
-        $type    = ($run_now ? GAMB_DUPLICA_WP_PackageType::RUN_NOW : GAMB_DUPLICA_WP_PackageType::SCHEDULED);
-        $package = new GAMB_DUPLICA_WP_Package(
+        $type    = ($run_now ? GAMB_WP_MIGRATOR_PackageType::RUN_NOW : GAMB_WP_MIGRATOR_PackageType::SCHEDULED);
+        $package = new GAMB_WP_MIGRATOR_Package(
             $type,
             $this->storage_ids,
             $template,
             $this
         );
-        GAMB_DUPLICA_WP_Log::trace('NEW PACKAGE NAME ' . $package->getName());
+        GAMB_WP_MIGRATOR_Log::trace('NEW PACKAGE NAME ' . $package->getName());
 
         //PACKAGE
-        $package->notes = sprintf(esc_html_x('Created by schedule %1$s', '%1$s = name of schedule', 'gamb-duplica-wp'), $this->name);
+        $package->notes = sprintf(esc_html_x('Created by schedule %1$s', '%1$s = name of schedule', 'gamb-wp-migrator'), $this->name);
 
         $system_global = SystemGlobalEntity::getInstance();
         $system_global->clearFixes();
@@ -363,28 +363,28 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
         $system_global->save();
 
         if ($package->save(false) == false) {
-            $msg = "gamb-duplica-wp is unable to insert a Backup record into the database table from schedule {$this->name}.";
-            GAMB_DUPLICA_WP_Log::trace($msg);
+            $msg = "gamb-wp-migrator is unable to insert a Backup record into the database table from schedule {$this->name}.";
+            GAMB_WP_MIGRATOR_Log::trace($msg);
             throw new Exception($msg);
         }
 
-        GAMB_DUPLICA_WP_Log::trace("archive build mode after calling insert new Backup ID = " . $package->ID . " build mode = " . $global->archive_build_mode);
+        GAMB_WP_MIGRATOR_Log::trace("archive build mode after calling insert new Backup ID = " . $package->ID . " build mode = " . $global->archive_build_mode);
     }
 
     /**
      * Get schedule template object or false if don't exists
      *
-     * @return false|GAMB_DUPLICA_WP_Package_Template_Entity
+     * @return false|GAMB_WP_MIGRATOR_Package_Template_Entity
      */
     public function getTemplate()
     {
         if ($this->template_id > 0) {
-            $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($this->template_id);
+            $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($this->template_id);
         } else {
             $template = null;
         }
 
-        if (!$template instanceof GAMB_DUPLICA_WP_Package_Template_Entity) {
+        if (!$template instanceof GAMB_WP_MIGRATOR_Package_Template_Entity) {
             return false;
         }
 
@@ -630,7 +630,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
     public function get_next_run_time_string()
     {
         if ($this->next_run_time == -1) {
-            return __('Unscheduled', 'gamb-duplica-wp');
+            return __('Unscheduled', 'gamb-wp-migrator');
         } else {
             $date_portion   = SnapWP::getDateInWPTimezone(
                 get_option('date_format', 'n/j/y') . ' G:i',
@@ -649,13 +649,13 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
     public function get_last_ran_string()
     {
         if ($this->last_run_time == -1) {
-            return __('Never Ran', 'gamb-duplica-wp');
+            return __('Never Ran', 'gamb-wp-migrator');
         } else {
             $date_portion   = SnapWP::getDateInWPTimezone(
                 get_option('date_format', 'n/j/y') . ' G:i',
                 $this->last_run_time
             );
-            $status_portion = (($this->last_run_status == self::RUN_STATUS_SUCCESS) ? __('Success', 'gamb-duplica-wp') : __('Failed', 'gamb-duplica-wp'));
+            $status_portion = (($this->last_run_status == self::RUN_STATUS_SUCCESS) ? __('Success', 'gamb-wp-migrator') : __('Failed', 'gamb-wp-migrator'));
             return "$date_portion - $status_portion";
         }
     }
@@ -674,7 +674,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
             $startTime = sprintf('%02d:00', $startTime);
         }
         $this->start_ticks = (int) strtotime("$startDate $startTime");
-        GAMB_DUPLICA_WP_Log::trace("start ticks = $this->start_ticks for $startTime $startDate");
+        GAMB_WP_MIGRATOR_Log::trace("start ticks = $this->start_ticks for $startTime $startDate");
         return $this->start_ticks;
     }
 
@@ -696,7 +696,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
             }
         }
 
-        GAMB_DUPLICA_WP_Log::trace("get by template id $template_id schedules = " . count($filtered_schedules));
+        GAMB_WP_MIGRATOR_Log::trace("get by template id $template_id schedules = " . count($filtered_schedules));
 
         return $filtered_schedules;
     }
@@ -710,15 +710,15 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
     {
         switch ($this->repeat_type) {
             case self::REPEAT_DAILY:
-                return __('Daily', 'gamb-duplica-wp');
+                return __('Daily', 'gamb-wp-migrator');
             case self::REPEAT_WEEKLY:
-                return __('Weekly', 'gamb-duplica-wp');
+                return __('Weekly', 'gamb-wp-migrator');
             case self::REPEAT_MONTHLY:
-                return __('Monthly', 'gamb-duplica-wp');
+                return __('Monthly', 'gamb-wp-migrator');
             case self::REPEAT_HOURLY:
-                return __('Hourly', 'gamb-duplica-wp');
+                return __('Hourly', 'gamb-wp-migrator');
             default:
-                return __('Unknown', 'gamb-duplica-wp');
+                return __('Unknown', 'gamb-wp-migrator');
         }
     }
 
@@ -754,7 +754,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
                     $day_of_week_string = $this->get_day_of_week_string();
                     $this->cron_string  = "$start_min $start_hour * * $day_of_week_string";
 
-                    GAMB_DUPLICA_WP_Log::trace("day of week cron string: $this->cron_string");
+                    GAMB_WP_MIGRATOR_Log::trace("day of week cron string: $this->cron_string");
                     break;
                 case self::REPEAT_MONTHLY:
                     $this->cron_string = "$start_min $start_hour $this->day_of_month $run_every_string *";
@@ -762,7 +762,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
             }
         }
 
-        GAMB_DUPLICA_WP_Log::trace("cron string = $this->cron_string");
+        GAMB_WP_MIGRATOR_Log::trace("cron string = $this->cron_string");
     }
 
     /**
@@ -774,7 +774,7 @@ class GAMB_DUPLICA_WP_Schedule_Entity extends AbstractEntityList implements Upda
     {
         $day_array = [];
 
-        GAMB_DUPLICA_WP_Log::trace("weekly days=$this->weekly_days");
+        GAMB_WP_MIGRATOR_Log::trace("weekly days=$this->weekly_days");
 
         if (($this->weekly_days & self::DAY_MONDAY) != 0) {
             $day_array[] = '1';

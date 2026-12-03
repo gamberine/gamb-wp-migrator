@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Cookie;
+namespace VendorGambWPMigrator\GuzzleHttp\Cookie;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Cookie jar that stores cookies as an array
  */

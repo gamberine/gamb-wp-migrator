@@ -1,67 +1,67 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\ImportPageController;
+use GambWPMigrator\Controllers\ImportPageController;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$packageDeteleConfirm                      = new GAMB_DUPLICA_WP_UI_Dialog();
-$packageDeteleConfirm->title               = __('Delete Backup?', 'gamb-duplica-wp');
+$packageDeteleConfirm                      = new GAMB_WP_MIGRATOR_UI_Dialog();
+$packageDeteleConfirm->title               = __('Delete Backup?', 'gamb-wp-migrator');
 $packageDeteleConfirm->wrapperClassButtons = 'dpro-dlg-import-detete-package-btns';
 $packageDeteleConfirm->progressOn          = false;
 $packageDeteleConfirm->closeOnConfirm      = true;
-$packageDeteleConfirm->message             = __('Are you sure you want to delete the selected Backup?', 'gamb-duplica-wp');
+$packageDeteleConfirm->message             = __('Are you sure you want to delete the selected Backup?', 'gamb-wp-migrator');
 $packageDeteleConfirm->jsCallback          = 'DupPro.ImportManager.removePackage()';
 $packageDeteleConfirm->initConfirm();
 
-$packageInvalidName                  = new GAMB_DUPLICA_WP_UI_Messages(
+$packageInvalidName                  = new GAMB_WP_MIGRATOR_UI_Messages(
     __(
-        '<b>Invalid archive name:</b> The archive name must follow the gamb-duplica-wp Backup name pattern
+        '<b>Invalid archive name:</b> The archive name must follow the gamb-wp-migrator Backup name pattern
         e.g. BACKUP_NAME_[HASH]_[YYYYMMDDHHSS]_archive.zip (or with a .daf extension). 
         <br>Please make sure not to rename the archive after downloading it and try again!',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ),
-    GAMB_DUPLICA_WP_UI_Messages::ERROR
+    GAMB_WP_MIGRATOR_UI_Messages::ERROR
 );
 $packageInvalidName->hide_on_init    = true;
 $packageInvalidName->is_dismissible  = true;
 $packageInvalidName->auto_hide_delay = 10000;
 $packageInvalidName->initMessage();
 
-$packageAlreadyExists                  = new GAMB_DUPLICA_WP_UI_Messages(
-    __('Archive file name already exists! <br>Please remove it and try again!', 'gamb-duplica-wp'),
-    GAMB_DUPLICA_WP_UI_Messages::ERROR
+$packageAlreadyExists                  = new GAMB_WP_MIGRATOR_UI_Messages(
+    __('Archive file name already exists! <br>Please remove it and try again!', 'gamb-wp-migrator'),
+    GAMB_WP_MIGRATOR_UI_Messages::ERROR
 );
 $packageAlreadyExists->hide_on_init    = true;
 $packageAlreadyExists->is_dismissible  = true;
 $packageAlreadyExists->auto_hide_delay = 5000;
 $packageAlreadyExists->initMessage();
 
-$packageUploaded                  = new GAMB_DUPLICA_WP_UI_Messages(__('Backup uploaded', 'gamb-duplica-wp'), GAMB_DUPLICA_WP_UI_Messages::NOTICE);
+$packageUploaded                  = new GAMB_WP_MIGRATOR_UI_Messages(__('Backup uploaded', 'gamb-wp-migrator'), GAMB_WP_MIGRATOR_UI_Messages::NOTICE);
 $packageUploaded->hide_on_init    = true;
 $packageUploaded->is_dismissible  = true;
 $packageUploaded->auto_hide_delay = 5000;
 $packageUploaded->initMessage();
 
-$packageCancelUpload                  = new GAMB_DUPLICA_WP_UI_Messages(__('Backup upload cancelled', 'gamb-duplica-wp'), GAMB_DUPLICA_WP_UI_Messages::ERROR);
+$packageCancelUpload                  = new GAMB_WP_MIGRATOR_UI_Messages(__('Backup upload cancelled', 'gamb-wp-migrator'), GAMB_WP_MIGRATOR_UI_Messages::ERROR);
 $packageCancelUpload->hide_on_init    = true;
 $packageCancelUpload->is_dismissible  = true;
 $packageCancelUpload->auto_hide_delay = 5000;
 $packageCancelUpload->initMessage();
 
-$packageRemoved                  = new GAMB_DUPLICA_WP_UI_Messages(__('Backup removed', 'gamb-duplica-wp'), GAMB_DUPLICA_WP_UI_Messages::NOTICE);
+$packageRemoved                  = new GAMB_WP_MIGRATOR_UI_Messages(__('Backup removed', 'gamb-wp-migrator'), GAMB_WP_MIGRATOR_UI_Messages::NOTICE);
 $packageRemoved->hide_on_init    = true;
 $packageRemoved->is_dismissible  = true;
 $packageRemoved->auto_hide_delay = 5000;
@@ -114,14 +114,14 @@ $importChunkSize = ImportPageController::getChunkSize();
                     maxConcurrent: 1,
                     maxFiles: 1,
                     postData: {
-                        action: 'gamb-duplica-wp_pro_import_upload',
-                        nonce: <?php echo json_encode(wp_create_nonce('gamb-duplica-wp_pro_import_upload')); ?>
+                        action: 'gamb-wp-migrator_pro_import_upload',
+                        nonce: <?php echo json_encode(wp_create_nonce('gamb-wp-migrator_pro_import_upload')); ?>
                     },
                     chunkSize: <?php echo (int) $importChunkSize; ?>, // This is in kb
                     action: <?php echo json_encode(get_admin_url(null, 'admin-ajax.php')); ?>,
                     chunked: <?php echo empty($importChunkSize) ? 'false' : 'true'; ?>,
                     label: DupPro.ImportManager.uploaderContent.parent().html(),
-                    leave: '<?php echo esc_js(__('You have uploads pending, are you sure you want to leave this page?', 'GambDuplicaWP')); ?>'
+                    leave: '<?php echo esc_js(__('You have uploads pending, are you sure you want to leave this page?', 'GambWPMigrator')); ?>'
                 })
                 .on("start.upload", DupPro.ImportManager.onStart)
                 .on("complete.upload", DupPro.ImportManager.onComplete)
@@ -188,7 +188,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                     try {
                         parsedUrl = new URL(uploadUrl);
                     } catch (error) {
-                        DupPro.addAdminMessage('<?php echo esc_js(__('Invalid URL', 'GambDuplicaWP')) ?>', 'error');
+                        DupPro.addAdminMessage('<?php echo esc_js(__('Invalid URL', 'GambWPMigrator')) ?>', 'error');
                     }
 
                     let files = [
@@ -206,12 +206,12 @@ $importChunkSize = ImportPageController::getChunkSize();
                 });
             },
             remoteUploadCall: function (uploadUrl, restoreDownload) {
-                GambDuplicaWP.Util.ajaxWrapper(
+                GambWPMigrator.Util.ajaxWrapper(
                     {
-                        action: 'gamb-duplica-wp_pro_import_remote_download',
+                        action: 'gamb-wp-migrator_pro_import_remote_download',
                         url: uploadUrl,
                         restoreDownload : (restoreDownload == null ? '' : JSON.stringify(restoreDownload)),
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_remote_download')); ?>'
+                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_remote_download')); ?>'
                     },
                     function (result, data, funcData, textStatus, jqXHR) {
                         if (DupPro.ImportManager.packageRowUploading == null) {
@@ -241,10 +241,10 @@ $importChunkSize = ImportPageController::getChunkSize();
                 let archiveFile = row.data('path');
                 let password = row.find('.dup-import-archive-password-request .dup-import-archive-password').val();
 
-                GambDuplicaWP.Util.ajaxWrapper(
+                GambWPMigrator.Util.ajaxWrapper(
                     {
-                        action: 'gamb-duplica-wp_pro_import_set_archive_password',
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_import_set_archive_password')); ?>',
+                        action: 'gamb-wp-migrator_pro_import_set_archive_password',
+                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_set_archive_password')); ?>',
                         archive: archiveFile,
                         password: password
                     },
@@ -352,8 +352,8 @@ $importChunkSize = ImportPageController::getChunkSize();
 
                 DupPro.ImportManager.packageRowUploading.removeAttr('id');
                 DupPro.ImportManager.packageRowUploading.find('.name .text').text(file.name);
-                DupPro.ImportManager.packageRowUploading.find('.size').text(GambDuplicaWP.Util.humanFileSize(file.size));
-                DupPro.ImportManager.packageRowUploading.find('.created').html("<i><?php esc_html_e('loading...', 'gamb-duplica-wp'); ?></i>");
+                DupPro.ImportManager.packageRowUploading.find('.size').text(GambWPMigrator.Util.humanFileSize(file.size));
+                DupPro.ImportManager.packageRowUploading.find('.created').html("<i><?php esc_html_e('loading...', 'gamb-wp-migrator'); ?></i>");
 
                 let loader = DupPro.ImportManager.packageRowUploading.find('.funcs .dup-pro-loader').removeClass('no-display');
                 loader.find('.dup-pro-meter > span').css('width', '0%');
@@ -402,7 +402,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                     DupPro.ImportManager.packageRowUploading.find('.dup-pro-import-action-package-detail-toggle').trigger('click');
                 }
                 DupPro.ImportManager.packageRowUploading.find('.dup-pro-import-package-detail').html(result.data.funcData.htmlDetails);
-                DupPro.ImportManager.packageRowUploading.find('.size').text(GambDuplicaWP.Util.humanFileSize(result.data.funcData.archiveSize));
+                DupPro.ImportManager.packageRowUploading.find('.size').text(GambWPMigrator.Util.humanFileSize(result.data.funcData.archiveSize));
                 DupPro.ImportManager.packageRowUploading.find('.created').text(result.data.funcData.created);
                 DupPro.ImportManager.packageRowUploading.find('.funcs .dup-pro-loader').addClass('no-display');
                 DupPro.ImportManager.packageRowUploading.find('.funcs .actions').removeClass('no-display');
@@ -417,7 +417,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                     // no message for abort
                     DupPro.ImportManager.uploadError(null);
                 } else if (error === 'size') {
-                    DupPro.ImportManager.uploadError(<?php echo json_encode(__('The file size exceeds the maximum upload limit.', 'gamb-duplica-wp')); ?>);
+                    DupPro.ImportManager.uploadError(<?php echo json_encode(__('The file size exceeds the maximum upload limit.', 'gamb-wp-migrator')); ?>);
                 } else {
                     DupPro.ImportManager.uploadError(error);
                 }
@@ -440,7 +440,7 @@ $importChunkSize = ImportPageController::getChunkSize();
             },
             millisecToTime: function (s) {
                 if (s <= 0) {
-                    return '<?php echo esc_js(__('loading...', 'GambDuplicaWP')) ?>';
+                    return '<?php echo esc_js(__('loading...', 'GambWPMigrator')) ?>';
                 }
 
                 var ms = s % 1000;
@@ -452,15 +452,15 @@ $importChunkSize = ImportPageController::getChunkSize();
 
                 let result = '';
                 if (hrs > 0) {
-                    result += ' ' + hrs + ' <?php echo esc_js(__('hr', 'GambDuplicaWP')) ?>';
+                    result += ' ' + hrs + ' <?php echo esc_js(__('hr', 'GambWPMigrator')) ?>';
                 }
 
                 if (mins > 0) {
-                    result += ' ' + (mins + 1) + ' <?php echo esc_js(__('min', 'GambDuplicaWP')) ?>';
+                    result += ' ' + (mins + 1) + ' <?php echo esc_js(__('min', 'GambWPMigrator')) ?>';
                     return result;
                 }
 
-                return secs + ' <?php echo esc_js(__('sec', 'GambDuplicaWP')) ?>';
+                return secs + ' <?php echo esc_js(__('sec', 'GambWPMigrator')) ?>';
             },
             resetUploadTimes: function() {
                 DupPro.ImportManager.lastUploadsTimes = [];
@@ -484,7 +484,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                     percent = Number.isInteger(percent) ? percent + ".0" : percent; 
                 }
 
-                DupPro.ImportManager.packageRowUploading.find('.size').text(GambDuplicaWP.Util.humanFileSize(total));
+                DupPro.ImportManager.packageRowUploading.find('.size').text(GambWPMigrator.Util.humanFileSize(total));
                 let timeLeft = DupPro.ImportManager.getTimeLeft(total - position);
                 let loader = DupPro.ImportManager.packageRowUploading.find('.funcs .dup-pro-loader');
                 loader.find('.dup-pro-meter > span').css("width", percent + "%");
@@ -517,7 +517,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                 return alreadyExists;
             },
             isValidFileName: function (name) {
-                if (!name.match(<?php echo wp_json_encode(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN); ?>)) {
+                if (!name.match(<?php echo wp_json_encode(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN); ?>)) {
                     return false;
                 }
                 return true;
@@ -532,11 +532,11 @@ $importChunkSize = ImportPageController::getChunkSize();
                 DupPro.ImportManager.packageRowUploading = null;
             },
             removePackage: function () {
-                GambDuplicaWP.Util.ajaxWrapper(
+                GambWPMigrator.Util.ajaxWrapper(
                     {
-                        action: 'gamb-duplica-wp_pro_import_package_delete',
+                        action: 'gamb-wp-migrator_pro_import_package_delete',
                         path: DupPro.ImportManager.packageRowToDelete.data('path'),
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_import_package_delete')); ?>'
+                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_package_delete')); ?>'
                     },
                     function (result, data, funcData, textStatus, jqXHR) {
                         DupPro.ImportManager.removeRow(DupPro.ImportManager.packageRowToDelete);
@@ -580,10 +580,10 @@ $importChunkSize = ImportPageController::getChunkSize();
                 DupPro.ImportManager.uploaderWrapper
             },
             updateViewMode: function (viewMode) {
-                GambDuplicaWP.Util.ajaxWrapper(
+                GambWPMigrator.Util.ajaxWrapper(
                     {
-                        action: 'gamb-duplica-wp_pro_import_set_view_mode',
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_import_set_view_mode')); ?>',
+                        action: 'gamb-wp-migrator_pro_import_set_view_mode',
+                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_set_view_mode')); ?>',
                         view_mode: viewMode
                     },
                     function (result, data, funcData, textStatus, jqXHR) {
@@ -601,7 +601,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                                 DupPro.ImportManager.packagesAviable.removeClass('view-list-item').addClass('view-single-item');
                                 break;
                             default:
-                                throw '<?php echo esc_js(__('Invalid view mode', 'GambDuplicaWP')); ?>';
+                                throw '<?php echo esc_js(__('Invalid view mode', 'GambWPMigrator')); ?>';
                         }
                         DupPro.ImportManager.checkMaxUploadedFiles();
                         return '';

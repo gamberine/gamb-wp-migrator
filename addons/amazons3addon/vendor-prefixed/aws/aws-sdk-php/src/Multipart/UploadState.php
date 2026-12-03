@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Multipart;
+namespace VendorGambWPMigrator\Aws\Multipart;
 
 /**
  * Representation of the multipart upload.

@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\Headers;
+namespace GambWPMigrator\Libs\DupArchive\Headers;
 
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
 
 /**

@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\License\LicenseNotices;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\License\LicenseNotices;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -28,7 +28,7 @@ switch (LicenseData::getInstance()->getStatus()) {
         break;
 }
 
-esc_html_e('If license activation fails please wait ~ one hour and retry.', 'gamb-duplica-wp');
+esc_html_e('If license activation fails please wait ~ one hour and retry.', 'gamb-wp-migrator');
 ?>
 <div class="dup-license-status-notes ">
     <?php
@@ -36,9 +36,9 @@ esc_html_e('If license activation fails please wait ~ one hour and retry.', 'gam
         esc_html_x(
             '- Failure to activate after several attempts please review %1$sfaq activation steps%2$s.',
             '1 and 2 represent opening and closing anchor tags (<a> and </a>)',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-license-activation-issues/') . '">',
+        '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-license-activation-issues/') . '">',
         '</a>'
     );
     ?>
@@ -46,14 +46,14 @@ esc_html_e('If license activation fails please wait ~ one hour and retry.', 'gam
     <?php
     printf(
         esc_html_x(
-            '- To upgrade or renew your license visit %1$sgamb-duplica-wp.com%2$s.',
+            '- To upgrade or renew your license visit %1$sgamb-wp-migrator.com%2$s.',
             '1 and 2 represent opening and closing anchor tags (<a> and </a>)',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<a target="_blank" href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL) . '">',
+        '<a target="_blank" href="' . esc_url(GambWPMigrator_PRO_BLOG_URL) . '">',
         '</a>'
     );
     ?>
     <br/>
-    <?php esc_html_e('- A valid key is needed for plugin updates but not for functionality.', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('- A valid key is needed for plugin updates but not for functionality.', 'gamb-wp-migrator'); ?>
 </div>

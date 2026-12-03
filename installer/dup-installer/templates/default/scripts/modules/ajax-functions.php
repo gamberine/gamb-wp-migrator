@@ -7,8 +7,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 ?>
 <script>

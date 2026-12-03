@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
 /**
  * Iterator that yields each page of results of a pageable operation.
  */

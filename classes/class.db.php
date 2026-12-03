@@ -12,10 +12,10 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Shell\Shell;
-use GambDuplicaWP\Libs\Snap\SnapOS;
+use GambWPMigrator\Libs\Shell\Shell;
+use GambWPMigrator\Libs\Snap\SnapOS;
 
-class GAMB_DUPLICA_WP_DB extends wpdb
+class GAMB_WP_MIGRATOR_DB extends wpdb
 {
     const BUILD_MODE_MYSQLDUMP         = 'MYSQLDUMP';
     const BUILD_MODE_PHP_SINGLE_THREAD = 'PHP';
@@ -155,7 +155,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
      */
     public static function getMySqlDumpPath()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
         if (!Shell::test()) {
             return false;
@@ -167,7 +167,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
         if (SnapOS::isWindows()) {
             $paths = [
                 $custom_mysqldump_path,
-                GAMB_DUPLICA_WP_DB::getWindowsMySqlDumpRealPath(),
+                GAMB_WP_MIGRATOR_DB::getWindowsMySqlDumpRealPath(),
                 'C:/xampp/mysql/bin/mysqldump.exe',
                 'C:/Program Files/xampp/mysql/bin/mysqldump',
                 'C:/Program Files/MySQL/MySQL Server 6.0/bin/mysqldump',
@@ -284,7 +284,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
                     . "AND `table_name` in (" . $sqlTables . ")";
 
                 if (!$wpdb->query($query)) {
-                    GAMB_DUPLICA_WP_Log::info("GET TABLE COLLATION ERROR: " . $wpdb->last_error);
+                    GAMB_WP_MIGRATOR_Log::info("GET TABLE COLLATION ERROR: " . $wpdb->last_error);
                     continue;
                 }
 
@@ -317,7 +317,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
                     . "AND `table_name` in (" . implode(",", array_map([self::class, 'escValueToQueryString'], $tablesChunk)) . ")";
 
                 if (!$wpdb->query($query)) {
-                    GAMB_DUPLICA_WP_Log::info("GET TABLE ENGINES ERROR: " . $wpdb->last_error);
+                    GAMB_WP_MIGRATOR_Log::info("GET TABLE ENGINES ERROR: " . $wpdb->last_error);
                 }
                 $engines = array_merge($engines, $wpdb->get_col($query));
             }
@@ -334,11 +334,11 @@ class GAMB_DUPLICA_WP_DB extends wpdb
      */
     public static function getBuildMode(): string
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($global->package_mysqldump) {
-            $mysqlDumpPath = GAMB_DUPLICA_WP_DB::getMySqlDumpPath();
+            $mysqlDumpPath = GAMB_WP_MIGRATOR_DB::getMySqlDumpPath();
             if ($mysqlDumpPath === false) {
-                GAMB_DUPLICA_WP_Log::trace("Forcing into PHP mode - the mysqldump executable wasn't found!");
+                GAMB_WP_MIGRATOR_Log::trace("Forcing into PHP mode - the mysqldump executable wasn't found!");
                 $global->package_mysqldump = false;
                 $global->save();
             }
@@ -435,7 +435,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
         }
         $queryResult = $wpdb->get_results($query);
         if ($wpdb->last_error) {
-            GAMB_DUPLICA_WP_Log::info("QUERY ERROR: " . $wpdb->last_error);
+            GAMB_WP_MIGRATOR_Log::info("QUERY ERROR: " . $wpdb->last_error);
             throw new Exception('SET TOTAL QUERY ERROR: ' . $wpdb->last_error);
         }
 
@@ -471,7 +471,7 @@ class GAMB_DUPLICA_WP_DB extends wpdb
             . 'AND TABLE_NAME IN (' . implode(',', array_map([self::class, 'escValueToQueryString'], $tables)) . ')';
         $result = (int) $wpdb->get_var($query);
         if ($wpdb->last_error) {
-            GAMB_DUPLICA_WP_Log::info("QUERY ERROR: " . $wpdb->last_error);
+            GAMB_WP_MIGRATOR_Log::info("QUERY ERROR: " . $wpdb->last_error);
             throw new Exception('SET TOTAL QUERY ERROR: ' . $wpdb->last_error);
         }
 

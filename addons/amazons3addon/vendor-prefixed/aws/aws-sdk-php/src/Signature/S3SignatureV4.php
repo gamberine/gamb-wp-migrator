@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Signature;
+namespace VendorGambWPMigrator\Aws\Signature;
 
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SignatureType;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SigningAlgorithm;
-use VendorGambDuplicaWP\AWS\CRT\Auth\SigningConfigAWS;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\AWS\CRT\Auth\SignatureType;
+use VendorGambWPMigrator\AWS\CRT\Auth\SigningAlgorithm;
+use VendorGambWPMigrator\AWS\CRT\Auth\SigningConfigAWS;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Amazon S3 signature version 4 support.
  */

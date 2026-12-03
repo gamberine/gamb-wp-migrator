@@ -10,11 +10,11 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\RSA\Formats\Keys;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\RSA\Formats\Keys;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\Formats\Keys\JWK as Progenitor;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\Formats\Keys\JWK as Progenitor;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * JWK Formatted RSA Handler
  *

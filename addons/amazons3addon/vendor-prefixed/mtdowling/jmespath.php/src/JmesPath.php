@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
 /**
  * Returns data from the input array that matches a JMESPath expression.

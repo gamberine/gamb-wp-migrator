@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\FtpAddon\Models\SFTPStorage;
+use GambWPMigrator\Addons\FtpAddon\Models\SFTPStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var SFTPStorage $storage
  */
@@ -42,10 +42,10 @@ $timeout = $tplData["timeout"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr>
-    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Credentials", 'gamb-duplica-wp'); ?></b></td>
+    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Credentials", 'gamb-wp-migrator'); ?></b></td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_server"><?php esc_html_e("Server", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_server"><?php esc_html_e("Server", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -59,7 +59,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 value="<?php echo esc_attr($server); ?>"
             >
             <label for="sftp_server">
-                <?php esc_html_e("Port", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Port", 'gamb-wp-migrator'); ?>
             </label> 
             <input 
                 name="sftp_port" 
@@ -75,11 +75,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 value="<?php echo (int) $port; ?>"
             >
         </div>
-        <div id="sftp_server_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_server_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_username"><?php esc_html_e("Username", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_username"><?php esc_html_e("Username", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_username"
@@ -91,11 +91,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#sftp_username_error_container" 
             data-parsley-required="true"
         >
-        <div id="sftp_username_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_username_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_password"><?php esc_html_e("Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_password"><?php esc_html_e("Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_password" 
@@ -109,7 +109,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_password2"><?php esc_html_e("Retype Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_password2"><?php esc_html_e("Retype Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_password2" 
@@ -122,30 +122,30 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#sftp_password2_error_container"  
             data-parsley-trigger="change" 
             data-parsley-equalto="#sftp_password" 
-            data-parsley-equalto-message="<?php esc_attr_e("Passwords do not match", 'gamb-duplica-wp'); ?>"
+            data-parsley-equalto-message="<?php esc_attr_e("Passwords do not match", 'gamb-wp-migrator'); ?>"
         ><br/>
-        <div id="sftp_password2_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_password2_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_private_key"><?php esc_html_e("Private Key (PuTTY)", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_private_key"><?php esc_html_e("Private Key (PuTTY)", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_private_key_file" 
             class="dup-empty-field-on-submit"
             name="sftp_private_key_file"
-            onchange="gamb-duplica-wpReadPrivateKey(this);" 
+            onchange="gamb-wp-migratorReadPrivateKey(this);"
             type="file"  
             accept="ppk" 
             value="" 
             data-parsley-errors-container="#sftp_private_key_error_container" 
         ><br/>
         <input type="hidden" name="sftp_private_key" id="sftp_private_key" value="<?php echo esc_attr($privateKey); ?>" />
-        <div id="sftp_private_key_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_private_key_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_private_key_password"><?php esc_html_e("Private Key Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_private_key_password"><?php esc_html_e("Private Key Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_private_key_password" 
@@ -158,11 +158,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#sftp_private_key_password_error_container" 
         >
         <br/>
-        <div id="sftp_private_key_password_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_private_key_password_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_private_key_password2"><?php esc_html_e("Private Key Retype Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_private_key_password2"><?php esc_html_e("Private Key Retype Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="sftp_private_key_password2" 
@@ -175,16 +175,16 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#sftp_private_key_password2_error_container" 
             data-parsley-trigger="change" 
             data-parsley-equalto="#sftp_private_key_password" 
-            data-parsley-equalto-message="<?php esc_html_e("Passwords do not match", 'gamb-duplica-wp'); ?>"
+            data-parsley-equalto-message="<?php esc_html_e("Passwords do not match", 'gamb-wp-migrator'); ?>"
         ><br/>
-        <div id="sftp_private_key_password2_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_private_key_password2_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Settings", 'gamb-duplica-wp'); ?></b></td>
+    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Settings", 'gamb-wp-migrator'); ?></b></td>
 </tr>
 <tr>
-    <th scope="row"><label for="_sftp_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="_sftp_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input id="_sftp_storage_folder" name="_sftp_storage_folder" type="text" value="<?php echo esc_attr($storageFolder); ?>">
@@ -195,9 +195,9 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     printf(
                         esc_html_x(
                             'Folder where backups will be stored. This should be %1$san absolute path, not a relative path%2$s 
-                            and be unique for each web-site using gamb-duplica-wp.',
+                            and be unique for each web-site using gamb-wp-migrator.',
                             '%1$s representes the opening and %2$s the closing bold (<b>) tag',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<b>',
                         '</b>'
@@ -208,7 +208,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_max_files"><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_max_files"><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -218,14 +218,14 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 type="text"
                 value="<?php echo (int) $maxPackages; ?>"
             >
-            <label for="sftp_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?></label>
+            <label for="sftp_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?></label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="sftp_max_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_max_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="sftp_timeout_in_secs"><?php esc_html_e("Timeout", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="sftp_timeout_in_secs"><?php esc_html_e("Timeout", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -236,7 +236,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 value="<?php echo (int) $timeout; ?>"
             >
             <label for="sftp_timeout_in_secs">
-                <?php esc_html_e("seconds", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("seconds", 'gamb-wp-migrator'); ?>
             </label>
         </div>
         <p>
@@ -244,17 +244,17 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 <?php
                 esc_html_e(
                     "Do not modify this setting unless you know the expected result or have talked to support.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </i>
         </p>
-        <div id="sftp_timeout_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="sftp_timeout_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php $tplMng->render('admin_pages/storages/parts/provider_foot'); ?>
 <script>
     jQuery(document).ready(function ($) {
-        GambDuplicaWPReadPrivateKey = function (file_obj)
+        GambWPMigratorReadPrivateKey = function (file_obj)
         {
             var files = file_obj.files;
             var private_key = files[0];

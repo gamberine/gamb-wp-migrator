@@ -3,9 +3,9 @@
 /**
  * Abstract class to extend in order to use the maximum potentialities of JsonSerialize
  *
- * @package VendorGambDuplicaWP\Amk\JsonSerialize
+ * @package VendorGambWPMigrator\Amk\JsonSerialize
  */
-namespace VendorGambDuplicaWP\Amk\JsonSerialize;
+namespace VendorGambWPMigrator\Amk\JsonSerialize;
 
 /**
  * Abstract class to extend in order to use the maximum potentialities of JsonSerialize

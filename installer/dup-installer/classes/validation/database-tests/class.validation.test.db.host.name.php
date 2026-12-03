@@ -12,8 +12,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class DUPX_Validation_test_db_host_name extends DUPX_Validation_abstract_item
 {

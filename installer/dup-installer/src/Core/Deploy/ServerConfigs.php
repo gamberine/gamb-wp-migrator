@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy;
+namespace  GambWPMigrator\Installer\Core\Deploy;
 
-use GAMB_DUPLICA_WP_Extraction;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GAMB_WP_MIGRATOR_Extraction;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 use DUPX_Package;
@@ -211,7 +211,7 @@ class ServerConfigs
                     //Recommended fix for users who want it because errors are triggered is to have
                     //them check the box for ignoring the web.config files on step 1 of installer
                     $xml_contents  = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-                    $xml_contents .= "<!-- Reset by gamb-duplica-wp Installer.  Original can be found in the original_files_ folder-->\n";
+                    $xml_contents .= "<!-- Reset by gamb-wp-migrator Installer.  Original can be found in the original_files_ folder-->\n";
                     $xml_contents .= "<configuration></configuration>\n";
                     if (file_put_contents($rootPath . "/web.config", $xml_contents) === false) {
                         Log::info('RESET: can\'t create a new empty web.config');
@@ -403,7 +403,7 @@ class ServerConfigs
         $post_url_new = $paramsManager->getValue(PrmMng::PARAM_URL_NEW);
         $newdata      = parse_url($post_url_new);
         $newpath      = DUPX_U::addSlash($newdata['path'] ?? "");
-        $update_msg   = "# This file was updated by gamb-duplica-wp Pro on {$timestamp}.\n";
+        $update_msg   = "# This file was updated by gamb-wp-migrator Pro on {$timestamp}.\n";
         $update_msg  .= "# See the original_files_ folder for the original source_site_htaccess file.";
         $update_msg  .= self::getOldHtaccessAddhandlerLine();
 
@@ -464,7 +464,7 @@ class ServerConfigs
                 'sections'    => 'general',
             ]);
         } else {
-            GAMB_DUPLICA_WP_Extraction::setPermsFromParams($htAccessPath);
+            GAMB_WP_MIGRATOR_Extraction::setPermsFromParams($htAccessPath);
             Log::info("HTACCESS FILE - Successfully updated the .htaccess file setting.");
         }
     }

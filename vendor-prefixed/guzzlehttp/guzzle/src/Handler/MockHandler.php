@@ -1,16 +1,16 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Handler;
+namespace VendorGambWPMigrator\GuzzleHttp\Handler;
 
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\HandlerStack;
-use VendorGambDuplicaWP\GuzzleHttp\Promise as P;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\TransferStats;
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\HandlerStack;
+use VendorGambWPMigrator\GuzzleHttp\Promise as P;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\TransferStats;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Handler that returns responses or throw exceptions from a queue.
  *

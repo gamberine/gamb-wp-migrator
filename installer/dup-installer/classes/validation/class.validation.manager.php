@@ -12,8 +12,8 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 require_once(DUPX_INIT . '/classes/validation/class.validation.database.service.php');
 require_once(DUPX_INIT . '/classes/validation/class.validation.abstract.item.php');

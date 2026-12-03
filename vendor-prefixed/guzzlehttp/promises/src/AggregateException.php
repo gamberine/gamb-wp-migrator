@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Promise;
+namespace VendorGambWPMigrator\GuzzleHttp\Promise;
 
 /**
  * Exception thrown when too many errors occur in the some() or any() methods.

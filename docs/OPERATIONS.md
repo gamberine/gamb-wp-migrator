@@ -10,7 +10,7 @@
 
 ## Criação manual
 
-1. Abra Gamb Duplica WP e inicie um novo backup.
+1. Abra Gamb WP Migrator e inicie um novo backup.
 2. Confira conteúdo, destino, filtros, espaço disponível e mecanismo de arquivamento.
 3. Execute a varredura e examine avisos de leitura, tamanho e banco.
 4. Inicie a geração e aguarde a conclusão das etapas de banco, arquivo, instalador e entrega.
@@ -27,7 +27,7 @@ A auditoria validou extração de arquivos e importação do SQL em banco separa
 
 ## Proteção e retenção
 
-O diretório padrão é `wp-content/gamb-duplica-wp-backups`. As regras do servidor devem negar acesso HTTP direto a pacotes, SQL, logs e descritores. Confira o bloqueio depois de instalar ou mudar de servidor. Downloads assinados devem utilizar o fluxo administrativo previsto.
+O diretório padrão é `wp-content/gamb-wp-migrator-backups`. As regras do servidor devem negar acesso HTTP direto a pacotes, SQL, logs e descritores. Confira o bloqueio depois de instalar ou mudar de servidor. Downloads assinados devem utilizar o fluxo administrativo previsto.
 
 A retenção é definida no armazenamento. Esta distribuição preserva o padrão incorporado de **20 pacotes no armazenamento local padrão**, configurável pelo administrador. O limite de seis cópias do WP Static Guard pertence àquele outro plugin e não foi aplicado automaticamente aqui.
 

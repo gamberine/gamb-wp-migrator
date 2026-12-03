@@ -12,17 +12,17 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\System\SSH\Agent;
+namespace VendorGambWPMigrator\phpseclib3\System\SSH\Agent;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\EC;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedAlgorithmException;
-use VendorGambDuplicaWP\phpseclib3\System\SSH\Agent;
-use VendorGambDuplicaWP\phpseclib3\System\SSH\Common\Traits\ReadBytes;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\EC;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedAlgorithmException;
+use VendorGambWPMigrator\phpseclib3\System\SSH\Agent;
+use VendorGambWPMigrator\phpseclib3\System\SSH\Common\Traits\ReadBytes;
 /**
  * Pure-PHP ssh-agent client identity object
  *

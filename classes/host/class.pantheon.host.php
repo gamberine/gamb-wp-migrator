@@ -11,21 +11,21 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-class GAMB_DUPLICA_WP_Pantheon_Host implements GAMB_DUPLICA_WP_Host_interface
+class GAMB_WP_MIGRATOR_Pantheon_Host implements GAMB_WP_MIGRATOR_Host_interface
 {
     public static function getIdentifier(): string
     {
-        return GAMB_DUPLICA_WP_Custom_Host_Manager::HOST_PANTHEON;
+        return GAMB_WP_MIGRATOR_Custom_Host_Manager::HOST_PANTHEON;
     }
 
     public function isHosting()
     {
-        return apply_filters('gamb-duplica-wp_pro_pantheon_host_check', file_exists(WPMU_PLUGIN_DIR . '/pantheon.php'));
+        return apply_filters('gamb-wp-migrator_pro_pantheon_host_check', file_exists(WPMU_PLUGIN_DIR . '/pantheon.php'));
     }
 
     public function init()
     {
-        add_filter('gamb-duplica-wp_pro_overwrite_params_data', [self::class, 'installerParams']);
+        add_filter('gamb-wp-migrator_pro_overwrite_params_data', [self::class, 'installerParams']);
     }
 
     /**

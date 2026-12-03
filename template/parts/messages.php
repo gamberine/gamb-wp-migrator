@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Views\AdminNotices;
+use GambWPMigrator\Views\AdminNotices;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -29,7 +29,7 @@ defined("ABSPATH") or die("");
         );
     }
 
-    if (GambDuplicaWP_PRO_DEBUG_TPL_OUTPUT_INVALID && isset($tplData['invalidOutput']) && strlen($tplData['invalidOutput']) > 0) { // @phpstan-ignore-line
+    if (GambWPMigrator_PRO_DEBUG_TPL_OUTPUT_INVALID && isset($tplData['invalidOutput']) && strlen($tplData['invalidOutput']) > 0) { // @phpstan-ignore-line
         AdminNotices::displayGeneralAdminNotice(
             '<b>Invalid output on actions execution</b><hr>' . $tplData['invalidOutput'],
             AdminNotices::GEN_ERROR_NOTICE,
@@ -47,7 +47,7 @@ defined("ABSPATH") or die("");
     ?>
 </div>
 <?php
-if (GambDuplicaWP_PRO_DEBUG_TPL_DATA) { // @phpstan-ignore-line
+if (GambWPMigrator_PRO_DEBUG_TPL_DATA) { // @phpstan-ignore-line
     ?>
     <pre style="font-size: 12px; max-height: 300px; overflow: auto; border: 1px solid black; padding: 10px;"><?php
         var_dump($tplData);

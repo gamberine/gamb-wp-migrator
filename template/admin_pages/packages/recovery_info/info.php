@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>

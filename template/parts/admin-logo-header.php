@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Utils\Help\Help;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Utils\Help\Help;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 defined("ABSPATH") || exit;
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -20,6 +20,6 @@ $helpPageUrl = SnapJson::jsonEncode(Help::getHelpPageUrl());
 ?>
 <div id="dup-meta-screen" class="dup-styles"></div>
 <div class="dup-header dup-styles">
-    <img src="<?php echo esc_url(GambDuplicaWP_PRO_PLUGIN_URL . 'assets/img/gamb-duplica-wp-header-logo.svg'); ?>" alt="Gamb Duplica WP" width="320" height="50">
-    <a class="dup-global-help" href="https://github.com/gamberine/gamb-duplica-wp/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documenta??o</a>
+    <img src="<?php echo esc_url(GambWPMigrator_PRO_PLUGIN_URL . 'assets/img/gamb-wp-migrator-header-logo.svg'); ?>" alt="Gamb WP Migrator" width="320" height="50">
+    <a class="dup-global-help" href="https://github.com/gamberine/gamb-wp-migrator/blob/main/README.md" target="_blank" rel="noopener noreferrer">Documenta??o</a>
 </div>

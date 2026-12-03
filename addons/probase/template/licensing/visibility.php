@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\LicensingController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\LicensingController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 ?>
 <div class="dup-accordion-wrapper display-separators close" >
     <div class="accordion-header" >
         <h3 class="title">
-            <?php esc_html_e("License Key Visibility", 'gamb-duplica-wp') ?>
+            <?php esc_html_e("License Key Visibility", 'gamb-wp-migrator') ?>
         </h3>
     </div>
     <div class="accordion-content">
@@ -32,7 +32,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
             esc_html_e(
                 "This is an optional setting that prevents the 'License Key' from being copied. 
                 Select the desired visibility mode, enter a password and hit the 'Change Visibility' button.",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </p>
@@ -46,7 +46,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
             <?php $tplData['actions'][LicensingController::ACTION_CHANGE_VISIBILITY]->getActionNonceFileds(); ?>
 
             <label class="lbl-larger" >
-                <?php esc_html_e("Visibility", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Visibility", 'gamb-wp-migrator'); ?>
             </label>
             <div class="margin-bottom-1" >
                 <label class="inline-display margin-right-1">
@@ -58,7 +58,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
                         onclick="DupPro.Licensing.VisibilityTemporary(<?php echo (int) License::VISIBILITY_ALL;?>);"
                         <?php checked($global->license_key_visible, License::VISIBILITY_ALL); ?>
                     >
-                    <?php esc_html_e("License Visible", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("License Visible", 'gamb-wp-migrator'); ?>
                 </label>
                 <label class="inline-display margin-right-1">
                     <input
@@ -69,7 +69,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
                         onclick="DupPro.Licensing.VisibilityTemporary(<?php echo (int) License::VISIBILITY_INFO;?>);"
                         <?php checked($global->license_key_visible, License::VISIBILITY_INFO); ?>
                     >
-                    <?php esc_html_e("Info Only", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("Info Only", 'gamb-wp-migrator'); ?>
                 </label>
                 <label class="inline-display">
                     <input
@@ -80,12 +80,12 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
                         onclick="DupPro.Licensing.VisibilityTemporary(<?php echo (int) License::VISIBILITY_NONE;?>);"
                         <?php checked($global->license_key_visible, License::VISIBILITY_NONE); ?>
                     >
-                    <?php esc_html_e("License Invisible", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("License Invisible", 'gamb-wp-migrator'); ?>
                 </label>
             </div>
 
             <label class="lbl-larger" >
-                <?php esc_html_e("Password", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Password", 'gamb-wp-migrator'); ?>
             </label>
             <div class="margin-bottom-1" >
                 <input 
@@ -97,7 +97,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
             </div>
             <?php if ($global->license_key_visible == License::VISIBILITY_ALL) { ?>
                 <label class="lbl-larger" >
-                    <?php esc_html_e("Retype Password", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("Retype Password", 'gamb-wp-migrator'); ?>
                 </label>
                 <div class="margin-bottom-1" >
                     <input
@@ -120,7 +120,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
                     id="show_hide"
                     onclick="DupPro.Licensing.ChangeKeyVisibility(); return false;"
                 >
-                    <?php  esc_html_e('Change Visibility', 'gamb-duplica-wp'); ?>
+                    <?php  esc_html_e('Change Visibility', 'gamb-wp-migrator'); ?>
                 </button>
             </div>
         </form>

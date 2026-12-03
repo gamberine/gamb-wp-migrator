@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Multipart;
+namespace VendorGambWPMigrator\Aws\Multipart;
 
-use VendorGambDuplicaWP\Aws\AwsClientInterface as Client;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Aws\AwsClientInterface as Client;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 use InvalidArgumentException as IAE;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface as Stream;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface as Stream;
 abstract class AbstractUploader extends AbstractUploadManager
 {
     /** @var Stream Source of the data to be uploaded. */

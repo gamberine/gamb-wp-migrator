@@ -10,9 +10,9 @@
  * @package SC\DUPX\U
  */
 
-namespace GambDuplicaWP\Installer\Utils\Tests;
+namespace GambWPMigrator\Installer\Utils\Tests;
 
-use GambDuplicaWP\Installer\Utils\InstDescMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
 
 class MessageCustomizer
 {

@@ -15,35 +15,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google;
+namespace VendorGambWPMigrator\Google;
 
 use BadMethodCallException;
 use DomainException;
-use VendorGambDuplicaWP\Google\AccessToken\Revoke;
-use VendorGambDuplicaWP\Google\AccessToken\Verify;
-use VendorGambDuplicaWP\Google\Auth\ApplicationDefaultCredentials;
-use VendorGambDuplicaWP\Google\Auth\Cache\MemoryCacheItemPool;
-use VendorGambDuplicaWP\Google\Auth\Credentials\ServiceAccountCredentials;
-use VendorGambDuplicaWP\Google\Auth\Credentials\UserRefreshCredentials;
-use VendorGambDuplicaWP\Google\Auth\CredentialsLoader;
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenCache;
-use VendorGambDuplicaWP\Google\Auth\GetUniverseDomainInterface;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\Google\Auth\OAuth2;
-use VendorGambDuplicaWP\Google\AuthHandler\AuthHandlerFactory;
-use VendorGambDuplicaWP\Google\Http\REST;
-use VendorGambDuplicaWP\GuzzleHttp\Client as GuzzleClient;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Ring\Client\StreamHandler;
+use VendorGambWPMigrator\Google\AccessToken\Revoke;
+use VendorGambWPMigrator\Google\AccessToken\Verify;
+use VendorGambWPMigrator\Google\Auth\ApplicationDefaultCredentials;
+use VendorGambWPMigrator\Google\Auth\Cache\MemoryCacheItemPool;
+use VendorGambWPMigrator\Google\Auth\Credentials\ServiceAccountCredentials;
+use VendorGambWPMigrator\Google\Auth\Credentials\UserRefreshCredentials;
+use VendorGambWPMigrator\Google\Auth\CredentialsLoader;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenCache;
+use VendorGambWPMigrator\Google\Auth\GetUniverseDomainInterface;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\Google\Auth\OAuth2;
+use VendorGambWPMigrator\Google\AuthHandler\AuthHandlerFactory;
+use VendorGambWPMigrator\Google\Http\REST;
+use VendorGambWPMigrator\GuzzleHttp\Client as GuzzleClient;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\Ring\Client\StreamHandler;
 use InvalidArgumentException;
 use LogicException;
-use VendorGambDuplicaWP\Monolog\Handler\StreamHandler as MonologStreamHandler;
-use VendorGambDuplicaWP\Monolog\Handler\SyslogHandler as MonologSyslogHandler;
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Log\LoggerInterface;
+use VendorGambWPMigrator\Monolog\Handler\StreamHandler as MonologStreamHandler;
+use VendorGambWPMigrator\Monolog\Handler\SyslogHandler as MonologSyslogHandler;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Log\LoggerInterface;
 use UnexpectedValueException;
 /**
  * The Google API Client
@@ -748,7 +748,7 @@ class Client
      * @template T
      * @param RequestInterface $request
      * @param class-string<T>|false|null $expectedClass
-     * @throws \VendorGambDuplicaWP\Google\Exception
+     * @throws \VendorGambWPMigrator\Google\Exception
      * @return mixed|T|ResponseInterface
      */
     public function execute(RequestInterface $request, $expectedClass = null)
@@ -780,7 +780,7 @@ class Client
      */
     public function isAppEngine()
     {
-        return isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'VendorGambDuplicaWP\\Google App Engine') !== \false;
+        return isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'VendorGambWPMigrator\\Google App Engine') !== \false;
     }
     public function setConfig($name, $value)
     {
@@ -795,7 +795,7 @@ class Client
      * alias for setAuthConfig
      *
      * @param string $file the configuration file
-     * @throws \VendorGambDuplicaWP\Google\Exception
+     * @throws \VendorGambWPMigrator\Google\Exception
      * @deprecated
      */
     public function setAuthConfigFile($file)
@@ -808,7 +808,7 @@ class Client
      * the "Download JSON" button on in the Google Developer
      * Console.
      * @param string|array $config the configuration json
-     * @throws \VendorGambDuplicaWP\Google\Exception
+     * @throws \VendorGambWPMigrator\Google\Exception
      */
     public function setAuthConfig($config)
     {
@@ -981,9 +981,9 @@ class Client
     protected function createDefaultHttpClient()
     {
         $guzzleVersion = null;
-        if (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+        if (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
             $guzzleVersion = ClientInterface::MAJOR_VERSION;
-        } elseif (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::VERSION')) {
+        } elseif (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::VERSION')) {
             $guzzleVersion = (int) substr(ClientInterface::VERSION, 0, 1);
         }
         if (5 === $guzzleVersion) {

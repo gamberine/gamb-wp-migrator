@@ -13,12 +13,12 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
 
 class DUPX_WPConfig
 {

@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Package\SettingsUtils;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Package\SettingsUtils;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -26,14 +26,14 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
 ?>
 <div class="archive-setup-tab" >
     <div class="dup-package-hdr-1">
-        <?php esc_html_e('Security', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Security', 'gamb-wp-migrator'); ?>
     </div>
 
     <div class="dup-form-item margin-bottom-1">
         <label class="lbl-larger" >
-            <?php esc_html_e('Mode', 'gamb-duplica-wp') ?>:&nbsp;
+            <?php esc_html_e('Mode', 'gamb-wp-migrator') ?>:&nbsp;
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                data-tooltip-title="<?php esc_attr_e('Security', 'gamb-duplica-wp'); ?>"
+                data-tooltip-title="<?php esc_attr_e('Security', 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php $tplMng->renderEscAttr('admin_pages/packages/setup/security-tooltip-content'); ?>">
             </i>
         </label>
@@ -52,7 +52,7 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
                         data-parsley-multiple="secure-on-mltiple-error"
                         data-parsley-errors-container="#secure-on-parsely-error"
                     >
-                    <?php esc_html_e('None', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('None', 'gamb-wp-migrator') ?>
                 </label>
                 <label class="inline-display margin-right-1" >
                     <input 
@@ -65,7 +65,7 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
                         onclick="DupPro.EnableInstallerPassword()" 
                         data-parsley-multiple="secure-on-mltiple-error"
                     >
-                    <?php esc_html_e('Installer password', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('Installer password', 'gamb-wp-migrator') ?>
                 </label>
                 <label class="inline-display" >
                     <input 
@@ -79,7 +79,7 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
                         <?php disabled(!$encryptAvaliable); ?>
                         data-parsley-multiple="secure-on-mltiple-error"
                     >
-                    <?php esc_html_e('Archive encryption', 'gamb-duplica-wp') ?>
+                    <?php esc_html_e('Archive encryption', 'gamb-wp-migrator') ?>
                 </label>
             </span>
             <div id="secure-on-parsely-error"></div>
@@ -87,7 +87,7 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
     </div>
     <div class="dup-form-item">
         <label class="lbl-larger" >
-            <?php esc_html_e('Password', 'gamb-duplica-wp') ?>:
+            <?php esc_html_e('Password', 'gamb-wp-migrator') ?>:
         </label>
         <div class="input">
             <span class="dup-password-toggle width-xlarge"> 
@@ -108,12 +108,12 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
                 <?php
                     esc_html_e(
                         'Caution: Passwords are case-sensitive and if lost cannot be recovered.  Please keep passwords in a safe place!',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     echo '<br/>';
                     esc_html_e(
                         'If this password is lost then a new archive file will need to be created.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     ?>
             </div>
@@ -129,7 +129,7 @@ $encryptAvaliable   = SettingsUtils::isArchiveEncryptionAvailable($unavaliableMe
                 <i>
                 <i class="fas fa-exclamation-triangle fa-xs"></i>
                 <?php
-                    echo esc_html__("The security mode 'Archive encryption' option above is currently disabled on this server.", 'gamb-duplica-wp') . '<br>'
+                    echo esc_html__("The security mode 'Archive encryption' option above is currently disabled on this server.", 'gamb-wp-migrator') . '<br>'
                         . esc_html($unavaliableMessage);
                 ?>
                 </i>

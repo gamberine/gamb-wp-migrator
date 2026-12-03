@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Plugins;
+namespace GambWPMigrator\Installer\Core\Deploy\Plugins;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_ArchiveConfig;
 use DUPX_DB;
 use DUPX_DB_Functions;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Libs\Snap\SnapURL;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 use DUPX_U;
@@ -31,9 +31,9 @@ final class PluginsManager
     const SLUG_WP_FORCE_SSL          = 'wp-force-ssl/wp-force-ssl.php';
     const SLUG_RECAPTCHA             = 'simple-google-recaptcha/simple-google-recaptcha.php';
     const SLUG_WPBAKERY_PAGE_BUILDER = 'js_composer/js_composer.php';
-    const SLUG_GambDuplicaWP_PRO        = 'gamb-duplica-wp/gamb-duplica-wp.php';
-    const SLUG_GambDuplicaWP_LITE       = 'gamb-duplica-wp/gamb-duplica-wp.php';
-    const SLUG_GambDuplicaWP_TESTER     = 'gamb-duplica-wp-tester-plugin/gamb-duplica-wp-tester.php';
+    const SLUG_GambWPMigrator_PRO        = 'gamb-wp-migrator/gamb-wp-migrator.php';
+    const SLUG_GambWPMigrator_LITE       = 'gamb-wp-migrator/gamb-wp-migrator.php';
+    const SLUG_GambWPMigrator_TESTER     = 'gamb-wp-migrator-tester-plugin/gamb-wp-migrator-tester.php';
     const SLUG_WPS_HIDE_LOGIN        = 'wps-hide-login/wps-hide-login.php';
     const SLUG_POPUP_MAKER           = 'popup-maker/popup-maker.php';
     const SLUG_JETPACK               = 'jetpack/jetpack.php';
@@ -43,7 +43,7 @@ final class PluginsManager
     const SLUG_LOGIN_NOCAPTCHA       = 'login-recaptcha/login-nocaptcha.php';
     const SLUG_GOOGLE_CAPTCHA        = 'google-captcha/google-captcha.php';
     const SLUG_ADVANCED_CAPTCHA      = 'advanced-google-recaptcha/advanced-google-recaptcha.php';
-    const OPTION_ACTIVATE_PLUGINS    = 'gamb-duplica-wp_pro_activate_plugins_after_installation';
+    const OPTION_ACTIVATE_PLUGINS    = 'gamb-wp-migrator_pro_activate_plugins_after_installation';
 
     /** @var ?self */
     private static $instance;
@@ -100,26 +100,26 @@ final class PluginsManager
             $longMsg    = '';
         }
 
-        $this->customPluginsActions[self::SLUG_GambDuplicaWP_PRO] = new PluginCustomActions(
-            self::SLUG_GambDuplicaWP_PRO,
+        $this->customPluginsActions[self::SLUG_GambWPMigrator_PRO] = new PluginCustomActions(
+            self::SLUG_GambWPMigrator_PRO,
             $default,
             $afterLogin,
             $longMsg
         );
 
-        $this->customPluginsActions[self::SLUG_GambDuplicaWP_TESTER] = new PluginCustomActions(
-            self::SLUG_GambDuplicaWP_TESTER,
+        $this->customPluginsActions[self::SLUG_GambWPMigrator_TESTER] = new PluginCustomActions(
+            self::SLUG_GambWPMigrator_TESTER,
             $default,
             $afterLogin,
             $longMsg
         );
 
-        $this->customPluginsActions[self::SLUG_GambDuplicaWP_LITE] = new PluginCustomActions(
-            self::SLUG_GambDuplicaWP_LITE,
+        $this->customPluginsActions[self::SLUG_GambWPMigrator_LITE] = new PluginCustomActions(
+            self::SLUG_GambWPMigrator_LITE,
             PluginCustomActions::BY_DEFAULT_DISABLED,
             false,
-            'gamb-duplica-wp LITE has been deactivated because in the new versions it is not possible to ' .
-            'have gamb-duplica-wp LITE active at the same time as PRO.'
+            'gamb-wp-migrator LITE has been deactivated because in the new versions it is not possible to ' .
+            'have gamb-wp-migrator LITE active at the same time as PRO.'
         );
 
         $longMsg = "This plugin is deactivated by default automatically. "
@@ -538,24 +538,24 @@ final class PluginsManager
             }
         }
 
-        // force gamb-duplica-wp pro activation
-        if (!array_key_exists(self::SLUG_GambDuplicaWP_PRO, $activePluginsList)) {
+        // force gamb-wp-migrator pro activation
+        if (!array_key_exists(self::SLUG_GambWPMigrator_PRO, $activePluginsList)) {
             if (InstState::isNewSiteIsMultisite()) {
-                $activePluginsList[self::SLUG_GambDuplicaWP_PRO] = time();
+                $activePluginsList[self::SLUG_GambWPMigrator_PRO] = time();
             } else {
-                $activePluginsList[] = self::SLUG_GambDuplicaWP_PRO;
+                $activePluginsList[] = self::SLUG_GambWPMigrator_PRO;
             }
         }
 
-        // force gamb-duplica-wp tester activation if exists
+        // force gamb-wp-migrator tester activation if exists
         if (
-            $this->pluginExistsInArchive(self::SLUG_GambDuplicaWP_TESTER)
-            && !array_key_exists(self::SLUG_GambDuplicaWP_TESTER, $activePluginsList)
+            $this->pluginExistsInArchive(self::SLUG_GambWPMigrator_TESTER)
+            && !array_key_exists(self::SLUG_GambWPMigrator_TESTER, $activePluginsList)
         ) {
             if (InstState::isNewSiteIsMultisite()) {
-                $activePluginsList[self::SLUG_GambDuplicaWP_TESTER] = time();
+                $activePluginsList[self::SLUG_GambWPMigrator_TESTER] = time();
             } else {
-                $activePluginsList[] = self::SLUG_GambDuplicaWP_TESTER;
+                $activePluginsList[] = self::SLUG_GambWPMigrator_TESTER;
             }
         }
 

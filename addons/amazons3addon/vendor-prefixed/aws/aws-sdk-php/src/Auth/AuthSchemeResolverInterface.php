@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Auth;
+namespace VendorGambWPMigrator\Aws\Auth;
 
-use VendorGambDuplicaWP\Aws\Identity\IdentityInterface;
+use VendorGambWPMigrator\Aws\Identity\IdentityInterface;
 /**
  * An AuthSchemeResolver object determines which auth scheme will be used for request signing.
  */

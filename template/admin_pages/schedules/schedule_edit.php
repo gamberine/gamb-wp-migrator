@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\SchedulePageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\SchedulePageController;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Schedule_Entity $schedule
+ * @var GAMB_WP_MIGRATOR_Schedule_Entity $schedule
  * @var bool $blur
  */
 
@@ -31,7 +31,7 @@ $frequency_note = __(
     If you\'re on a shared host then be aware that running multiple schedules too close together 
     (i.e. every 10 minutes) may alert your host to a spike in system resource usage.  
     Be sure that your schedules do not overlap and give them plenty of time to run.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
 
 $editTemplateUrl = ControllersManager::getMenuLink(
@@ -44,13 +44,13 @@ $editTemplateUrl = ControllersManager::getMenuLink(
 $min_frequency      = 0;
 $max_frequency      = (
     License::can(License::CAPABILITY_SHEDULE_HOURLY) ?
-    GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_HOURLY :
-    GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_MONTHLY
+    GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_HOURLY :
+    GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_MONTHLY
 );
 $frequencyUpgradMsg = sprintf(
     __(
         'Hourly frequency isn\'t available at the <b>%1$s</b> license level.',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ),
     License::getLicenseToString()
 ) .
@@ -59,7 +59,7 @@ sprintf(
     _x(
         'To enable this option %1$supgrade%2$s the License.',
         '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ),
     '<a href="' . esc_url(License::getUpsellURL()) . '" target="_blank">',
     '</a>'
@@ -81,7 +81,7 @@ sprintf(
     SETTINGS -->
     <table class="form-table">
         <tr valign="top">
-            <th scope="row"><label><?php esc_html_e('Schedule Name', 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e('Schedule Name', 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <input 
                     type="text" 
@@ -96,19 +96,19 @@ sprintf(
         </tr>
         <tr valign="top">
             <th scope="row">
-                <label><?php esc_html_e('Backup Template', 'gamb-duplica-wp'); ?></label>
+                <label><?php esc_html_e('Backup Template', 'gamb-wp-migrator'); ?></label>
             </th>
             <td>
                 <div class="schedule-template display-flex">
                     <div>
                         <select id="schedule-template-selector" name="template_id" class="width-medium margin-bottom-0" required>
                             <?php
-                            $templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAllWithoutManualMode();
+                            $templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAllWithoutManualMode();
                             if (count($templates) == 0) {
-                                $no_templates = __('No Templates Found', 'gamb-duplica-wp');
+                                $no_templates = __('No Templates Found', 'gamb-wp-migrator');
                                 printf('<option value="">%1$s</option>', esc_html($no_templates));
                             } else {
-                                echo "<option value='' selected='true'>" . esc_html__("&lt;Choose A Template&gt;", 'gamb-duplica-wp') . "</option>";
+                                echo "<option value='' selected='true'>" . esc_html__("&lt;Choose A Template&gt;", 'gamb-wp-migrator') . "</option>";
                                 foreach ($templates as $template) {
                                     ?>
                                     <option 
@@ -125,7 +125,7 @@ sprintf(
                         <div class="margin-bottom-1" > 
                             <small>
                                 <a href="<?php echo esc_url($templatesPageUrl); ?>" target="edit-template">
-                                    [<?php esc_attr_e("Show All Templates", 'gamb-duplica-wp') ?>]
+                                    [<?php esc_attr_e("Show All Templates", 'gamb-wp-migrator') ?>]
                                 </a>
                             </small>
                         </div>
@@ -137,7 +137,7 @@ sprintf(
                             onclick="DupPro.Schedule.EditTemplate()" 
                             style="display:none" 
                             class="pack-temp-btns button hollow secondary small margin-bottom-0" 
-                            title="<?php esc_attr_e("Edit Selected Template", 'gamb-duplica-wp') ?>"
+                            title="<?php esc_attr_e("Edit Selected Template", 'gamb-wp-migrator') ?>"
                         >
                             <i class="far fa-edit"></i>
                         </a>
@@ -145,7 +145,7 @@ sprintf(
                             id="schedule-template-add-btn" 
                             href="<?php echo esc_url($editTemplateUrl); ?>" 
                             class="pack-temp-btns button hollow secondary small margin-bottom-0" 
-                            title="<?php esc_attr_e("Add New Template", 'gamb-duplica-wp') ?>" 
+                            title="<?php esc_attr_e("Add New Template", 'gamb-wp-migrator') ?>"
                             target="edit-template"
                         >
                             <i class="far fa-plus-square"></i>
@@ -154,20 +154,20 @@ sprintf(
                             id="schedule-template-sync-btn" 
                             href="javascript:window.location.reload()" 
                             class="pack-temp-btns button hollow secondary small margin-bottom-0" 
-                            title="<?php esc_attr_e("Refresh Template List", 'gamb-duplica-wp') ?>"
+                            title="<?php esc_attr_e("Refresh Template List", 'gamb-wp-migrator') ?>"
                         >
                             <i class="fas fa-sync-alt"></i>
                         </a>
                         &nbsp;
                         <i 
                             class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                            data-tooltip-title="<?php esc_attr_e("Template Details", 'gamb-duplica-wp'); ?>" 
+                            data-tooltip-title="<?php esc_attr_e("Template Details", 'gamb-wp-migrator'); ?>"
                             data-tooltip="<?php
                             esc_attr_e(
                                 'The template specifies which files and database tables should be included in the archive.<br/><br/>
                                 Choose from an existing template or create a new one by clicking the "Add New Template" button. 
                                 To edit a template, select it and then click the "Edit Selected Template" button.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             );
                             ?>">
                         </i>
@@ -176,7 +176,7 @@ sprintf(
             </td>
         </tr>
         <tr>
-            <th scope="row"><label><?php esc_html_e('Storage', 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e('Storage', 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <!-- ===============================
                 STORAGE -->
@@ -191,7 +191,7 @@ sprintf(
             </td>
         </tr>
         <tr valign="top">
-            <th scope="row"><label><?php esc_html_e("Repeats", 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e("Repeats", 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <select 
                     id="change-mode" 
@@ -202,28 +202,28 @@ sprintf(
                     data-parsley-error-message="<?php echo esc_attr($frequencyUpgradMsg); ?>"
                 >
                     <option 
-                        value="<?php echo (int) GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_HOURLY; ?>"
-                        <?php selected($schedule->repeat_type, GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_HOURLY) ?> 
+                        value="<?php echo (int) GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_HOURLY; ?>"
+                        <?php selected($schedule->repeat_type, GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_HOURLY) ?>
                     >
-                        <?php esc_html_e("Hourly", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Hourly", 'gamb-wp-migrator'); ?>
                     </option>
                     <option 
-                        value="<?php echo (int) GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_DAILY; ?>"
-                        <?php selected($schedule->repeat_type, GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_DAILY) ?> 
+                        value="<?php echo (int) GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_DAILY; ?>"
+                        <?php selected($schedule->repeat_type, GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_DAILY) ?>
                     >
-                        <?php esc_html_e("Daily", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Daily", 'gamb-wp-migrator'); ?>
                     </option>
                     <option 
-                        value="<?php echo (int) GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_WEEKLY; ?>"
-                        <?php selected($schedule->repeat_type, GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_WEEKLY) ?> 
+                        value="<?php echo (int) GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_WEEKLY; ?>"
+                        <?php selected($schedule->repeat_type, GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_WEEKLY) ?>
                     >
-                        <?php esc_html_e("Weekly", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Weekly", 'gamb-wp-migrator'); ?>
                     </option>
                     <option 
-                        value="<?php echo (int) GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_MONTHLY; ?>"
-                        <?php selected($schedule->repeat_type, GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_MONTHLY) ?> 
+                        value="<?php echo (int) GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_MONTHLY; ?>"
+                        <?php selected($schedule->repeat_type, GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_MONTHLY) ?>
                     >
-                        <?php esc_html_e("Monthly", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Monthly", 'gamb-wp-migrator'); ?>
                     </option>
                 </select>
             </td>
@@ -235,7 +235,7 @@ sprintf(
             DAILY -->
                 <div id="repeat-hourly-area" class="repeater-area">
                     <?php
-                    esc_html_e('Every', 'gamb-duplica-wp');
+                    esc_html_e('Every', 'gamb-wp-migrator');
                     $hour_intervals = [
                         1,
                         2,
@@ -253,12 +253,12 @@ sprintf(
                         <?php } ?>
                     </select>
                     <?php
-                        esc_html_e('hours', 'gamb-duplica-wp');
-                        $tipContent = __('Backup will build every x hours starting at 00:00.', 'gamb-duplica-wp') . '<br/><br/>' . $frequency_note;
+                        esc_html_e('hours', 'gamb-wp-migrator');
+                        $tipContent = __('Backup will build every x hours starting at 00:00.', 'gamb-wp-migrator') . '<br/><br/>' . $frequency_note;
                     ?>
                     <i 
                         class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                        data-tooltip-title="<?php esc_attr_e("Frequency Note", 'gamb-duplica-wp'); ?>" 
+                        data-tooltip-title="<?php esc_attr_e("Frequency Note", 'gamb-wp-migrator'); ?>"
                         data-tooltip="<?php echo esc_attr($tipContent); ?>"
                     >
                     </i>
@@ -268,7 +268,7 @@ sprintf(
                 <!-- ===============================
             DAILY -->
                 <div id="repeat-daily-area" class="repeater-area">
-                    <?php esc_html_e('Every', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Every', 'gamb-wp-migrator'); ?>
                     <select name="_run_every_days" class="width-tiny inline-block margin-0" data-parsley-ui-enabled="false">
                         <?php for ($i = 1; $i < 30; $i++) { ?>
                             <option <?php selected($i, (int) $schedule->run_every); ?> value="<?php echo (int) $i; ?>">
@@ -276,10 +276,10 @@ sprintf(
                             </option>
                         <?php } ?>
                     </select>
-                    <?php esc_html_e('days', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('days', 'gamb-wp-migrator'); ?>
                     <i 
                         class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-                        data-tooltip-title="<?php esc_attr_e("Frequency Note", 'gamb-duplica-wp'); ?>" 
+                        data-tooltip-title="<?php esc_attr_e("Frequency Note", 'gamb-wp-migrator'); ?>"
                         data-tooltip="<?php echo esc_attr($frequency_note) ?>"
                     >
                     </i>
@@ -297,34 +297,34 @@ sprintf(
                             type="checkbox" 
                             id="repeat-weekly-mon"
                             data-parsley-group="weekly" required data-parsley-class-handler="#repeat-weekly-area"
-                            data-parsley-error-message="<?php esc_attr_e('At least one day must be checked.', 'gamb-duplica-wp'); ?>"
+                            data-parsley-error-message="<?php esc_attr_e('At least one day must be checked.', 'gamb-wp-migrator'); ?>"
                             data-parsley-no-focus data-parsley-errors-container="#weekday-errors" 
                         >
-                        <label for="repeat-weekly-mon"><?php esc_html_e('Monday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-mon"><?php esc_html_e('Monday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div">
                         <input <?php checked($schedule->is_day_set('tue')); ?> value="tue" name="weekday[]" type="checkbox" id="repeat-weekly-tue" />
-                        <label for="repeat-weekly-tue"><?php esc_html_e('Tuesday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-tue"><?php esc_html_e('Tuesday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div">
                         <input <?php checked($schedule->is_day_set('wed')); ?> value="wed" name="weekday[]" type="checkbox" id="repeat-weekly-wed" />
-                        <label for="repeat-weekly-wed"><?php esc_html_e('Wednesday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-wed"><?php esc_html_e('Wednesday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div">
                         <input <?php checked($schedule->is_day_set('thu')); ?> value="thu" name="weekday[]" type="checkbox" id="repeat-weekly-thu" />
-                        <label for="repeat-weekly-thu"><?php esc_html_e('Thursday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-thu"><?php esc_html_e('Thursday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div" style="clear:both">
                         <input <?php checked($schedule->is_day_set('fri')); ?> value="fri" name="weekday[]" type="checkbox" id="repeat-weekly-fri" />
-                        <label for="repeat-weekly-fri"><?php esc_html_e('Friday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-fri"><?php esc_html_e('Friday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div">
                         <input <?php checked($schedule->is_day_set('sat')); ?> value="sat" name="weekday[]" type="checkbox" id="repeat-weekly-sat" />
-                        <label for="repeat-weekly-sat"><?php esc_html_e('Saturday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-sat"><?php esc_html_e('Saturday', 'gamb-wp-migrator'); ?></label>
                     </div>
                     <div class="weekday-div">
                         <input <?php checked($schedule->is_day_set('sun')); ?> value="sun" name="weekday[]" type="checkbox" id="repeat-weekly-sun" />
-                        <label for="repeat-weekly-sun"><?php esc_html_e('Sunday', 'gamb-duplica-wp'); ?></label>
+                        <label for="repeat-weekly-sun"><?php esc_html_e('Sunday', 'gamb-wp-migrator'); ?></label>
                     </div>
                 </div>
                 <div style="padding-top:3px; clear:both;" id="weekday-errors"></div>
@@ -332,7 +332,7 @@ sprintf(
                 <!-- ===============================
                 MONTHLY -->
                 <div id="repeat-monthly-area" class="repeater-area">
-                    <?php esc_html_e('Day', 'gamb-duplica-wp'); ?>&nbsp;
+                    <?php esc_html_e('Day', 'gamb-wp-migrator'); ?>&nbsp;
                     <select name="day_of_month" class="width-tiny inline-block margin-0" >
                         <?php for ($i = 1; $i <= 31; $i++) { ?>
                             <option <?php selected($i, $schedule->day_of_month); ?> value="<?php echo (int) $i; ?>">
@@ -340,7 +340,7 @@ sprintf(
                             </option>
                         <?php } ?>
                     </select>&nbsp;
-                    <?php esc_html_e('of every', 'gamb-duplica-wp'); ?>&nbsp;
+                    <?php esc_html_e('of every', 'gamb-wp-migrator'); ?>&nbsp;
                     <select name="_run_every_months" data-parsley-ui-enabled="false" class="width-tiny inline-block margin-0" >
                         <?php for ($i = 1; $i <= 12; $i++) { ?>
                             <option <?php selected($i, $schedule->run_every); ?> value="<?php echo (int) $i; ?>">
@@ -348,13 +348,13 @@ sprintf(
                             </option>
                         <?php } ?>
                     </select>&nbsp;
-                    <?php esc_html_e('month(s)', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('month(s)', 'gamb-wp-migrator'); ?>
                 </div>
             </td>
         </tr>
 
         <tr valign="top" id="start-time-row">
-            <th scope="row"><label><?php esc_html_e('Start Time', 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e('Start Time', 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <select name="_start_time" class="width-small inline-displa margin-0" >
                     <?php
@@ -373,7 +373,7 @@ sprintf(
                 </select>
 
                 <i class="dpro-edit-info">
-                    <?php esc_html_e("Current Server Time Stamp is", 'gamb-duplica-wp'); ?>&nbsp;
+                    <?php esc_html_e("Current Server Time Stamp is", 'gamb-wp-migrator'); ?>&nbsp;
                     <?php echo esc_html(date_i18n('Y-m-d H:i:s')); ?>
                 </i>
                 <div class="margin-bottom-1"></div>
@@ -391,7 +391,7 @@ sprintf(
                             If you set a start time of 06:00 daily but do not get any traffic till 10:00 then the build will not start until 10:00. 
                             If you have low traffic consider setting up a cron job to periodically hit your site.',
                             '%1$s and %2$s represent opening and closing bold tags',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         '<b>',
                         '</b>'
@@ -401,29 +401,29 @@ sprintf(
             </td>
         </tr>
         <tr valign="top">
-            <th scope="row"><label><?php esc_html_e('Recovery Status', 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label><?php esc_html_e('Recovery Status', 'gamb-wp-migrator'); ?></label></th>
             <td class="dup-recovery-template">
                 <div class="margin-bottom-1" >
                     <?php
                     if (($template = $schedule->getTemplate()) !== false) {
                         $schedule->recoveableHtmlInfo();
                     } else {
-                        esc_html_e('Unavailable', 'gamb-duplica-wp');
+                        esc_html_e('Unavailable', 'gamb-wp-migrator');
                         ?>
                         <i class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                        data-tooltip-title="<?php esc_attr_e("Recovery Status", 'gamb-duplica-wp'); ?>"
-                        data-tooltip="<?php esc_attr_e('Status is unavailable. Please save the schedule to view recovery status', 'gamb-duplica-wp');
+                        data-tooltip-title="<?php esc_attr_e("Recovery Status", 'gamb-wp-migrator'); ?>"
+                        data-tooltip="<?php esc_attr_e('Status is unavailable. Please save the schedule to view recovery status', 'gamb-wp-migrator');
                         ?>"></i>
                     <?php } ?>
                 </div>
             </td>
         </tr>
         <tr valign="top">
-            <th scope="row"><label for="schedule-active"><?php esc_html_e('Activated', 'gamb-duplica-wp'); ?></label></th>
+            <th scope="row"><label for="schedule-active"><?php esc_html_e('Activated', 'gamb-wp-migrator'); ?></label></th>
             <td>
                 <input name="_active" id="schedule-active" type="checkbox" <?php checked($schedule->active); ?> class="margin-0" >
-                <label for="schedule-active"><?php esc_html_e('Enable This Schedule', 'gamb-duplica-wp'); ?></label><br />
-                <i class="dpro-edit-info"> <?php esc_html_e('When checked this schedule will run', 'gamb-duplica-wp'); ?></i>
+                <label for="schedule-active"><?php esc_html_e('Enable This Schedule', 'gamb-wp-migrator'); ?></label><br />
+                <i class="dpro-edit-info"> <?php esc_html_e('When checked this schedule will run', 'gamb-wp-migrator'); ?></i>
             </td>
         </tr>
     </table><br />
@@ -432,7 +432,7 @@ sprintf(
         class="button primary small" 
         type="submit"
     >
-        <?php esc_html_e('Save Schedule', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Save Schedule', 'gamb-wp-migrator'); ?>
     </button>
 </form>
 

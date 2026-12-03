@@ -12,23 +12,23 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Package\PComponents;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Installer\Package\DescriptorSubsite;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapString;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\WpConfig\WPConfigTransformer;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Installer\Package\PComponents;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Package\DescriptorSubsite;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapString;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\WpConfig\WPConfigTransformer;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * singleton class

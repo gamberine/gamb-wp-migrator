@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Models;
+namespace GambWPMigrator\Models;
 
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
 use Exception;
 
 class DynamicGlobalEntity extends AbstractEntitySingleton

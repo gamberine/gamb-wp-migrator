@@ -5,7 +5,7 @@
  *
  * @package Requests\EventDispatcher
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
 /**
  * Event dispatcher

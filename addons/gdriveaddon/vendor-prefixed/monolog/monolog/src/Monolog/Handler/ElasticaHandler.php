@@ -9,14 +9,14 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
-use VendorGambDuplicaWP\Elastica\Document;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
-use VendorGambDuplicaWP\Monolog\Formatter\ElasticaFormatter;
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Elastica\Client;
-use VendorGambDuplicaWP\Elastica\Exception\ExceptionInterface;
+use VendorGambWPMigrator\Elastica\Document;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Formatter\ElasticaFormatter;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Elastica\Client;
+use VendorGambWPMigrator\Elastica\Exception\ExceptionInterface;
 /**
  * Elastic Search handler
  *

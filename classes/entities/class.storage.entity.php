@@ -6,14 +6,14 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Core\Models\AbstractEntityList;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Core\Models\AbstractEntityList;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * @copyright 2016 Snap Creek LLC
  */
-abstract class GAMB_DUPLICA_WP_Storage_Entity extends AbstractEntityList
+abstract class GAMB_WP_MIGRATOR_Storage_Entity extends AbstractEntityList
 {
     const PROPERTIES_TO_ENCRYPT = [
         'dropbox_access_token',
@@ -169,7 +169,7 @@ abstract class GAMB_DUPLICA_WP_Storage_Entity extends AbstractEntityList
     {
         $data = JsonSerialize::serializeToData($this, JsonSerialize::JSON_SKIP_MAGIC_METHODS |  JsonSerialize::JSON_SKIP_CLASS_NAME);
 
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->isEncryptionEnabled()) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isEncryptionEnabled()) {
             foreach (self::PROPERTIES_TO_ENCRYPT as $prop) {
                 if (!empty($data[$prop])) {
                     $data[$prop] = CryptBlowfish::encryptIfAvaiable($data[$prop]);
@@ -189,7 +189,7 @@ abstract class GAMB_DUPLICA_WP_Storage_Entity extends AbstractEntityList
      */
     public function __wakeup()
     {
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->isEncryptionEnabled()) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isEncryptionEnabled()) {
             foreach (self::PROPERTIES_TO_ENCRYPT as $prop) {
                 if (!empty($this->{$prop})) {
                     $this->{$prop} = CryptBlowfish::decryptIfAvaiable($this->{$prop});

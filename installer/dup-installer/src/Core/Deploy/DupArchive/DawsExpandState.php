@@ -3,17 +3,17 @@
 /**
  * Dup archvie expand state
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\DupArchive;
+namespace GambWPMigrator\Installer\Core\Deploy\DupArchive;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveExpandState;
-use GambDuplicaWP\Libs\DupArchive\Utils\DupArchiveUtil;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveExpandState;
+use GambWPMigrator\Libs\DupArchive\Utils\DupArchiveUtil;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use DUPX_Package;
 use Exception;
 

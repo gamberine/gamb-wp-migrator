@@ -21,12 +21,12 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Utils\Logging\TraceLogMng;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Utils\Logging\TraceLogMng;
 
-class GAMB_DUPLICA_WP_Log
+class GAMB_WP_MIGRATOR_Log
 {
     /** @var ?resource The file handle used to write to the Backup log file */
     private static $logFileHandle;
@@ -40,7 +40,7 @@ class GAMB_DUPLICA_WP_Log
     {
         static $traceEnabled = null;
         if (is_null($traceEnabled)) {
-            $traceEnabled = (bool) get_option('gamb-duplica-wp_pro_trace_log_enabled', false);
+            $traceEnabled = (bool) get_option('gamb-wp-migrator_pro_trace_log_enabled', false);
             if ($traceEnabled) {
                 TraceLogMng::getInstance(); // The init create the trace file if it doesn't exist
             }
@@ -61,12 +61,12 @@ class GAMB_DUPLICA_WP_Log
             throw new Exception("A name value is required to open a file log.");
         }
         self::close();
-        if ((self::$logFileHandle = @fopen(GambDuplicaWP_PRO_SSDIR_PATH . "/{$nameHash}_log.txt", "a+")) === false) {
+        if ((self::$logFileHandle = @fopen(GambWPMigrator_PRO_SSDIR_PATH . "/{$nameHash}_log.txt", "a+")) === false) {
             self::$logFileHandle = null;
             return false;
         } else {
             // By initializing the error_handler on opening the log, I am sure that when a Backup is processed, the handler is active.
-            GAMB_DUPLICA_WP_Handler::init_error_handler();
+            GAMB_WP_MIGRATOR_Handler::init_error_handler();
             return true;
         }
     }
@@ -195,7 +195,7 @@ class GAMB_DUPLICA_WP_Log
             self::close();
             // Output to browser
             $browser_msg  = "RUNTIME ERROR:<br/>An error has occured. Please try again!<br/>";
-            $browser_msg .= "See the gamb-duplica-wp log file for full details: gamb-duplica-wp Pro &gt; Tools &gt; Logging<br/><br/>";
+            $browser_msg .= "See the gamb-wp-migrator log file for full details: gamb-wp-migrator Pro &gt; Tools &gt; Logging<br/><br/>";
             $browser_msg .= "MESSAGE:<br/> {$msg} <br/><br/>";
             $browser_msg .= "DETAILS: {$detail} <br/>";
             die(wp_kses($browser_msg, ['br' => []]));
@@ -262,7 +262,7 @@ class GAMB_DUPLICA_WP_Log
     public static function getTraceStatus()
     {
         $size = TraceLogMng::getInstance()->getTraceFilesSize();
-        return ($size == 0 ? __('No Log', 'gamb-duplica-wp') : GAMB_DUPLICA_WP_U::byteSize($size));
+        return ($size == 0 ? __('No Log', 'gamb-wp-migrator') : GAMB_WP_MIGRATOR_U::byteSize($size));
     }
 
     /**
@@ -280,7 +280,7 @@ class GAMB_DUPLICA_WP_Log
     public static function trace($message, $audit = true, $calling_function_override = null, $force_trace = false, $backTraceBack = 0)
     {
         if (self::isTraceEnabled() || $force_trace) {
-            $send_trace_to_error_log = (bool) get_option('gamb-duplica-wp_pro_send_trace_to_error_log', false);
+            $send_trace_to_error_log = (bool) get_option('gamb-wp-migrator_pro_send_trace_to_error_log', false);
 
             $remotePort  = SnapUtil::sanitizeIntInput(INPUT_SERVER, 'REMOTE_PORT', -1);
             $remotePort  = $remotePort > 0 ? $remotePort : '';
@@ -393,12 +393,12 @@ class GAMB_DUPLICA_WP_Log
      */
     public static function traceFileExists()
     {
-        $file_path = GAMB_DUPLICA_WP_Log::getTraceFilepath();
+        $file_path = GAMB_WP_MIGRATOR_Log::getTraceFilepath();
         return file_exists($file_path);
     }
 }
 
-class GAMB_DUPLICA_WP_Handler
+class GAMB_WP_MIGRATOR_Handler
 {
     const MODE_OFF = 0;
     // don't write in log
@@ -450,7 +450,7 @@ class GAMB_DUPLICA_WP_Handler
             case self::MODE_OFF:
                 if ($errno == E_ERROR) {
                     $log_message = self::getMessage($errno, $errstr, $errfile, $errline);
-                    GAMB_DUPLICA_WP_Log::error($log_message);
+                    GAMB_WP_MIGRATOR_Log::error($log_message);
                 }
 
                 break;
@@ -462,13 +462,13 @@ class GAMB_DUPLICA_WP_Handler
                 switch ($errno) {
                     case E_ERROR:
                         $log_message = self::getMessage($errno, $errstr, $errfile, $errline);
-                        GAMB_DUPLICA_WP_Log::error($log_message);
+                        GAMB_WP_MIGRATOR_Log::error($log_message);
                         break;
                     case E_NOTICE:
                     case E_WARNING:
                     default:
                         $log_message = self::getMessage($errno, $errstr, $errfile, $errline);
-                        GAMB_DUPLICA_WP_Log::infoTrace($log_message);
+                        GAMB_WP_MIGRATOR_Log::infoTrace($log_message);
                         break;
                 }
         }

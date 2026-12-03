@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\Validator;
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointProviderV2;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Signature\S3ExpressSignature;
-use VendorGambDuplicaWP\Aws\Token\TokenAuthorization;
-use VendorGambDuplicaWP\Aws\Token\TokenInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\LazyOpenStream;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Validator;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointProviderV2;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Signature\S3ExpressSignature;
+use VendorGambWPMigrator\Aws\Token\TokenAuthorization;
+use VendorGambWPMigrator\Aws\Token\TokenInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\LazyOpenStream;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 final class Middleware
 {
     /**

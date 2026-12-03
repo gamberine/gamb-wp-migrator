@@ -2,18 +2,18 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\MuPlugin;
+namespace GambWPMigrator\MuPlugin;
 
 use Exception;
 
 /**
  * Mu Plugin bootstrap
  *
- * Beware, this class is used in the mu-plugin, this means that at this stage WordPress is not fully initialized and gamb-duplica-wp has not been loaded yet.
+ * Beware, this class is used in the mu-plugin, this means that at this stage WordPress is not fully initialized and gamb-wp-migrator has not been loaded yet.
  * Therefore not all functions and classes are available at this stage.
  * Adding new logic and therefore classes must be done very carefully.
  */
@@ -56,20 +56,20 @@ class MuBootstrap
             $instMainPath = self::sanitizeRequestVal('inst_main_path');
 
             if (strlen($instMainPath) > 0 && file_exists($instMainPath)) {
-                if (strpos($instMainPath, GambDuplicaWP_MU_PATH_IMPORTS) !== 0) {
+                if (strpos($instMainPath, GambWPMigrator_MU_PATH_IMPORTS) !== 0) {
                     throw new Exception('Security issue', self::EXCEPTION_CODE_SECURITY_ISSUE);
                 }
                 $fileName = basename(dirname($instMainPath));
-                if (preg_match(GambDuplicaWP_MU_DUP_INSTALLER_FOLDER_REGEX_PATTERN, $fileName) !== 1) {
+                if (preg_match(GambWPMigrator_MU_DUP_INSTALLER_FOLDER_REGEX_PATTERN, $fileName) !== 1) {
                     throw new Exception('Security issue', self::EXCEPTION_CODE_SECURITY_ISSUE);
                 }
                 include_once $instMainPath;
             } elseif (strlen($instPath) > 0 && file_exists($instPath)) {
-                if (strpos($instPath, GambDuplicaWP_MU_PATH_IMPORTS) !== 0) {
+                if (strpos($instPath, GambWPMigrator_MU_PATH_IMPORTS) !== 0) {
                     throw new Exception('Security issue', self::EXCEPTION_CODE_SECURITY_ISSUE);
                 }
                 $fileName = basename($instPath);
-                if (preg_match(GambDuplicaWP_MU_INSTALLER_REGEX_PATTERN, $fileName) !== 1) {
+                if (preg_match(GambWPMigrator_MU_INSTALLER_REGEX_PATTERN, $fileName) !== 1) {
                     throw new Exception('Security issue', self::EXCEPTION_CODE_SECURITY_ISSUE);
                 }
                 include_once $instPath;
@@ -77,7 +77,7 @@ class MuBootstrap
                 throw new Exception('Security issue', self::EXCEPTION_CODE_SECURITY_ISSUE);
             }
         } catch (Exception $e) {
-            error_log('gamb-duplica-wp mu plugin security error line ' . $e->getLine());
+            error_log('gamb-wp-migrator mu plugin security error line ' . $e->getLine());
             echo '<p>Security issue, restart the installer.</p>';
         }
         die;
@@ -101,7 +101,7 @@ class MuBootstrap
     }
 
     /**
-     * Set gamb-duplica-wp must use plugin defines
+     * Set gamb-wp-migrator must use plugin defines
      *
      * @return void
      */
@@ -110,15 +110,15 @@ class MuBootstrap
         // The defines set must match the defines in the plugin's define.php file
         $contentPath = untrailingslashit(wp_normalize_path(realpath(WP_CONTENT_DIR)));
 
-        define("GambDuplicaWP_MU_SSDIR_NAME", 'gamb-duplica-wp-backups');
-        define("GambDuplicaWP_MU_SSDIR_PATH", $contentPath . '/' . GambDuplicaWP_MU_SSDIR_NAME);
-        define("GambDuplicaWP_MU_IMPORTS_DIR_NAME", 'imports');
-        define("GambDuplicaWP_MU_PATH_IMPORTS", GambDuplicaWP_MU_SSDIR_PATH . '/' . GambDuplicaWP_MU_IMPORTS_DIR_NAME);
+        define("GambWPMigrator_MU_SSDIR_NAME", 'gamb-wp-migrator-backups');
+        define("GambWPMigrator_MU_SSDIR_PATH", $contentPath . '/' . GambWPMigrator_MU_SSDIR_NAME);
+        define("GambWPMigrator_MU_IMPORTS_DIR_NAME", 'imports');
+        define("GambWPMigrator_MU_PATH_IMPORTS", GambWPMigrator_MU_SSDIR_PATH . '/' . GambWPMigrator_MU_IMPORTS_DIR_NAME);
 
         // MATCH installer.php installer-backup.php and full installer with hash
-        define('GambDuplicaWP_MU_INSTALLER_REGEX_PATTERN', '/^(?:.+_[a-z0-9]{7,}_[0-9]{14}_)?installer(?:-backup)?\.php$/');
+        define('GambWPMigrator_MU_INSTALLER_REGEX_PATTERN', '/^(?:.+_[a-z0-9]{7,}_[0-9]{14}_)?installer(?:-backup)?\.php$/');
         // MATCH dup-installer and dup-installer-[HASH]
-        define('GambDuplicaWP_MU_DUP_INSTALLER_FOLDER_REGEX_PATTERN', '/^dup-installer(?:-[a-z0-9]{7,}-[0-9]{8})?$/');
+        define('GambWPMigrator_MU_DUP_INSTALLER_FOLDER_REGEX_PATTERN', '/^dup-installer(?:-[a-z0-9]{7,}-[0-9]{8})?$/');
     }
 
     /**

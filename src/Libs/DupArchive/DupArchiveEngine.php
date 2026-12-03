@@ -2,26 +2,26 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive;
+namespace GambWPMigrator\Libs\DupArchive;
 
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveGlobHeader;
-use GambDuplicaWP\Libs\DupArchive\Info\DupArchiveInfo;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveDirectoryProcessor;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveFileProcessor;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveCreateState;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveExpandState;
-use GambDuplicaWP\Libs\DupArchive\Utils\DupArchiveScanUtil;
-use GambDuplicaWP\Libs\DupArchive\Utils\DupArchiveUtil;
-use GambDuplicaWP\Libs\Snap\Snap32BitSizeLimitException;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveGlobHeader;
+use GambWPMigrator\Libs\DupArchive\Info\DupArchiveInfo;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveDirectoryProcessor;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveFileProcessor;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveCreateState;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveExpandState;
+use GambWPMigrator\Libs\DupArchive\Utils\DupArchiveScanUtil;
+use GambWPMigrator\Libs\DupArchive\Utils\DupArchiveUtil;
+use GambWPMigrator\Libs\Snap\Snap32BitSizeLimitException;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
 use ErrorException;
 use stdClass;

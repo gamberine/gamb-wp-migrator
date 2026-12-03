@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Token;
+namespace VendorGambWPMigrator\Aws\Token;
 
 trait ParsesIniTrait
 {
@@ -9,10 +9,10 @@ trait ParsesIniTrait
      */
     private static function loadProfiles($filename)
     {
-        $profileData = \VendorGambDuplicaWP\Aws\parse_ini_file($filename, \true, \INI_SCANNER_RAW);
+        $profileData = \VendorGambWPMigrator\Aws\parse_ini_file($filename, \true, \INI_SCANNER_RAW);
         $configFilename = self::getHomeDir() . '/.aws/config';
         if (is_readable($configFilename)) {
-            $configProfiles = \VendorGambDuplicaWP\Aws\parse_ini_file($configFilename, \true, \INI_SCANNER_RAW);
+            $configProfiles = \VendorGambWPMigrator\Aws\parse_ini_file($configFilename, \true, \INI_SCANNER_RAW);
             $profileData = array_merge($configProfiles, $profileData);
         }
         foreach ($profileData as $name => $profile) {

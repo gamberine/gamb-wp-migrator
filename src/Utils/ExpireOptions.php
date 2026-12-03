@@ -3,18 +3,18 @@
 /**
  * Expire options
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapDB;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapDB;
 
 final class ExpireOptions
 {
-    const OPTION_PREFIX = 'gamb-duplica-wp_expire_';
+    const OPTION_PREFIX = 'gamb-wp-migrator_expire_';
 
     /** @var array<string, array{expire: int, value: mixed}> */
     private static $cacheOptions = [];

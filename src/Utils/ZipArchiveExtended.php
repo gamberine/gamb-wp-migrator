@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Exception;
 use ZipArchive;
 
@@ -381,7 +381,7 @@ class ZipArchiveExtended
     public static function searchRegex($path, $regex, $password = '')
     {
         if (!self::isPhpZipAvailable()) {
-            throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-duplica-wp'));
+            throw new Exception(__('ZipArchive PHP module is not installed/enabled. The current Backup cannot be opened.', 'gamb-wp-migrator'));
         }
 
         $zip = self::createHandle();

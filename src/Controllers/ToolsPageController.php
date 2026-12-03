@@ -3,26 +3,26 @@
 /**
  * Tools page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GambDuplicaWP\Core\MigrationMng;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Server;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Controllers\SubMenuItem;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Views\AdminNotices;
+use GambWPMigrator\Core\MigrationMng;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Server;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Controllers\SubMenuItem;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Views\AdminNotices;
 
 class ToolsPageController extends AbstractMenuPageController
 {
@@ -55,16 +55,16 @@ class ToolsPageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::TOOLS_SUBMENU_SLUG;
-        $this->pageTitle    = __('Tools', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Tools', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Tools', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Tools', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_BASIC;
         $this->menuPos      = 50;
 
-        add_filter('gamb-duplica-wp_sub_menu_items_' . $this->pageSlug, [$this, 'getBasicSubMenus']);
-        add_filter('gamb-duplica-wp_sub_level_default_tab_' . $this->pageSlug, [$this, 'getSubMenuDefaults'], 10, 2);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_filter('gamb-duplica-wp_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
+        add_filter('gamb-wp-migrator_sub_menu_items_' . $this->pageSlug, [$this, 'getBasicSubMenus']);
+        add_filter('gamb-wp-migrator_sub_level_default_tab_' . $this->pageSlug, [$this, 'getSubMenuDefaults'], 10, 2);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_filter('gamb-wp-migrator_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
     }
 
     /**
@@ -159,12 +159,12 @@ class ToolsPageController extends AbstractMenuPageController
      */
     public function getBasicSubMenus($subMenus)
     {
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL, __('General', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_SERVER_INFO, __('Server Info', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_LOGS, __('gamb-duplica-wp Logs', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_PHP_LOGS, __('PHP Logs', 'gamb-duplica-wp'));
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_TEMPLATE, __('Templates', 'gamb-duplica-wp'), '', CapMng::CAP_CREATE);
-        $subMenus[] = new SubMenuItem(self::L2_SLUG_RECOVERY, __('Recovery', 'gamb-duplica-wp'), '', CapMng::CAP_BACKUP_RESTORE);
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_GENERAL, __('General', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_SERVER_INFO, __('Server Info', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_LOGS, __('gamb-wp-migrator Logs', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_PHP_LOGS, __('PHP Logs', 'gamb-wp-migrator'));
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_TEMPLATE, __('Templates', 'gamb-wp-migrator'), '', CapMng::CAP_CREATE);
+        $subMenus[] = new SubMenuItem(self::L2_SLUG_RECOVERY, __('Recovery', 'gamb-wp-migrator'), '', CapMng::CAP_BACKUP_RESTORE);
 
         return $subMenus;
     }
@@ -194,7 +194,7 @@ class ToolsPageController extends AbstractMenuPageController
      */
     public function actionPurgeOrphans(): array
     {
-        $orphaned_filepaths = GAMB_DUPLICA_WP_Server::getOrphanedPackageFiles();
+        $orphaned_filepaths = GAMB_WP_MIGRATOR_Server::getOrphanedPackageFiles();
 
         $result = [
             'purgeOrphansFiles'   => [],
@@ -219,7 +219,7 @@ class ToolsPageController extends AbstractMenuPageController
     public function actionCleanCache()
     {
         return [
-            'tmpCleanUpSuccess' => GAMB_DUPLICA_WP_Package::tmp_cleanup(true),
+            'tmpCleanUpSuccess' => GAMB_WP_MIGRATOR_Package::tmp_cleanup(true),
         ];
     }
 
@@ -232,16 +232,16 @@ class ToolsPageController extends AbstractMenuPageController
     {
         $templateId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'package_template_id', -1);
         if ($templateId == -1) {
-            $template = new GAMB_DUPLICA_WP_Package_Template_Entity();
+            $template = new GAMB_WP_MIGRATOR_Package_Template_Entity();
         } else {
-            $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($templateId);
+            $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($templateId);
         }
 
         $result = [];
         if ($template->setFromInput(SnapUtil::INPUT_REQUEST) && $template->save()) {
-            $result['successMessage'] = __("Template saved.", 'gamb-duplica-wp');
+            $result['successMessage'] = __("Template saved.", 'gamb-wp-migrator');
         } else {
-            $result['errorMessage'] = __("Couldn't save template.", 'gamb-duplica-wp');
+            $result['errorMessage'] = __("Couldn't save template.", 'gamb-wp-migrator');
         }
 
         $result['actionTemplateId'] = $template->getId();
@@ -263,18 +263,18 @@ class ToolsPageController extends AbstractMenuPageController
 
         $templateId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'package_template_id', -1);
         if ($templateId == -1) {
-            $template = new GAMB_DUPLICA_WP_Package_Template_Entity();
+            $template = new GAMB_WP_MIGRATOR_Package_Template_Entity();
         } else {
-            $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($templateId);
+            $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($templateId);
         }
 
         $template->copy_from_source_id($sourceTemplateId);
 
         $result = [];
         if ($template->save()) {
-            $result['successMessage'] = __("Template saved.", 'gamb-duplica-wp');
+            $result['successMessage'] = __("Template saved.", 'gamb-wp-migrator');
         } else {
-            $result['errorMessage'] = __("Couldn't save template.", 'gamb-duplica-wp');
+            $result['errorMessage'] = __("Couldn't save template.", 'gamb-wp-migrator');
         }
 
         $result['actionTemplateId'] = $template->getId();
@@ -290,7 +290,7 @@ class ToolsPageController extends AbstractMenuPageController
     public function actionDeleteTemplate(): array
     {
         if (!isset($_REQUEST['selected_id'])) {
-            return ['errorMessage' => __("No template selected.", 'gamb-duplica-wp')];
+            return ['errorMessage' => __("No template selected.", 'gamb-wp-migrator')];
         }
 
         $templateIds = filter_var_array($_REQUEST, [
@@ -302,14 +302,14 @@ class ToolsPageController extends AbstractMenuPageController
         ]);
 
         if (empty($templateIds['selected_id'])) {
-            return ['errorMessage' => __("No template selected.", 'gamb-duplica-wp')];
+            return ['errorMessage' => __("No template selected.", 'gamb-wp-migrator')];
         }
 
         foreach ($templateIds['selected_id'] as $id) {
-            GAMB_DUPLICA_WP_Package_Template_Entity::deleteById($id);
+            GAMB_WP_MIGRATOR_Package_Template_Entity::deleteById($id);
         }
 
-        return ['successMessage' => __("Template(s) deleted.", 'gamb-duplica-wp')];
+        return ['successMessage' => __("Template(s) deleted.", 'gamb-wp-migrator')];
     }
 
     /**
@@ -373,7 +373,7 @@ class ToolsPageController extends AbstractMenuPageController
                 break;
             case self::L2_SLUG_LOGS:
                 TplMng::getInstance()->render(
-                    'admin_pages/tools/gamb-duplica-wp_logs'
+                    'admin_pages/tools/gamb-wp-migrator_logs'
                 );
                 break;
             case self::L2_SLUG_PHP_LOGS:
@@ -389,9 +389,9 @@ class ToolsPageController extends AbstractMenuPageController
                             SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'package_template_id', -1)
                         );
                         if ($templateId == -1) {
-                            $template = new GAMB_DUPLICA_WP_Package_Template_Entity();
+                            $template = new GAMB_WP_MIGRATOR_Package_Template_Entity();
                         } else {
-                            $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($templateId);
+                            $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($templateId);
                         }
                         TplMng::getInstance()->render(
                             'admin_pages/templates/template_edit',
@@ -463,7 +463,7 @@ class ToolsPageController extends AbstractMenuPageController
      */
     public static function getLogsList(): array
     {
-        $result = SnapIO::regexGlob(GambDuplicaWP_PRO_SSDIR_PATH, [
+        $result = SnapIO::regexGlob(GambWPMigrator_PRO_SSDIR_PATH, [
             'regexFile'   => '/(\.log|_log\.txt)$/',
             'regexFolder' => false,
         ]);

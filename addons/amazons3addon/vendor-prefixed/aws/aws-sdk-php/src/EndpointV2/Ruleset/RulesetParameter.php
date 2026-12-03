@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Ruleset;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Ruleset;
 
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
-use function VendorGambDuplicaWP\Aws\is_associative;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
+use function VendorGambWPMigrator\Aws\is_associative;
 /**
  * Houses properties of an individual parameter definition.
  */

@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Converts an HTTP handler into a Command HTTP handler.
  *

@@ -10,14 +10,14 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\Common;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\Common;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Hash;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
-use VendorGambDuplicaWP\phpseclib3\Exception\NoKeyLoadedException;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedFormatException;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\Hash;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Exception\NoKeyLoadedException;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedFormatException;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Base Class for all asymmetric cipher classes
  *
@@ -300,7 +300,7 @@ abstract class AsymmetricKey
                 if ($name[0] == '.') {
                     continue;
                 }
-                $type = 'VendorGambDuplicaWP\\phpseclib3\Crypt\\' . static::ALGORITHM . '\Formats\\' . $format . '\\' . $name;
+                $type = 'VendorGambWPMigrator\\phpseclib3\Crypt\\' . static::ALGORITHM . '\Formats\\' . $format . '\\' . $name;
                 $reflect = new \ReflectionClass($type);
                 if ($reflect->isTrait()) {
                     continue;

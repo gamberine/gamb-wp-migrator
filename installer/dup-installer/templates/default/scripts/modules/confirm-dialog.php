@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 ?>

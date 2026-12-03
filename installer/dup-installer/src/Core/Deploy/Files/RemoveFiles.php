@@ -1,17 +1,17 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Files;
+namespace GambWPMigrator\Installer\Core\Deploy\Files;
 
-use GAMB_DUPLICA_WP_Extraction;
-use GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GAMB_WP_MIGRATOR_Extraction;
+use GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapWP;
 use DUPX_ArchiveConfig;
 use DUPX_Custom_Host_Manager;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;
 use Error;
@@ -47,16 +47,16 @@ class RemoveFiles
         }
 
         switch ($paramsManager->getValue(PrmMng::PARAM_ARCHIVE_ACTION)) {
-            case GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_ALL_FILES:
+            case GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_ALL_FILES:
                 $this->removeAllFiles();
                 break;
-            case GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_WP_FILES:
+            case GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_WP_FILES:
                 $this->removeWpFiles();
                 break;
-            case GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_UPLOADS:
+            case GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_UPLOADS:
                 $this->removeUploads();
                 break;
-            case GAMB_DUPLICA_WP_Extraction::ACTION_DO_NOTHING:
+            case GAMB_WP_MIGRATOR_Extraction::ACTION_DO_NOTHING:
                 $this->removeDoNothing();
                 break;
             default:

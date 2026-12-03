@@ -12,7 +12,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 class DUPX_Validation_test_addon_sites extends DUPX_Validation_abstract_item
 {
@@ -24,7 +24,7 @@ class DUPX_Validation_test_addon_sites extends DUPX_Validation_abstract_item
     {
         $list = self::getAddonsListsFolders();
 
-        if (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ACTION) === GAMB_DUPLICA_WP_Extraction::ACTION_DO_NOTHING) {
+        if (PrmMng::getInstance()->getValue(PrmMng::PARAM_ARCHIVE_ACTION) === GAMB_WP_MIGRATOR_Extraction::ACTION_DO_NOTHING) {
             return self::LV_GOOD;
         }
 

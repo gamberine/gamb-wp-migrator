@@ -1,17 +1,17 @@
 <?php
 
-namespace GambDuplicaWP\Utils\UsageStatistics;
+namespace GambWPMigrator\Utils\UsageStatistics;
 
-use GAMB_DUPLICA_WP_Archive_Build_Mode;
-use GAMB_DUPLICA_WP_DB;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_ZipArchive_Mode;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Package\Create\BuildComponents;
+use GAMB_WP_MIGRATOR_Archive_Build_Mode;
+use GAMB_WP_MIGRATOR_DB;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_ZipArchive_Mode;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Package\Create\BuildComponents;
 use Exception;
 
 class StatsUtil
@@ -35,12 +35,12 @@ class StatsUtil
      */
     public static function getDbBuildMode(): string
     {
-        switch (GAMB_DUPLICA_WP_DB::getBuildMode()) {
-            case GAMB_DUPLICA_WP_DB::BUILD_MODE_MYSQLDUMP:
+        switch (GAMB_WP_MIGRATOR_DB::getBuildMode()) {
+            case GAMB_WP_MIGRATOR_DB::BUILD_MODE_MYSQLDUMP:
                 return 'mysqldump';
-            case GAMB_DUPLICA_WP_DB::BUILD_MODE_PHP_MULTI_THREAD:
+            case GAMB_WP_MIGRATOR_DB::BUILD_MODE_PHP_MULTI_THREAD:
                 return 'php-multi';
-            case GAMB_DUPLICA_WP_DB::BUILD_MODE_PHP_SINGLE_THREAD:
+            case GAMB_WP_MIGRATOR_DB::BUILD_MODE_PHP_SINGLE_THREAD:
                 return 'php-single';
             default:
                 throw new Exception('Unknown db build mode');
@@ -54,15 +54,15 @@ class StatsUtil
      */
     public static function getArchiveBuildMode(): string
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         switch ($global->archive_build_mode) {
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive:
-                if ($global->ziparchive_mode == GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded) {
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive:
+                if ($global->ziparchive_mode == GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded) {
                     return 'zip-multi';
                 } else {
                     return 'zip-single';
                 }
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive:
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive:
                 return 'dup';
             default:
                 return 'shellzip';
@@ -227,7 +227,7 @@ class StatsUtil
     {
         $result   = [];
         $result[] = 'dup-pro';
-        if (SnapWP::isPluginInstalled('gamb-duplica-wp/gamb-duplica-wp.php')) {
+        if (SnapWP::isPluginInstalled('gamb-wp-migrator/gamb-wp-migrator.php')) {
             $result[] = 'dup-lite';
         }
 

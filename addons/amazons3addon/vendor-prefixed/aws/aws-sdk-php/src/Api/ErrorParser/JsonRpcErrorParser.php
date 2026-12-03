@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\ErrorParser;
+namespace VendorGambWPMigrator\Aws\Api\ErrorParser;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\JsonParser;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\JsonParser;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Parsers JSON-RPC errors.
  */

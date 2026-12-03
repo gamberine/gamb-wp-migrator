@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Log\InvalidArgumentException;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Log\InvalidArgumentException;
 /**
  * Used to update the host based on a modeled endpoint trait
  *
@@ -59,7 +59,7 @@ class EndpointParameterMiddleware
             }
             $uri = $request->getUri();
             $host = $prefix . $uri->getHost();
-            if (!\VendorGambDuplicaWP\Aws\is_valid_hostname($host)) {
+            if (!\VendorGambWPMigrator\Aws\is_valid_hostname($host)) {
                 throw new \InvalidArgumentException("The supplied parameters result in an invalid hostname: '{$host}'.");
             }
             $request = $request->withUri($uri->withHost($host));

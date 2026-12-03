@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\HttpHandler;
+namespace VendorGambWPMigrator\Google\Auth\HttpHandler;
 
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 class Guzzle6HttpHandler
 {
     /**
@@ -50,7 +50,7 @@ class Guzzle6HttpHandler
      * @param RequestInterface $request
      * @param array<mixed> $options
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface
+     * @return \VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface
      */
     public function async(RequestInterface $request, array $options = [])
     {

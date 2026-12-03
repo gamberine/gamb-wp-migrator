@@ -10,7 +10,7 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\EC\Curves;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\EC\Curves;
 
 final class prime256v1 extends secp256r1
 {

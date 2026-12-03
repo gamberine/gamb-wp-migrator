@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snapcreek LLC
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon\Models;
+namespace GambWPMigrator\Addons\FtpAddon\Models;
 
 use Exception;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\PublicKeyLoader;
-use VendorGambDuplicaWP\phpseclib3\Net\SFTP;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\PublicKeyLoader;
+use VendorGambWPMigrator\phpseclib3\Net\SFTP;
 
 /**
  * SFTP class adapter

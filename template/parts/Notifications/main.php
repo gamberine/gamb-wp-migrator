@@ -4,7 +4,7 @@
  *
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -14,23 +14,23 @@ defined('ABSPATH') || exit;
 <div id="dup-notifications">
     <div class="dup-notifications-header">
         <div class="dup-notifications-bell">
-        <img src="<?php echo esc_url(GambDuplicaWP_PRO_PLUGIN_URL . 'assets/img/notification-bell.svg') ?>"/>
+        <img src="<?php echo esc_url(GambWPMigrator_PRO_PLUGIN_URL . 'assets/img/notification-bell.svg') ?>"/>
             <span class="wp-ui-notification dup-notifications-circle"></span>
         </div>
-        <div class="dup-notifications-title"><?php esc_html_e('Notifications', 'gamb-duplica-wp'); ?></div>
+        <div class="dup-notifications-title"><?php esc_html_e('Notifications', 'gamb-wp-migrator'); ?></div>
     </div>
 
     <div class="dup-notifications-body">
-        <a class="dismiss" title="<?php esc_attr_e('Dismiss this message', 'gamb-duplica-wp'); ?>"><i class="fa fa-times-circle" aria-hidden="true"></i></a>
+        <a class="dismiss" title="<?php esc_attr_e('Dismiss this message', 'gamb-wp-migrator'); ?>"><i class="fa fa-times-circle" aria-hidden="true"></i></a>
 
         <?php if (count($tplData['notifications']) > 1) : ?>
             <div class="navigation">
                 <a class="prev">
-                    <span class="screen-reader-text"><?php esc_attr_e('Previous message', 'gamb-duplica-wp'); ?></span>
+                    <span class="screen-reader-text"><?php esc_attr_e('Previous message', 'gamb-wp-migrator'); ?></span>
                     <span aria-hidden="true">&lsaquo;</span>
                 </a>
                 <a class="next">
-                    <span class="screen-reader-text"><?php esc_attr_e('Next message', 'gamb-duplica-wp'); ?></span>
+                    <span class="screen-reader-text"><?php esc_attr_e('Next message', 'gamb-wp-migrator'); ?></span>
                     <span aria-hidden="true">&rsaquo;</span>
                 </a>
             </div>

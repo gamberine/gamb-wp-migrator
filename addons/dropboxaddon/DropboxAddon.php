@@ -1,11 +1,11 @@
 <?php
 
-namespace GambDuplicaWP\Addons\DropboxAddon;
+namespace GambWPMigrator\Addons\DropboxAddon;
 
-use GambDuplicaWP\Addons\DropboxAddon\Models\DropboxStorage;
-use GambDuplicaWP\Addons\DropboxAddon\Utils\Autoloader;
-use GambDuplicaWP\Core\Addons\AbstractAddonCore;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Addons\DropboxAddon\Models\DropboxStorage;
+use GambWPMigrator\Addons\DropboxAddon\Utils\Autoloader;
+use GambWPMigrator\Core\Addons\AbstractAddonCore;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 class DropboxAddon extends AbstractAddonCore
 {
@@ -18,9 +18,9 @@ class DropboxAddon extends AbstractAddonCore
     {
         Autoloader::register();
 
-        add_action('gamb-duplica-wp_pro_register_storage_types', [$this, 'registerStorages']);
-        add_filter('gamb-duplica-wp_template_file', [self::class, 'getTemplateFile'], 10, 2);
-        add_filter('gamb-duplica-wp_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10);
+        add_action('gamb-wp-migrator_pro_register_storage_types', [$this, 'registerStorages']);
+        add_filter('gamb-wp-migrator_template_file', [self::class, 'getTemplateFile'], 10, 2);
+        add_filter('gamb-wp-migrator_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10);
     }
 
     /**

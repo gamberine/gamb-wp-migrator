@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\MetadataStrategyInterface;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataEnvelope;
-use VendorGambDuplicaWP\Aws\S3\S3Client;
+use VendorGambWPMigrator\Aws\Crypto\MetadataStrategyInterface;
+use VendorGambWPMigrator\Aws\Crypto\MetadataEnvelope;
+use VendorGambWPMigrator\Aws\S3\S3Client;
 /**
  * Stores and reads encryption MetadataEnvelope information in a file on Amazon
  * S3.

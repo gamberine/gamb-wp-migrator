@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Spatie\Dropbox\Exceptions;
+namespace VendorGambWPMigrator\Spatie\Dropbox\Exceptions;
 
 use Exception;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 class BadRequest extends Exception
 {
     /**
-     * @var \VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface
+     * @var \VendorGambWPMigrator\Psr\Http\Message\ResponseInterface
      */
     public $response;
     /**

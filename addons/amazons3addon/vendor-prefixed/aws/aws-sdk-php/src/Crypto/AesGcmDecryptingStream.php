@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto;
+namespace VendorGambWPMigrator\Aws\Crypto;
 
-use VendorGambDuplicaWP\Aws\Exception\CryptoException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\StreamDecoratorTrait;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Aws\Crypto\Polyfill\AesGcm;
-use VendorGambDuplicaWP\Aws\Crypto\Polyfill\Key;
+use VendorGambWPMigrator\Aws\Exception\CryptoException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\StreamDecoratorTrait;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Crypto\Polyfill\AesGcm;
+use VendorGambWPMigrator\Aws\Crypto\Polyfill\Key;
 /**
  * @internal Represents a stream of data to be gcm decrypted.
  */

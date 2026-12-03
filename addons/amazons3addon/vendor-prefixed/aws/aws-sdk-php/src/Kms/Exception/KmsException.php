@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Kms\Exception;
+namespace VendorGambWPMigrator\Aws\Kms\Exception;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
 /**
  * Represents an error interacting with the AWS Key Management Service.
  */

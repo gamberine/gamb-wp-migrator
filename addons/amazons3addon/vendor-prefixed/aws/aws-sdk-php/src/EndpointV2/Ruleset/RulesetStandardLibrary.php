@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Ruleset;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Ruleset;
 
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
 /**
  * Provides functions and actions to be performed for endpoint evaluation.
  * This is an internal only class and is not subject to backwards-compatibility guarantees.

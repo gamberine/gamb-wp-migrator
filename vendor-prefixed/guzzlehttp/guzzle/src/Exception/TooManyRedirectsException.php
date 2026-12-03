@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Exception;
+namespace VendorGambWPMigrator\GuzzleHttp\Exception;
 
 class TooManyRedirectsException extends RequestException
 {

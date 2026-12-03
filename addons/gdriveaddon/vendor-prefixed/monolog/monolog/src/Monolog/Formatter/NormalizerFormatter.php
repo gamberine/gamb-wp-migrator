@@ -9,10 +9,10 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Formatter;
+namespace VendorGambWPMigrator\Monolog\Formatter;
 
-use VendorGambDuplicaWP\Monolog\DateTimeImmutable;
-use VendorGambDuplicaWP\Monolog\Utils;
+use VendorGambWPMigrator\Monolog\DateTimeImmutable;
+use VendorGambWPMigrator\Monolog\Utils;
 use Throwable;
 /**
  * Normalizes incoming records to remove objects/resources so it's easier to dump to various targets

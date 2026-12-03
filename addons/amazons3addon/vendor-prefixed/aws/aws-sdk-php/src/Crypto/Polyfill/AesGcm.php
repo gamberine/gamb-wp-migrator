@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Crypto\Polyfill;
+namespace VendorGambWPMigrator\Aws\Crypto\Polyfill;
 
-use VendorGambDuplicaWP\Aws\Exception\CryptoPolyfillException;
+use VendorGambWPMigrator\Aws\Exception\CryptoPolyfillException;
 use InvalidArgumentException;
 use RangeException;
 /**

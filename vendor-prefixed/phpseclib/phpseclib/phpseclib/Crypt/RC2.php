@@ -30,10 +30,10 @@
  * @license  http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link     http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\BlockCipher;
-use VendorGambDuplicaWP\phpseclib3\Exception\BadModeException;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\BlockCipher;
+use VendorGambWPMigrator\phpseclib3\Exception\BadModeException;
 /**
  * Pure-PHP implementation of RC2.
  *
@@ -43,14 +43,14 @@ class RC2 extends BlockCipher
     /**
      * Block Length of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::block_size
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::block_size
      * @var int
      */
     protected $block_size = 8;
     /**
      * The Key
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::key
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::key
      * @see self::setKey()
      * @var string
      */
@@ -58,7 +58,7 @@ class RC2 extends BlockCipher
     /**
      * The Original (unpadded) Key
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::key
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::key
      * @see self::setKey()
      * @see self::encrypt()
      * @see self::decrypt()
@@ -68,7 +68,7 @@ class RC2 extends BlockCipher
     /**
      * Key Length (in bytes)
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\RC2::setKeyLength()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\RC2::setKeyLength()
      * @var int
      */
     protected $key_length = 16;
@@ -76,14 +76,14 @@ class RC2 extends BlockCipher
     /**
      * The mcrypt specific name of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
      * @var string
      */
     protected $cipher_name_mcrypt = 'rc2';
     /**
      * Optimizing value while CFB-encrypting
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
      * @var int
      */
     protected $cfb_init_len = 500;
@@ -149,7 +149,7 @@ class RC2 extends BlockCipher
      *
      * This is mainly just a wrapper to set things up for \phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::__construct()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::__construct()
      * @param int $engine
      * @return bool
      */
@@ -206,7 +206,7 @@ class RC2 extends BlockCipher
      * has more then 128 bytes in it, and set $key to a single null byte if
      * it is empty.
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setKey()
      * @param string $key
      * @param int|boolean $t1 optional Effective key length in bits.
      * @throws \LengthException if the key length isn't supported
@@ -295,8 +295,8 @@ class RC2 extends BlockCipher
     /**
      * Encrypts a block
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::encryptBlock()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::encryptBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
      * @param string $in
      * @return string
      */
@@ -334,8 +334,8 @@ class RC2 extends BlockCipher
     /**
      * Decrypts a block
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::decryptBlock()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::decryptBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
      * @param string $in
      * @return string
      */
@@ -373,7 +373,7 @@ class RC2 extends BlockCipher
     /**
      * Creates the key schedule
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setupKey()
      */
     protected function setupKey()
     {
@@ -391,7 +391,7 @@ class RC2 extends BlockCipher
     /**
      * Setup the performance-optimized function for de/encrypt()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setupInlineCrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setupInlineCrypt()
      */
     protected function setupInlineCrypt()
     {

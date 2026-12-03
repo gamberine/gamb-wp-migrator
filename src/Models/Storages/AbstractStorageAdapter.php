@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Models\Storages;
+namespace GambWPMigrator\Models\Storages;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 abstract class AbstractStorageAdapter
 {

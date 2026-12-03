@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -10,8 +10,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
@@ -27,7 +27,7 @@ if ($tplData['adminMessageViewModeSwtich'] && !$blur) {
 <div class="dup-pro-import-header" >
     <h2 class="title">
         <b>
-            <?php printf(esc_html__("Step %s of 2: Upload Backup", 'gamb-duplica-wp'), '<span class="red">1</span>'); ?>
+            <?php printf(esc_html__("Step %s of 2: Upload Backup", 'gamb-wp-migrator'), '<span class="red">1</span>'); ?>
         </b>
     </h2>
 </div>

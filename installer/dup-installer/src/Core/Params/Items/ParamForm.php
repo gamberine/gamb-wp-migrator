@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Items;
+namespace GambWPMigrator\Installer\Core\Params\Items;
 
 use DUPX_U;
 use Exception;

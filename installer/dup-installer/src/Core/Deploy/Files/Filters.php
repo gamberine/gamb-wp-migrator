@@ -1,9 +1,9 @@
 <?php
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Files;
+namespace  GambWPMigrator\Installer\Core\Deploy\Files;
 
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 /**
  * Manage filters for extraction

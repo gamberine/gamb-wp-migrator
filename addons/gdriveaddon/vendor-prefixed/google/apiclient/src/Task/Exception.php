@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Task;
+namespace VendorGambWPMigrator\Google\Task;
 
-use VendorGambDuplicaWP\Google\Exception as GoogleException;
+use VendorGambWPMigrator\Google\Exception as GoogleException;
 class Exception extends GoogleException
 {
 }

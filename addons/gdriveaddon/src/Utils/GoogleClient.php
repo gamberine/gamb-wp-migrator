@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Addons\GDriveAddon\Utils;
+namespace GambWPMigrator\Addons\GDriveAddon\Utils;
 
-use VendorGambDuplicaWP\Google\Client;
-use VendorGambDuplicaWP\GuzzleHttp\Client as GuzzleClient;
+use VendorGambWPMigrator\Google\Client;
+use VendorGambWPMigrator\GuzzleHttp\Client as GuzzleClient;
 
 class GoogleClient extends Client
 {

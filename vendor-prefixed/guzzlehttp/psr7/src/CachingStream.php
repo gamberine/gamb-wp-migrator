@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Stream decorator that can cache previously read bytes from a sequentially
  * read stream.

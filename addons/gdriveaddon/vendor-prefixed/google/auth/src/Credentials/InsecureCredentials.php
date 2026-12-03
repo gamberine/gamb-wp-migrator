@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Credentials;
+namespace VendorGambWPMigrator\Google\Auth\Credentials;
 
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenInterface;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenInterface;
 /**
  * Provides a set of credentials that will always return an empty access token.
  * This is useful for APIs which do not require authentication, for local

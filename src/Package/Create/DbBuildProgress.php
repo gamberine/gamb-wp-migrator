@@ -2,19 +2,19 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create;
+namespace GambWPMigrator\Package\Create;
 
-use GAMB_DUPLICA_WP_DB;
+use GAMB_WP_MIGRATOR_DB;
 use Exception;
 
 /**
  * Database build progress class
  *
- * OLD: GAMB_DUPLICA_WP_DB_Build_Progress
+ * OLD: GAMB_WP_MIGRATOR_DB_Build_Progress
  */
 class DbBuildProgress
 {
@@ -54,7 +54,7 @@ class DbBuildProgress
     {
         $this->countCheckData = [
             'countTotal'         => 0,
-            'impreciseTotalRows' => GAMB_DUPLICA_WP_DB::getImpreciseTotaTablesRows($this->tablesToProcess),
+            'impreciseTotalRows' => GAMB_WP_MIGRATOR_DB::getImpreciseTotaTablesRows($this->tablesToProcess),
             'tables'             => [],
         ];
 
@@ -104,7 +104,7 @@ class DbBuildProgress
         if (!isset($this->countCheckData['tables'][$table])) {
             throw new Exception('Table ' . $table . ' no found in progress strunct');
         }
-        $tablesRows = GAMB_DUPLICA_WP_DB::getTablesRows($table);
+        $tablesRows = GAMB_WP_MIGRATOR_DB::getTablesRows($table);
 
         if (!isset($tablesRows[$table])) {
             throw new Exception('Table ' . $table . ' in database not found');
@@ -125,7 +125,7 @@ class DbBuildProgress
         if (!isset($this->countCheckData['tables'][$table])) {
             throw new Exception('Table ' . $table . ' no found in progress strunct');
         }
-        $tablesRows = GAMB_DUPLICA_WP_DB::getTablesRows($table);
+        $tablesRows = GAMB_WP_MIGRATOR_DB::getTablesRows($table);
 
         if (!isset($tablesRows[$table])) {
             throw new Exception('Table ' . $table . ' in database not found');

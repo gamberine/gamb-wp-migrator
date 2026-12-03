@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -34,32 +34,32 @@ $importSettingsUrl = $ctrlMng->getMenuLink(
                 </span>
             </span>
             <ul>
-                <li class="title"><?php esc_html_e('VIEWS', 'gamb-duplica-wp'); ?></li>
+                <li class="title"><?php esc_html_e('VIEWS', 'gamb-wp-migrator'); ?></li>
                 <li>
                     <span class="link-style no-decoration dup-pro-import-view-list <?php echo $tplData['viewMode'] == 'list' ? 'active' : ''; ?>">
-                        <?php esc_html_e('Advanced mode', 'gamb-duplica-wp'); ?>
-                        <span class="description"><?php esc_html_e('View multiple Backups', 'gamb-duplica-wp') ?></span>
+                        <?php esc_html_e('Advanced mode', 'gamb-wp-migrator'); ?>
+                        <span class="description"><?php esc_html_e('View multiple Backups', 'gamb-wp-migrator') ?></span>
                     </span>
                 </li>
                 <li>
                     <span class="link-style no-decoration dup-pro-import-view-single <?php echo $tplData['viewMode'] == 'single' ? 'active' : ''; ?>">
-                        <?php esc_html_e('Basic mode', 'gamb-duplica-wp') ?>
-                        <span class="description"><?php esc_html_e('View last uploaded Backup', 'gamb-duplica-wp'); ?></span>
+                        <?php esc_html_e('Basic mode', 'gamb-wp-migrator') ?>
+                        <span class="description"><?php esc_html_e('View last uploaded Backup', 'gamb-wp-migrator'); ?></span>
                     </span>
                 </li>
-                <li class="title separator"><?php esc_html_e('TOOLS', 'gamb-duplica-wp'); ?></li>
+                <li class="title separator"><?php esc_html_e('TOOLS', 'gamb-wp-migrator'); ?></li>
                 <?php if (CapMng::can(CapMng::CAP_SETTINGS, false)) { ?>
                     <li>
                         <a class="no-decoration" href="<?php echo esc_url($importSettingsUrl); ?>" target="_blank">
-                            <?php esc_html_e('Import Settings', 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e('Import Settings', 'gamb-wp-migrator'); ?>
                         </a>&nbsp;
                         <i class="fas fa-external-link-alt fa-small" ></i>
                     </li>
                 <?php } ?>
                 <li>
                     <span class="link-style no-decoration dup-pro-open-help-link">
-                        <a href="<?php echo esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'import-install'); ?>" target="_blank">
-                            <?php esc_html_e('Quick Start', 'gamb-duplica-wp'); ?>
+                        <a href="<?php echo esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'import-install'); ?>" target="_blank">
+                            <?php esc_html_e('Quick Start', 'gamb-wp-migrator'); ?>
                         </a>&nbsp;
                         <i class="fas fa-external-link-alt fa-small" ></i>
                     </span>

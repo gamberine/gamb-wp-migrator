@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Settings;
+namespace GambWPMigrator\Utils\Settings;
 
 interface ModelMigrateSettingsInterface
 {

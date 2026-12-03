@@ -15,26 +15,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\AccessToken;
+namespace VendorGambWPMigrator\Google\AccessToken;
 
 use DateTime;
 use DomainException;
 use Exception;
-use VendorGambDuplicaWP\ExpiredException;
-use VendorGambDuplicaWP\Firebase\JWT\ExpiredException as ExpiredExceptionV3;
-use VendorGambDuplicaWP\Firebase\JWT\JWT;
-use VendorGambDuplicaWP\Firebase\JWT\Key;
-use VendorGambDuplicaWP\Firebase\JWT\SignatureInvalidException;
-use VendorGambDuplicaWP\Google\Auth\Cache\MemoryCacheItemPool;
-use VendorGambDuplicaWP\Google\Exception as GoogleException;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\ExpiredException;
+use VendorGambWPMigrator\Firebase\JWT\ExpiredException as ExpiredExceptionV3;
+use VendorGambWPMigrator\Firebase\JWT\JWT;
+use VendorGambWPMigrator\Firebase\JWT\Key;
+use VendorGambWPMigrator\Firebase\JWT\SignatureInvalidException;
+use VendorGambWPMigrator\Google\Auth\Cache\MemoryCacheItemPool;
+use VendorGambWPMigrator\Google\Exception as GoogleException;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
 use InvalidArgumentException;
 use LogicException;
-use VendorGambDuplicaWP\phpseclib3\Crypt\AES;
-use VendorGambDuplicaWP\phpseclib3\Crypt\PublicKeyLoader;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\phpseclib3\Crypt\AES;
+use VendorGambWPMigrator\phpseclib3\Crypt\PublicKeyLoader;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 /**
  * Wrapper around Google Access Tokens which provides convenience functions
  *
@@ -53,7 +53,7 @@ class Verify
      */
     private $cache;
     /**
-     * @var \VendorGambDuplicaWP\Firebase\JWT\JWT
+     * @var \VendorGambWPMigrator\Firebase\JWT\JWT
      */
     public $jwt;
     /**
@@ -135,7 +135,7 @@ class Verify
      * Retrieve and cache a certificates file.
      *
      * @param string $url location
-     * @throws \VendorGambDuplicaWP\Google\Exception
+     * @throws \VendorGambWPMigrator\Google\Exception
      * @return array certificates
      */
     private function retrieveCertsFromLocation($url)

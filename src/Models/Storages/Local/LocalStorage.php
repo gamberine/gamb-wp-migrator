@@ -2,24 +2,24 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models\Storages\Local;
+namespace GambWPMigrator\Models\Storages\Local;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Installer;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapOS;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Utils\PathUtil;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Installer;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapOS;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Utils\PathUtil;
 use Exception;
 
 class LocalStorage extends AbstractStorageEntity
@@ -93,7 +93,7 @@ class LocalStorage extends AbstractStorageEntity
      */
     public static function getStypeName()
     {
-        return __('Local', 'gamb-duplica-wp');
+        return __('Local', 'gamb-wp-migrator');
     }
 
     /**
@@ -163,13 +163,13 @@ class LocalStorage extends AbstractStorageEntity
         ob_start();
         ?>
         <div class="item">
-            <span class="lbl"><?php esc_html_e('Name:', 'gamb-duplica-wp') ?></span><?php echo esc_html($this->getName()); ?><br>
-            <span class="lbl"><?php esc_html_e('Type:', 'gamb-duplica-wp') ?></span>
+            <span class="lbl"><?php esc_html_e('Name:', 'gamb-wp-migrator') ?></span><?php echo esc_html($this->getName()); ?><br>
+            <span class="lbl"><?php esc_html_e('Type:', 'gamb-wp-migrator') ?></span>
             <?php echo wp_kses(static::getStypeIcon(), ['i' => ['class' => []]]); ?>&nbsp;<?php echo esc_html(static::getStypeName()); ?><br>
-            <span class="lbl"><?php esc_html_e('Folder:', 'gamb-duplica-wp') ?></span><?php echo esc_html($this->getLocationString()); ?><br>
-            <span class="lbl"><?php esc_html_e('Note:', 'gamb-duplica-wp') ?></span><span class="maroon">
+            <span class="lbl"><?php esc_html_e('Folder:', 'gamb-wp-migrator') ?></span><?php echo esc_html($this->getLocationString()); ?><br>
+            <span class="lbl"><?php esc_html_e('Note:', 'gamb-wp-migrator') ?></span><span class="maroon">
                 <i class="fas fa-exclamation-triangle"></i>
-                &nbsp;<?php esc_html_e('By removing this storage all backups inside it will be deleted.', 'gamb-duplica-wp') ?>
+                &nbsp;<?php esc_html_e('By removing this storage all backups inside it will be deleted.', 'gamb-wp-migrator') ?>
             </span><br>
 
         </div>
@@ -203,15 +203,15 @@ class LocalStorage extends AbstractStorageEntity
     {
         switch ($key) {
             case 'action':
-                return __('Copying to directory:', 'gamb-duplica-wp') . '<br>' . $this->getStorageFolder();
+                return __('Copying to directory:', 'gamb-wp-migrator') . '<br>' . $this->getStorageFolder();
             case 'pending':
-                return sprintf(__('Copy to directory %1$s is pending', "gamb-duplica-wp"), $this->getStorageFolder());
+                return sprintf(__('Copy to directory %1$s is pending', "gamb-wp-migrator"), $this->getStorageFolder());
             case 'failed':
-                return sprintf(__('Failed to copy to directory %1$s', "gamb-duplica-wp"), $this->getStorageFolder());
+                return sprintf(__('Failed to copy to directory %1$s', "gamb-wp-migrator"), $this->getStorageFolder());
             case 'cancelled':
-                return sprintf(__('Cancelled before could copy to directory %1$s', "gamb-duplica-wp"), $this->getStorageFolder());
+                return sprintf(__('Cancelled before could copy to directory %1$s', "gamb-wp-migrator"), $this->getStorageFolder());
             case 'success':
-                return sprintf(__('Copied Backup to directory %1$s', "gamb-duplica-wp"), $this->getStorageFolder());
+                return sprintf(__('Copied Backup to directory %1$s', "gamb-wp-migrator"), $this->getStorageFolder());
             default:
                 throw new Exception('Invalid key');
         }
@@ -293,14 +293,14 @@ class LocalStorage extends AbstractStorageEntity
 
         if ($this->initStorageDirectory() == false) {
             $message = sprintf(
-                __('Storage Provider Updated - Unable to init folder %1$s.', 'gamb-duplica-wp'),
+                __('Storage Provider Updated - Unable to init folder %1$s.', 'gamb-wp-migrator'),
                 $this->config['storage_folder']
             );
             return false;
         }
 
         $message = sprintf(
-            __('Storage Provider Updated - Folder %1$s was created.', 'gamb-duplica-wp'),
+            __('Storage Provider Updated - Folder %1$s was created.', 'gamb-wp-migrator'),
             $this->config['storage_folder']
         );
         return true;
@@ -321,26 +321,26 @@ class LocalStorage extends AbstractStorageEntity
         }
         $this->config['storage_folder'] = $newFolder;
         if (strlen($this->config['storage_folder']) == 0) {
-            $message = __('Local storage path can\'t be empty.', 'gamb-duplica-wp');
+            $message = __('Local storage path can\'t be empty.', 'gamb-wp-migrator');
             return false;
         }
         if (PathUtil::isPathInCoreDirs($this->config['storage_folder'])) {
             $message = __(
                 'This storage path can\'t be used because it is a core WordPress directory or a sub-path of a core directory.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             return false;
         }
         if ($this->isPathRepeated()) {
             $message = __(
                 'A local storage already exists or current folder is a child of another existing storage folder.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             return false;
         }
         if (!self::haveExtraFilesInFolder($this->config['storage_folder'])) {
-            $message = __('Selected storage path already exists and isn\'t empty select another path.', 'gamb-duplica-wp') . ' ' .
-                __('Select another folder or remove all files that are not backup archives.', 'gamb-duplica-wp');
+            $message = __('Selected storage path already exists and isn\'t empty select another path.', 'gamb-wp-migrator') . ' ' .
+                __('Select another folder or remove all files that are not backup archives.', 'gamb-wp-migrator');
             return false;
         }
 
@@ -363,7 +363,7 @@ class LocalStorage extends AbstractStorageEntity
 
         $errorMsg = '';
         if ($adapter->initialize($errorMsg) == false) {
-            GAMB_DUPLICA_WP_Log::infoTrace($errorMsg);
+            GAMB_WP_MIGRATOR_Log::infoTrace($errorMsg);
             return false;
         }
 
@@ -398,11 +398,11 @@ class LocalStorage extends AbstractStorageEntity
     /**
      * Return Backup transfer files
      *
-     * @param GAMB_DUPLICA_WP_Package $package the Backup
+     * @param GAMB_WP_MIGRATOR_Package $package the Backup
      *
      * @return array<string,string> return array from => to
      */
-    protected function getPackageTransferFiles(GAMB_DUPLICA_WP_Package $package)
+    protected function getPackageTransferFiles(GAMB_WP_MIGRATOR_Package $package)
     {
         return [
             $package->Installer->getSafeFilePath() => basename($package->Installer->getSafeFilePath()),
@@ -426,7 +426,7 @@ class LocalStorage extends AbstractStorageEntity
             $adapter->destroy();
         } else {
             // Don't delete the folder if it's not empty but don't show an error
-            GAMB_DUPLICA_WP_Log::infoTrace("Storage folder is not empty, can't delete it");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Storage folder is not empty, can't delete it");
         }
 
         return true;
@@ -474,11 +474,11 @@ class LocalStorage extends AbstractStorageEntity
         try {
             $fileName = '.htaccess';
 
-            if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->storage_htaccess_off) {
+            if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->storage_htaccess_off) {
                 $adapter->delete($fileName);
             } elseif (!file_exists($fileName)) {
                 $fileContent = <<<FILECONTENT
-# gamb-duplica-wp config, In case of file downloading problem, you can disable/enable it in Settings/Sotrag plugin settings
+# gamb-wp-migrator config, In case of file downloading problem, you can disable/enable it in Settings/Sotrag plugin settings
 
 Options -Indexes
 <IfModule mod_headers.c>
@@ -493,7 +493,7 @@ FILECONTENT;
                 }
             }
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::Trace("Unable create file htaccess {$fileName} msg:" . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::Trace("Unable create file htaccess {$fileName} msg:" . $ex->getMessage());
             return false;
         }
 
@@ -515,7 +515,7 @@ FILECONTENT;
 // silence
 INDEXPHP;
         if ($adapter->createFile($fileName, $fileContent) === false) {
-            GAMB_DUPLICA_WP_Log::Trace("Unable create index.php at {$fileName}");
+            GAMB_WP_MIGRATOR_Log::Trace("Unable create index.php at {$fileName}");
             return false;
         }
         return true;
@@ -544,7 +544,7 @@ FILECONTENT;
                 }
             }
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::Trace("Unable create robots.txt {$fileName} msg:" . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::Trace("Unable create robots.txt {$fileName} msg:" . $ex->getMessage());
             return false;
         }
 
@@ -569,11 +569,11 @@ FILECONTENT;
                     continue;
                 }
                 $parts   = pathinfo($path);
-                $newPath = ltrim($parts['dirname'], '/\\.') . '/' . $parts['filename'] . GAMB_DUPLICA_WP_Installer::INSTALLER_SERVER_EXTENSION;
+                $newPath = ltrim($parts['dirname'], '/\\.') . '/' . $parts['filename'] . GAMB_WP_MIGRATOR_Installer::INSTALLER_SERVER_EXTENSION;
                 $adapter->move($path, $newPath);
             }
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::Trace("Unable to cleanup the storage folder msg:" . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::Trace("Unable to cleanup the storage folder msg:" . $ex->getMessage());
             return false;
         }
 
@@ -602,7 +602,7 @@ FILECONTENT;
                 'robots.txt',
                 '.htaccess',
                 'index.html',
-                GambDuplicaWP_PRO_GEN_FILE_REGEX_PATTERN,
+                GambWPMigrator_PRO_GEN_FILE_REGEX_PATTERN,
             ]
         );
     }
@@ -625,7 +625,7 @@ FILECONTENT;
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {
@@ -648,11 +648,11 @@ FILECONTENT;
         ?>
         <div class="dup-accordion-wrapper display-separators close" >
             <div class="accordion-header" >
-                <h3 class="title"><?php esc_html_e("Local Storage", 'gamb-duplica-wp') ?></h3>
+                <h3 class="title"><?php esc_html_e("Local Storage", 'gamb-wp-migrator') ?></h3>
             </div>
             <div class="accordion-content" >
                 <label class="lbl-larger" >
-                    <?php esc_html_e("Upload Chunk Size", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("Upload Chunk Size", 'gamb-wp-migrator'); ?>
                 </label>
                 <div class="margin-bottom-1" >
                     <input 
@@ -667,12 +667,12 @@ FILECONTENT;
                         data-parsley-errors-container="#local_upload_chunksize_in_MB_error_container"
                         value="<?php echo (int) $values['local_upload_chunksize_in_MB']; ?>" 
                     >&nbsp;<b>MB</b>
-                    <div id="local_upload_chunksize_in_MB_error_container" class="gamb-duplica-wp-error-container"></div>
+                    <div id="local_upload_chunksize_in_MB_error_container" class="gamb-wp-migrator-error-container"></div>
                     <p class="description">
-                        <?php esc_html__('How much should be copied to Local Storages per attempt. Higher=faster but less reliable.', 'gamb-duplica-wp'); ?>
+                        <?php esc_html__('How much should be copied to Local Storages per attempt. Higher=faster but less reliable.', 'gamb-wp-migrator'); ?>
                         <?php
                         printf(
-                            esc_html__('Default size %1$dMB. Min size %2$dMB.', 'gamb-duplica-wp'),
+                            esc_html__('Default size %1$dMB. Min size %2$dMB.', 'gamb-wp-migrator'),
                             (int) LocalStorage::LOCAL_STORAGE_CHUNK_SIZE_IN_MB,
                             1
                         );

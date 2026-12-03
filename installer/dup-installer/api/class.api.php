@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapURL;
 
 /**
  *  A stub for returning an object

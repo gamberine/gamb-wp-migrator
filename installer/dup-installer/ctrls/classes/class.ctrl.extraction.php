@@ -3,34 +3,34 @@
 /**
  * Extraction class
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Deploy\DupArchive\Daws;
-use GambDuplicaWP\Installer\Core\Deploy\Files\FilterMng;
-use GambDuplicaWP\Installer\Core\Deploy\Files\Filters;
-use GambDuplicaWP\Installer\Core\Deploy\Files\RemoveFiles;
-use GambDuplicaWP\Installer\Core\Deploy\Multisite;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\Log\LogHandler;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Deploy\DupArchive\Daws;
+use GambWPMigrator\Installer\Core\Deploy\Files\FilterMng;
+use GambWPMigrator\Installer\Core\Deploy\Files\Filters;
+use GambWPMigrator\Installer\Core\Deploy\Files\RemoveFiles;
+use GambWPMigrator\Installer\Core\Deploy\Multisite;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\LogHandler;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Shell\Shell;
 
-class GAMB_DUPLICA_WP_Extraction extends AbstractJsonSerializable
+class GAMB_WP_MIGRATOR_Extraction extends AbstractJsonSerializable
 {
     const DUP_FOLDER_NAME               = 'dup-installer';
     const ENGINE_MANUAL                 = 'manual';
@@ -431,7 +431,7 @@ class GAMB_DUPLICA_WP_Extraction extends AbstractJsonSerializable
             case self::ENGINE_DUP:
                 foreach (DUPX_Package::getIndexManager()->iteratePaths(FileIndexManager::LIST_TYPE_DIRS) as $path) {
                     $destPath = DUPX_ArchiveConfig::getInstance()->destFileFromArchiveName($path);
-                    GAMB_DUPLICA_WP_Extraction::setPermsFromParams($destPath);
+                    GAMB_WP_MIGRATOR_Extraction::setPermsFromParams($destPath);
                 }
                 break;
             case self::ENGINE_ZIP_SHELL:
@@ -883,7 +883,7 @@ class GAMB_DUPLICA_WP_Extraction extends AbstractJsonSerializable
                     "archive file path:<br/>" .
                     'The packaged zip file was not found or has become unreadable.' .
                     'Be sure the zip package is in the same directory as the installer file.  ' .
-                    'If you are trying to reinstall a package you can copy the package from the "' . GambDuplicaWP_PRO_SSDIR_NAME . '" ' .
+                    'If you are trying to reinstall a package you can copy the package from the "' . GambWPMigrator_PRO_SSDIR_NAME . '" ' .
                     'directory back up to your root which is the same location as your installer file.'
                 );
             }
@@ -900,7 +900,7 @@ class GAMB_DUPLICA_WP_Extraction extends AbstractJsonSerializable
         $paramsManager = PrmMng::getInstance();
 
         Log::info("********************************************************************************");
-        Log::info('* gamb-duplica-wp: Install-Log');
+        Log::info('* gamb-wp-migrator: Install-Log');
         Log::info('* STEP-1 START @ ' . @date('h:i:s'));
         Log::info('* NOTICE: Do NOT post to public sites or forums!!');
         Log::info("********************************************************************************");

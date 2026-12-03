@@ -2,23 +2,23 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\OneDriveAddon\Models;
+namespace GambWPMigrator\Addons\OneDriveAddon\Models;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\OneDriveAddon\OnedriveAdapter;
-use GambDuplicaWP\Addons\OneDriveAddon\OneDriveStoragePathInfo;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StorageAuthInterface;
-use GambDuplicaWP\Utils\OAuth\TokenEntity;
-use GambDuplicaWP\Utils\OAuth\TokenService;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\OneDriveAddon\OnedriveAdapter;
+use GambWPMigrator\Addons\OneDriveAddon\OneDriveStoragePathInfo;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StorageAuthInterface;
+use GambWPMigrator\Utils\OAuth\TokenEntity;
+use GambWPMigrator\Utils\OAuth\TokenService;
 use Exception;
 
 class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterface
@@ -136,7 +136,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
      */
     public static function getStypeIcon()
     {
-        $imgUrl = GambDuplicaWP_PRO_IMG_URL . '/onedrive.svg';
+        $imgUrl = GambWPMigrator_PRO_IMG_URL . '/onedrive.svg';
         return '<img src="' . esc_url($imgUrl) . '" class="dup-storage-icon" alt="' . esc_attr(static::getStypeName()) . '" />';
     }
 
@@ -147,7 +147,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
      */
     public static function getStypeName()
     {
-        return __('OneDrive', 'gamb-duplica-wp');
+        return __('OneDrive', 'gamb-wp-migrator');
     }
 
     /**
@@ -158,7 +158,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     public function getLocationString()
     {
         if (!$this->isAuthorized()) {
-            return __("Not Authenticated", "gamb-duplica-wp");
+            return __("Not Authenticated", "gamb-wp-migrator");
         } else {
             return $this->config['storage_folder_web_url'];
         }
@@ -203,7 +203,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
             return '';
         }
 
-        return esc_html__('OneDrive requires the PHP CURL extension enabled.', 'gamb-duplica-wp');
+        return esc_html__('OneDrive requires the PHP CURL extension enabled.', 'gamb-wp-migrator');
     }
 
     /**
@@ -253,7 +253,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
      */
     public function getUploadChunkTimeout()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         return (int) ($global->php_max_worker_time_in_sec <= 0 ? 0 :  $global->php_max_worker_time_in_sec * SECONDS_IN_MICROSECONDS);
     }
 
@@ -268,7 +268,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     {
         try {
             if (($refreshToken = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'auth_code')) === '') {
-                throw new Exception(__('Authorization code is empty', 'gamb-duplica-wp'));
+                throw new Exception(__('Authorization code is empty', 'gamb-wp-migrator'));
             }
 
             $this->name                     = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'name', '');
@@ -280,7 +280,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
 
             $token = (new TokenEntity(self::getSType(), ['refresh_token' => $refreshToken]));
             if (! $token->refresh(true)) {
-                throw new Exception(__('Failed to fetch information from OneDrive. Make sure the token is valid.', 'gamb-duplica-wp'));
+                throw new Exception(__('Failed to fetch information from OneDrive. Make sure the token is valid.', 'gamb-wp-migrator'));
             }
 
             $this->config['access_token']   = $token->getAccessToken();
@@ -290,7 +290,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
             $this->config['authorized']     = true;
 
 
-            GAMB_DUPLICA_WP_Log::traceObject("OneDrive App folder: ", $storageFolder = $this->getOneDriveStorageFolder());
+            GAMB_WP_MIGRATOR_Log::traceObject("OneDrive App folder: ", $storageFolder = $this->getOneDriveStorageFolder());
 
             if (! $storageFolder) {
                 throw new Exception("Failed to fetch information from OneDrive. Make sure the token is valid.");
@@ -300,12 +300,12 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
             $this->config['storage_folder_id']      = $storageFolder->id;
             $this->config['storage_folder_web_url'] = $storageFolder->webUrl;
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Problem authorizing OneDrive access token msg: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Problem authorizing OneDrive access token msg: " . $e->getMessage());
             $message = $e->getMessage();
             return false;
         }
 
-        $message = __('OneDrive is connected successfully and Storage Provider Updated.', 'gamb-duplica-wp');
+        $message = __('OneDrive is connected successfully and Storage Provider Updated.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -319,7 +319,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     public function revokeAuthorization(&$message = ''): bool
     {
         if (!$this->isAuthorized()) {
-            $message = __('Onedrive isn\'t authorized.', 'gamb-duplica-wp');
+            $message = __('Onedrive isn\'t authorized.', 'gamb-wp-migrator');
             return true;
         }
 
@@ -332,7 +332,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
         $this->config['storage_folder_web_url'] = '';
         $this->config['authorized']             = false;
 
-        $message = __('Onedrive is disconnected successfully.', 'gamb-duplica-wp');
+        $message = __('Onedrive is disconnected successfully.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -433,7 +433,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
         }
 
         $message = sprintf(
-            __('OneDrive Storage Updated.', 'gamb-duplica-wp'),
+            __('OneDrive Storage Updated.', 'gamb-wp-migrator'),
             $this->getStorageFolder()
         );
         return true;
@@ -469,13 +469,13 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
         $adapter = $this->getAdapter();
 
         if (! $adapter->isValid()) {
-            GAMB_DUPLICA_WP_Log::trace("OneDrive adapter is not valid, can't get storage folder.");
+            GAMB_WP_MIGRATOR_Log::trace("OneDrive adapter is not valid, can't get storage folder.");
             return false;
         }
 
         if (!$this->config['storage_folder_id']) {
             if (! $adapter->initialize($error)) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to initialize OneDrive adapter: $error");
+                GAMB_WP_MIGRATOR_Log::trace("Failed to initialize OneDrive adapter: $error");
                 return false;
             }
             $folder                            = $adapter->getPathInfo('/');
@@ -496,17 +496,17 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     protected function getAdapter()
     {
         if (!$this->adapter) {
-            $global        = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global        = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             $token         = $this->getTokenFromConfig();
             $this->adapter = new OneDriveAdapter(
                 $token,
                 $this->config['storage_folder'],
                 $this->config['storage_folder_id'],
                 !$global->ssl_disableverify,
-                ($global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH)
+                ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH)
             );
             if (! $this->adapter->initialize($error)) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to initialize OneDrive adapter: $error");
+                GAMB_WP_MIGRATOR_Log::trace("Failed to initialize OneDrive adapter: $error");
             }
         }
         return $this->adapter;
@@ -549,7 +549,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {
@@ -567,7 +567,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
     protected static function getDefaultSettings()
     {
         return [
-            'onedrive_upload_chunksize_in_kb'   => GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB,
+            'onedrive_upload_chunksize_in_kb'   => GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB,
             'onedrive_download_chunksize_in_kb' => self::DEFAULT_DOWNLOAD_CHUNK_SIZE_IN_KB,
         ];
     }
@@ -582,7 +582,7 @@ class OneDriveStorage extends AbstractStorageEntity implements StorageAuthInterf
         TplMng::getInstance()->render(
             'onedriveaddon/configs/global_options',
             [
-                'uploadChunkSize'   => $dGlobal->getVal('onedrive_upload_chunksize_in_kb', GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB),
+                'uploadChunkSize'   => $dGlobal->getVal('onedrive_upload_chunksize_in_kb', GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB),
                 'downloadChunkSize' => $dGlobal->getVal('onedrive_download_chunksize_in_kb', self::DEFAULT_DOWNLOAD_CHUNK_SIZE_IN_KB),
             ]
         );

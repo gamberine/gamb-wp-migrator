@@ -12,7 +12,7 @@ if ($archiveConfig->brand['isDefault']) :
     ?>
 <p class="text-center margin-top-2 margin-bottom-2">
     <b>
-        Next time try "<a target='_blank' href='https://gamb-duplica-wp.com/how-to-migrate-wordpress-site/'>
+        Next time try "<a target='_blank' href='https://gamb-wp-migrator.com/how-to-migrate-wordpress-site/'>
             Drag and Drop
         </a>" 
         for a rapid install! 

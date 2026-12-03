@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Recovery;
+namespace GambWPMigrator\Package\Recovery;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Package\Recovery\RecoveryStatus;
-use GambDuplicaWP\Utils\PHPExecCheck;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Package\Recovery\RecoveryStatus;
+use GambWPMigrator\Utils\PHPExecCheck;
 use Error;
 use Exception;
 
 class RecoveryPackage extends BackupPackage
 {
     const MAX_PACKAGES_LIST         = 50;
-    const OPTION_RECOVER_PACKAGE_ID = 'gamb-duplica-wp_pro_recover_point';
+    const OPTION_RECOVER_PACKAGE_ID = 'gamb-wp-migrator_pro_recover_point';
     const OUT_TO_HOURS_LIMIT        = 43200; // Seconds in 12 hours
 
     /** @var ?array<int, array{id: int, created: string, nameHash: string, name: string}> */
@@ -82,18 +82,18 @@ class RecoveryPackage extends BackupPackage
         if ($this->package->Archive->hasWpCoreFolderFiltered()) {
             $failMessage = __(
                 'The Backup is missing WordPress core folder(s)! It must include wp-admin, wp-content, wp-includes, uploads, plugins, and themes folders.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             return false;
         }
 
         if ($this->info->mu_mode !== 0 && $this->info->mu_is_filtered) {
-            $failMessage = __('The Backup is missing some subsites.', 'gamb-duplica-wp');
+            $failMessage = __('The Backup is missing some subsites.', 'gamb-wp-migrator');
             return false;
         }
 
         if ($this->info->dbInfo->tablesBaseCount != $this->info->dbInfo->tablesFinalCount) {
-            $failMessage = __('The Backup is missing some of the site tables.', 'gamb-duplica-wp');
+            $failMessage = __('The Backup is missing some of the site tables.', 'gamb-wp-migrator');
             return false;
         }
 
@@ -119,9 +119,9 @@ class RecoveryPackage extends BackupPackage
     {
         switch ($this->getPathMode()) {
             case self::PATH_MODE_BACKUP:
-                return GambDuplicaWP_PRO_PATH_RECOVER;
+                return GambWPMigrator_PRO_PATH_RECOVER;
             case self::PATH_MODE_CUSTOM:
-                return GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath();
+                return GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath();
             case self::PATH_MODE_BRIDGE:
             case self::PATH_MODE_HOME:
             case self::PATH_MODE_CLASSIC:
@@ -140,9 +140,9 @@ class RecoveryPackage extends BackupPackage
     {
         switch ($this->getPathMode()) {
             case self::PATH_MODE_BACKUP:
-                return GambDuplicaWP_PRO_URL_RECOVER;
+                return GambWPMigrator_PRO_URL_RECOVER;
             case self::PATH_MODE_CUSTOM:
-                return GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomURL();
+                return GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomURL();
             case self::PATH_MODE_BRIDGE:
             case self::PATH_MODE_HOME:
             case self::PATH_MODE_CLASSIC:
@@ -162,7 +162,7 @@ class RecoveryPackage extends BackupPackage
     public static function isRecoverPath($path)
     {
         $result = preg_match(
-            '/[\/]' . preg_quote(GambDuplicaWP_PRO_SSDIR_NAME, '/') . '[\/]' . preg_quote(GambDuplicaWP_PRO_RECOVER_DIR_NAME, '/') . '[\/]/',
+            '/[\/]' . preg_quote(GambWPMigrator_PRO_SSDIR_NAME, '/') . '[\/]' . preg_quote(GambWPMigrator_PRO_RECOVER_DIR_NAME, '/') . '[\/]/',
             $path
         );
         return ($result === 1);
@@ -208,17 +208,17 @@ class RecoveryPackage extends BackupPackage
     protected static function getInitRecoverPackageById($packageId)
     {
         try {
-            if (!($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId))) {
+            if (!($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId))) {
                 throw new Exception('Invalid packag id');
             }
 
-            if (($archivePath = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive)) == false) {
+            if (($archivePath = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive)) == false) {
                 throw new Exception('Archive file not found');
             }
 
             $result = new self($archivePath, $package);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace('ERROR ON RECOVER PACKAGE ID, msg:' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace('ERROR ON RECOVER PACKAGE ID, msg:' . $e->getMessage());
             return false;
         }
 
@@ -286,8 +286,8 @@ class RecoveryPackage extends BackupPackage
 
         if (($recoverPackageId = get_option(self::OPTION_RECOVER_PACKAGE_ID)) !== false) {
             delete_option(self::OPTION_RECOVER_PACKAGE_ID);
-            $package = GAMB_DUPLICA_WP_Package::get_by_id($recoverPackageId);
-            if ($package instanceof GAMB_DUPLICA_WP_Package) {
+            $package = GAMB_WP_MIGRATOR_Package::get_by_id($recoverPackageId);
+            if ($package instanceof GAMB_WP_MIGRATOR_Package) {
                 $package->save();
             }
         }
@@ -341,7 +341,7 @@ class RecoveryPackage extends BackupPackage
                 throw new Exception('Can\'t update ' . self::OPTION_RECOVER_PACKAGE_ID . ' option');
             }
 
-            $package = GAMB_DUPLICA_WP_Package::get_by_id($id);
+            $package = GAMB_WP_MIGRATOR_Package::get_by_id($id);
             $package ->save();
         } catch (Exception | Error $e) {
             delete_option(self::OPTION_RECOVER_PACKAGE_ID);
@@ -360,11 +360,11 @@ class RecoveryPackage extends BackupPackage
      */
     public static function cleanFolder($removeArchive = false): bool
     {
-        $customFolder = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath();
+        $customFolder = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath();
         if (strlen($customFolder) > 0) {
             $path = $customFolder;
         } else {
-            $path = GambDuplicaWP_PRO_PATH_RECOVER;
+            $path = GambWPMigrator_PRO_PATH_RECOVER;
         }
 
         if (!file_exists($path) && !wp_mkdir_p($path)) {
@@ -382,17 +382,17 @@ class RecoveryPackage extends BackupPackage
      */
     protected static function getNotExecPhpErrorMessage()
     {
-        $customFolder = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath();
+        $customFolder = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath();
         if (strlen($customFolder) > 0) {
             $path = $customFolder;
         } else {
-            $path = GambDuplicaWP_PRO_PATH_RECOVER;
+            $path = GambWPMigrator_PRO_PATH_RECOVER;
         }
 
         return sprintf(
             __(
-                'gamb-duplica-wp can\'t set Recovery Point because on this Server it isn\'t possible to determine the installer path %s',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator can\'t set Recovery Point because on this Server it isn\'t possible to determine the installer path %s',
+                'gamb-wp-migrator'
             ),
             $path
         );
@@ -402,11 +402,11 @@ class RecoveryPackage extends BackupPackage
      * Determine possible path for installer.
      * If is none the installer can't be executed
      *
-     * @return string can be gamb-duplica-wp, home, none
+     * @return string can be gamb-wp-migrator, home, none
      */
     protected function getPathMode(): string
     {
-        if (strlen(GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath()) > 0) {
+        if (strlen(GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath()) > 0) {
             return self::PATH_MODE_CUSTOM;
         }
         return (self::isPathBackupAvailable() ? self::PATH_MODE_BACKUP : self::PATH_MODE_NONE);
@@ -423,7 +423,7 @@ class RecoveryPackage extends BackupPackage
     {
         if (is_null(self::$recoveablesPackages) || $reset) {
             self::$recoveablesPackages = [];
-            GAMB_DUPLICA_WP_Package::by_status_callback(
+            GAMB_WP_MIGRATOR_Package::by_status_callback(
                 [
                     self::class,
                     'recoverablePackageCheck',
@@ -431,7 +431,7 @@ class RecoveryPackage extends BackupPackage
                 [
                     [
                         'op'     => '>=',
-                        'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                        'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                     ],
                 ],
                 self::MAX_PACKAGES_LIST,
@@ -459,8 +459,8 @@ class RecoveryPackage extends BackupPackage
             return true;
         }
 
-        $recoverPackage = GAMB_DUPLICA_WP_Package::get_by_id($recoverPackageId);
-        if (!$recoverPackage instanceof GAMB_DUPLICA_WP_Package) {
+        $recoverPackage = GAMB_WP_MIGRATOR_Package::get_by_id($recoverPackageId);
+        if (!$recoverPackage instanceof GAMB_WP_MIGRATOR_Package) {
             return false;
         }
 
@@ -499,11 +499,11 @@ class RecoveryPackage extends BackupPackage
     /**
      * Check if Backup is recoverable
      *
-     * @param GAMB_DUPLICA_WP_Package $package Backup to check
+     * @param GAMB_WP_MIGRATOR_Package $package Backup to check
      *
      * @return bool true if is added
      */
-    public static function recoverablePackageCheck(GAMB_DUPLICA_WP_Package $package): bool
+    public static function recoverablePackageCheck(GAMB_WP_MIGRATOR_Package $package): bool
     {
         $status = new RecoveryStatus($package);
         if (!$status->isRecoveable()) {
@@ -526,12 +526,12 @@ class RecoveryPackage extends BackupPackage
      */
     public static function removeRecoveryFolder()
     {
-        if (file_exists(GambDuplicaWP_PRO_PATH_RECOVER)) {
-            SnapIO::rrmdir(GambDuplicaWP_PRO_PATH_RECOVER);
+        if (file_exists(GambWPMigrator_PRO_PATH_RECOVER)) {
+            SnapIO::rrmdir(GambWPMigrator_PRO_PATH_RECOVER);
         }
 
-        if (strlen(GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath()) > 0) {
-            $customFolder = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath();
+        if (strlen(GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath()) > 0) {
+            $customFolder = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath();
             if (file_exists($customFolder)) {
                 SnapIO::rrmdir($customFolder);
             }

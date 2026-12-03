@@ -2,19 +2,19 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 use Exception;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use VendorGambDuplicaWP\Aws\S3\S3Client;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use VendorGambDuplicaWP\Aws\Handler\GuzzleV6\GuzzleHandler;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use VendorGambWPMigrator\Aws\S3\S3Client;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use VendorGambWPMigrator\Aws\Handler\GuzzleV6\GuzzleHandler;
 
 /**
  * Description of cls-ftp-chunker
@@ -227,27 +227,27 @@ class S3StorageAdapter extends AbstractStorageAdapter
     private function isConnectionInfoValid(&$errorMsg = ''): bool
     {
         if (strlen($this->accessKey) === 0) {
-            $errorMsg = __('Access key is empty', 'gamb-duplica-wp');
+            $errorMsg = __('Access key is empty', 'gamb-wp-migrator');
             return false;
         }
 
         if (strlen($this->secretKey) === 0) {
-            $errorMsg = __('Secret key is empty', 'gamb-duplica-wp');
+            $errorMsg = __('Secret key is empty', 'gamb-wp-migrator');
             return false;
         }
 
         if (strlen($this->region) === 0) {
-            $errorMsg = __('Region is empty', 'gamb-duplica-wp');
+            $errorMsg = __('Region is empty', 'gamb-wp-migrator');
             return false;
         }
 
         if (strlen($this->bucket) === 0) {
-            $errorMsg = __('Bucket is empty', 'gamb-duplica-wp');
+            $errorMsg = __('Bucket is empty', 'gamb-wp-migrator');
             return false;
         }
 
         if (strlen($this->root) === 0) {
-            $errorMsg = __('Root path is empty', 'gamb-duplica-wp');
+            $errorMsg = __('Root path is empty', 'gamb-wp-migrator');
             return false;
         }
 

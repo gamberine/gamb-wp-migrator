@@ -5,39 +5,39 @@
  *
  * Name: WP-CLI Addon
  * Version: 1
- * Author: gamb-duplica-wp
+ * Author: gamb-wp-migrator
  * Author URI: http://snapcreek.com
  *
  * PHP version 7.4
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Plugin
- * @author    gamb-duplica-wp
+ * @author    gamb-wp-migrator
  * @copyright 2011-2024  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @version   GIT: $Id$
- * @link      https://gamb-duplica-wp.com/
+ * @link      https://gamb-wp-migrator.com/
  */
 
-namespace GambDuplicaWP\Addons\WpCliAddon;
+namespace GambWPMigrator\Addons\WpCliAddon;
 
 /**
  * Version Pro Base addon class
  *
- * @category gamb-duplica-wp
+ * @category gamb-wp-migrator
  * @package  Plugin
  * @author   Snapcreek <admin@snapcreek.com>
  * @license  https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @link     http://snapcreek.com
  */
-class WpCliAddon extends \GambDuplicaWP\Core\Addons\AbstractAddonCore
+class WpCliAddon extends \GambWPMigrator\Core\Addons\AbstractAddonCore
 {
     /**
      * @return void
      */
     public function init()
     {
-        $cli = new GambDuplicaWPCli();
+        $cli = new GambWPMigratorCli();
     }
 
     /**

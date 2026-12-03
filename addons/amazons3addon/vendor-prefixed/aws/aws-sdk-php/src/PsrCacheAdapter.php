@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 class PsrCacheAdapter implements CacheInterface
 {
     /** @var CacheItemPoolInterface */

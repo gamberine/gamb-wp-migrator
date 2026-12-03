@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,16 +9,16 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Utils\LockUtil;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Utils\LockUtil;
 
-$global  = GAMB_DUPLICA_WP_Global_Entity::getInstance();
-$sglobal = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+$global  = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+$sglobal = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
 
 $max_execution_time    = ini_get("max_execution_time");
 $max_execution_time    = empty($max_execution_time) ? 30 : $max_execution_time;
@@ -32,12 +32,12 @@ if ($max_worker_cap_in_sec > 180) {
 <div class="dup-accordion-wrapper display-separators close" >
     <div class="accordion-header" >
         <h3 class="title">
-            <?php esc_html_e("Advanced", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Advanced", 'gamb-wp-migrator'); ?>
         </h3>
     </div>
     <div class="accordion-content">
         <label class="lbl-larger">
-            <?php esc_html_e("Thread Lock", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Thread Lock", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -49,7 +49,7 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->lock_mode, LockUtil::LOCK_MODE_FILE); ?> 
             >
             <label for="lock_mode_flock">
-                <?php esc_html_e("File", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("File", 'gamb-wp-migrator'); ?>
             </label>&nbsp;
             <input 
                 type="radio" 
@@ -60,12 +60,12 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->lock_mode, LockUtil::LOCK_MODE_SQL); ?> 
             >
             <label for="lock_mode_sql">
-                <?php esc_html_e("SQL", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("SQL", 'gamb-wp-migrator'); ?>
             </label>&nbsp;
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e("Max Worker Time", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Max Worker Time", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -80,25 +80,25 @@ if ($max_worker_cap_in_sec > 180) {
                 value="<?php echo (int) $global->php_max_worker_time_in_sec; ?>" 
             >&nbsp;
             <span>
-                <?php esc_html_e('Seconds', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Seconds', 'gamb-wp-migrator'); ?>
             </span>
-            <div id="php_max_worker_time_in_sec_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="php_max_worker_time_in_sec_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
                 <?php
                 esc_html_e(
                     'This setting controls how long each processing chunk can run. A lower value makes the process more reliable but slower.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 ?><br/>
                 <?php
                 esc_html_e(
                     "Try a low value (30 seconds or lower) if the build fails with the recommended setting.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </p>
         </div>
         <label class="lbl-larger">
-            <?php esc_html_e("Ajax", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Ajax", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -110,7 +110,7 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->ajax_protocol, 'admin'); ?> 
             >
             <label for="ajax_protocol_1">
-                <?php esc_html_e("Auto", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Auto", 'gamb-wp-migrator'); ?>
             </label> &nbsp;
             <input 
                 type="radio" 
@@ -121,7 +121,7 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->ajax_protocol == 'http'); ?> 
             >
             <label for="ajax_protocol_2">
-                <?php esc_html_e("HTTP", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("HTTP", 'gamb-wp-migrator'); ?>
             </label> &nbsp;
             <input 
                 type="radio" 
@@ -132,7 +132,7 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->ajax_protocol == 'https'); ?> 
             >
             <label for="ajax_protocol_3">
-                <?php esc_html_e("HTTPS", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("HTTPS", 'gamb-wp-migrator'); ?>
             </label> &nbsp;
             <input 
                 type="radio" 
@@ -143,26 +143,26 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->ajax_protocol, 'custom'); ?> 
             >
             <label for="ajax_protocol_4">
-                <?php esc_html_e("Custom URL", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Custom URL", 'gamb-wp-migrator'); ?>
             </label> <br/>
             <input 
                 type="<?php echo ($global->ajax_protocol == 'custom' ? 'text' : 'hidden'); ?>" 
                 id="custom_ajax_url" 
                 name="custom_ajax_url" 
                 class="width-xlarge"
-                placeholder="<?php esc_attr_e('Consult support before changing.', 'gamb-duplica-wp'); ?>" 
+                placeholder="<?php esc_attr_e('Consult support before changing.', 'gamb-wp-migrator'); ?>"
                 value="<?php echo esc_url($global->custom_ajax_url); ?>" 
             > 
             <span id="custom_ajax_url_error" class="alert-color" >
-                <?php esc_html_e("Bad URL!", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Bad URL!", 'gamb-wp-migrator'); ?>
             </span>
             <p class="description">
-                <?php esc_html_e("Used to kick off build worker. Only change if Backups get stuck at the start of a build.", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Used to kick off build worker. Only change if Backups get stuck at the start of a build.", 'gamb-wp-migrator'); ?>
             </p>
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e('Root path', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Root path', 'gamb-wp-migrator') ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -170,7 +170,7 @@ if ($max_worker_cap_in_sec > 180) {
                 name="homepath_as_abspath" 
                 id="homepath_as_abspath" 
                 class="margin-0"
-                <?php disabled(GAMB_DUPLICA_WP_Archive::isAbspathHomepathEquivalent()); ?> 
+                <?php disabled(GAMB_WP_MIGRATOR_Archive::isAbspathHomepathEquivalent()); ?>
                 <?php checked($global->homepath_as_abspath); ?> 
                 value="1" 
             > 
@@ -180,17 +180,17 @@ if ($max_worker_cap_in_sec > 180) {
                         esc_html_x(
                             'Use ABSPATH %s as root path.',
                             '%s represents the ABSPATH surrounded with bold (<b>) tags',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
-                        '<b>' . esc_html(GAMB_DUPLICA_WP_Archive::getArchiveListPaths('abs')) . '</b>'
+                        '<b>' . esc_html(GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('abs')) . '</b>'
                     );
                     ?>
                 <br>
             </label>
             <p class="description">
                 <?php
-                if (GAMB_DUPLICA_WP_Archive::isAbspathHomepathEquivalent()) {
-                    esc_html_e('Abspath and home path are equivalent so this option is disabled', 'gamb-duplica-wp');
+                if (GAMB_WP_MIGRATOR_Archive::isAbspathHomepathEquivalent()) {
+                    esc_html_e('Abspath and home path are equivalent so this option is disabled', 'gamb-wp-migrator');
                 } else {
                     ?>
                     <?php
@@ -198,14 +198,14 @@ if ($max_worker_cap_in_sec > 180) {
                             esc_html_x(
                                 'In this installation the default root path is %s.',
                                 '%s represents the root path surrounded with bold (<b>) tags',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ),
                             '<b>' . esc_html(SnapIO::safePathUntrailingslashit(get_home_path(), true)) . '</b>'
                         ); ?><br>
                     <?php
                     esc_html_e(
                         'The path of the WordPress core is different. Activate this option if you want to consider ABSPATH as root path.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                 }
                 ?>
@@ -214,7 +214,7 @@ if ($max_worker_cap_in_sec > 180) {
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e('Scan File Checks', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Scan File Checks', 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -225,21 +225,21 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->skip_archive_scan); ?> 
             >
             <label for="_skip_archive_scan">
-                <?php esc_html_e("Skip", 'gamb-duplica-wp') ?> 
+                <?php esc_html_e("Skip", 'gamb-wp-migrator') ?>
             </label><br/>
             <p class="description">
                 <?php
                 esc_html_e(
                     'If enabled all files check on scan will be skipped before Backup creation. 
                     In some cases, this option can be beneficial if the scan process is having issues running or returning errors.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 ?>
             </p>
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e('Client-side Kickoff', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Client-side Kickoff', 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -250,15 +250,15 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->clientside_kickoff); ?> 
             />
             <label for="_clientside_kickoff">
-                <?php esc_html_e("Enabled", 'gamb-duplica-wp') ?> 
+                <?php esc_html_e("Enabled", 'gamb-wp-migrator') ?>
             </label><br/>
             <p class="description">
-                <?php esc_html_e('Initiate Backup build from client. Only check this if instructed to by gamb-duplica-wp support.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Initiate Backup build from client. Only check this if instructed to by gamb-wp-migrator support.', 'gamb-wp-migrator'); ?>
             </p>
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e("Password-Protected Access", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Password-Protected Access", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -270,20 +270,20 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php checked($global->basic_auth_enabled); ?> 
             >
             <label for="_basic_auth_enabled">
-                <?php esc_html_e("Enabled", 'gamb-duplica-wp') ?> 
+                <?php esc_html_e("Enabled", 'gamb-wp-migrator') ?>
             </label>
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                data-tooltip-title="<?php esc_attr_e("HTTP Basic authentication", 'gamb-duplica-wp'); ?>"
+                data-tooltip-title="<?php esc_attr_e("HTTP Basic authentication", 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php esc_attr_e(
-                    "When HTTP Basic authentication is applied gamb-duplica-wp needs to attach the login credentials to each request to the server.
+                    "When HTTP Basic authentication is applied gamb-wp-migrator needs to attach the login credentials to each request to the server.
                         This is required for the build process to work properly. If you see a browser popup login window when accessing the admin area, 
                         then basic authentication should be enabled. If you are not sure, please consult your hosting provider.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>"></i>
             <div id="dup-basic-auth-login-wrapper">
                 <input 
                     autocomplete="off" 
-                    placeholder="<?php esc_attr_e('User', 'gamb-duplica-wp'); ?>" 
+                    placeholder="<?php esc_attr_e('User', 'gamb-wp-migrator'); ?>"
                     type="text"
                     name="basic_auth_user" 
                     id="basic_auth_user" 
@@ -295,7 +295,7 @@ if ($max_worker_cap_in_sec > 180) {
                     <input 
                         id="auth_password" 
                         autocomplete="off" 
-                        placeholder="<?php esc_attr_e('Password', 'gamb-duplica-wp'); ?>" 
+                        placeholder="<?php esc_attr_e('Password', 'gamb-wp-migrator'); ?>"
                         type="password" 
                         name="basic_auth_password" 
                         id="basic_auth_password" 
@@ -312,13 +312,13 @@ if ($max_worker_cap_in_sec > 180) {
                 <?php esc_html_e(
                     'Enable this function and provide username and password in case Backup creation error. 
                     Essential for making authorized HTTP requests in a server protected folder.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </p>
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e("Local Installer Name", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Local Installer Name", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <input 
@@ -331,9 +331,9 @@ if ($max_worker_cap_in_sec > 180) {
                 data-parsley-minlength="10"
                 data-parsley-errors-container="#installer_base_name_error_container" 
             />
-            <div id="installer_base_name_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="installer_base_name_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('The base name of the installer file. Only change if host prevents using installer.php', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('The base name of the installer file. Only change if host prevents using installer.php', 'gamb-wp-migrator'); ?>
             </p>
         </div>
     </div>

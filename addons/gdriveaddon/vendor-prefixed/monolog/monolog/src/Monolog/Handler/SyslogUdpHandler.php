@@ -9,12 +9,12 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
 use DateTimeInterface;
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\Handler\SyslogUdp\UdpSocket;
-use VendorGambDuplicaWP\Monolog\Utils;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Handler\SyslogUdp\UdpSocket;
+use VendorGambWPMigrator\Monolog\Utils;
 /**
  * A Handler for logging to a remote syslogd server.
  *

@@ -1,38 +1,38 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
 $blur = $tplData['blur'];
-/** @var GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = $tplData['template'];
 
-if (($templateList = GAMB_DUPLICA_WP_Package_Template_Entity::getAll()) === false) {
+if (($templateList = GAMB_WP_MIGRATOR_Package_Template_Entity::getAll()) === false) {
     $templateList = [];
 }
 $tplOptGrouped = [
     'general'  => [
-        'label'   => __("General Templates", 'gamb-duplica-wp'),
+        'label'   => __("General Templates", 'gamb-wp-migrator'),
         'options' => [],
     ],
     'existing' => [
-        'label'   => __("Existing Templates", 'gamb-duplica-wp'),
+        'label'   => __("Existing Templates", 'gamb-wp-migrator'),
         'options' => [],
     ],
 ];
@@ -42,7 +42,7 @@ foreach ($templateList as $copyTemplate) {
         continue;
     }
     if ($copyTemplate->is_manual) {
-        $tplOptGrouped['general']['options'][$copyTemplate->getId()] = __("Active Build Settings", 'gamb-duplica-wp');
+        $tplOptGrouped['general']['options'][$copyTemplate->getId()] = __("Active Build Settings", 'gamb-wp-migrator');
     } elseif ($copyTemplate->is_default) {
         $tplOptGrouped['general']['options'][$copyTemplate->getId()] = $copyTemplate->name;
     } else {
@@ -77,7 +77,7 @@ $template = $tplData['template'];
             <?php disabled($countCopyList, 0); ?>
         >
             <option value="-1" selected="selected" disabled="true">
-                <?php esc_html_e('Copy From', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Copy From', 'gamb-wp-migrator'); ?>
             </option>
             <?php foreach ($tplOptGrouped as $groupKey => $group) {
                 if (empty($group['options'])) {
@@ -92,14 +92,14 @@ $template = $tplData['template'];
                 </optgroup>
             <?php } ?>
         </select>
-        <input type="submit" class="button hollow secondary small action" value="<?php esc_html_e("Apply", 'gamb-duplica-wp') ?>">
+        <input type="submit" class="button hollow secondary small action" value="<?php esc_html_e("Apply", 'gamb-wp-migrator') ?>">
         <span class="separator"></span>
         <a 
             href="<?php echo esc_url($templateListURL); ?>" 
             class="button hollow secondary small dup-goto-templates-btn"
-            title="<?php esc_attr_e('Back to Template list.', 'gamb-duplica-wp'); ?>"
+            title="<?php esc_attr_e('Back to Template list.', 'gamb-wp-migrator'); ?>"
         > 
-            <i class="far fa-clone"></i> <?php esc_html_e('Templates', 'gamb-duplica-wp'); ?>
+            <i class="far fa-clone"></i> <?php esc_html_e('Templates', 'gamb-wp-migrator'); ?>
         </a>
     </div>
 </form>

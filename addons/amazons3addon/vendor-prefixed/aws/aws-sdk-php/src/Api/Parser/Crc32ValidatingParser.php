@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 /**
  * @internal Decorates a parser and validates the x-amz-crc32 header.
  */

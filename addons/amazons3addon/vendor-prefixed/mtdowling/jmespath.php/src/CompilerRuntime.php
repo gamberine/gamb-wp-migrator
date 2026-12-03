@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
 /**
  * Compiles JMESPath expressions to PHP source code and executes it.

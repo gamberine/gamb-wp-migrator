@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Package;
+namespace GambWPMigrator\Package;
 
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Schedule_Entity;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
 
 class NameFormat
 {
@@ -149,7 +149,7 @@ class NameFormat
         if (strpos($parsed, '%templatename%') !== false) {
             $templateName = '';
             if ($this->templateId > 0) {
-                $template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($this->templateId);
+                $template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($this->templateId);
                 if ($template !== false) {
                     $templateName = $template->name;
                 }
@@ -160,7 +160,7 @@ class NameFormat
         if (strpos($parsed, '%schedulename%') !== false) {
             $scheduleName = '';
             if ($this->scheduleId > 0) {
-                $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($this->scheduleId);
+                $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($this->scheduleId);
                 if ($schedule !== false) {
                     $scheduleName = $schedule->name;
                 }
@@ -181,16 +181,16 @@ class NameFormat
     public static function getTagsDescriptions()
     {
         return [
-            'year'         => __('Backup Year', 'gamb-duplica-wp'),
-            'month'        => __('Backup Month', 'gamb-duplica-wp'),
-            'day'          => __('Backup Day', 'gamb-duplica-wp'),
-            'hour'         => __('Backup Hour', 'gamb-duplica-wp'),
-            'minute'       => __('Backup Minute', 'gamb-duplica-wp'),
-            'second'       => __('Backup Second', 'gamb-duplica-wp'),
-            'domain'       => __('Site Domain', 'gamb-duplica-wp'),
-            'sitetitle'    => __('Site Title', 'gamb-duplica-wp'),
-            'templatename' => __('Backup Template Name', 'gamb-duplica-wp'),
-            'schedulename' => __('Backup Schedule Name', 'gamb-duplica-wp'),
+            'year'         => __('Backup Year', 'gamb-wp-migrator'),
+            'month'        => __('Backup Month', 'gamb-wp-migrator'),
+            'day'          => __('Backup Day', 'gamb-wp-migrator'),
+            'hour'         => __('Backup Hour', 'gamb-wp-migrator'),
+            'minute'       => __('Backup Minute', 'gamb-wp-migrator'),
+            'second'       => __('Backup Second', 'gamb-wp-migrator'),
+            'domain'       => __('Site Domain', 'gamb-wp-migrator'),
+            'sitetitle'    => __('Site Title', 'gamb-wp-migrator'),
+            'templatename' => __('Backup Template Name', 'gamb-wp-migrator'),
+            'schedulename' => __('Backup Schedule Name', 'gamb-wp-migrator'),
         ];
     }
 }

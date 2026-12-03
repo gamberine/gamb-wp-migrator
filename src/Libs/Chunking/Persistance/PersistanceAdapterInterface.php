@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Chunking\Persistance;
+namespace GambWPMigrator\Libs\Chunking\Persistance;
 
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
 
 /**
  * Interface for the class that needs to maintain the presence of the chunk manger

@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\CredentialSource;
+namespace VendorGambWPMigrator\Google\Auth\CredentialSource;
 
-use VendorGambDuplicaWP\Google\Auth\ExternalAccountCredentialSourceInterface;
+use VendorGambWPMigrator\Google\Auth\ExternalAccountCredentialSourceInterface;
 use InvalidArgumentException;
 use UnexpectedValueException;
 /**

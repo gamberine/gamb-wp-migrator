@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var LocalStorage $storage
  */
@@ -31,9 +31,9 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr valign="top">
     <th scope="row">
-        <?php $home_path = GambDuplicaWP_pro_get_home_path(); ?>
+        <?php $home_path = GambWPMigrator_pro_get_home_path(); ?>
         <label onclick="jQuery('#_local_storage_folder').val('<?php echo esc_js($home_path); ?>')">
-        <?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?>
         </label>
     </th>
     <td>
@@ -50,15 +50,15 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 value="<?php echo esc_attr($storageFolder); ?>" 
             >
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color margin-left-1"
-                data-tooltip-title="<?php esc_attr_e('Server storage folder', 'gamb-duplica-wp'); ?>" 
+                data-tooltip-title="<?php esc_attr_e('Server storage folder', 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php $tplMng->renderEscAttr('admin_pages/storages/configs/local_storage_folder_tooltip'); ?>">
             </i>
         </div>
-        <div id="_local_storage_folder_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="_local_storage_folder_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="local_filter_protection"><?php esc_html_e("Filter Protection", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="local_filter_protection"><?php esc_html_e("Filter Protection", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -68,7 +68,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 onchange="DupPro.Storage.LocalFilterToggle()"
             >
             <label for="_local_filter_protection">
-            <?php esc_html_e("Filter the Storage Folder (recommended)", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Filter the Storage Folder (recommended)", 'gamb-wp-migrator'); ?>
             </label>
         </div>
         <div style="padding-top:6px">
@@ -76,7 +76,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 <?php
                 esc_html_e(
                     "When checked this will exclude the 'Storage Folder' and all of its content and sub-folders from Backup builds.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </i>
             <div id="_local_filter_protection_message" style="display:none; color:maroon">
@@ -84,7 +84,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     <?php
                     esc_html_e(
                         "Unchecking filter protection is not recommended. This setting helps to prevents Backups from getting bundled in other Backups.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                 </i>
             </div>
@@ -92,7 +92,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -107,10 +107,10 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-type="number"
                 data-parsley-min="0"
             >
-            <label for="local_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?><br/></label>
+            <label for="local_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?><br/></label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="local_max_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="local_max_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php $tplMng->render('admin_pages/storages/parts/provider_foot'); ?>
@@ -122,14 +122,14 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             echo json_encode(
                 __(
                     'Storage Folder should not be root directory path, content directory path and upload directory path',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 )
             ); ?>;
         window.Parsley.addValidator('notCorePaths', {
             requirementType: 'string',
             validateString: function(value) {
                 <?php
-                $home_path             = GambDuplicaWP_pro_get_home_path();
+                $home_path             = GambWPMigrator_pro_get_home_path();
                 $wp_upload_dir         = wp_upload_dir();
                 $wp_upload_dir_basedir = str_replace('\\', '/', $wp_upload_dir['basedir']);
                 ?>

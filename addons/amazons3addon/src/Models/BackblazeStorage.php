@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class BackblazeStorage extends AmazonS3CompatibleStorage
 {
@@ -50,7 +50,7 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
      */
     protected function getLocationLabel()
     {
-        return __('Bucket List', 'gamb-duplica-wp');
+        return __('Bucket List', 'gamb-wp-migrator');
     }
 
     /**
@@ -60,7 +60,7 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Backblaze B2', 'gamb-duplica-wp');
+        return __('Backblaze B2', 'gamb-wp-migrator');
     }
 
     /**
@@ -81,7 +81,7 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/backblaze.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/backblaze.svg';
     }
 
     /**
@@ -93,11 +93,11 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Overview', 'gamb-duplica-wp'),
+                'label' => __('Overview', 'gamb-wp-migrator'),
                 'url'   => 'https://www.backblaze.com/b2/docs/',
             ],
             [
-                'label' => __('S3 Compatible API', 'gamb-duplica-wp'),
+                'label' => __('S3 Compatible API', 'gamb-wp-migrator'),
                 'url'   => 'https://www.backblze.com/b2/docs/s3_compatible_api.html',
             ],
         ];
@@ -114,9 +114,9 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
     {
         switch ($field) {
             case 'accessKey':
-                return __('Key ID', 'gamb-duplica-wp');
+                return __('Key ID', 'gamb-wp-migrator');
             case 'secretKey':
-                return __('Application Key', 'gamb-duplica-wp');
+                return __('Application Key', 'gamb-wp-migrator');
         }
         return parent::getFieldLabel($field);
     }
@@ -149,7 +149,7 @@ class BackblazeStorage extends AmazonS3CompatibleStorage
     public static function registerType()
     {
         parent::registerType();
-        add_filter('gamb-duplica-wp_pro_storage_type_class', function ($class, $type, $data) {
+        add_filter('gamb-wp-migrator_pro_storage_type_class', function ($class, $type, $data) {
             if ($type == AmazonS3Storage::getSType()) {
                 $isLegacy = (!isset($data['legacyEntity']) || $data['legacyEntity'] === true);
                 $provider = ($data['s3_provider'] ?? '');

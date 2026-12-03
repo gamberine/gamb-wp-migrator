@@ -15,19 +15,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
-use VendorGambDuplicaWP\Firebase\JWT\JWT;
-use VendorGambDuplicaWP\Firebase\JWT\Key;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Query;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils;
+use VendorGambWPMigrator\Firebase\JWT\JWT;
+use VendorGambWPMigrator\Firebase\JWT\Key;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Query;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Utils;
 use InvalidArgumentException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * OAuth2 supports authentication by OAuth2 2-legged flows.
  *
@@ -423,9 +423,9 @@ class OAuth2 implements FetchAuthTokenInterface
      *         the OAuth2 class instance.
      * @throws \UnexpectedValueException If the token is invalid
      * @throws \InvalidArgumentException If more than one value for allowed_algs is supplied
-     * @throws \VendorGambDuplicaWP\Firebase\JWT\SignatureInvalidException If the signature is invalid.
-     * @throws \VendorGambDuplicaWP\Firebase\JWT\BeforeValidException If the token is not yet valid.
-     * @throws \VendorGambDuplicaWP\Firebase\JWT\ExpiredException If the token has expired.
+     * @throws \VendorGambWPMigrator\Firebase\JWT\SignatureInvalidException If the signature is invalid.
+     * @throws \VendorGambWPMigrator\Firebase\JWT\BeforeValidException If the token is not yet valid.
+     * @throws \VendorGambWPMigrator\Firebase\JWT\ExpiredException If the token has expired.
      * @return null|object
      */
     public function verifyIdToken($publicKey = null, $allowed_algs = [])

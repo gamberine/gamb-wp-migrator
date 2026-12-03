@@ -1,12 +1,12 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Bootstrap;
+namespace GambWPMigrator\Installer\Bootstrap;
 
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
 
 class BootstrapView
 {
@@ -216,7 +216,7 @@ class BootstrapView
             Please Note: ZipArchive or ShellExec Unzip will need to be enabled for the installer to
             run automatically otherwise a manual extraction
             will need to be performed. In order to run the installer manually follow the instructions to
-            <a href='https://gamb-duplica-wp.com/knowledge-base/how-to-handle-various-install-scenarios' target='_blank'>
+            <a href='https://gamb-wp-migrator.com/knowledge-base/how-to-handle-various-install-scenarios' target='_blank'>
                 manually extract
             </a> before running the installer.
         </div>
@@ -254,7 +254,7 @@ class BootstrapView
         <html>
             <head>
                 <meta name="robots" content="noindex,nofollow">
-                <title>gamb-duplica-wp Pro Installer</title>
+                <title>gamb-wp-migrator Pro Installer</title>
                 <link rel="icon" href="data:;base64,iVBORw0KGgo=">
                 <?php $this->renderCSS(); ?>
             </head>
@@ -264,7 +264,7 @@ class BootstrapView
                         <tr>
                             <td style="width:100%;">
                                 <div class="dupx-branding-header">
-                                    <?php $this->renderBoltFont(); ?> gamb-duplica-wp Pro
+                                    <?php $this->renderBoltFont(); ?> gamb-wp-migrator Pro
                                 </div>
                             </td>
                             <td class="wiz-dupx-version">

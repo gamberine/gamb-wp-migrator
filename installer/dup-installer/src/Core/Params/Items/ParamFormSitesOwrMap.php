@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Items;
+namespace GambWPMigrator\Installer\Core\Params\Items;
 
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_ArchiveConfig;
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 use DUPX_U;
 use DUPX_U_Html;
 use Exception;

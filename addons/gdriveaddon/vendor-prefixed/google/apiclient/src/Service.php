@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google;
+namespace VendorGambWPMigrator\Google;
 
-use VendorGambDuplicaWP\Google\Http\Batch;
+use VendorGambWPMigrator\Google\Http\Batch;
 use TypeError;
 class Service
 {
@@ -49,7 +49,7 @@ class Service
     }
     /**
      * Return the associated Google\Client class.
-     * @return \VendorGambDuplicaWP\Google\Client
+     * @return \VendorGambWPMigrator\Google\Client
      */
     public function getClient()
     {

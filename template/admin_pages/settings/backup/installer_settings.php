@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -10,35 +10,35 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global            = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global            = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 $installerNameMode = $global->installer_name_mode;
 ?>
 
 <h3 class="title">
-    <?php esc_html_e("Installer Settings", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Installer Settings", 'gamb-wp-migrator'); ?>
 </h3>
 <hr size="1" />
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Name", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Name", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
-<b><?php esc_html_e("Default 'Save as' name:", 'gamb-duplica-wp'); ?></b> <br/>
+<b><?php esc_html_e("Default 'Save as' name:", 'gamb-wp-migrator'); ?></b> <br/>
     <label>
         <i class='fas fa-lock lock-info fa-fw'></i>&nbsp;
         <input 
             type="radio" 
             name="installer_name_mode"
             class="margin-0"
-            value="<?php echo esc_attr(GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH); ?>"
-            <?php checked($installerNameMode === GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH); ?> 
+            value="<?php echo esc_attr(GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH); ?>"
+            <?php checked($installerNameMode === GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_WITH_HASH); ?>
         >&nbsp;
-        [name]_[hash]_[date]_installer.php <i>(<?php esc_html_e("recommended", 'gamb-duplica-wp'); ?>)</i>
+        [name]_[hash]_[date]_installer.php <i>(<?php esc_html_e("recommended", 'gamb-wp-migrator'); ?>)</i>
     </label><br>
     <label>
         <i class='fas fa-lock-open lock-info fa-fw'></i>&nbsp;
@@ -46,10 +46,10 @@ $installerNameMode = $global->installer_name_mode;
             type="radio" 
             name="installer_name_mode"
             class="margin-0"
-            value="<?php echo esc_attr(GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_SIMPLE); ?>"
-            <?php checked($installerNameMode === GAMB_DUPLICA_WP_Global_Entity::INSTALLER_NAME_MODE_SIMPLE); ?> 
+            value="<?php echo esc_attr(GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_SIMPLE); ?>"
+            <?php checked($installerNameMode === GAMB_WP_MIGRATOR_Global_Entity::INSTALLER_NAME_MODE_SIMPLE); ?>
         >&nbsp;
-        <?php echo esc_html(GAMB_DUPLICA_WP_Installer::DEFAULT_INSTALLER_FILE_NAME_WITHOUT_HASH); ?>
+        <?php echo esc_html(GAMB_WP_MIGRATOR_Installer::DEFAULT_INSTALLER_FILE_NAME_WITHOUT_HASH); ?>
     </label>
     <p class="description">
         <?php
@@ -57,7 +57,7 @@ $installerNameMode = $global->installer_name_mode;
                 esc_html_x(
                     'To understand the importance and usage of the installer name, please %1$sread this section%2$s.',
                     '1 and 2 are opening and closing anchor or link tags',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 '<a href="javascript:void(0)" onclick="jQuery(\'#dup-pro-inst-mode-details\').toggle()">',
                 '</a>'
@@ -69,10 +69,10 @@ $installerNameMode = $global->installer_name_mode;
             <i>
                 <?php esc_html_e(
                     'Using the full hashed format provides a higher level of security by helping to prevent the discovery of the installer file.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ); ?>
             </i> <br/>
-            <b><?php esc_html_e('Hashed example', 'gamb-duplica-wp'); ?>:</b>  my-name_64fc6df76c17f2023225_19990101010101_installer.php
+            <b><?php esc_html_e('Hashed example', 'gamb-wp-migrator'); ?>:</b>  my-name_64fc6df76c17f2023225_19990101010101_installer.php
         </p>
         <p>
             <?php
@@ -81,7 +81,7 @@ $installerNameMode = $global->installer_name_mode;
                 It\'s recommended you choose the hashed name to better protect the installer file.
                 Independent of the value of this setting, you can always change the name in the \'Save as\' file dialog at download-time. 
                 If you choose to use a custom name, use a filename that is known only to you. Installer filenames	must end in \'.php\'.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </p>
@@ -92,7 +92,7 @@ $installerNameMode = $global->installer_name_mode;
                 After installing the migrated or restored site, just logon as a WordPress administrator and 
                 follow the prompts to have the plugin remove the files. 
                 Alternatively, you can remove them manually.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </p>
@@ -103,7 +103,7 @@ $installerNameMode = $global->installer_name_mode;
                 'Tip: Each row on the Backups screen includes a copy button that copies the installer name to the clipboard. 
                 After clicking this button, paste the installer name into the URL you\'re using to install the destination site. 
                 This feature is handy when using the hashed installer name.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </p>
@@ -111,12 +111,12 @@ $installerNameMode = $global->installer_name_mode;
 </div>
 
 <h3 class="title">
-    <?php esc_html_e("Installer Cleanup", 'gamb-duplica-wp') ?>
+    <?php esc_html_e("Installer Cleanup", 'gamb-wp-migrator') ?>
 </h3>
 <hr size="1" />
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Mode", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Mode", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input
@@ -124,38 +124,38 @@ $installerNameMode = $global->installer_name_mode;
         name="cleanup_mode"
         id="cleanup_mode_Cleanup_Off"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_OFF; ?>"
-        <?php checked($global->cleanup_mode, GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_OFF); ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_OFF; ?>"
+        <?php checked($global->cleanup_mode, GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_OFF); ?>
     >
-    <label for="cleanup_mode_Cleanup_Off"><?php esc_html_e("Off", 'gamb-duplica-wp'); ?></label> &nbsp;
+    <label for="cleanup_mode_Cleanup_Off"><?php esc_html_e("Off", 'gamb-wp-migrator'); ?></label> &nbsp;
     <input
         type="radio"
         name="cleanup_mode"
         id="cleanup_mode_Email_Notice"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_MAIL; ?>"
-        <?php checked($global->cleanup_mode, GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_MAIL); ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_MAIL; ?>"
+        <?php checked($global->cleanup_mode, GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_MAIL); ?>
     >
-    <label for="cleanup_mode_Email_Notice"><?php esc_html_e("Email Notice", 'gamb-duplica-wp'); ?></label> &nbsp;
+    <label for="cleanup_mode_Email_Notice"><?php esc_html_e("Email Notice", 'gamb-wp-migrator'); ?></label> &nbsp;
     <input
         type="radio"
         name="cleanup_mode"
         id="cleanup_mode_Auto_Cleanup"
         class="margin-0"
-        value="<?php echo (int) GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_AUTO; ?>"
-        <?php checked($global->cleanup_mode, GAMB_DUPLICA_WP_Global_Entity::CLEANUP_MODE_AUTO); ?>
+        value="<?php echo (int) GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_AUTO; ?>"
+        <?php checked($global->cleanup_mode, GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_MODE_AUTO); ?>
     >
-    <label for="cleanup_mode_Auto_Cleanup"><?php esc_html_e("Auto Cleanup", 'gamb-duplica-wp'); ?></label> &nbsp;
+    <label for="cleanup_mode_Auto_Cleanup"><?php esc_html_e("Auto Cleanup", 'gamb-wp-migrator'); ?></label> &nbsp;
     <p class="description">
-        <?php esc_html_e("Email Notice: An email will be sent daily until the installer files are removed.", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Email Notice: An email will be sent daily until the installer files are removed.", 'gamb-wp-migrator'); ?>
     </p>
     <p class="description">
-        <?php esc_html_e("Auto Cleanup: Installer files will be cleaned up automatically based on setting below.", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Auto Cleanup: Installer files will be cleaned up automatically based on setting below.", 'gamb-wp-migrator'); ?>
     </p>
 </div>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Auto Cleanup", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Auto Cleanup", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input
@@ -168,8 +168,8 @@ $installerNameMode = $global->installer_name_mode;
         name="auto_cleanup_hours" id="auto_cleanup_hours"
         value="<?php echo (int) $global->auto_cleanup_hours; ?>"
         size="7"/>
-    <?php esc_html_e('Hours', 'gamb-duplica-wp'); ?>
-    <div id="auto_cleanup_hours_error_container" class="gamb-duplica-wp-error-container"></div>
-    <p class="description">  <?php esc_html_e('Auto cleanup will run every N hours based on value above.', 'gamb-duplica-wp'); ?>  </p>
+    <?php esc_html_e('Hours', 'gamb-wp-migrator'); ?>
+    <div id="auto_cleanup_hours_error_container" class="gamb-wp-migrator-error-container"></div>
+    <p class="description">  <?php esc_html_e('Auto cleanup will run every N hours based on value above.', 'gamb-wp-migrator'); ?>  </p>
 </div>
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Cookie;
+namespace VendorGambWPMigrator\GuzzleHttp\Cookie;
 
-use VendorGambDuplicaWP\GuzzleHttp\Utils;
+use VendorGambWPMigrator\GuzzleHttp\Utils;
 /**
  * Persists non-session cookies using a JSON formatted file
  */

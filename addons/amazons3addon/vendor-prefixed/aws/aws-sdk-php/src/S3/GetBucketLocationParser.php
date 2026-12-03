@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\AbstractParser;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\AbstractParser;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * @internal Decorates a parser for the S3 service to correctly handle the
  *           GetBucketLocation operation.

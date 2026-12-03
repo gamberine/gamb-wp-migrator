@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Core\MigrationMng;
+use GambWPMigrator\Core\MigrationMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -30,9 +30,9 @@ $cleanupReport = MigrationMng::getCleanupReport();
     <div class="dup-migration-pass-title">
         <i class="fa fa-check-circle"></i> <?php
         if (MigrationMng::getMigrationData()->restoreBackupMode) {
-            esc_html_e('This site has been successfully restored!', 'gamb-duplica-wp');
+            esc_html_e('This site has been successfully restored!', 'gamb-wp-migrator');
         } else {
-            esc_html_e('This site has been successfully migrated!', 'gamb-duplica-wp');
+            esc_html_e('This site has been successfully migrated!', 'gamb-wp-migrator');
         }
         ?>
     </div>
@@ -41,9 +41,9 @@ $cleanupReport = MigrationMng::getCleanupReport();
         printf(
             esc_html__(
                 'The following installation files are stored in the folder %s',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<b>' . esc_html(GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER) . '</b>'
+            '<b>' . esc_html(GambWPMigrator_PRO_SSDIR_PATH_INSTALLER) . '</b>'
         );
         ?>
     </p>
@@ -61,7 +61,7 @@ $cleanupReport = MigrationMng::getCleanupReport();
     } else {
         if (count($cleanupReport['instFile']) > 0) { ?>
             <p>
-                <?php esc_html_e('Security actions:', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Security actions:', 'gamb-wp-migrator'); ?>
             </p>
             <ul class="dup-stored-minstallation-files">
                 <?php
@@ -73,9 +73,9 @@ $cleanupReport = MigrationMng::getCleanupReport();
             </ul>
         <?php } ?>
         <p>
-            <b><?php esc_html_e('Final step:', 'gamb-duplica-wp'); ?></b><br>
+            <b><?php esc_html_e('Final step:', 'gamb-wp-migrator'); ?></b><br>
             <span id="dpro-notice-action-remove-installer-files" class="link-style" onclick="DupPro.Tools.removeInstallerFiles();">
-                <?php esc_html_e('Remove Installation Files Now!', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Remove Installation Files Now!', 'gamb-wp-migrator'); ?>
             </span>
         </p>
         <?php if (strlen($safeMsg) > 0) { ?>
@@ -90,7 +90,7 @@ $cleanupReport = MigrationMng::getCleanupReport();
                     'Note: This message will be removed after all installer files are removed.
                     Installer files must be removed to maintain a secure site.
                     Click the link above to remove all installer files and complete the migration.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 ?><br>
                 <i class="fas fa-info-circle"></i>
@@ -98,7 +98,7 @@ $cleanupReport = MigrationMng::getCleanupReport();
                 esc_html_e(
                     'If an archive.zip/daf file was intentially added to the root directory to perform an overwrite install 
                     of this site then you can ignore this message.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 )
                 ?>
             </i>

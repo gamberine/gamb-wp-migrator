@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Message;
+namespace VendorGambWPMigrator\Psr\Http\Message;
 
 /**
  * Value object representing a file uploaded through an HTTP request.

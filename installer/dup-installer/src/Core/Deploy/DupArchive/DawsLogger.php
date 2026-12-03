@@ -3,14 +3,14 @@
 /**
  * Logger for dup archive
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\DupArchive;
+namespace GambWPMigrator\Installer\Core\Deploy\DupArchive;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveLoggerBase;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\DupArchive\DupArchiveLoggerBase;
 use Exception;
 
 /**

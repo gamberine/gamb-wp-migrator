@@ -1,11 +1,11 @@
 <?php
 
 /*
- * gamb-duplica-wp Website Installer
+ * gamb-wp-migrator Website Installer
  * Copyright (C) 2018, Snap Creek LLC
  * website: snapcreek.com
  *
- * gamb-duplica-wp (Pro) Plugin is distributed under the GNU General Public License, Version 3,
+ * gamb-wp-migrator (Pro) Plugin is distributed under the GNU General Public License, Version 3,
  * June 2007. Copyright (C) 2007 Free Software Foundation, Inc., 51 Franklin
  * St, Fifth Floor, Boston, MA 02110, USA
  *
@@ -29,17 +29,17 @@ define('DUPX_VERSION', '4.5.21');
 define('DUPX_INIT', str_replace('\\', '/', __DIR__));
 define('DUPX_ROOT', preg_match('/^[\\\\\/]?$/', dirname(DUPX_INIT)) ? '/' : dirname(DUPX_INIT));
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 require_once(DUPX_INIT . '/src/Utils/Autoloader.php');
-GambDuplicaWP\Installer\Utils\Autoloader::register();
+GambWPMigrator\Installer\Utils\Autoloader::register();
 
 try {
     /**
      * init constants and include
      */
-    GambDuplicaWP\Installer\Core\Bootstrap::init();
+    GambWPMigrator\Installer\Core\Bootstrap::init();
     Log::setThrowExceptionOnError(true);
     Log::logTime('INIT END', Log::LV_DETAILED);
 

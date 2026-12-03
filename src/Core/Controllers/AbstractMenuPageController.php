@@ -4,15 +4,15 @@
  * Abstract class that manages a menu page and sub-menus.
  * Rendering the page automatically generates the page wrapper and level 2 and 3 minuses.
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapLog;
 use Error;
 use Exception;
 
@@ -102,7 +102,7 @@ abstract class AbstractMenuPageController extends AbstractSinglePageController i
     {
         try {
             do_action(
-                'gamb-duplica-wp_before_render_page_' . $this->pageSlug,
+                'gamb-wp-migrator_before_render_page_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 $this->getCurrentInnerPage()
             );
@@ -118,14 +118,14 @@ abstract class AbstractMenuPageController extends AbstractSinglePageController i
             );
             $tplMng->render('parts/tabs_menu_l3');
             do_action(
-                'gamb-duplica-wp_render_page_content_' . $this->pageSlug,
+                'gamb-wp-migrator_render_page_content_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 $this->getCurrentInnerPage()
             );
             $tplMng->render('page/page_footer');
 
             do_action(
-                'gamb-duplica-wp_after_render_page_' . $this->pageSlug,
+                'gamb-wp-migrator_after_render_page_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 $this->getCurrentInnerPage()
             );
@@ -159,8 +159,8 @@ abstract class AbstractMenuPageController extends AbstractSinglePageController i
             return false;
         }
 
-        $pageTitle = apply_filters('gamb-duplica-wp_page_title_' . $this->pageSlug, $this->pageTitle);
-        $menuLabel = apply_filters('gamb-duplica-wp_menu_label_' . $this->pageSlug, $this->menuLabel);
+        $pageTitle = apply_filters('gamb-wp-migrator_page_title_' . $this->pageSlug, $this->pageTitle);
+        $menuLabel = apply_filters('gamb-wp-migrator_menu_label_' . $this->pageSlug, $this->menuLabel);
 
         add_action('admin_init', [$this, 'run']);
 
@@ -214,7 +214,7 @@ abstract class AbstractMenuPageController extends AbstractSinglePageController i
      */
     protected function getSubMenuList()
     {
-        return apply_filters('gamb-duplica-wp_sub_menu_items_' . $this->pageSlug, []);
+        return apply_filters('gamb-wp-migrator_sub_menu_items_' . $this->pageSlug, []);
     }
 
     /**
@@ -356,7 +356,7 @@ abstract class AbstractMenuPageController extends AbstractSinglePageController i
      */
     protected function getDefaultSubMenuSlug($parent = '')
     {
-        $slug = apply_filters('gamb-duplica-wp_sub_level_default_tab_' . $this->pageSlug, false, $parent);
+        $slug = apply_filters('gamb-wp-migrator_sub_level_default_tab_' . $this->pageSlug, false, $parent);
 
         if ($slug === false || strlen($slug) === 0 || !$this->slugExists($slug, $parent)) {
             $slugs = $this->getSubMenuSlugs($parent);

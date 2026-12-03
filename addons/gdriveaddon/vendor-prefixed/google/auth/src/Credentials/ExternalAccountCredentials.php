@@ -15,22 +15,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Credentials;
+namespace VendorGambWPMigrator\Google\Auth\Credentials;
 
-use VendorGambDuplicaWP\Google\Auth\CredentialSource\AwsNativeSource;
-use VendorGambDuplicaWP\Google\Auth\CredentialSource\FileSource;
-use VendorGambDuplicaWP\Google\Auth\CredentialSource\UrlSource;
-use VendorGambDuplicaWP\Google\Auth\ExternalAccountCredentialSourceInterface;
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenInterface;
-use VendorGambDuplicaWP\Google\Auth\GetQuotaProjectInterface;
-use VendorGambDuplicaWP\Google\Auth\GetUniverseDomainInterface;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\Google\Auth\OAuth2;
-use VendorGambDuplicaWP\Google\Auth\ProjectIdProviderInterface;
-use VendorGambDuplicaWP\Google\Auth\UpdateMetadataInterface;
-use VendorGambDuplicaWP\Google\Auth\UpdateMetadataTrait;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\Google\Auth\CredentialSource\AwsNativeSource;
+use VendorGambWPMigrator\Google\Auth\CredentialSource\FileSource;
+use VendorGambWPMigrator\Google\Auth\CredentialSource\UrlSource;
+use VendorGambWPMigrator\Google\Auth\ExternalAccountCredentialSourceInterface;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenInterface;
+use VendorGambWPMigrator\Google\Auth\GetQuotaProjectInterface;
+use VendorGambWPMigrator\Google\Auth\GetUniverseDomainInterface;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\Google\Auth\OAuth2;
+use VendorGambWPMigrator\Google\Auth\ProjectIdProviderInterface;
+use VendorGambWPMigrator\Google\Auth\UpdateMetadataInterface;
+use VendorGambWPMigrator\Google\Auth\UpdateMetadataTrait;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
 use InvalidArgumentException;
 class ExternalAccountCredentials implements FetchAuthTokenInterface, UpdateMetadataInterface, GetQuotaProjectInterface, GetUniverseDomainInterface, ProjectIdProviderInterface
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Spatie\Dropbox;
+namespace VendorGambWPMigrator\Spatie\Dropbox;
 
 class InMemoryTokenProvider implements TokenProvider
 {

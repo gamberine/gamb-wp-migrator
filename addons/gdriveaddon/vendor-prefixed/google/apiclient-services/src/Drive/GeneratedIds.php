@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class GeneratedIds extends \VendorGambDuplicaWP\Google\Collection
+class GeneratedIds extends \VendorGambWPMigrator\Google\Collection
 {
     protected $collection_key = 'ids';
     /**
@@ -76,4 +76,4 @@ class GeneratedIds extends \VendorGambDuplicaWP\Google\Collection
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(GeneratedIds::class, 'VendorGambDuplicaWP\Google_Service_Drive_GeneratedIds');
+class_alias(GeneratedIds::class, 'VendorGambWPMigrator\Google_Service_Drive_GeneratedIds');

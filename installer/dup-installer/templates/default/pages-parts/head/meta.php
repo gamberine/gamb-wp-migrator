@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Installer\ViewHelpers\Resources;
+use GambWPMigrator\Installer\ViewHelpers\Resources;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 

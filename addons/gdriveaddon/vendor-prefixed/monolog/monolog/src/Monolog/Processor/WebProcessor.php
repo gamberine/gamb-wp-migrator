@@ -9,7 +9,7 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Processor;
+namespace VendorGambWPMigrator\Monolog\Processor;
 
 /**
  * Injects url/method and remote IP of the current web request in all records

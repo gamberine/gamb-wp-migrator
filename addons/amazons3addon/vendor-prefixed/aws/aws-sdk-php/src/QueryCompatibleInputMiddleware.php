@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\ListShape;
-use VendorGambDuplicaWP\Aws\Api\MapShape;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\Api\ListShape;
+use VendorGambWPMigrator\Aws\Api\MapShape;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
 use Closure;
 /**
  * Inspects command input values and casts them to their modeled type.

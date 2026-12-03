@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -17,7 +17,7 @@ $archiveConfig = DUPX_ArchiveConfig::getInstance();
                 <?php if (isset($archiveConfig->brand['logo']) && !empty($archiveConfig->brand['logo'])) : ?>
                     Help
                 <?php else : ?>
-                    <i class="fa fa-bolt fa-sm"></i> gamb-duplica-wp Pro help
+                    <i class="fa fa-bolt fa-sm"></i> gamb-wp-migrator Pro help
                 <?php endif; ?>
             </div>
         </td>

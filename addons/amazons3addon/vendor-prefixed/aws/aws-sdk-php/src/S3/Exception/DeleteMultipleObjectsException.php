@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Exception;
+namespace VendorGambWPMigrator\Aws\S3\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
 /**
  * Exception thrown when errors occur while deleting objects using a
  * {@see S3\BatchDelete} object.

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Cache;
+namespace VendorGambWPMigrator\Psr\Cache;
 
 /**
  * Exception interface for invalid cache arguments.

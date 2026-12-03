@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\FtpAddon\Models\SFTPStorage;
+use GambWPMigrator\Addons\FtpAddon\Models\SFTPStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -28,7 +28,7 @@ $downloadChunkSize = $tplData['downloadChunkSize'];
     </div>
     <div class="accordion-content">
         <label class="lbl-larger" >
-            <?php esc_html_e("Download Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Download Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -43,10 +43,10 @@ $downloadChunkSize = $tplData['downloadChunkSize'];
                 data-parsley-errors-container="#sftp_download_chunksize_in_mb_error_container"
                 value="<?php echo (int) $downloadChunkSize; ?>"
             >&nbsp;<b>MB</b>
-            <div id="sftp_download_chunksize_in_mb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="sftp_download_chunksize_in_mb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be downloaded from the server per attempt.', 'gamb-duplica-wp'); ?>
-                <?php echo esc_html(sprintf(__('Min size %smb.', 'gamb-duplica-wp'), SFTPStorage::MIN_DOWNLOAD_CHUNK_SIZE_IN_MB)); ?>
+                <?php esc_html_e('How much should be downloaded from the server per attempt.', 'gamb-wp-migrator'); ?>
+                <?php echo esc_html(sprintf(__('Min size %smb.', 'gamb-wp-migrator'), SFTPStorage::MIN_DOWNLOAD_CHUNK_SIZE_IN_MB)); ?>
             </p>
         </div>
     </div>

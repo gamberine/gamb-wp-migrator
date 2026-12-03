@@ -1,14 +1,14 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Utils;
+namespace GambWPMigrator\Installer\Utils;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Package\ArchiveDescriptor;
-use GambDuplicaWP\Installer\Package\InstallerDescriptors;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Package\ArchiveDescriptor;
+use GambWPMigrator\Installer\Package\InstallerDescriptors;
 
 /**
  * Descriptors Manager class for installer

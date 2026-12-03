@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\OneDriveAddon\Models\OneDriveStorage;
-use GambDuplicaWP\Addons\OneDriveAddon\OnedriveAdapter;
+use GambWPMigrator\Addons\OneDriveAddon\Models\OneDriveStorage;
+use GambWPMigrator\Addons\OneDriveAddon\OnedriveAdapter;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
@@ -26,7 +26,7 @@ defined("ABSPATH") or die("");
     </div>
     <div class="accordion-content">
         <label class="lbl-larger" >
-            <?php esc_html_e("Upload Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Upload Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -34,32 +34,32 @@ defined("ABSPATH") or die("");
                 name="onedrive_upload_chunksize_in_kb"
                 id="onedrive_upload_chunksize_in_kb"
                 type="number"
-                min="<?php echo intval(GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB); ?>"
+                min="<?php echo intval(GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB); ?>"
                 step="320"
                 data-parsley-required
                 data-parsley-type="number"
                 data-parsley-errors-container="#onedrive_upload_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['uploadChunkSize']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="onedrive_upload_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="onedrive_upload_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
                 <?php
                 printf(
                     esc_html__(
                         'How much should be uploaded to OneDrive per attempt. It should be multiple of %1$dkb. 
                         Higher=faster but less reliable. Default size %2$dkb. Min size %3$dkb.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    (int) GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB,
-                    (int) GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB,
-                    (int) GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB
+                    (int) GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB,
+                    (int) GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB,
+                    (int) GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_MIN_SIZE_IN_KB
                 );
                 ?>
             </p>
         </div>
 
         <label class="lbl-larger" >
-            <?php esc_html_e("Download Chunk Size", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Download Chunk Size", 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1" >
             <input
@@ -73,11 +73,11 @@ defined("ABSPATH") or die("");
                 data-parsley-errors-container="#onedrive_download_chunksize_in_kb_error_container"
                 value="<?php echo (int) $tplData['downloadChunkSize']; ?>"
             >&nbsp;<b>KB</b>
-            <div id="onedrive_download_chunksize_in_kb_error_container" class="gamb-duplica-wp-error-container"></div>
+            <div id="onedrive_download_chunksize_in_kb_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
-                <?php esc_html_e('How much should be downloaded from OneDrive per attempt.', 'gamb-duplica-wp');
+                <?php esc_html_e('How much should be downloaded from OneDrive per attempt.', 'gamb-wp-migrator');
                 printf(
-                    esc_html__('Default size %1$dkb. Min size %2$dkb.', 'gamb-duplica-wp'),
+                    esc_html__('Default size %1$dkb. Min size %2$dkb.', 'gamb-wp-migrator'),
                     (int) OneDriveStorage::DEFAULT_DOWNLOAD_CHUNK_SIZE_IN_KB,
                     (int) OneDriveStorage::MIN_DOWNLOAD_CHUNK_SIZE_IN_KB
                 ); ?>

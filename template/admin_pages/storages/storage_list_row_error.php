@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var GAMB_DUPLICA_WP_Schedule_Entity $schedule
+ * @var GAMB_WP_MIGRATOR_Schedule_Entity $schedule
  */
 
 
@@ -23,7 +23,7 @@ use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
 <tr>
     <td colspan="3">
         <div class="maroon">
-            <?php esc_html_e('Error reading storages', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Error reading storages', 'gamb-wp-migrator'); ?>
         </div>
     </td>
 </tr>

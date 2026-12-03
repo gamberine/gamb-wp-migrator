@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create;
+namespace GambWPMigrator\Package\Create;
 
-use GambDuplicaWP\Installer\Package\DescriptorDBInfo;
-use GambDuplicaWP\Installer\Package\DescriptorDBTableInfo;
+use GambWPMigrator\Installer\Package\DescriptorDBInfo;
+use GambWPMigrator\Installer\Package\DescriptorDBTableInfo;
 use Exception;
 use ReflectionClass;
 

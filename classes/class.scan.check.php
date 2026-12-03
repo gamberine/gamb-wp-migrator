@@ -2,8 +2,8 @@
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Libs\Snap\SnapOS;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapOS;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 /**
  * Runs a recursive scan on a directory and finds symlinks and unreadable files
@@ -11,7 +11,7 @@ use GambDuplicaWP\Libs\Snap\SnapUtil;
  *
  * @package DupicatorPro\classes
  */
-class GAMB_DUPLICA_WP_ScanValidator
+class GAMB_WP_MIGRATOR_ScanValidator
 {
     /** @var string[] Paths to scan */
     public $scanPaths = [];

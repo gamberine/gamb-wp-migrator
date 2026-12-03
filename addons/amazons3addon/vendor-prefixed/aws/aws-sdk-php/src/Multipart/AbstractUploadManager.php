@@ -1,18 +1,18 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Multipart;
+namespace VendorGambWPMigrator\Aws\Multipart;
 
-use VendorGambDuplicaWP\Aws\AwsClientInterface as Client;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\CommandPool;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Exception\MultipartUploadException;
-use VendorGambDuplicaWP\Aws\Result;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Aws\AwsClientInterface as Client;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\CommandPool;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Exception\MultipartUploadException;
+use VendorGambWPMigrator\Aws\Result;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 use InvalidArgumentException as IAE;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Encapsulates the execution of a multipart upload to S3 or Glacier.
  *

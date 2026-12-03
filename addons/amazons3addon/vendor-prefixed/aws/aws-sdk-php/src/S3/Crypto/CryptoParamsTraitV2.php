@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\MaterialsProviderInterfaceV2;
+use VendorGambWPMigrator\Aws\Crypto\MaterialsProviderInterfaceV2;
 trait CryptoParamsTraitV2
 {
     use CryptoParamsTrait;

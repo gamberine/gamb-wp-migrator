@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\InstState;
 
 $overwriteMode = (InstState::getInstance()->getMode() === InstState::MODE_OVR_INSTALL);
 ?>

@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Error;
 use Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\WpOrg\Requests\Auth\Basic;
-use VendorGambDuplicaWP\WpOrg\Requests\Response;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\WpOrg\Requests\Auth\Basic;
+use VendorGambWPMigrator\WpOrg\Requests\Response;
 
 /**
  * PHP check utility

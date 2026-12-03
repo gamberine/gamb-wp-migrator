@@ -15,15 +15,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Http;
+namespace VendorGambWPMigrator\Google\Http;
 
-use VendorGambDuplicaWP\Google\Client;
-use VendorGambDuplicaWP\Google\Service\Exception as GoogleServiceException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Response;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Google\Client;
+use VendorGambWPMigrator\Google\Service\Exception as GoogleServiceException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Response;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Class to handle batched requests to the Google API service.
  *

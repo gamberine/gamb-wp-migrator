@@ -1,21 +1,21 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\DecryptionTraitV2;
-use VendorGambDuplicaWP\Aws\Exception\CryptoException;
-use VendorGambDuplicaWP\Aws\HashingStream;
-use VendorGambDuplicaWP\Aws\MetricsBuilder;
-use VendorGambDuplicaWP\Aws\PhpHash;
-use VendorGambDuplicaWP\Aws\Crypto\AbstractCryptoClientV2;
-use VendorGambDuplicaWP\Aws\Crypto\EncryptionTraitV2;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataEnvelope;
-use VendorGambDuplicaWP\Aws\Crypto\MaterialsProvider;
-use VendorGambDuplicaWP\Aws\Crypto\Cipher\CipherBuilderTrait;
-use VendorGambDuplicaWP\Aws\S3\S3Client;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Aws\Crypto\DecryptionTraitV2;
+use VendorGambWPMigrator\Aws\Exception\CryptoException;
+use VendorGambWPMigrator\Aws\HashingStream;
+use VendorGambWPMigrator\Aws\MetricsBuilder;
+use VendorGambWPMigrator\Aws\PhpHash;
+use VendorGambWPMigrator\Aws\Crypto\AbstractCryptoClientV2;
+use VendorGambWPMigrator\Aws\Crypto\EncryptionTraitV2;
+use VendorGambWPMigrator\Aws\Crypto\MetadataEnvelope;
+use VendorGambWPMigrator\Aws\Crypto\MaterialsProvider;
+use VendorGambWPMigrator\Aws\Crypto\Cipher\CipherBuilderTrait;
+use VendorGambWPMigrator\Aws\S3\S3Client;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 /**
  * Provides a wrapper for an S3Client that supplies functionality to encrypt
  * data on putObject[Async] calls and decrypt data on getObject[Async] calls.
@@ -232,7 +232,7 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
      *   instruction file if an using an InstructionFileMetadataHandler was
      *   determined.
      *
-     * @return \VendorGambDuplicaWP\Aws\Result PutObject call result with the details of uploading
+     * @return \VendorGambWPMigrator\Aws\Result PutObject call result with the details of uploading
      *                     the encrypted file.
      *
      * @throws \InvalidArgumentException Thrown when arguments above are not
@@ -358,7 +358,7 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
      *   be specified and provided to the decrypt operation. Ignored for non-KMS
      *   materials providers. Defaults to false.
      *
-     * @return \VendorGambDuplicaWP\Aws\Result GetObject call result with the 'Body' field
+     * @return \VendorGambWPMigrator\Aws\Result GetObject call result with the 'Body' field
      *                     wrapped in a decryption stream with its metadata
      *                     information.
      *

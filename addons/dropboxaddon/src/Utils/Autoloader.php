@@ -1,9 +1,9 @@
 <?php
 
-namespace GambDuplicaWP\Addons\DropboxAddon\Utils;
+namespace GambWPMigrator\Addons\DropboxAddon\Utils;
 
-use GambDuplicaWP\Addons\DropboxAddon\DropboxAddon;
-use GambDuplicaWP\Utils\AbstractAutoloader;
+use GambWPMigrator\Addons\DropboxAddon\DropboxAddon;
+use GambWPMigrator\Utils\AbstractAutoloader;
 
 class Autoloader extends AbstractAutoloader
 {

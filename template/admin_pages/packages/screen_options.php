@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Views\UserUIOptions;
+use GambWPMigrator\Views\UserUIOptions;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -27,7 +27,7 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
 ?>
 <fieldset class="metabox-prefs">
         <legend>
-            <?php esc_html_e('Columns', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Columns', 'gamb-wp-migrator'); ?>
         </legend>
         <label class="inline-display" >
             <input 
@@ -39,7 +39,7 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
                 <?php checked($showNote); ?>
                 data-target-colum="dup-note-column"
             >
-            <?php esc_html_e('Note', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Note', 'gamb-wp-migrator'); ?>
         </label>
         <label class="inline-display" >
             <input 
@@ -50,7 +50,7 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
                 value="1" <?php checked($showSize); ?>
                 data-target-colum="dup-size-column"
             >
-            <?php esc_html_e('Size', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Size', 'gamb-wp-migrator'); ?>
         </label>
         <label class="inline-display" >
             <input 
@@ -62,7 +62,7 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
                 <?php checked($showCreated); ?>
                 data-target-colum="dup-created-column"
             >
-            <?php esc_html_e('Created', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Created', 'gamb-wp-migrator'); ?>
         </label>
         <label class="inline-display" >
             <input 
@@ -74,15 +74,15 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
                 <?php checked($showAge); ?>
                 data-target-colum="dup-age-column"
             >
-            <?php esc_html_e('Age', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Age', 'gamb-wp-migrator'); ?>
         </label>
 </fieldset>
 <fieldset class="screen-options" >
     <legend>
-        <?php esc_html_e('Pagination', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Pagination', 'gamb-wp-migrator'); ?>
     </legend>
-    <label for="gamb-duplica-wp_pro_opts_per_page" class="inline-display" >
-        <?php esc_html_e('Backups Per Page', 'gamb-duplica-wp'); ?>
+    <label for="gamb-wp-migrator_pro_opts_per_page" class="inline-display" >
+        <?php esc_html_e('Backups Per Page', 'gamb-wp-migrator'); ?>
     </label>&nbsp;
     <input 
         type="number" 
@@ -90,21 +90,21 @@ $showAge     = $uiOpts->get(UserUIOptions::VAL_SHOW_COL_AGE);
         min="1" 
         max="999" 
         class="screen-per-page inline-display margin-0 width-small" 
-        name="gamb-duplica-wp_pro_opts_per_page" 
-        id="gamb-duplica-wp_pro_opts_per_page" 
+        name="gamb-wp-migrator_pro_opts_per_page"
+        id="gamb-wp-migrator_pro_opts_per_page"
         maxlength="3" 
         value="<?php echo esc_html($perPage); ?>"
     >
 </fieldset>
 <fieldset class="screen-options">
     <legend>
-        <?php esc_html_e('Created Format', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Created Format', 'gamb-wp-migrator'); ?>
     </legend>
     <div class="metabox-prefs">
         <input type="hidden" name="wp_screen_options[option]" value="package_screen_options">
         <input type="hidden" name="wp_screen_options[value]" value="val">
         <div class="created-format-wrapper">
-            <select name="gamb-duplica-wp_pro_created_format" class="width-medium" >
+            <select name="gamb-wp-migrator_pro_created_format" class="width-medium" >
             <!-- YEAR -->
             <optgroup label="By Year">
                 <option value="1" <?php selected($dateFormat, 1); ?> >Y-m-d H:i &nbsp;  [2000-01-05 12:00]</option>

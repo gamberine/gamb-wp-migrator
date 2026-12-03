@@ -37,10 +37,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\BlockCipher;
-use VendorGambDuplicaWP\phpseclib3\Exception\BadModeException;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\BlockCipher;
+use VendorGambWPMigrator\phpseclib3\Exception\BadModeException;
 /**
  * Pure-PHP implementation of DES.
  *
@@ -51,49 +51,49 @@ class DES extends BlockCipher
     /**
      * Contains $keys[self::ENCRYPT]
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\DES::setupKey()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\DES::processBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\DES::setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\DES::processBlock()
      */
     const ENCRYPT = 0;
     /**
      * Contains $keys[self::DECRYPT]
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\DES::setupKey()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\DES::processBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\DES::setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\DES::processBlock()
      */
     const DECRYPT = 1;
     /**
      * Block Length of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::block_size
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::block_size
      * @var int
      */
     protected $block_size = 8;
     /**
      * Key Length (in bytes)
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setKeyLength()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setKeyLength()
      * @var int
      */
     protected $key_length = 8;
     /**
      * The mcrypt specific name of the cipher
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cipher_name_mcrypt
      * @var string
      */
     protected $cipher_name_mcrypt = 'des';
     /**
      * The OpenSSL names of the cipher / modes
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::openssl_mode_names
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::openssl_mode_names
      * @var array
      */
     protected $openssl_mode_names = [self::MODE_ECB => 'des-ecb', self::MODE_CBC => 'des-cbc', self::MODE_CFB => 'des-cfb', self::MODE_OFB => 'des-ofb'];
     /**
      * Optimizing value while CFB-encrypting
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::cfb_init_len
      * @var int
      */
     protected $cfb_init_len = 500;
@@ -224,7 +224,7 @@ class DES extends BlockCipher
      *
      * This is mainly just a wrapper to set things up for \phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::isValidEngine()
      * @param int $engine
      * @return bool
      */
@@ -251,7 +251,7 @@ class DES extends BlockCipher
      *
      * DES also requires that every eighth bit be a parity bit, however, we'll ignore that.
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setKey()
      * @param string $key
      */
     public function setKey($key)
@@ -265,8 +265,8 @@ class DES extends BlockCipher
     /**
      * Encrypts a block
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::encryptBlock()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::encryptBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::encrypt()
      * @see self::encrypt()
      * @param string $in
      * @return string
@@ -278,8 +278,8 @@ class DES extends BlockCipher
     /**
      * Decrypts a block
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::decryptBlock()
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::decryptBlock()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::decrypt()
      * @see self::decrypt()
      * @param string $in
      * @return string
@@ -353,7 +353,7 @@ class DES extends BlockCipher
     /**
      * Creates the key schedule
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setupKey()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setupKey()
      */
     protected function setupKey()
     {
@@ -433,7 +433,7 @@ class DES extends BlockCipher
     /**
      * Setup the performance-optimized function for de/encrypt()
      *
-     * @see \VendorGambDuplicaWP\phpseclib3\Crypt\Common\SymmetricKey::setupInlineCrypt()
+     * @see \VendorGambWPMigrator\phpseclib3\Crypt\Common\SymmetricKey::setupInlineCrypt()
      */
     protected function setupInlineCrypt()
     {

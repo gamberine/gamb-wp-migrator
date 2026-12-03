@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\AbstractParser;
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\AbstractParser;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Converts errors returned with a status code of 200 to a retryable error type.
  *

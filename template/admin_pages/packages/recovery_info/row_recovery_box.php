@@ -1,24 +1,24 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Views\ViewHelper;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
- * @var \GAMB_DUPLICA_WP_Package $package
+ * @var \GAMB_WP_MIGRATOR_Package $package
  */
 
 $package      = $tplData['package'];
@@ -40,9 +40,9 @@ echo wp_kses(
             You don’t need WordPress to be working for this. 
             Just keep the Disaster Recovery Link in a safe spot and use it when needed, or use the Launcher to restore your backup.',
             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'tools-recovery') . '" target="_blank">',
+        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'tools-recovery') . '" target="_blank">',
         '</a>'
     ),
     ViewHelper::GEN_KSES_TAGS
@@ -55,9 +55,9 @@ echo wp_kses(
         _x(
             'If your backup isn’t eligible for Disaster Recovery, you can still use the %1$sRestore Backup button.%2$s',
             '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'restoring-your-backup') . '" target="_blank">',
+        '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'restoring-your-backup') . '" target="_blank">',
         '</a>'
     ),
     ViewHelper::GEN_KSES_TAGS

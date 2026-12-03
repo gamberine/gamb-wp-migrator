@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Plugins;
+namespace GambWPMigrator\Installer\Core\Deploy\Plugins;
 
 class PluginCustomActions
 {

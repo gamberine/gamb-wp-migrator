@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace  GambDuplicaWP\Installer\Core\Deploy\Chunk;
+namespace  GambWPMigrator\Installer\Core\Deploy\Chunk;
 
 use ArrayIterator;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Chunking\Iterators\GenericSeekableIteratorInterface;
 use DUPX_DB_Tables;
 use DUPX_S3_Funcs;
 use DUPX_UpdateEngine;

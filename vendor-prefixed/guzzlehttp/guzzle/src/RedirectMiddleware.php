@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\GuzzleHttp\Exception\BadResponseException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\TooManyRedirectsException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\GuzzleHttp\Exception\BadResponseException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\TooManyRedirectsException;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * Request redirect middleware.
  *

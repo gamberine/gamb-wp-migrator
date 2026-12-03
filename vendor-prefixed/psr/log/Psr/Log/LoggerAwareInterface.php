@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log;
+namespace VendorGambWPMigrator\Psr\Log;
 
 /**
  * Describes a logger-aware instance.

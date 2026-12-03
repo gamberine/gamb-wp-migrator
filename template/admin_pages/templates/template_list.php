@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
@@ -34,7 +34,7 @@ $edit_template_url =  ControllersManager::getMenuLink(
     ['inner_page' => 'edit']
 );
 
-if (($package_templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAllWithoutManualMode()) === false) {
+if (($package_templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAllWithoutManualMode()) === false) {
     $package_templates = [];
 }
 $package_template_count = count($package_templates);
@@ -47,9 +47,9 @@ $package_template_count = count($package_templates);
 >
     <?php $tplData['actions'][ToolsPageController::ACTION_DELETE_TEMPLATE]->getActionNonceFileds(); ?>
 
-    <h2><?php esc_html_e('Templates', 'gamb-duplica-wp'); ?></h2>
+    <h2><?php esc_html_e('Templates', 'gamb-wp-migrator'); ?></h2>
     <p>
-        <?php esc_html_e('Create Backup Templates with Preset Configurations.', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Create Backup Templates with Preset Configurations.', 'gamb-wp-migrator'); ?>
     </p>
     <hr>
 
@@ -57,17 +57,17 @@ $package_template_count = count($package_templates);
         <label for="bulk_action" class="screen-reader-text">Select bulk action</label>
         <select id="bulk_action" class="small" >
             <option value="-1" selected>
-                <?php esc_html_e("Bulk Actions", 'gamb-duplica-wp') ?>
+                <?php esc_html_e("Bulk Actions", 'gamb-wp-migrator') ?>
             </option>
             <option value="delete" title="Delete selected Backup(s)">
-                    <?php esc_html_e("Delete", 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e("Delete", 'gamb-wp-migrator'); ?>
             </option>
         </select>
         <input 
             type="button"
             id="dup-pack-bulk-apply" 
             class="button hollow secondary small"
-            value="<?php esc_attr_e("Apply", 'gamb-duplica-wp') ?>"
+            value="<?php esc_attr_e("Apply", 'gamb-wp-migrator') ?>"
             onclick="DupPro.Template.BulkAction()" 
         >
         <span class="separator"></span>
@@ -79,8 +79,8 @@ $package_template_count = count($package_templates);
         <thead>
             <tr>
                 <th class="col-check"><input type="checkbox" id="dpro-chk-all" title="Select all Templates" onclick="DupPro.Template.SetDeleteAll(this)"></th>
-                <th class="col-name"><?php esc_html_e('Name', 'gamb-duplica-wp'); ?></th>
-                <th class="col-recover"><?php esc_html_e('Recovery', 'gamb-duplica-wp'); ?></th>
+                <th class="col-name"><?php esc_html_e('Name', 'gamb-wp-migrator'); ?></th>
+                <th class="col-recover"><?php esc_html_e('Recovery', 'gamb-wp-migrator'); ?></th>
                 <th class="col-empty"></th>
             </tr>
         </thead>
@@ -90,7 +90,7 @@ $package_template_count = count($package_templates);
             foreach ($package_templates as $package_template) :
                 $i++;
 
-                $schedules      = GAMB_DUPLICA_WP_Schedule_Entity::get_by_template_id($package_template->getId());
+                $schedules      = GAMB_WP_MIGRATOR_Schedule_Entity::get_by_template_id($package_template->getId());
                 $schedule_count = count($schedules);
                 ?>
                 <tr class="package-row <?php echo ($i % 2) ? 'alternate' : ''; ?>">
@@ -116,7 +116,7 @@ $package_template_count = count($package_templates);
                                 href="javascript:void(0);"
                                 onclick="DupPro.Template.Edit(<?php echo (int) $package_template->getId(); ?>);" 
                             >
-                                <?php esc_html_e('Edit', 'gamb-duplica-wp'); ?>
+                                <?php esc_html_e('Edit', 'gamb-wp-migrator'); ?>
                             </a> |
                             <?php $actionCopyUrl = $tplData['actions'][ToolsPageController::ACTION_COPY_TEMPLATE]
                                 ->getUrl([
@@ -128,7 +128,7 @@ $package_template_count = count($package_templates);
                                 class="dup-copy-template-btn" 
                                 href="<?php echo esc_url($actionCopyUrl); ?>"
                             >
-                                <?php esc_html_e('Copy', 'gamb-duplica-wp'); ?>
+                                <?php esc_html_e('Copy', 'gamb-wp-migrator'); ?>
                             </a>
                             <?php if ($package_template->is_default == false) : ?>
                                 | <a 
@@ -136,7 +136,7 @@ $package_template_count = count($package_templates);
                                     href="javascript:void(0);" 
                                     onclick="DupPro.Template.Delete(<?php echo (int) $package_template->getId() ?>, <?php echo (int) $schedule_count; ?>);"
                                     >
-                                    <?php esc_html_e('Delete', 'gamb-duplica-wp'); ?>
+                                    <?php esc_html_e('Delete', 'gamb-wp-migrator'); ?>
                                 </a>
                             <?php endif; ?>
                         </div>                        
@@ -152,37 +152,37 @@ $package_template_count = count($package_templates);
         <tfoot>
             <tr>
                 <th colspan="8" style="text-align:right; font-size:12px">                       
-                    <?php echo esc_html__('Total', 'gamb-duplica-wp') . ': ' . (int) $package_template_count; ?>
+                    <?php echo esc_html__('Total', 'gamb-wp-migrator') . ': ' . (int) $package_template_count; ?>
                 </th>
             </tr>
         </tfoot>
     </table>
 </form>
 <?php
-$alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert1->title   = __('Bulk Action Required', 'gamb-duplica-wp');
-$alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-duplica-wp');
+$alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert1->title   = __('Bulk Action Required', 'gamb-wp-migrator');
+$alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-wp-migrator');
 $alert1->initAlert();
 
-$alert2          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert2->title   = __('Selection Required', 'gamb-duplica-wp');
-$alert2->message = __('Please select at least one template to delete!', 'gamb-duplica-wp');
+$alert2          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert2->title   = __('Selection Required', 'gamb-wp-migrator');
+$alert2->message = __('Please select at least one template to delete!', 'gamb-wp-migrator');
 $alert2->initAlert();
 
-$confirm1                      = new GAMB_DUPLICA_WP_UI_Dialog();
+$confirm1                      = new GAMB_WP_MIGRATOR_UI_Dialog();
 $confirm1->wrapperClassButtons = 'dup-delete-template-dialog-bulk';
-$confirm1->title               = __('Delete the selected templates?', 'gamb-duplica-wp');
-$confirm1->message             = __('All schedules using this template will be reassigned to the "Default" Template.', 'gamb-duplica-wp');
+$confirm1->title               = __('Delete the selected templates?', 'gamb-wp-migrator');
+$confirm1->message             = __('All schedules using this template will be reassigned to the "Default" Template.', 'gamb-wp-migrator');
 $confirm1->message            .= '<br/><br/>';
-$confirm1->message            .= '<small><i>' . __('Note: This action removes all selected custom templates.', 'gamb-duplica-wp') . '</i></small>';
-$confirm1->progressText        = __('Removing Templates, Please Wait...', 'gamb-duplica-wp');
+$confirm1->message            .= '<small><i>' . __('Note: This action removes all selected custom templates.', 'gamb-wp-migrator') . '</i></small>';
+$confirm1->progressText        = __('Removing Templates, Please Wait...', 'gamb-wp-migrator');
 $confirm1->jsCallback          = 'DupPro.Storage.BulkDelete()';
 $confirm1->initConfirm();
 
-$confirm2                      = new GAMB_DUPLICA_WP_UI_Dialog();
+$confirm2                      = new GAMB_WP_MIGRATOR_UI_Dialog();
 $confirm2->wrapperClassButtons = 'dup-delete-template-dialog-single';
-$confirm2->title               = __('Are you sure you want to delete this template?', 'gamb-duplica-wp');
-$confirm2->message             = __('All schedules using this template will be reassigned to the "Default" Template.', 'gamb-duplica-wp');
+$confirm2->title               = __('Are you sure you want to delete this template?', 'gamb-wp-migrator');
+$confirm2->message             = __('All schedules using this template will be reassigned to the "Default" Template.', 'gamb-wp-migrator');
 $confirm2->progressText        = $confirm1->progressText;
 $confirm2->jsCallback          = 'DupPro.Template.DeleteThis(this)';
 $confirm2->initConfirm();
@@ -206,9 +206,9 @@ $confirm2->initConfirm();
 <?php $confirm2->showConfirm(); ?>
             if (schedule_count > 0)
             {
-                message += "<?php esc_html_e('There currently are', 'gamb-duplica-wp') ?>" + " ";
-                message += schedule_count + " " + "<?php esc_html_e('schedule(s) using this template.', 'gamb-duplica-wp'); ?>" + "  ";
-                message += "<?php esc_html_e('All schedules using this template will be reassigned to the \"Default\" template.', 'gamb-duplica-wp') ?>" + " ";
+                message += "<?php esc_html_e('There currently are', 'gamb-wp-migrator') ?>" + " ";
+                message += schedule_count + " " + "<?php esc_html_e('schedule(s) using this template.', 'gamb-wp-migrator'); ?>" + "  ";
+                message += "<?php esc_html_e('All schedules using this template will be reassigned to the \"Default\" template.', 'gamb-wp-migrator') ?>" + " ";
                 $("#<?php echo esc_js($confirm2->getID()); ?>_message").html(message);
             }
             $("#<?php echo esc_js($confirm2->getID()); ?>-confirm").attr('data-id', id);

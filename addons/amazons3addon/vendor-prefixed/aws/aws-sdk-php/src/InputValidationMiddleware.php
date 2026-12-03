@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Service;
 /**
  * Validates the required input parameters of commands are non empty
  *

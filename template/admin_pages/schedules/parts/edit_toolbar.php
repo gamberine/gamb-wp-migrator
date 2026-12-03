@@ -1,33 +1,33 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\SchedulePageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\SchedulePageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
 $blur                = $tplData['blur'];
 $schedule            = $tplData['schedule'];
-$copyScheduleList    = GAMB_DUPLICA_WP_Schedule_Entity::getAll(
+$copyScheduleList    = GAMB_WP_MIGRATOR_Schedule_Entity::getAll(
     0,
     0,
     null,
-    fn(GAMB_DUPLICA_WP_Schedule_Entity $s): bool => $s->getId() != $schedule->getId()
+    fn(GAMB_WP_MIGRATOR_Schedule_Entity $s): bool => $s->getId() != $schedule->getId()
 );
 $schedulesListURL    = ControllersManager::getMenuLink(
     ControllersManager::SCHEDULES_SUBMENU_SLUG
@@ -45,7 +45,7 @@ $countList = count($copyScheduleList);
         <?php disabled($countList, 0); ?>
     >
         <option value="-1" selected="selected" disabled="true">
-            <?php esc_html_e('Copy From', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Copy From', 'gamb-wp-migrator'); ?>
         </option>
         <?php foreach ($copyScheduleList as $copy_schedule) { ?>
             <option value="<?php echo (int) $copy_schedule->getId(); ?>">
@@ -57,16 +57,16 @@ $countList = count($copyScheduleList);
         id="dup-schedule-copy-btn"
         type="button" 
         class="button hollow secondary small  action" 
-        value="<?php esc_html_e("Apply", 'gamb-duplica-wp') ?>" 
+        value="<?php esc_html_e("Apply", 'gamb-wp-migrator') ?>"
         disabled
     >
     <span class="separator"></span>
     <a 
         href="<?php echo esc_url($schedulesListURL); ?>" 
         class="button hollow secondary small "
-        title="<?php esc_attr_e('Back to Schedules list.', 'gamb-duplica-wp'); ?>"
+        title="<?php esc_attr_e('Back to Schedules list.', 'gamb-wp-migrator'); ?>"
     > 
-        <i class="far fa-clock fa-sm"></i> <?php esc_html_e('Schedules', 'gamb-duplica-wp'); ?>
+        <i class="far fa-clock fa-sm"></i> <?php esc_html_e('Schedules', 'gamb-wp-migrator'); ?>
     </a>
 </div>
 <script>

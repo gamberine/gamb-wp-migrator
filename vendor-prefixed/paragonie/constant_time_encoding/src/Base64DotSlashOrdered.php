@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\ParagonIE\ConstantTime;
+namespace VendorGambWPMigrator\ParagonIE\ConstantTime;
 
 /**
  *  Copyright (c) 2016 - 2022 Paragon Initiative Enterprises.
@@ -29,7 +29,7 @@ namespace VendorGambDuplicaWP\ParagonIE\ConstantTime;
  * Class Base64DotSlashOrdered
  * ./[0-9][A-Z][a-z]
  *
- * @package VendorGambDuplicaWP\ParagonIE\ConstantTime
+ * @package VendorGambWPMigrator\ParagonIE\ConstantTime
  */
 abstract class Base64DotSlashOrdered extends Base64
 {

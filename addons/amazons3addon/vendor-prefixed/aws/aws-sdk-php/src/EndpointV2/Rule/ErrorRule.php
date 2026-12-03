@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Rule;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Rule;
 
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetStandardLibrary;
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetStandardLibrary;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
 class ErrorRule extends AbstractRule
 {
     /** @var array */

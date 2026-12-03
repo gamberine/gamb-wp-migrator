@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Net;
+namespace GambWPMigrator\Utils\Net;
 
 /**
  * Interface for FTP clients

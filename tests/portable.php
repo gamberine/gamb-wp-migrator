@@ -1,7 +1,7 @@
 <?php
-use GambDuplicaWP\Utils\WordPressZipBackend;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
-use GambDuplicaWP\Utils\ZipIntegrityValidator;
+use GambWPMigrator\Utils\WordPressZipBackend;
+use GambWPMigrator\Utils\ZipArchiveExtended;
+use GambWPMigrator\Utils\ZipIntegrityValidator;
 
 expect(ZipArchiveExtended::isPhpZipAvailable(),'Disponibilizar ZIP PHP nativo ou portátil.');
 expect(WordPressZipBackend::available(),'Disponibilizar PclZip oficial sem bibliotecas externas.');

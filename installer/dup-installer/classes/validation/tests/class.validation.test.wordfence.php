@@ -12,9 +12,9 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Utils\Log\LogHandler;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Utils\Log\LogHandler;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class DUPX_Validation_test_wordfence extends DUPX_Validation_abstract_item
 {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,14 +9,14 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
 <div id="dup-remote-package-download-wrapper">
     <div class="dup-download-progress">
-        <p><?php esc_html_e('No download is currently in progress.', 'gamb-duplica-wp'); ?></p>
+        <p><?php esc_html_e('No download is currently in progress.', 'gamb-wp-migrator'); ?></p>
     </div>
 </div>
 <script>

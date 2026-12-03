@@ -1,34 +1,34 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Sts;
+namespace VendorGambWPMigrator\Aws\Sts;
 
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\Aws\AwsClient;
-use VendorGambDuplicaWP\Aws\CacheInterface;
-use VendorGambDuplicaWP\Aws\Credentials\Credentials;
-use VendorGambDuplicaWP\Aws\Result;
-use VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints\ConfigurationProvider;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\Aws\AwsClient;
+use VendorGambWPMigrator\Aws\CacheInterface;
+use VendorGambWPMigrator\Aws\Credentials\Credentials;
+use VendorGambWPMigrator\Aws\Result;
+use VendorGambWPMigrator\Aws\Sts\RegionalEndpoints\ConfigurationProvider;
 /**
  * This client is used to interact with the **AWS Security Token Service (AWS STS)**.
  *
- * @method \VendorGambDuplicaWP\Aws\Result assumeRole(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise assumeRoleAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result assumeRoleWithSAML(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise assumeRoleWithSAMLAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result assumeRoleWithWebIdentity(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise assumeRoleWithWebIdentityAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result assumeRoot(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise assumeRootAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result decodeAuthorizationMessage(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise decodeAuthorizationMessageAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result getAccessKeyInfo(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise getAccessKeyInfoAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result getCallerIdentity(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise getCallerIdentityAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result getFederationToken(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise getFederationTokenAsync(array $args = [])
- * @method \VendorGambDuplicaWP\Aws\Result getSessionToken(array $args = [])
- * @method \VendorGambDuplicaWP\GuzzleHttp\Promise\Promise getSessionTokenAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result assumeRole(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise assumeRoleAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result assumeRoleWithSAML(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise assumeRoleWithSAMLAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result assumeRoleWithWebIdentity(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise assumeRoleWithWebIdentityAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result assumeRoot(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise assumeRootAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result decodeAuthorizationMessage(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise decodeAuthorizationMessageAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result getAccessKeyInfo(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise getAccessKeyInfoAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result getCallerIdentity(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise getCallerIdentityAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result getFederationToken(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise getFederationTokenAsync(array $args = [])
+ * @method \VendorGambWPMigrator\Aws\Result getSessionToken(array $args = [])
+ * @method \VendorGambWPMigrator\GuzzleHttp\Promise\Promise getSessionTokenAsync(array $args = [])
  */
 class StsClient extends AwsClient
 {

@@ -1,24 +1,24 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 $storageList        = AbstractStorageEntity::getAll(0, 0, [StoragesUtil::class, 'sortByPriority']);
@@ -33,9 +33,9 @@ $newStorageUrl      = StoragePageController::getEditUrl();
     <thead>
         <tr>
             <th></th>
-            <th><?php esc_html_e('Type', 'gamb-duplica-wp') ?></th>
-            <th><?php esc_html_e('Name', 'gamb-duplica-wp') ?></th>
-            <th><?php esc_html_e('Location', 'gamb-duplica-wp') ?></th>
+            <th><?php esc_html_e('Type', 'gamb-wp-migrator') ?></th>
+            <th><?php esc_html_e('Name', 'gamb-wp-migrator') ?></th>
+            <th><?php esc_html_e('Location', 'gamb-wp-migrator') ?></th>
         </tr>
     </thead>
     <tbody>
@@ -90,7 +90,7 @@ $newStorageUrl      = StoragePageController::getEditUrl();
                     echo '&nbsp;' . esc_html($storage->getStypeName());
                     if ($recoveryPointMsg && $storage->isLocal()) {
                         ?>
-                           <sup title="<?php esc_attr_e('Recovery Point Capable', 'gamb-duplica-wp'); ?>">
+                           <sup title="<?php esc_attr_e('Recovery Point Capable', 'gamb-wp-migrator'); ?>">
                                <i class="fas fa-house-fire fa-fw fa-sm"></i>
                             </sup>
                             <?php
@@ -125,7 +125,7 @@ $newStorageUrl      = StoragePageController::getEditUrl();
             ?>
             <tr>
                 <td colspan='5'>
-                    <i><?php esc_html_e('Unable to load storage type. Please validate the setup.', 'gamb-duplica-wp'); ?></i>
+                    <i><?php esc_html_e('Unable to load storage type. Please validate the setup.', 'gamb-wp-migrator'); ?></i>
                 </td>
             </tr>
             <?php
@@ -134,12 +134,12 @@ $newStorageUrl      = StoragePageController::getEditUrl();
     ?>
     </tbody>
 </table>
-<div id="storage_error_container" class="gamb-duplica-wp-error-container"></div>
+<div id="storage_error_container" class="gamb-wp-migrator-error-container"></div>
 <?php if ($showAddNew) { ?>
     <div class="text-right" >
         <?php if (CapMng::can(CapMng::CAP_STORAGE, false)) { ?>
             <a href="<?php echo esc_url($newStorageUrl); ?>" target="_blank">
-                [<?php esc_html_e('Add Storage', 'gamb-duplica-wp') ?>]
+                [<?php esc_html_e('Add Storage', 'gamb-wp-migrator') ?>]
             </a>
         <?php } else { ?>
             &nbsp;

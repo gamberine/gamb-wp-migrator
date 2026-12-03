@@ -1,14 +1,14 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\GuzzleHttp\Cookie\CookieJarInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise as P;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Log\LoggerInterface;
+use VendorGambWPMigrator\GuzzleHttp\Cookie\CookieJarInterface;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\Promise as P;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Log\LoggerInterface;
 /**
  * Functions used to create and wrap handlers with handler middleware.
  */

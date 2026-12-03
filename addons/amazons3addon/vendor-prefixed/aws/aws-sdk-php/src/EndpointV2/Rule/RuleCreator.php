@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Rule;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Rule;
 
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
 class RuleCreator
 {
     public static function create($type, $definition)

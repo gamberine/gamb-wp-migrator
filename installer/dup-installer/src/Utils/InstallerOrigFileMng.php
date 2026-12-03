@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Utils;
+namespace GambWPMigrator\Installer\Utils;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapOrigFileManager;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapOrigFileManager;
 
 /**
  * Original installer files manager

@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\ToolsPageController;
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string,mixed> $tplData
  * @var array<string,mixed> $requirements
  */
@@ -21,12 +21,12 @@ $requirements = $tplData['requirements'];
 /** @var bool */
 $blur = $tplData['blur'];
 
-$manual_template = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
-$templates       = GAMB_DUPLICA_WP_Package_Template_Entity::getAll();
-$default_name1   = GAMB_DUPLICA_WP_Package::get_default_name();
-$default_name2   = GAMB_DUPLICA_WP_Package::get_default_name(false);
+$manual_template = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
+$templates       = GAMB_WP_MIGRATOR_Package_Template_Entity::getAll();
+$default_name1   = GAMB_WP_MIGRATOR_Package::get_default_name();
+$default_name2   = GAMB_WP_MIGRATOR_Package::get_default_name(false);
 $default_notes   = $manual_template->notes;
-$dbbuild_mode    = GAMB_DUPLICA_WP_DB::getBuildMode();
+$dbbuild_mode    = GAMB_WP_MIGRATOR_DB::getBuildMode();
 
 $templatesUrl        = ToolsPageController::getInstance()->getMenuLink(ToolsPageController::L2_SLUG_TEMPLATE);
 $templateEditBaseUrl = ToolsPageController::getTemplateEditURL();
@@ -55,15 +55,15 @@ $form_action_url = PackagesPageController::getInstance()->getPackageBuildS2Url()
             ?>
         <div>
             <label for="template_id" class="lbl-larger large">
-                <?php esc_html_e('Template', 'gamb-duplica-wp') ?>:
+                <?php esc_html_e('Template', 'gamb-wp-migrator') ?>:
             </label>&nbsp;
             <i class="fa-solid fa-question-circle fa-sm dark-gray-color margin-bottom-0"
-                data-tooltip-title="<?php esc_attr_e("Apply Template", 'gamb-duplica-wp'); ?>"
+                data-tooltip-title="<?php esc_attr_e("Apply Template", 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php
                     esc_attr_e(
                         'An optional template configuration that can be applied to this backup setup. 
                         An [Unassigned] template will retain the settings from the last scan/build.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>">
             </i>
             
@@ -71,7 +71,7 @@ $form_action_url = PackagesPageController::getInstance()->getPackageBuildS2Url()
                 <a 
                     href="<?php echo esc_url($templatesUrl); ?>" 
                     class="clear button gray xtiny margin-bottom-0" 
-                    title="<?php esc_attr_e("List All Templates", 'gamb-duplica-wp') ?>"
+                    title="<?php esc_attr_e("List All Templates", 'gamb-wp-migrator') ?>"
                 >
                     <i class="fa-regular fa-clone"></i>
                 </a>
@@ -79,7 +79,7 @@ $form_action_url = PackagesPageController::getInstance()->getPackageBuildS2Url()
                     type="button" 
                     onclick="DupPro.Pack.EditTemplate()"  
                     class="clear button gray xtiny margin-bottom-0" 
-                    title="<?php esc_attr_e("Edit Selected Template", 'gamb-duplica-wp') ?>"
+                    title="<?php esc_attr_e("Edit Selected Template", 'gamb-wp-migrator') ?>"
                 >
                     <i class="fa-solid fa-pen-to-square"></i>
                 </button>
@@ -93,12 +93,12 @@ $form_action_url = PackagesPageController::getInstance()->getPackageBuildS2Url()
                 name="template_id" id="template_id" 
                 aria-label="Prefill option with selected template"
             >
-                <option value="<?php echo intval($manual_template->getId()); ?>"><?php echo '[' . esc_html__('Unassigned', 'gamb-duplica-wp') . ']' ?></option>
+                <option value="<?php echo intval($manual_template->getId()); ?>"><?php echo '[' . esc_html__('Unassigned', 'gamb-wp-migrator') . ']' ?></option>
                 <?php
                 if (count($templates) == 0) {
                     ?>
                     <option value="-1">
-                        <?php echo esc_html_e('No Templates', 'gamb-duplica-wp'); ?>
+                        <?php echo esc_html_e('No Templates', 'gamb-wp-migrator'); ?>
                     </option>
                     <?php
                 } else {
@@ -133,14 +133,14 @@ $form_action_url = PackagesPageController::getInstance()->getPackageBuildS2Url()
     <div class="dup-button-footer">
         <input 
             type="button" 
-            value="<?php esc_attr_e("Reset", 'gamb-duplica-wp') ?>" 
+            value="<?php esc_attr_e("Reset", 'gamb-wp-migrator') ?>"
             class="button hollow secondary small" <?php echo ($requirements['Success']) ? '' : 'disabled="disabled"'; ?> 
             onClick="DupPro.Pack.ResetSettings()"
         >&nbsp;
         <input 
             id="button-next" 
             type="submit"
-            value="<?php esc_attr_e("Next", 'gamb-duplica-wp') ?> &#9654;" 
+            value="<?php esc_attr_e("Next", 'gamb-wp-migrator') ?> &#9654;"
             class="button primary small" <?php echo ($requirements['Success']) ? '' : 'disabled="disabled"'; ?> 
         >
     </div>
@@ -152,17 +152,17 @@ refresh page in-case any filters where set while on the scanner page -->
     <input type="hidden" id="cache_state" name="cache_state" value="" />
 </form>
 <?php
-    $confirm1               = new GAMB_DUPLICA_WP_UI_Dialog();
-    $confirm1->title        = __('Would you like to continue', 'gamb-duplica-wp');
-    $confirm1->message      = __('This will clear all of the current backup settings.', 'gamb-duplica-wp');
-    $confirm1->progressText = __('Please Wait...', 'gamb-duplica-wp');
+    $confirm1               = new GAMB_WP_MIGRATOR_UI_Dialog();
+    $confirm1->title        = __('Would you like to continue', 'gamb-wp-migrator');
+    $confirm1->message      = __('This will clear all of the current backup settings.', 'gamb-wp-migrator');
+    $confirm1->progressText = __('Please Wait...', 'gamb-wp-migrator');
     $confirm1->jsCallback   = 'DupPro.Pack.ResetSettingsRun()';
     $confirm1->initConfirm();
 ?>
 <script>
 jQuery(function($)
 {
-    var packageTemplates = <?php GAMB_DUPLICA_WP_Package_Template_Entity::getTemplatesFrontendListData(); ?>
+    var packageTemplates = <?php GAMB_WP_MIGRATOR_Package_Template_Entity::getTemplatesFrontendListData(); ?>
 
     DupPro.Pack.BeforeSubmit = function(e){
         $('#mu-exclude option').each(function(){
@@ -211,7 +211,7 @@ jQuery(function($)
             let formatInput = $('#package-name-format');
             formatInput.val(selectedTemplate.package_name_format)
             if(selectedTemplate.is_manual) {
-                name = '<?php echo esc_js(GAMB_DUPLICA_WP_Package::get_default_name()); ?>';
+                name = '<?php echo esc_js(GAMB_WP_MIGRATOR_Package::get_default_name()); ?>';
             }
 
             $("#package-notes").val(selectedTemplate.notes);

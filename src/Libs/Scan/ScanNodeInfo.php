@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Package\Create\Scan;
-namespace GambDuplicaWP\Libs\Scan;
+namespace GambWPMigrator\Package\Create\Scan;
+namespace GambWPMigrator\Libs\Scan;
 
-use GambDuplicaWP\Libs\Index\FileNodeInfo;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Index\FileNodeInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class ScanNodeInfo extends FileNodeInfo
 {

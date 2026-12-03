@@ -3,36 +3,36 @@
 /**
  * FTP/SFTP ADDON
  *
- * Name: gamb-duplica-wp PRO base
+ * Name: gamb-wp-migrator PRO base
  * Version: 1
- * Author: gamb-duplica-wp
- * Author URI: https://gamb-duplica-wp.com/
+ * Author: gamb-wp-migrator
+ * Author URI: https://gamb-wp-migrator.com/
  *
  * PHP version 5.3
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Plugin
- * @author    gamb-duplica-wp
+ * @author    gamb-wp-migrator
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  * @version   GIT: $Id$
- * @link      https://gamb-duplica-wp.com/
+ * @link      https://gamb-wp-migrator.com/
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon;
+namespace GambWPMigrator\Addons\AmazonS3Addon;
 
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\AmazonS3Storage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\AmazonS3CompatibleStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\BackblazeStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\CloudflareStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\DigitalOceanStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\DreamStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\GoogleCloudStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\VultrStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Models\WasabiStorage;
-use GambDuplicaWP\Addons\AmazonS3Addon\Utils\Autoloader;
-use GambDuplicaWP\Core\Addons\AbstractAddonCore;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\AmazonS3Storage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\AmazonS3CompatibleStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\BackblazeStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\CloudflareStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\DigitalOceanStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\DreamStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\GoogleCloudStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\VultrStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Models\WasabiStorage;
+use GambWPMigrator\Addons\AmazonS3Addon\Utils\Autoloader;
+use GambWPMigrator\Core\Addons\AbstractAddonCore;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 /**
  * Storage ftp/sftp addon class
@@ -48,10 +48,10 @@ class AmazonS3Addon extends AbstractAddonCore
     {
         Autoloader::register();
 
-        add_action('gamb-duplica-wp_pro_daily_actions', [self::class, 'purgeOldS3MultipartUploads']);
-        add_action('gamb-duplica-wp_pro_register_storage_types', [$this, 'registerStorages']);
-        add_filter('gamb-duplica-wp_template_file', [self::class, 'getTemplateFile'], 10, 2);
-        add_filter('gamb-duplica-wp_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10, 1);
+        add_action('gamb-wp-migrator_pro_daily_actions', [self::class, 'purgeOldS3MultipartUploads']);
+        add_action('gamb-wp-migrator_pro_register_storage_types', [$this, 'registerStorages']);
+        add_filter('gamb-wp-migrator_template_file', [self::class, 'getTemplateFile'], 10, 2);
+        add_filter('gamb-wp-migrator_usage_stats_storages_infos', [self::class, 'getStorageUsageStats'], 10, 1);
     }
 
     /**
@@ -138,7 +138,7 @@ class AmazonS3Addon extends AbstractAddonCore
         }
 
         foreach ($storages as $storage) {
-            if (!$storage instanceof \GambDuplicaWP\Addons\AmazonS3Addon\Models\AmazonS3Storage) {
+            if (!$storage instanceof \GambWPMigrator\Addons\AmazonS3Addon\Models\AmazonS3Storage) {
                 continue;
             }
 

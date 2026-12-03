@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp Pro remote download scripts
+ * gamb-wp-migrator Pro remote download scripts
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2024, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -25,41 +25,41 @@ $remoteDownloadPackageId  = isset($tplData['remoteDownloadPackageId']) ? (int) $
 $downloadStarted          = $remoteDownloadPackageId > 0;
 $afterDownloadActionNonce = strlen($afterDownloadAction) > 0 ? PackagesPageController::getInstance()->getActionByKey($afterDownloadAction)->getNonce() : '';
 
-$alreadyDownloadDlg              = new GAMB_DUPLICA_WP_UI_Dialog();
+$alreadyDownloadDlg              = new GAMB_WP_MIGRATOR_UI_Dialog();
 $alreadyDownloadDlg->width       = 550;
 $alreadyDownloadDlg->height      = 200;
 $alreadyDownloadDlg->showButtons = true;
-$alreadyDownloadDlg->title       = __('Backup is already being downloaded', 'gamb-duplica-wp');
-$alreadyDownloadDlg->message     = __('The backup is currently being downloaded. Please wait for the download to finish.', 'gamb-duplica-wp');
+$alreadyDownloadDlg->title       = __('Backup is already being downloaded', 'gamb-wp-migrator');
+$alreadyDownloadDlg->message     = __('The backup is currently being downloaded. Please wait for the download to finish.', 'gamb-wp-migrator');
 $alreadyDownloadDlg->boxClass    = 'duplication-remote-download-options-dlg';
 $alreadyDownloadDlg->initAlert();
 
-$remoteDownloadOptionsDlg              = new GAMB_DUPLICA_WP_UI_Dialog();
+$remoteDownloadOptionsDlg              = new GAMB_WP_MIGRATOR_UI_Dialog();
 $remoteDownloadOptionsDlg->width       = 750;
 $remoteDownloadOptionsDlg->height      = 395;
 $remoteDownloadOptionsDlg->showButtons = false;
-$remoteDownloadOptionsDlg->title       = __('Download From Remote Storage', 'gamb-duplica-wp');
-$remoteDownloadOptionsDlg->message     = __('Loading Please Wait...', 'gamb-duplica-wp');
+$remoteDownloadOptionsDlg->title       = __('Download From Remote Storage', 'gamb-wp-migrator');
+$remoteDownloadOptionsDlg->message     = __('Loading Please Wait...', 'gamb-wp-migrator');
 $remoteDownloadOptionsDlg->boxClass    = 'duplicatior-remote-download-options-dlg';
 $remoteDownloadOptionsDlg->initAlert();
 
-$downloadProgressDlg               = new GAMB_DUPLICA_WP_UI_Dialog();
+$downloadProgressDlg               = new GAMB_WP_MIGRATOR_UI_Dialog();
 $downloadProgressDlg->height       = 475;
 $downloadProgressDlg->width        = 750;
 $downloadProgressDlg->showButtons  = false;
-$downloadProgressDlg->title        = __('Downloading Backup...', 'gamb-duplica-wp');
+$downloadProgressDlg->title        = __('Downloading Backup...', 'gamb-wp-migrator');
 $downloadProgressDlg->templatePath = 'admin_pages/packages/remote_download/download_progress';
-$downloadProgressDlg->boxClass     = 'gamb-duplica-wp-download-progress-dlg';
+$downloadProgressDlg->boxClass     = 'gamb-wp-migrator-download-progress-dlg';
 $downloadProgressDlg->initAlert();
 
-$removeBackupRecordConfirm                 = new GAMB_DUPLICA_WP_UI_Dialog();
-$removeBackupRecordConfirm->title          = __('Remove Backup Record?', 'gamb-duplica-wp');
-$removeBackupRecordConfirm->message        = __('The backup does not exist in any storage. Would you like to remove the backup record?', 'gamb-duplica-wp');
-$removeBackupRecordConfirm->progressText   = __('Removing Backup Record, Please Wait...', 'gamb-duplica-wp');
+$removeBackupRecordConfirm                 = new GAMB_WP_MIGRATOR_UI_Dialog();
+$removeBackupRecordConfirm->title          = __('Remove Backup Record?', 'gamb-wp-migrator');
+$removeBackupRecordConfirm->message        = __('The backup does not exist in any storage. Would you like to remove the backup record?', 'gamb-wp-migrator');
+$removeBackupRecordConfirm->progressText   = __('Removing Backup Record, Please Wait...', 'gamb-wp-migrator');
 $removeBackupRecordConfirm->jsCallback     = 'DupPro.Pack.DeleteBackupRecord(this)';
 $removeBackupRecordConfirm->progressOn     = false;
-$removeBackupRecordConfirm->okText         = __('Yes', 'gamb-duplica-wp');
-$removeBackupRecordConfirm->cancelText     = __('No', 'gamb-duplica-wp');
+$removeBackupRecordConfirm->okText         = __('Yes', 'gamb-wp-migrator');
+$removeBackupRecordConfirm->cancelText     = __('No', 'gamb-wp-migrator');
 $removeBackupRecordConfirm->closeOnConfirm = true;
 $removeBackupRecordConfirm->initConfirm();
 ?>
@@ -103,7 +103,7 @@ jQuery(document).ready(function ($) {
         if (action.length === 0 || nonceVal.length === 0 || packageId <= 0) {
             location.reload();
         } else {
-            GambDuplicaWP.Util.dynamicFormSubmit('', 'post', {
+            GambWPMigrator.Util.dynamicFormSubmit('', 'post', {
                 packageId: packageId,
                 action: action,
                 _wpnonce: nonceVal
@@ -123,18 +123,18 @@ jQuery(document).ready(function ($) {
         packageId,
         remoteAction,
     ) {
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_get_remote_restore_download_options',
+                action: 'gamb-wp-migrator_get_remote_restore_download_options',
                 packageId: packageId,
                 remoteAction: remoteAction,
-                nonce: "<?php echo esc_js(wp_create_nonce('gamb-duplica-wp_get_remote_restore_download_options')); ?>"
+                nonce: "<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_get_remote_restore_download_options')); ?>"
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.alreadyInUse) {
                     <?php $alreadyDownloadDlg->showAlert(); ?>
                 } else if (!funcData.packageExists) {
-                    <?php if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->getPurgeBackupRecords() === AbstractStorageEntity::BACKUP_RECORDS_REMOVE_ALL) {
+                    <?php if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getPurgeBackupRecords() === AbstractStorageEntity::BACKUP_RECORDS_REMOVE_ALL) {
                         $removeBackupRecordConfirm->showConfirm();
                     } else { ?>
                         DupPro.addAdminMessage(funcData.message, 'error');

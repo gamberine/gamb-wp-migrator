@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Core\CapMng;
 
 /**
  * Sub menu item class

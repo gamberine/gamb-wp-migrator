@@ -1,33 +1,33 @@
 <?php
 
-namespace GambDuplicaWP\Utils\UsageStatistics;
+namespace GambWPMigrator\Utils\UsageStatistics;
 
-use GAMB_DUPLICA_WP_DB;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_PackageType;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Core\Upgrade\UpgradePlugin;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Models\MigrateData;
-use GambDuplicaWP\Libs\Snap\SnapDB;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Models\BrandEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GAMB_WP_MIGRATOR_DB;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_PackageType;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Core\Upgrade\UpgradePlugin;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Models\MigrateData;
+use GambWPMigrator\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Models\BrandEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 use wpdb;
 
 class PluginData
 {
-    const PLUGIN_DATA_OPTION_KEY = 'gamb-duplica-wp_pro_plugin_data_stats';
+    const PLUGIN_DATA_OPTION_KEY = 'gamb-wp-migrator_pro_plugin_data_stats';
     const IDENTIFIER_CHARS       = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.,;=+&';
 
     const PLUGIN_STATUS_ACTIVE   = 'active';
@@ -354,14 +354,14 @@ class PluginData
     /**
      * Add paackage build count and date for manual and schedule build
      *
-     * @param GAMB_DUPLICA_WP_Package $package Backup
+     * @param GAMB_WP_MIGRATOR_Package $package Backup
      *
      * @return void
      */
-    public function addPackageBuild(GAMB_DUPLICA_WP_Package $package)
+    public function addPackageBuild(GAMB_WP_MIGRATOR_Package $package)
     {
-        if ($package->Type == GAMB_DUPLICA_WP_PackageType::MANUAL) {
-            if ($package->Status == GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+        if ($package->Type == GAMB_WP_MIGRATOR_PackageType::MANUAL) {
+            if ($package->Status == GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
                 $this->buildCount++;
                 $this->buildLastDate = time();
 
@@ -396,7 +396,7 @@ class PluginData
                 $this->buildFailedLastDate = time();
             }
         } else {
-            if ($package->Status == GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+            if ($package->Status == GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
                 $this->schedulesBuildCount++;
                 $this->schedulesBuildLastDate = time();
 
@@ -487,7 +487,7 @@ class PluginData
             'identifier'     => $this->identifier,
             'plugin'         => $this->plugin,
             'plugin_status'  => $this->pluginStatus,
-            'plugin_version' => GambDuplicaWP_PRO_VERSION,
+            'plugin_version' => GambWPMigrator_PRO_VERSION,
             'php_version'    => SnapUtil::getVersion(phpversion(), 3),
             'wp_version'     => get_bloginfo('version'),
         ];
@@ -538,7 +538,7 @@ class PluginData
         return [
             'servertype'      => StatsUtil::getServerType(),
             'db_engine'       => SnapDB::getDBEngine($wpdb->dbh), // @phpstan-ignore-line
-            'db_version'      => GAMB_DUPLICA_WP_DB::getVersion(),
+            'db_version'      => GAMB_WP_MIGRATOR_DB::getVersion(),
             'is_multisite'    => is_multisite(),
             'sites_count'     => count(SnapWP::getSitesIds()),
             'user_count'      => SnapWp::getUsersCount(),
@@ -571,7 +571,7 @@ class PluginData
             'packages_build_comp_mdonly_count'             => $this->packagesBuildCompMdOnlyCount,
             'packages_build_comp_custom_count'             => $this->packagesBuildCompCustomCount,
             'packages_build_comp_custom_only_active_count' => $this->packagesBuildCompCustomOnlyActiveCount,
-            'packages_count'                               => GAMB_DUPLICA_WP_Package::getNumCompletePackages(),
+            'packages_count'                               => GAMB_WP_MIGRATOR_Package::getNumCompletePackages(),
         ];
     }
 
@@ -606,7 +606,7 @@ class PluginData
             }
         }
 
-        $result = apply_filters('gamb-duplica-wp_usage_stats_storages_infos', $result);
+        $result = apply_filters('gamb-wp-migrator_usage_stats_storages_infos', $result);
 
         $total = 0;
         foreach ($result as $value) {
@@ -635,7 +635,7 @@ class PluginData
             'templates_tot_count'                => 0,
         ];
 
-        $manualTpl = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
+        $manualTpl = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
         switch (BuildComponents::getActionFromComponents($manualTpl->components)) {
             case BuildComponents::COMP_ACTION_ALL:
                 $result['package_manual_create_component'] = 'full';
@@ -663,7 +663,7 @@ class PluginData
                 break;
         }
 
-        if (($templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAllWithoutManualMode()) === false) {
+        if (($templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAllWithoutManualMode()) === false) {
             $templates = [];
         }
 
@@ -728,7 +728,7 @@ class PluginData
             'schedules_build_comp_custom_only_active_count' => $this->schedulesBuildCompCustomOnlyActiveCount,
         ];
 
-        if (($schedules = GAMB_DUPLICA_WP_Schedule_Entity::getAll()) === false) {
+        if (($schedules = GAMB_WP_MIGRATOR_Schedule_Entity::getAll()) === false) {
             $schedules = [];
         }
 
@@ -740,16 +740,16 @@ class PluginData
 
             $result['schedules_enabled_count']++;
             switch ($schedule->repeat_type) {
-                case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_HOURLY:
+                case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_HOURLY:
                     $result['schedules_hourly_count']++;
                     break;
-                case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_DAILY:
+                case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_DAILY:
                     $result['schedules_daily_count']++;
                     break;
-                case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_MONTHLY:
+                case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_MONTHLY:
                     $result['schedules_monthly_count']++;
                     break;
-                case GAMB_DUPLICA_WP_Schedule_Entity::REPEAT_WEEKLY:
+                case GAMB_WP_MIGRATOR_Schedule_Entity::REPEAT_WEEKLY:
                     $result['schedules_weekly_count']++;
                     break;
             }

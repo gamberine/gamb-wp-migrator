@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Models\Storages\Local;
+namespace GambWPMigrator\Models\Storages\Local;
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
 use Exception;
 
 class LocalStorageAdapter extends AbstractStorageAdapter

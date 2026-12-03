@@ -1,19 +1,19 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Settings;
+namespace GambWPMigrator\Utils\Settings;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GAMB_DUPLICA_WP_Secure_Global_Entity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\DefaultLocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Utils\Crypt\CryptCustom;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GAMB_WP_MIGRATOR_Secure_Global_Entity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\DefaultLocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Utils\Crypt\CryptCustom;
 use Exception;
 use stdClass;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 class MigrateSettings
 {
@@ -27,11 +27,11 @@ class MigrateSettings
     public static function export(&$message = '')
     {
         $exportData                  = new stdClass();
-        $exportData->version         = GambDuplicaWP_PRO_VERSION;
-        $exportData->settings        = GAMB_DUPLICA_WP_Global_Entity::getInstance()->settingsExport();
-        $exportData->secure_settings = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance()->settingsExport();
+        $exportData->version         = GambWPMigrator_PRO_VERSION;
+        $exportData->settings        = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->settingsExport();
+        $exportData->secure_settings = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance()->settingsExport();
 
-        if (($templates = GAMB_DUPLICA_WP_Package_Template_Entity::getAllWithoutManualMode()) === false) {
+        if (($templates = GAMB_WP_MIGRATOR_Package_Template_Entity::getAllWithoutManualMode()) === false) {
             $templates = [];
         }
         $exportData->templates = [];
@@ -47,7 +47,7 @@ class MigrateSettings
             $exportData->storages[] = $storage->settingsExport();
         }
 
-        if (($schedules = GAMB_DUPLICA_WP_Schedule_Entity::getAll()) === false) {
+        if (($schedules = GAMB_WP_MIGRATOR_Schedule_Entity::getAll()) === false) {
             $schedules = [];
         }
         $exportData->schedules = [];
@@ -77,7 +77,7 @@ class MigrateSettings
             $div     = "******************************************";
             $message = <<<ERR
 ******************************************
-gamb-duplica-wp PRO - EXPORT SETTINGS ERROR
+gamb-wp-migrator PRO - EXPORT SETTINGS ERROR
 ******************************************
 Error encoding json data for export status
 
@@ -93,19 +93,19 @@ that respective area.  If the problem persists consider removing the items one b
 
 ERROR DETAILS:\n$exc_msg
 ERR;
-            GAMB_DUPLICA_WP_Log::traceObject('There was an error encoding json data for export', $exportData);
+            GAMB_WP_MIGRATOR_Log::traceObject('There was an error encoding json data for export', $exportData);
             return false;
         }
 
         $encryptedData  = CryptCustom::encrypt($jsonData, 'test');
-        $exportFilepath = GambDuplicaWP_PRO_SSDIR_PATH_TMP . '/dpro-export-' . date("Ymdhs") . '.dup';
+        $exportFilepath = GambWPMigrator_PRO_SSDIR_PATH_TMP . '/dpro-export-' . date("Ymdhs") . '.dup';
 
         if (file_put_contents($exportFilepath, $encryptedData) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Error writing export to {$exportFilepath}");
+            GAMB_WP_MIGRATOR_Log::trace("Error writing export to {$exportFilepath}");
             return false;
         }
 
-        $message = __("Export data file has been created!<br/>", 'gamb-duplica-wp');
+        $message = __("Export data file has been created!<br/>", 'gamb-wp-migrator');
         return $exportFilepath;
     }
 
@@ -121,7 +121,7 @@ ERR;
      */
     public static function import($filename, array $opts, &$message = ''): bool
     {
-        GAMB_DUPLICA_WP_Log::trace('Start Import data options: ' . implode(',', $opts));
+        GAMB_WP_MIGRATOR_Log::trace('Start Import data options: ' . implode(',', $opts));
         StoragesUtil::getDefaultStorage()->initStorageDirectory();
 
         // Generate backup of current settings
@@ -139,7 +139,7 @@ ERR;
             throw new Exception('Problem decoding JSON data');
         }
 
-        GAMB_DUPLICA_WP_Log::traceObject('Import data', $import_data);
+        GAMB_WP_MIGRATOR_Log::traceObject('Import data', $import_data);
 
         if (in_array('schedules', $opts)) {
             $opts[] = 'templates';
@@ -169,8 +169,8 @@ ERR;
             $schedule_map = self::importSchedules($import_data, $version, $storage_map, $template_map);
         }
 
-        $message  = __("All data has been successfully imported and updated! <br/>", 'gamb-duplica-wp');
-        $message .= sprintf(__('Backup data file has been created here %s', 'gamb-duplica-wp'), $backupSettings) . '<br/>';
+        $message  = __("All data has been successfully imported and updated! <br/>", 'gamb-wp-migrator');
+        $message .= sprintf(__('Backup data file has been created here %s', 'gamb-wp-migrator'), $backupSettings) . '<br/>';
 
         return true;
     }
@@ -188,13 +188,13 @@ ERR;
         if (!isset($import_data['settings'])) {
             return true;
         }
-        GAMB_DUPLICA_WP_Log::trace('Import data settings');
+        GAMB_WP_MIGRATOR_Log::trace('Import data settings');
 
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $global->settingsImport($import_data['settings'], $version);
 
         if (isset($import_data['secure_settings'])) {
-            $sglobal = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+            $sglobal = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
             $sglobal->settingsImport($import_data['secure_settings'], $version);
             $sglobal->save();
         }
@@ -219,7 +219,7 @@ ERR;
         }
 
         foreach ($import_data['templates'] as $data) {
-            $template = new GAMB_DUPLICA_WP_Package_Template_Entity();
+            $template = new GAMB_WP_MIGRATOR_Package_Template_Entity();
             $template->settingsImport($data, $version);
 
             if ($template->is_default) {
@@ -228,7 +228,7 @@ ERR;
             }
 
             if ($template->save() === false) {
-                GAMB_DUPLICA_WP_Log::traceObject('Error saving template so skip', $template);
+                GAMB_WP_MIGRATOR_Log::traceObject('Error saving template so skip', $template);
                 continue;
             }
             $map[$data['id']] = $template->getId();
@@ -267,7 +267,7 @@ ERR;
             }
 
             if ($storage->save() === false) {
-                GAMB_DUPLICA_WP_Log::traceObject('Error saving storage so skip', $storage);
+                GAMB_WP_MIGRATOR_Log::traceObject('Error saving storage so skip', $storage);
                 continue;
             }
             $map[$data['id']] = $storage->getId();
@@ -299,11 +299,11 @@ ERR;
         ];
 
         foreach ($import_data['schedules'] as $data) {
-            $schedule = new GAMB_DUPLICA_WP_Schedule_Entity();
+            $schedule = new GAMB_WP_MIGRATOR_Schedule_Entity();
             $schedule->settingsImport($data, $version, $extraData);
 
             if ($schedule->save() === false) {
-                GAMB_DUPLICA_WP_Log::traceObject('Error saving schedule so skip', $schedule);
+                GAMB_WP_MIGRATOR_Log::traceObject('Error saving schedule so skip', $schedule);
                 continue;
             }
             $map[$data['id']] = $schedule->getId();

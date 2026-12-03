@@ -2,22 +2,22 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models\Storages\Local;
+namespace GambWPMigrator\Models\Storages\Local;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GambDuplicaWP\Core\Upgrade\UpgradeFunctions;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GambWPMigrator\Core\Upgrade\UpgradeFunctions;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 use Exception;
 use wpdb;
 
@@ -31,8 +31,8 @@ class DefaultLocalStorage extends LocalStorage
     public function __construct()
     {
         parent::__construct();
-        $this->name  = __('Default', 'gamb-duplica-wp');
-        $this->notes = __('The default location for storage on this server.', 'gamb-duplica-wp');
+        $this->name  = __('Default', 'gamb-wp-migrator');
+        $this->notes = __('The default location for storage on this server.', 'gamb-wp-migrator');
     }
 
     /**
@@ -46,7 +46,7 @@ class DefaultLocalStorage extends LocalStorage
         return array_merge(
             $config,
             [
-                'storage_folder'    => GambDuplicaWP_PRO_SSDIR_PATH,
+                'storage_folder'    => GambWPMigrator_PRO_SSDIR_PATH,
                 'max_packages'      => 20,
                 'filter_protection' => true,
             ]
@@ -77,7 +77,7 @@ class DefaultLocalStorage extends LocalStorage
     {
         parent::__wakeup();
         // Force storage folder value, it can be changed by user and must be updated after migration
-        $this->config['storage_folder'] = GambDuplicaWP_PRO_SSDIR_PATH;
+        $this->config['storage_folder'] = GambWPMigrator_PRO_SSDIR_PATH;
     }
 
     /**
@@ -104,7 +104,7 @@ class DefaultLocalStorage extends LocalStorage
      */
     public static function getStypeName()
     {
-        return __('Default Local', 'gamb-duplica-wp');
+        return __('Default Local', 'gamb-wp-migrator');
     }
 
     /**
@@ -195,21 +195,21 @@ class DefaultLocalStorage extends LocalStorage
         $this->notes                  = SnapUtil::sanitizeDefaultInput(SnapUtil::INPUT_REQUEST, 'notes', '');
         $this->config['max_packages'] = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'max_default_store_files', 20);
 
-        $message = __('Default local storage updated.', 'gamb-duplica-wp');
+        $message = __('Default local storage updated.', 'gamb-wp-migrator');
         return true;
     }
 
     /**
      * Copy from default
      *
-     * @param GAMB_DUPLICA_WP_Package             $package     the Backup
-     * @param GAMB_DUPLICA_WP_Package_Upload_Info $upload_info the upload info
+     * @param GAMB_WP_MIGRATOR_Package             $package     the Backup
+     * @param GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info the upload info
      *
      * @return void
      */
-    public function copyFromDefault(GAMB_DUPLICA_WP_Package $package, GAMB_DUPLICA_WP_Package_Upload_Info $upload_info)
+    public function copyFromDefault(GAMB_WP_MIGRATOR_Package $package, GAMB_WP_MIGRATOR_Package_Upload_Info $upload_info)
     {
-        GAMB_DUPLICA_WP_Log::infoTrace("SUCCESS: Backup is in default location: " . GambDuplicaWP_PRO_SSDIR_PATH);
+        GAMB_WP_MIGRATOR_Log::infoTrace("SUCCESS: Backup is in default location: " . GambWPMigrator_PRO_SSDIR_PATH);
         // It's the default local storage location so do nothing - it's already there
         $upload_info->copied_archive   = true;
         $upload_info->copied_installer = true;
@@ -229,7 +229,7 @@ class DefaultLocalStorage extends LocalStorage
             return false;
         }
 
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if (
             $global->getPurgeBackupRecords() !== self::BACKUP_RECORDS_REMOVE_DEFAULT ||
             count($packagesList) == 0
@@ -238,7 +238,7 @@ class DefaultLocalStorage extends LocalStorage
         }
 
         try {
-            GAMB_DUPLICA_WP_Log::infoTrace("Clean up backup table removing old Backups.");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Clean up backup table removing old Backups.");
 
             /** @var wpdb $wpdb*/
             global $wpdb;
@@ -249,14 +249,14 @@ class DefaultLocalStorage extends LocalStorage
             );
 
             // Purge Backup record logic
-            $table       = GAMB_DUPLICA_WP_Package::getTableName();
+            $table       = GAMB_WP_MIGRATOR_Package::getTableName();
             $max_created = $wpdb->get_var(
                 "SELECT max(created) FROM `" . $table . "` WHERE `archive_name` IN ('" . implode("', '", $escapedList) . "')"
             );
-            $sql         = $wpdb->prepare("DELETE FROM " . $table . " WHERE created <= %s AND status >= %d", $max_created, GAMB_DUPLICA_WP_PackageStatus::COMPLETE);
+            $sql         = $wpdb->prepare("DELETE FROM " . $table . " WHERE created <= %s AND status >= %d", $max_created, GAMB_WP_MIGRATOR_PackageStatus::COMPLETE);
             $wpdb->query($sql);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTraceException($e, "FAIL: purge Backup for storage " . $this->name . '[ID: ' . $this->id . '] type:' . static::getStypeName());
+            GAMB_WP_MIGRATOR_Log::infoTraceException($e, "FAIL: purge Backup for storage " . $this->name . '[ID: ' . $this->id . '] type:' . static::getStypeName());
             return false;
         }
 
@@ -288,7 +288,7 @@ class DefaultLocalStorage extends LocalStorage
      * Update properties from Global entity values.
      * Used to update properties from global entity after update from old version
      *
-     * @param false|string $currentVersion current gamb-duplica-wp version
+     * @param false|string $currentVersion current gamb-wp-migrator version
      *
      * @return void
      */
@@ -298,7 +298,7 @@ class DefaultLocalStorage extends LocalStorage
             return;
         }
 
-        $global                         = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global                         = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->config['max_packages']   = $global->max_default_store_files;
         $this->config['purge_packages'] = $global->purge_default_package_record;
     }
@@ -322,10 +322,10 @@ class DefaultLocalStorage extends LocalStorage
             return true;
         }
 
-        $path_ssdir_tmp        = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP);
-        $path_ssdir_tmp_import = SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_TMP_IMPORT);
-        $path_plugin           = SnapIO::safePath(GambDuplicaWP____PATH);
-        $path_import           = SnapIO::safePath(GambDuplicaWP_PRO_PATH_IMPORTS);
+        $path_ssdir_tmp        = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP);
+        $path_ssdir_tmp_import = SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_TMP_IMPORT);
+        $path_plugin           = SnapIO::safePath(GambWPMigrator____PATH);
+        $path_import           = SnapIO::safePath(GambWPMigrator_PRO_PATH_IMPORTS);
 
         //snapshot tmp directory
         wp_mkdir_p($path_ssdir_tmp);
@@ -357,12 +357,12 @@ class DefaultLocalStorage extends LocalStorage
     protected static function addIndexToOldDirs()
     {
         $paths = [
-            SnapIO::safePath(GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER),
-            SnapIO::safePathTrailingslashit(GambDuplicaWP_PRO_SSDIR_PATH_TMP) . 'extras',
-            SnapIO::safePath(GambDuplicaWP_PRO_PATH_RECOVER),
+            SnapIO::safePath(GambWPMigrator_PRO_SSDIR_PATH_INSTALLER),
+            SnapIO::safePathTrailingslashit(GambWPMigrator_PRO_SSDIR_PATH_TMP) . 'extras',
+            SnapIO::safePath(GambWPMigrator_PRO_PATH_RECOVER),
         ];
 
-        $customRecoveryPath = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getRecoveryCustomPath();
+        $customRecoveryPath = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getRecoveryCustomPath();
         if (strlen($customRecoveryPath) > 0) {
             $paths[] = SnapIO::safePath($customRecoveryPath);
         }
@@ -374,7 +374,7 @@ class DefaultLocalStorage extends LocalStorage
             }
 
             if (!SnapIO::createSilenceIndex($path)) {
-                GAMB_DUPLICA_WP_Log::trace("ERROR: Unable to create index.php file in {$path}");
+                GAMB_WP_MIGRATOR_Log::trace("ERROR: Unable to create index.php file in {$path}");
                 $success = false;
             }
         }

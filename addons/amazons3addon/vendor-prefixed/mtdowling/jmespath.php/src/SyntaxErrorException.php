@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\JmesPath;
+namespace VendorGambWPMigrator\JmesPath;
 
 /**
  * Syntax errors raise this exception that gives context

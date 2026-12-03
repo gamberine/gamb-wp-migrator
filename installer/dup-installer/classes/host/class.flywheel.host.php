@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 /**
  * class for wordpress.com managed hosting
@@ -69,6 +69,6 @@ class DUPX_Flywheel_Host implements DUPX_Host_interface
     {
         $paramsManager = PrmMng::getInstance();
 
-        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES, GAMB_DUPLICA_WP_Extraction::FILTER_SKIP_WP_CORE);
+        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES, GAMB_WP_MIGRATOR_Extraction::FILTER_SKIP_WP_CORE);
     }
 }

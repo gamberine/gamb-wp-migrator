@@ -1,20 +1,20 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ServerRequestFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ServerRequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UploadedFileFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UploadedFileInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriFactoryInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ServerRequestFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ServerRequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UploadedFileFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UploadedFileInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriFactoryInterface;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * Implements all of the PSR-17 interfaces.
  *

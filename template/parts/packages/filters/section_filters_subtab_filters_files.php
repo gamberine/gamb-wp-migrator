@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $isTemplateEdit
  */
 $isTemplateEdit = $tplData['isTemplateEdit'];
-/** @var ?GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var ?GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = ($tplData['template'] ?? null);
 
 if ($isTemplateEdit && $template != null) {

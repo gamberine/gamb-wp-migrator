@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\Cron;
+namespace VendorGambWPMigrator\Cron;
 
 use DateTime;
 use DateTimeInterface;

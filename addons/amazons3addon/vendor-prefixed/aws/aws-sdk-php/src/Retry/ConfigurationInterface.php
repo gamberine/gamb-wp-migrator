@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Retry;
+namespace VendorGambWPMigrator\Aws\Retry;
 
 /**
  * Provides access to retry configuration

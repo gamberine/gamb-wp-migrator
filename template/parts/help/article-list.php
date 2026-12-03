@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Utils\Help\Article;
+use GambWPMigrator\Utils\Help\Article;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -23,7 +23,7 @@ $articles = $tplData['articles'];
 <?php if (count($articles) > 0) : ?>
     <ul <?php echo isset($tplData['list_class']) ? 'class="' . esc_attr($tplData['list_class']) . '"' : ''; ?>>
         <?php foreach ($articles as $article) : ?>
-            <li class="gamb-duplica-wp-help-article" data-id="<?php echo (int) $article->getId(); ?>">
+            <li class="gamb-wp-migrator-help-article" data-id="<?php echo (int) $article->getId(); ?>">
                 <i aria-hidden="true" class="fa fa-file-alt"></i>
                 <a href="<?php echo esc_url($article->getLink()); ?>" target="_blank"><?php echo esc_html($article->getTitle()); ?></a>
             </li>

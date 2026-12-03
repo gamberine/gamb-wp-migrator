@@ -1,16 +1,16 @@
 <?php
 
-namespace VendorGambDuplicaWP\Google\AuthHandler;
+namespace VendorGambWPMigrator\Google\AuthHandler;
 
-use VendorGambDuplicaWP\Google\Auth\CredentialsLoader;
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\Google\Auth\Middleware\AuthTokenMiddleware;
-use VendorGambDuplicaWP\Google\Auth\Middleware\ScopedAccessTokenMiddleware;
-use VendorGambDuplicaWP\Google\Auth\Middleware\SimpleMiddleware;
-use VendorGambDuplicaWP\GuzzleHttp\Client;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\Psr\Cache\CacheItemPoolInterface;
+use VendorGambWPMigrator\Google\Auth\CredentialsLoader;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\Google\Auth\Middleware\AuthTokenMiddleware;
+use VendorGambWPMigrator\Google\Auth\Middleware\ScopedAccessTokenMiddleware;
+use VendorGambWPMigrator\Google\Auth\Middleware\SimpleMiddleware;
+use VendorGambWPMigrator\GuzzleHttp\Client;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\Psr\Cache\CacheItemPoolInterface;
 /**
  * This supports Guzzle 6
  */

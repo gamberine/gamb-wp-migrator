@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Parser;
+namespace VendorGambWPMigrator\Aws\Api\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\DateTimeResult;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\DateTimeResult;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 trait MetadataParserTrait
 {
     /**

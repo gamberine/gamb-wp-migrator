@@ -1,18 +1,18 @@
 <?php
 /*! ============================================================================
-*  UTIL NAMESPACE: All methods at the top of the gamb-duplica-wp Namespace
+*  UTIL NAMESPACE: All methods at the top of the gamb-wp-migrator Namespace
 *  =========================================================================== */
 defined("ABSPATH") or die("");
 ?>
 
 <script>
-GambDuplicaWP.Util.ajaxProgress = null;
+GambWPMigrator.Util.ajaxProgress = null;
 
-GambDuplicaWP.Util.ajaxProgressShow = function () {
-    if (GambDuplicaWP.Util.ajaxProgress === null) {
-        GambDuplicaWP.Util.ajaxProgress = jQuery('#dup-ajax-loader')
+GambWPMigrator.Util.ajaxProgressShow = function () {
+    if (GambWPMigrator.Util.ajaxProgress === null) {
+        GambWPMigrator.Util.ajaxProgress = jQuery('#dup-ajax-loader')
     }
-    GambDuplicaWP.Util.ajaxProgress
+    GambWPMigrator.Util.ajaxProgress
         .stop(true, true)
         .css('display', 'block')
         .delay(1000)
@@ -21,11 +21,11 @@ GambDuplicaWP.Util.ajaxProgressShow = function () {
         }, 500);
 }
 
-GambDuplicaWP.Util.ajaxProgressHide = function () {
-    if (GambDuplicaWP.Util.ajaxProgress === null) {
+GambWPMigrator.Util.ajaxProgressHide = function () {
+    if (GambWPMigrator.Util.ajaxProgress === null) {
         return;
     }
-    GambDuplicaWP.Util.ajaxProgress
+    GambWPMigrator.Util.ajaxProgress
         .stop(true, true)
         .delay(500)
         .animate({
@@ -37,7 +37,7 @@ GambDuplicaWP.Util.ajaxProgressHide = function () {
         });
 }
 
-GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFail, options = {}) {
+GambWPMigrator.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFail, options = {}) {
     let opts  = jQuery.extend({
         showProgress: true,
         timeout: 30000
@@ -51,7 +51,7 @@ GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFa
         data: ajaxData,
         beforeSend: function( xhr ) {
             if (opts.showProgress) {
-                GambDuplicaWP.Util.ajaxProgressShow();
+                GambWPMigrator.Util.ajaxProgressShow();
             }
         },
         success: function (result, textStatus, jqXHR) {
@@ -66,7 +66,7 @@ GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFa
                         message = '';
                     }
                 } else {
-                    message = '<?php echo esc_js(__('RESPONSE SUCCESS', 'GambDuplicaWP')); ?>';
+                    message = '<?php echo esc_js(__('RESPONSE SUCCESS', 'GambWPMigrator')); ?>';
                 }
                 if (message != null && String(message).length) {
                     DupPro.addAdminMessage(message, 'notice');
@@ -80,7 +80,7 @@ GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFa
                         message = error.message;
                     }
                 } else {
-                    message = '<?php echo esc_js(__('RESPONSE ERROR!', 'GambDuplicaWP')); ?>' + '<br><br>' + result.data.message;
+                    message = '<?php echo esc_js(__('RESPONSE ERROR!', 'GambWPMigrator')); ?>' + '<br><br>' + result.data.message;
                 }
                 if (message != null && String(message).length) {
                     DupPro.addAdminMessage(message, 'error');
@@ -89,12 +89,12 @@ GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFa
         },
         error: function (result) {
             DupPro.addAdminMessage(
-                <?php echo wp_json_encode(__('AJAX ERROR! <br> Ajax request error', 'gamb-duplica-wp')); ?>,
+                <?php echo wp_json_encode(__('AJAX ERROR! <br> Ajax request error', 'gamb-wp-migrator')); ?>,
                 'error'
             );
         },
         complete: function () {
-            GambDuplicaWP.Util.ajaxProgressHide();
+            GambWPMigrator.Util.ajaxProgressHide();
         }
     });
 };
@@ -105,7 +105,7 @@ GambDuplicaWP.Util.ajaxWrapper = function (ajaxData, callbackSuccess, callbackFa
  *
  * @param {size} int bytes size
  */
-GambDuplicaWP.Util.humanFileSize = function(size) {
+GambWPMigrator.Util.humanFileSize = function(size) {
     if (size < 0) {
         return "unknown";
     }
@@ -117,11 +117,11 @@ GambDuplicaWP.Util.humanFileSize = function(size) {
     }
 };
 
-GambDuplicaWP.Util.isEmpty = function (val) {
+GambWPMigrator.Util.isEmpty = function (val) {
     return (val === undefined || val == null || val.length <= 0) ? true : false;
 };
 
-GambDuplicaWP.Util.toggleShow = function (selector, show = 'auto') {
+GambWPMigrator.Util.toggleShow = function (selector, show = 'auto') {
     var element = jQuery(selector);
     if (show === 'auto') {
         show = !element.is(":visible");
@@ -136,7 +136,7 @@ GambDuplicaWP.Util.toggleShow = function (selector, show = 'auto') {
 };
 
 
-GambDuplicaWP.Util.dynamicFormSubmit = function (url, method, params) {
+GambWPMigrator.Util.dynamicFormSubmit = function (url, method, params) {
     var form = jQuery('<form>', {
         method: method,
         action: url

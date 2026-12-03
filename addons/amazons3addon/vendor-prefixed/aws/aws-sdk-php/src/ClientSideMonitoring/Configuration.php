@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\ClientSideMonitoring;
+namespace VendorGambWPMigrator\Aws\ClientSideMonitoring;
 
 class Configuration implements ConfigurationInterface
 {

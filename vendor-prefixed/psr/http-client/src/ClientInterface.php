@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Client;
+namespace VendorGambWPMigrator\Psr\Http\Client;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 interface ClientInterface
 {
     /**
@@ -13,7 +13,7 @@ interface ClientInterface
      *
      * @return ResponseInterface
      *
-     * @throws \VendorGambDuplicaWP\Psr\Http\Client\ClientExceptionInterface If an error happens while processing the request.
+     * @throws \VendorGambWPMigrator\Psr\Http\Client\ClientExceptionInterface If an error happens while processing the request.
      */
     public function sendRequest(RequestInterface $request): ResponseInterface;
 }

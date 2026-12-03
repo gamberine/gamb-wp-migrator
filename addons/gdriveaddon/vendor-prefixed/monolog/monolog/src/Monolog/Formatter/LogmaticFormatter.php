@@ -9,7 +9,7 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Formatter;
+namespace VendorGambWPMigrator\Monolog\Formatter;
 
 /**
  * Encodes message information into JSON in a format compatible with Logmatic.
@@ -41,7 +41,7 @@ class LogmaticFormatter extends JsonFormatter
      * Appends the 'hostname' and 'appname' parameter for indexing by Logmatic.
      *
      * @see http://doc.logmatic.io/docs/basics-to-send-data
-     * @see \VendorGambDuplicaWP\Monolog\Formatter\JsonFormatter::format()
+     * @see \VendorGambWPMigrator\Monolog\Formatter\JsonFormatter::format()
      */
     public function format(array $record): string
     {

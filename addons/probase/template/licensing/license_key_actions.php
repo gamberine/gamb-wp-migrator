@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
 if ($global->license_key_visible === License::VISIBILITY_ALL) {
     ?>
@@ -43,10 +43,10 @@ if ($global->license_key_visible === License::VISIBILITY_ALL) {
     <?php
     if (LicenseData::getInstance()->getStatus() === LicenseData::STATUS_VALID) {
         $echostring = 'false';
-        $buttonText = __('Deactivate', 'gamb-duplica-wp');
+        $buttonText = __('Deactivate', 'gamb-wp-migrator');
     } else {
         $echostring = 'true';
-        $buttonText = __('Activate', 'gamb-duplica-wp');
+        $buttonText = __('Activate', 'gamb-wp-migrator');
     }
     ?>
     <button
@@ -61,6 +61,6 @@ if ($global->license_key_visible === License::VISIBILITY_ALL) {
         class="button secondary hollow small margin-0" 
         onclick="DupPro.Licensing.ClearActivationStatus();return false;"
     >
-        <?php esc_html_e('Clear Key', 'gamb-duplica-wp') ?>
+        <?php esc_html_e('Clear Key', 'gamb-wp-migrator') ?>
     </button>
 </div>

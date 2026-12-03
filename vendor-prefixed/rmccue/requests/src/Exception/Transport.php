@@ -5,9 +5,9 @@
  *
  * @package Requests\Exceptions
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests\Exception;
+namespace VendorGambWPMigrator\WpOrg\Requests\Exception;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception;
+use VendorGambWPMigrator\WpOrg\Requests\Exception;
 /**
  * Transport Exception
  *

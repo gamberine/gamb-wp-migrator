@@ -15,9 +15,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\HttpHandler;
+namespace VendorGambWPMigrator\Google\Auth\HttpHandler;
 
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
 /**
  * Stores an HTTP Client in order to prevent multiple instantiations.
  */

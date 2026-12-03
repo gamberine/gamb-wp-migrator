@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2\Rule;
+namespace VendorGambWPMigrator\Aws\EndpointV2\Rule;
 
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetStandardLibrary;
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetEndpoint;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetStandardLibrary;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetEndpoint;
 class EndpointRule extends AbstractRule
 {
     /** @var array */

@@ -1,17 +1,17 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Api\Parser\PayloadParserTrait;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\HandlerList;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\Aws\S3\Exception\PermanentRedirectException;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3Exception;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\RejectedPromise;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Aws\Api\Parser\PayloadParserTrait;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\HandlerList;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\Aws\S3\Exception\PermanentRedirectException;
+use VendorGambWPMigrator\Aws\S3\Exception\S3Exception;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\RejectedPromise;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * A trait providing S3-specific functionality. This is meant to be used in
  * classes implementing \Aws\S3\S3ClientInterface
@@ -84,7 +84,7 @@ trait S3ClientTrait
         $params = ['Bucket' => $bucket, 'Prefix' => $prefix];
         $iter = $this->getIterator('ListObjects', $params);
         if ($regex) {
-            $iter = \VendorGambDuplicaWP\Aws\filter($iter, function ($c) use ($regex) {
+            $iter = \VendorGambWPMigrator\Aws\filter($iter, function ($c) use ($regex) {
                 return preg_match($regex, $c['Key']);
             });
         }

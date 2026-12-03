@@ -10,13 +10,13 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\AsymmetricKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Exception\NoKeyLoadedException;
-use VendorGambDuplicaWP\phpseclib3\File\X509;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\AsymmetricKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Exception\NoKeyLoadedException;
+use VendorGambWPMigrator\phpseclib3\File\X509;
 /**
  * PublicKeyLoader
  *

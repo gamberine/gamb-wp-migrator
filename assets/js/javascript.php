@@ -35,16 +35,16 @@ DupPro.Tools = {};
 DupPro.UI = {};
 
 //New Format
-GambDuplicaWP = {};
-GambDuplicaWP.Util = {};
-GambDuplicaWP.Debug = {};
-GambDuplicaWP.Storage = {};
-GambDuplicaWP.Help = {};
+GambWPMigrator = {};
+GambWPMigrator.Util = {};
+GambWPMigrator.Debug = {};
+GambWPMigrator.Storage = {};
+GambWPMigrator.Help = {};
 
 (function ($) {
 
     /* ============================================================================
-     *  BASE NAMESPACE: All methods at the top of the gamb-duplica-wp Namespace
+     *  BASE NAMESPACE: All methods at the top of the gamb-wp-migrator Namespace
      * ============================================================================ */
 
     DupPro._WordPressInitDateTime = '<?php echo esc_js(current_time("D M d Y H:i:s O")) ?>';
@@ -238,12 +238,12 @@ GambDuplicaWP.Help = {};
 </script>
 
 <?php
-    require_once(GambDuplicaWP____PATH . '/assets/js/gamb-duplica-wp/dup.ui.php');
-    require_once(GambDuplicaWP____PATH . '/assets/js/gamb-duplica-wp/dup.util.php');
+    require_once(GambWPMigrator____PATH . '/assets/js/gamb-wp-migrator/dup.ui.php');
+    require_once(GambWPMigrator____PATH . '/assets/js/gamb-wp-migrator/dup.util.php');
 ?>
 <script>
     <?php
-        require_once(GambDuplicaWP____PATH . '/assets/js/modal-box.js');
+        require_once(GambWPMigrator____PATH . '/assets/js/modal-box.js');
     ?>
 </script>
 
@@ -272,7 +272,7 @@ jQuery(document).ready(function ($)
         $lblKids.each(function () {
             var $content = $(this).text();
             $(this).html("<button role='tabs' aria-selected='false'>" +
-                "<span class='screen-reader-text'><?php esc_html_e('Toggle Tab: ', 'gamb-duplica-wp') ?></span> "+$content+
+                "<span class='screen-reader-text'><?php esc_html_e('Toggle Tab: ', 'gamb-wp-migrator') ?></span> "+$content+
                 "</button>")
         })
 
@@ -328,7 +328,7 @@ jQuery(document).ready(function ($)
         }
     });
 
-    GambDuplicaWPTooltip.load();
+    GambWPMigratorTooltip.load();
     DupPro.passwordToggle();
 
     //HANDLEBARS HELPERS
@@ -437,7 +437,7 @@ jQuery(document).ready(function ($)
     /** 
     * Meta Screen
     */
-    if ($('#screen-meta-links').length && $('body').hasClass('gamb-duplica-wp-page')) {
+    if ($('#screen-meta-links').length && $('body').hasClass('gamb-wp-migrator-page')) {
         $('#wpcontent').css('position', 'relative');
     }
 
@@ -474,7 +474,7 @@ jQuery(document).ready(function ($)
         if (DupPro.UI.hasUnsavedChanges) {
             e.preventDefault();
             // Most browsers ignore the value, but historically some browsers are known to honor this value. So it's here as a backup
-            e.returnValue = '<?php echo esc_js(__('Changes you made may not be saved.', 'GambDuplicaWP')) ?>';
+            e.returnValue = '<?php echo esc_js(__('Changes you made may not be saved.', 'GambWPMigrator')) ?>';
         }
     });
 });

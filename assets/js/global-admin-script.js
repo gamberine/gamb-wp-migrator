@@ -7,7 +7,7 @@ jQuery(document).ready(function ($) {
         notice.find('.notice-dismiss').on('click', function (event) {
             event.preventDefault();
             $.post(ajaxurl, {
-                action: 'gamb-duplica-wp_pro_admin_notice_to_dismiss',
+                action: 'gamb-wp-migrator_pro_admin_notice_to_dismiss',
                 notice: notice_to_dismiss,
                 nonce: dup_pro_global_script_data.nonce_admin_notice_to_dismiss
             });
@@ -20,17 +20,17 @@ jQuery(document).ready(function ($) {
             url: dup_pro_global_script_data.ajaxurl,
             dataType: "json",
             data: {
-                action: 'gamb-duplica-wp_pro_dashboad_widget_info',
+                action: 'gamb-wp-migrator_pro_dashboad_widget_info',
                 nonce: dup_pro_global_script_data.nonce_dashboard_widged_info
             },
             success: function (result, textStatus, jqXHR) {
                 if (result.success) {
-                    $('#gamb-duplica-wp_dashboard_widget .dup-last-backup-info').html(result.data.funcData.lastBackupInfo);
+                    $('#gamb-wp-migrator_dashboard_widget .dup-last-backup-info').html(result.data.funcData.lastBackupInfo);
 
                     if (result.data.funcData.isRunning) {
-                        $('#gamb-duplica-wp_dashboard_widget #dup-pro-create-new').addClass('disabled');
+                        $('#gamb-wp-migrator_dashboard_widget #dup-pro-create-new').addClass('disabled');
                     } else {
-                        $('#gamb-duplica-wp_dashboard_widget #dup-pro-create-new').removeClass('disabled');
+                        $('#gamb-wp-migrator_dashboard_widget #dup-pro-create-new').removeClass('disabled');
                     }
                 }
             },
@@ -45,10 +45,10 @@ jQuery(document).ready(function ($) {
         });
     }
     
-    if ($('#gamb-duplica-wp_dashboard_widget').length) {
+    if ($('#gamb-wp-migrator_dashboard_widget').length) {
         dupDashboardUpdate();
 
-        $('#gamb-duplica-wp_dashboard_widget #dup-dash-widget-section-recommended').on('click', function (event) {
+        $('#gamb-wp-migrator_dashboard_widget #dup-dash-widget-section-recommended').on('click', function (event) {
             event.stopPropagation();
             
             $(this).closest('.dup-section-recommended').fadeOut();
@@ -58,7 +58,7 @@ jQuery(document).ready(function ($) {
                 url: dup_pro_global_script_data.ajaxurl,
                 dataType: "json",
                 data: {
-                    action: 'gamb-duplica-wp_pro_dismiss_recommended_plugin',
+                    action: 'gamb-wp-migrator_pro_dismiss_recommended_plugin',
                     nonce: dup_pro_global_script_data.nonce_dashboard_widged_dismiss_recommended
                 },
                 success: function (result, textStatus, jqXHR) {

@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils\Crypt;
+namespace GambWPMigrator\Utils\Crypt;
 
 interface CryptInterface
 {

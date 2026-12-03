@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Http\Client;
+namespace VendorGambWPMigrator\Psr\Http\Client;
 
 /**
  * Every HTTP client related exception MUST implement this interface.

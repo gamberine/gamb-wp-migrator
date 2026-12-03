@@ -15,11 +15,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Middleware;
+namespace VendorGambWPMigrator\Google\Auth\Middleware;
 
-use VendorGambDuplicaWP\Google\Auth\FetchAuthTokenInterface;
-use VendorGambDuplicaWP\Google\Auth\GetQuotaProjectInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Google\Auth\FetchAuthTokenInterface;
+use VendorGambWPMigrator\Google\Auth\GetQuotaProjectInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * ProxyAuthTokenMiddleware is a Guzzle Middleware that adds an Authorization header
  * provided by an object implementing FetchAuthTokenInterface.

@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\AuthHandler;
+namespace VendorGambWPMigrator\Google\AuthHandler;
 
 use Exception;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
 class AuthHandlerFactory
 {
     /**
@@ -30,9 +30,9 @@ class AuthHandlerFactory
     public static function build($cache = null, array $cacheConfig = [])
     {
         $guzzleVersion = null;
-        if (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+        if (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
             $guzzleVersion = ClientInterface::MAJOR_VERSION;
-        } elseif (defined('VendorGambDuplicaWP\GuzzleHttp\ClientInterface::VERSION')) {
+        } elseif (defined('VendorGambWPMigrator\GuzzleHttp\ClientInterface::VERSION')) {
             $guzzleVersion = (int) substr(ClientInterface::VERSION, 0, 1);
         }
         switch ($guzzleVersion) {

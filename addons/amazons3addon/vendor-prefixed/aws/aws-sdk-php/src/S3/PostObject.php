@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
 /**
  * @deprecated
  */

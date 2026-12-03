@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\Utils;
+namespace GambWPMigrator\Libs\DupArchive\Utils;
 
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Scan\ScanIterator;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Scan\ScanIterator;
 use Exception;
 use stdClass;
 

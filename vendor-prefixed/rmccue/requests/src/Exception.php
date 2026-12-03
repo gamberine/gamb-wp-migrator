@@ -5,7 +5,7 @@
  *
  * @package Requests\Exceptions
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
 use Exception as PHPException;
 /**

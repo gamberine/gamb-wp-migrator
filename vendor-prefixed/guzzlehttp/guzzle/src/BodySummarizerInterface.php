@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp;
+namespace VendorGambWPMigrator\GuzzleHttp;
 
-use VendorGambDuplicaWP\Psr\Http\Message\MessageInterface;
+use VendorGambWPMigrator\Psr\Http\Message\MessageInterface;
 interface BodySummarizerInterface
 {
     /**

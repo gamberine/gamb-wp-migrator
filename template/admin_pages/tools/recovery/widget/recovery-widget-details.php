@@ -2,21 +2,21 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Controllers\RecoveryController;
+use GambWPMigrator\Controllers\RecoveryController;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var \gamb-duplica-wp\Package\Recovery\RecoveryPackage $recoverPackage
+ * @var \gamb-wp-migrator\Package\Recovery\RecoveryPackage $recoverPackage
  */
 
 $recoverPackage = $tplData['recoverPackage'];
@@ -27,11 +27,11 @@ switch ($tplData['viewMode']) {
         <div class="dup-pro-recovery-active-link-header">
             <i class="fa-solid fa-house-fire main-icon"></i>
             <div class="main-title">
-                <?php esc_html_e('Disaster Recovery Backup is Not Set', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Disaster Recovery Backup is Not Set', 'gamb-wp-migrator'); ?>
             </div>
             <div class="main-subtitle margin-bottom-1">
-                <b><?php esc_html_e('Backup Age:', 'gamb-duplica-wp'); ?></b>&nbsp;
-                <span class="dup-pro-recovery-status red"><?php _e('not set', 'gamb-duplica-wp'); ?></span>
+                <b><?php esc_html_e('Backup Age:', 'gamb-wp-migrator'); ?></b>&nbsp;
+                <span class="dup-pro-recovery-status red"><?php _e('not set', 'gamb-wp-migrator'); ?></span>
             </div>
         </div>
         <div class="margin-bottom-1">
@@ -40,7 +40,7 @@ switch ($tplData['viewMode']) {
                 'A Disaster Recovery feature allows one to quickly restore the site to a prior state. 
                 To use this, mark a Backup as the Disaster Recovery Backup, then copy and save off the associated Disaster Recovery URL. 
                 Then, if a problem occurs, browse to the URL to launch a streamlined installer to quickly restore the site.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
             ?>
         </div>
@@ -59,10 +59,10 @@ switch ($tplData['viewMode']) {
             <div class="dup-pro-recovery-active-link-header" >
                 <i class="fas fa-house-fire main-icon"></i>
                 <div class="main-title" >
-                    <?php _e('Disaster Recovery Backup is Set', 'gamb-duplica-wp'); ?>
+                    <?php _e('Disaster Recovery Backup is Set', 'gamb-wp-migrator'); ?>
                 </div>
                 <div class="main-subtitle margin-bottom-1" >
-                    <b><?php esc_html_e('Backup Age:', 'gamb-duplica-wp'); ?></b>&nbsp;
+                    <b><?php esc_html_e('Backup Age:', 'gamb-wp-migrator'); ?></b>&nbsp;
                     <span class="dup-pro-recovery-status green">
                         <?php echo $recoverPackage->getPackageLife('human'); ?>
                     </span>
@@ -78,11 +78,11 @@ switch ($tplData['viewMode']) {
                     <table>
                         <tbody>
                             <tr>
-                                <td><?php _e('Name', 'gamb-duplica-wp'); ?>:</td>
+                                <td><?php _e('Name', 'gamb-wp-migrator'); ?>:</td>
                                 <td><b><?php echo esc_html($recoverPackage->getPackageName()); ?></b></td>
                             </tr>
                             <tr>
-                                <td><?php _e('Date', 'gamb-duplica-wp'); ?>:</td>
+                                <td><?php _e('Date', 'gamb-wp-migrator'); ?>:</td>
                                 <td><b><?php echo esc_html($recoverPackage->getCreated()); ?></b></td>
                             </tr>
                         </tbody>
@@ -97,7 +97,7 @@ switch ($tplData['viewMode']) {
     default:
         ?>
         <p class="orangered">
-            <?php echo __('Invalid view mode.', 'gamb-duplica-wp'); ?>
+            <?php echo __('Invalid view mode.', 'gamb-wp-migrator'); ?>
         </p>
         <?php
 }

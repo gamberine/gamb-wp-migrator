@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class LabelField extends \VendorGambDuplicaWP\Google\Collection
+class LabelField extends \VendorGambWPMigrator\Google\Collection
 {
     protected $collection_key = 'user';
     /**
@@ -164,4 +164,4 @@ class LabelField extends \VendorGambDuplicaWP\Google\Collection
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(LabelField::class, 'VendorGambDuplicaWP\Google_Service_Drive_LabelField');
+class_alias(LabelField::class, 'VendorGambWPMigrator\Google_Service_Drive_LabelField');

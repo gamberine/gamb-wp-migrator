@@ -1,27 +1,27 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Core\CapMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var ?GAMB_DUPLICA_WP_Package $package
+ * @var ?GAMB_WP_MIGRATOR_Package $package
  */
 $package = $tplData['package'];
 
 /** @var int */
 $status = $tplData['status'];
 
-if ($status <= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS || $status >= GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+if ($status <= GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS || $status >= GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
     return;
 }
 ?>
@@ -29,16 +29,16 @@ if ($status <= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS || $status >= GAMB_DUP
 <tr class="dup-row-progress" data-package-id="<?php echo (int) $package->ID; ?>">
     <td colspan="11">
         <div class="wp-filter dup-build-msg">
-            <?php if ($status < GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING) : ?>
+            <?php if ($status < GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING) : ?>
                 <!-- BUILDING PROGRESS-->
                 <div class="dpro-progress-status-message-build">
                     <div class="status-hdr">
-                        <?php esc_html_e('Creating Backup', 'gamb-duplica-wp'); ?>&nbsp;
+                        <?php esc_html_e('Creating Backup', 'gamb-wp-migrator'); ?>&nbsp;
                         <i class="fa fa-cog fa-sm fa-spin"></i>&nbsp;
                         <span class="status-<?php echo (int) $package->ID; ?>"><?php echo (int) $status; ?></span>%
                     </div>
                     <small class="xsmall" >
-                        <?php esc_html_e('Please allow it to finish before creating another one.', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('Please allow it to finish before creating another one.', 'gamb-wp-migrator'); ?>
                     </small>
                 </div>
             <?php else : ?>
@@ -46,9 +46,9 @@ if ($status <= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS || $status >= GAMB_DUP
                 <div class="dpro-progress-status-message-transfer">
                     <div class="status-hdr">
                         <?php if ($package->isDownloadInProgress()) : ?>
-                            <?php esc_html_e('Downloading Backup', 'gamb-duplica-wp'); ?>&nbsp;
+                            <?php esc_html_e('Downloading Backup', 'gamb-wp-migrator'); ?>&nbsp;
                         <?php else : ?>
-                            <?php esc_html_e('Transferring Backup', 'gamb-duplica-wp'); ?>&nbsp;
+                            <?php esc_html_e('Transferring Backup', 'gamb-wp-migrator'); ?>&nbsp;
                         <?php endif; ?>
                         <i class="fa fa-sync fa-sm fa-spin"></i>&nbsp;
                         <span class="status-progress-<?php echo (int) $package->ID; ?>">0</span>%
@@ -57,7 +57,7 @@ if ($status <= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS || $status >= GAMB_DUP
                         </span>
                     </div>
                     <small class="dpro-progress-status-message-transfer-msg">
-                        <?php esc_html_e('Getting Transfer State...', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('Getting Transfer State...', 'gamb-wp-migrator'); ?>
                     </small>
                 </div>
             <?php endif; ?>
@@ -76,11 +76,11 @@ if ($status <= GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS || $status >= GAMB_DUP
                 <i class="fa fa-times fa-sm"></i>&nbsp;
                 <?php
                 if ($status >= 75) {
-                    esc_html_e('Stop Transfer', 'gamb-duplica-wp');
+                    esc_html_e('Stop Transfer', 'gamb-wp-migrator');
                 } elseif ($status > 0) {
-                    esc_html_e('Stop Build', 'gamb-duplica-wp');
+                    esc_html_e('Stop Build', 'gamb-wp-migrator');
                 } else {
-                    esc_html_e('Cancel Pending', 'gamb-duplica-wp');
+                    esc_html_e('Cancel Pending', 'gamb-wp-migrator');
                 }
                 ?>
             </button>

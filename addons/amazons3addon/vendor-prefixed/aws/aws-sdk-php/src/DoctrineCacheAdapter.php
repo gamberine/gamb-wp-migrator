@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Doctrine\Common\Cache\Cache;
+use VendorGambWPMigrator\Doctrine\Common\Cache\Cache;
 class DoctrineCacheAdapter implements CacheInterface, Cache
 {
     /** @var Cache */

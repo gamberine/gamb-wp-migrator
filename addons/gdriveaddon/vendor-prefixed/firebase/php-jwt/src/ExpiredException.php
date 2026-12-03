@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Firebase\JWT;
+namespace VendorGambWPMigrator\Firebase\JWT;
 
 class ExpiredException extends \UnexpectedValueException implements JWTExceptionWithPayloadInterface
 {

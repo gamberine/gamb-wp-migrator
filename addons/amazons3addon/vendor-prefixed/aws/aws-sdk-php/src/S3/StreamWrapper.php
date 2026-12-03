@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\CacheInterface;
-use VendorGambDuplicaWP\Aws\LruArrayCache;
-use VendorGambDuplicaWP\Aws\Result;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3Exception;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Stream;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\CachingStream;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\CacheInterface;
+use VendorGambWPMigrator\Aws\LruArrayCache;
+use VendorGambWPMigrator\Aws\Result;
+use VendorGambWPMigrator\Aws\S3\Exception\S3Exception;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Stream;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\CachingStream;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Amazon S3 stream wrapper to use "s3://<bucket>/<key>" files with PHP
  * streams, supporting "r", "w", "a", "x".
@@ -356,7 +356,7 @@ class StreamWrapper
         $this->openedBucketPrefix = $params['Key'];
         // Filter our "/" keys added by the console as directories, and ensure
         // that if a filter function is provided that it passes the filter.
-        $this->objectIterator = \VendorGambDuplicaWP\Aws\flatmap($this->getClient()->getPaginator('ListObjects', $op), function (Result $result) use ($filterFn) {
+        $this->objectIterator = \VendorGambWPMigrator\Aws\flatmap($this->getClient()->getPaginator('ListObjects', $op), function (Result $result) use ($filterFn) {
             $contentsAndPrefixes = $result->search('[Contents[], CommonPrefixes[]][]');
             // Filter out dir place holder keys and use the filter fn.
             return array_filter($contentsAndPrefixes, function ($key) use ($filterFn) {

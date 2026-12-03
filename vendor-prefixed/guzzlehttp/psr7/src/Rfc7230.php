@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
 /**
  * @internal

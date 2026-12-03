@@ -12,16 +12,16 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\SecureCsrf;
-use GambDuplicaWP\Installer\Utils\Tests\WP\TestsExecuter;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapString;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\SecureCsrf;
+use GambWPMigrator\Installer\Utils\Tests\WP\TestsExecuter;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapString;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 /**
  * Ajax controller
@@ -182,7 +182,7 @@ final class DUPX_Ctrl_ajax
                 );
                 break;
             case self::ACTION_VALIDATE:
-                GAMB_DUPLICA_WP_Extraction::resetData();
+                GAMB_WP_MIGRATOR_Extraction::resetData();
                 $actionData = DUPX_Validation_manager::getInstance()->getValidateData();
                 if ($actionData['mainLevel'] <= DUPX_Validation_abstract_item::LV_FAIL) {
                     sleep(self::PREVENT_BRUTE_FORCE_ATTACK_SLEEP);
@@ -220,7 +220,7 @@ final class DUPX_Ctrl_ajax
                 ];
                 break;
             case self::ACTION_EXTRACTION:
-                $extractor = GAMB_DUPLICA_WP_Extraction::getInstance();
+                $extractor = GAMB_WP_MIGRATOR_Extraction::getInstance();
                 $extractor->runExtraction();
                 $actionData = $extractor->finishExtraction();
                 break;
@@ -243,7 +243,7 @@ final class DUPX_Ctrl_ajax
                     (!InstState::dbDoNothing() || InstState::isImportFromBackendMode()) &&
                     DUPX_Ctrl_Params::setParamAutoClean()
                 ) {
-                    $valid = DUPX_S3_Funcs::getInstance()->GambDuplicaWPMigrationInfoSet();
+                    $valid = DUPX_S3_Funcs::getInstance()->GambWPMigratorMigrationInfoSet();
                 } else {
                     $valid = false;
                 }

@@ -9,10 +9,10 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler;
+namespace VendorGambWPMigrator\Monolog\Handler;
 
-use VendorGambDuplicaWP\Monolog\Formatter\WildfireFormatter;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Formatter\WildfireFormatter;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
 /**
  * Simple FirePHP Handler (http://www.firephp.org/), which uses the Wildfire protocol.
  *

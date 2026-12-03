@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\UseArnRegion;
+namespace VendorGambWPMigrator\Aws\S3\UseArnRegion;
 
-use VendorGambDuplicaWP\Aws;
-use VendorGambDuplicaWP\Aws\S3\UseArnRegion\Exception\ConfigurationException;
+use VendorGambWPMigrator\Aws;
+use VendorGambWPMigrator\Aws\S3\UseArnRegion\Exception\ConfigurationException;
 class Configuration implements ConfigurationInterface
 {
     private $useArnRegion;

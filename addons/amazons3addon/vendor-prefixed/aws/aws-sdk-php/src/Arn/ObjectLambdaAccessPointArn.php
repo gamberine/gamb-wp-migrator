@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn;
+namespace VendorGambWPMigrator\Aws\Arn;
 
 /**
  * This class represents an S3 Object bucket ARN, which is in the

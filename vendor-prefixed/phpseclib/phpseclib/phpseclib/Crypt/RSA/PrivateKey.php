@@ -8,14 +8,14 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
+namespace VendorGambWPMigrator\phpseclib3\Crypt\RSA;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common;
-use VendorGambDuplicaWP\phpseclib3\Crypt\Random;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
-use VendorGambDuplicaWP\phpseclib3\Exception\UnsupportedFormatException;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common;
+use VendorGambWPMigrator\phpseclib3\Crypt\Random;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA\Formats\Keys\PSS;
+use VendorGambWPMigrator\phpseclib3\Exception\UnsupportedFormatException;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Raw RSA Key Handler
  *

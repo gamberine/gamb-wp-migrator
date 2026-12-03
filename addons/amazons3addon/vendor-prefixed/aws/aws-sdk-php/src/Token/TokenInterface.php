@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Token;
+namespace VendorGambWPMigrator\Aws\Token;
 
 /**
  * Provides access to an AWS token used for accessing AWS services

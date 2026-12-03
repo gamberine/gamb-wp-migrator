@@ -1,14 +1,14 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Email;
+namespace GambWPMigrator\Utils\Email;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Utils\CronUtils;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Utils\CronUtils;
 use Exception;
 
 /**
@@ -16,7 +16,7 @@ use Exception;
  */
 class EmailSummaryBootstrap
 {
-    const CRON_HOOK = 'gamb-duplica-wp_pro_email_summary_cron';
+    const CRON_HOOK = 'gamb-wp-migrator_pro_email_summary_cron';
 
     /**
      * Init
@@ -26,34 +26,34 @@ class EmailSummaryBootstrap
     public static function init()
     {
         //Init Preview page
-        \GambDuplicaWP\Controllers\EmailSummaryPreviewPageController::getInstance();
+        \GambWPMigrator\Controllers\EmailSummaryPreviewPageController::getInstance();
 
         //Storage hooks
-        add_action('gamb-duplica-wp_pro_after_storage_create', function ($storageId): void {
+        add_action('gamb-wp-migrator_pro_after_storage_create', function ($storageId): void {
             EmailSummary::getInstance()->addStorage($storageId);
         });
-        add_action('gamb-duplica-wp_pro_after_storage_delete', function ($storageId): void {
+        add_action('gamb-wp-migrator_pro_after_storage_delete', function ($storageId): void {
             EmailSummary::getInstance()->removeStorage($storageId);
         });
 
         //Schedule hooks
-        add_action('gamb-duplica-wp_pro_after_schedule_create', function ($schedule): void {
+        add_action('gamb-wp-migrator_pro_after_schedule_create', function ($schedule): void {
             EmailSummary::getInstance()->addSchedule($schedule);
         });
-        add_action('gamb-duplica-wp_pro_after_schedule_delete', function ($scheduleId): void {
+        add_action('gamb-wp-migrator_pro_after_schedule_delete', function ($scheduleId): void {
             EmailSummary::getInstance()->removeSchedule($scheduleId);
         });
 
         //Package hooks
-        add_action('gamb-duplica-wp_pro_build_completed', function ($package): void {
+        add_action('gamb-wp-migrator_pro_build_completed', function ($package): void {
             EmailSummary::getInstance()->addPackage($package);
         });
-        add_action('gamb-duplica-wp_pro_build_fail', function ($package): void {
+        add_action('gamb-wp-migrator_pro_build_fail', function ($package): void {
             EmailSummary::getInstance()->addFailed($package);
         });
 
         //Backup transfer hooks
-        add_action('gamb-duplica-wp_pro_transfer_failed', function (GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo): void {
+        add_action('gamb-wp-migrator_pro_transfer_failed', function (GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo): void {
             if ($uploadInfo->isDownloadFromRemote()) {
                 return;
             }
@@ -61,7 +61,7 @@ class EmailSummaryBootstrap
             EmailSummary::getInstance()->addFailedUpload($uploadInfo);
         });
 
-        add_action('gamb-duplica-wp_pro_transfer_cancelled', function (GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo): void {
+        add_action('gamb-wp-migrator_pro_transfer_cancelled', function (GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo): void {
             if ($uploadInfo->isDownloadFromRemote()) {
                 return;
             }
@@ -69,7 +69,7 @@ class EmailSummaryBootstrap
             EmailSummary::getInstance()->addCancelledUpload($uploadInfo);
         });
 
-        add_action('gamb-duplica-wp_pro_upload_complete', function (GAMB_DUPLICA_WP_Package_Upload_Info $uploadInfo): void {
+        add_action('gamb-wp-migrator_pro_upload_complete', function (GAMB_WP_MIGRATOR_Package_Upload_Info $uploadInfo): void {
             if ($uploadInfo->isDownloadFromRemote()) {
                 return;
             }
@@ -77,8 +77,8 @@ class EmailSummaryBootstrap
             EmailSummary::getInstance()->addSuccessfulUpload($uploadInfo);
         });
 
-        add_action('gamb-duplica-wp_pro_after_activation', [self::class, 'activationAction']);
-        add_action('gamb-duplica-wp_pro_after_deactivation', [self::class, 'deactivationAction']);
+        add_action('gamb-wp-migrator_pro_after_activation', [self::class, 'activationAction']);
+        add_action('gamb-wp-migrator_pro_after_deactivation', [self::class, 'deactivationAction']);
 
         //Set cron action
         add_action(self::CRON_HOOK, [self::class, 'send']);
@@ -91,13 +91,13 @@ class EmailSummaryBootstrap
      */
     public static function activationAction()
     {
-        $frequency = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryFrequency();
+        $frequency = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryFrequency();
         if ($frequency === EmailSummary::SEND_FREQ_NEVER) {
             return;
         }
 
         if (self::updateCron($frequency) == false) {
-            GAMB_DUPLICA_WP_Log::trace("FAILED TO INIT EMAIL SUMMARY CRON. Frequency: {$frequency}");
+            GAMB_WP_MIGRATOR_Log::trace("FAILED TO INIT EMAIL SUMMARY CRON. Frequency: {$frequency}");
         }
     }
 
@@ -109,7 +109,7 @@ class EmailSummaryBootstrap
     public static function deactivationAction()
     {
         if (self::updateCron(EmailSummary::SEND_FREQ_NEVER) == false) {
-            GAMB_DUPLICA_WP_Log::trace("FAILED TO REMOVE EMAIL SUMMARY CRON.");
+            GAMB_WP_MIGRATOR_Log::trace("FAILED TO REMOVE EMAIL SUMMARY CRON.");
         }
     }
 
@@ -123,7 +123,7 @@ class EmailSummaryBootstrap
     private static function updateCron($frequency = '')
     {
         if (strlen($frequency) === 0) {
-            $frequency = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryFrequency();
+            $frequency = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryFrequency();
         }
 
         if ($frequency === EmailSummary::SEND_FREQ_NEVER) {
@@ -222,8 +222,8 @@ class EmailSummaryBootstrap
      */
     public static function send()
     {
-        $recipients = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryRecipients();
-        $frequency  = GAMB_DUPLICA_WP_Global_Entity::getInstance()->getEmailSummaryFrequency();
+        $recipients = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryRecipients();
+        $frequency  = GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getEmailSummaryFrequency();
         if (count($recipients) === 0 || $frequency === EmailSummary::SEND_FREQ_NEVER) {
             return;
         }
@@ -237,9 +237,9 @@ class EmailSummaryBootstrap
 
         $subject = sprintf(
             esc_html_x(
-                'Your Weekly gamb-duplica-wp Summary for %s',
+                'Your Weekly gamb-wp-migrator Summary for %s',
                 '%s is the site domain',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             $siteDomain
         );
@@ -248,8 +248,8 @@ class EmailSummaryBootstrap
 
         add_filter('wp_mail_content_type', [self::class, 'getMailContentType']);
         if (!wp_mail($recipients, $subject, $content)) {
-            GAMB_DUPLICA_WP_Log::trace("FAILED TO SEND EMAIL SUMMARY.");
-            GAMB_DUPLICA_WP_Log::traceObject("RECIPIENTS: ", $recipients);
+            GAMB_WP_MIGRATOR_Log::trace("FAILED TO SEND EMAIL SUMMARY.");
+            GAMB_WP_MIGRATOR_Log::traceObject("RECIPIENTS: ", $recipients);
             return;
         }
 

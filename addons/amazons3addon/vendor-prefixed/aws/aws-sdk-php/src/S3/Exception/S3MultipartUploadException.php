@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Exception;
+namespace VendorGambWPMigrator\Aws\S3\Exception;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Multipart\UploadState;
-class S3MultipartUploadException extends \VendorGambDuplicaWP\Aws\Exception\MultipartUploadException
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Multipart\UploadState;
+class S3MultipartUploadException extends \VendorGambWPMigrator\Aws\Exception\MultipartUploadException
 {
     /** @var string Bucket of the transfer object */
     private $bucket;

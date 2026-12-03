@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,8 +9,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -28,7 +28,7 @@ $messageClasses = [
 ?>
 <div id="message" class="<?php echo esc_attr(implode(' ', $messageClasses)); ?>">
     <p>
-        <?php esc_html_e('Cleaned up orphaned Backup files!', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Cleaned up orphaned Backup files!', 'gamb-wp-migrator'); ?>
     </p>
     <?php
     foreach ($tplData['purgeOrphansFiles'] as $path => $deleted) {
@@ -47,7 +47,7 @@ $messageClasses = [
     ?>
     <p>
         <i>
-            <?php esc_html_e('If any orphaned files didn\'t get removed then delete them manually', 'gamb-duplica-wp') ?>. 
+            <?php esc_html_e('If any orphaned files didn\'t get removed then delete them manually', 'gamb-wp-migrator') ?>.
         </i>
     </p>
 </div>

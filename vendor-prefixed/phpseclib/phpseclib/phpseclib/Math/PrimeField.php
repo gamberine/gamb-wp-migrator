@@ -12,10 +12,10 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://pear.php.net/package/Math_BigInteger
  */
-namespace VendorGambDuplicaWP\phpseclib3\Math;
+namespace VendorGambWPMigrator\phpseclib3\Math;
 
-use VendorGambDuplicaWP\phpseclib3\Math\Common\FiniteField;
-use VendorGambDuplicaWP\phpseclib3\Math\PrimeField\Integer;
+use VendorGambWPMigrator\phpseclib3\Math\Common\FiniteField;
+use VendorGambWPMigrator\phpseclib3\Math\PrimeField\Integer;
 /**
  * Prime Finite Fields
  *

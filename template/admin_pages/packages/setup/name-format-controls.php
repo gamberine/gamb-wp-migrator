@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Package\NameFormat;
+use GambWPMigrator\Package\NameFormat;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -24,11 +24,11 @@ $helpContent = $tplMng->render('admin_pages/packages/setup/name-format-help', []
 
 <div>
     <label for="package-name-format" class="lbl-larger large">
-        <?php esc_html_e('Backup Name Format', 'gamb-duplica-wp') ?>:
+        <?php esc_html_e('Backup Name Format', 'gamb-wp-migrator') ?>:
     </label>&nbsp;
     <i 
         class="fa-solid fa-question-circle fa-sm dark-gray-color"
-        data-tooltip-title="<?php esc_attr_e("Backup name format", 'gamb-duplica-wp'); ?>"
+        data-tooltip-title="<?php esc_attr_e("Backup name format", 'gamb-wp-migrator'); ?>"
         data-tooltip="<?php echo esc_attr($helpContent); ?>" 
         data-tooltip-width="400"
     ></i>
@@ -38,7 +38,7 @@ $helpContent = $tplMng->render('admin_pages/packages/setup/name-format-help', []
             type="button" 
             onClick="jQuery('#dup-notes-area').toggle()" 
             class="clear button gray xtiny margin-bottom-0"  
-            title="<?php esc_attr_e('Add Notes', 'gamb-duplica-wp') ?>"
+            title="<?php esc_attr_e('Add Notes', 'gamb-wp-migrator') ?>"
         >
             <i class="far fa-edit"></i>
         </button>
@@ -58,7 +58,7 @@ $helpContent = $tplMng->render('admin_pages/packages/setup/name-format-help', []
     >
     <select class="dup-format-name-tags width-medium margin-left-1 margin-0 secondary-color secondary-border-color" >
         <option value="" selected >
-            <?php esc_html_e('Dynamic Tags', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Dynamic Tags', 'gamb-wp-migrator') ?>
         </option>
         <?php foreach (NameFormat::FORMATS as $format) { ?>
             <option value="%<?php echo esc_attr($format); ?>%">
@@ -67,11 +67,11 @@ $helpContent = $tplMng->render('admin_pages/packages/setup/name-format-help', []
         <?php } ?>
     </select>
 </div>
-<div id="template_package_name_error_container" class="gamb-duplica-wp-error-container"></div>
+<div id="template_package_name_error_container" class="gamb-wp-migrator-error-container"></div>
 
 <div id="dup-notes-area">
     <label class="lbl-larger large">
-        <?php esc_html_e('Notes', 'gamb-duplica-wp') ?>:
+        <?php esc_html_e('Notes', 'gamb-wp-migrator') ?>:
     </label><br/>
     <textarea 
         id="package-notes" 

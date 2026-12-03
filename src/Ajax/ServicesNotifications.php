@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Ajax\AjaxWrapper;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\Notifications;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\SystemGlobalEntity;
-use GambDuplicaWP\Views\AdminNotices;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Ajax\AjaxWrapper;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\Notifications;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\SystemGlobalEntity;
+use GambWPMigrator\Views\AdminNotices;
 use Exception;
 
 class ServicesNotifications extends AbstractAjaxService
@@ -28,8 +28,8 @@ class ServicesNotifications extends AbstractAjaxService
         if (!License::can(License::CAPABILITY_PRO_BASE)) {
             return;
         }
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_notification_dismiss', 'setDissmisedNotifications');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_admin_notice_to_dismiss', 'adminNoticeToDismiss');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_notification_dismiss', 'setDissmisedNotifications');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_admin_notice_to_dismiss', 'adminNoticeToDismiss');
     }
 
     /**
@@ -55,7 +55,7 @@ class ServicesNotifications extends AbstractAjaxService
                 self::class,
                 'dismissNotifications',
             ],
-            Notifications::GambDuplicaWP_NOTIFICATION_NONCE_KEY,
+            Notifications::GambWPMigrator_NOTIFICATION_NONCE_KEY,
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             'manage_options'
         );
@@ -95,7 +95,7 @@ class ServicesNotifications extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_admin_notice_to_dismiss
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_admin_notice_to_dismiss
      *
      * @return never
      */
@@ -106,7 +106,7 @@ class ServicesNotifications extends AbstractAjaxService
                 self::class,
                 'adminNoticeToDismissCallback',
             ],
-            'gamb-duplica-wp_pro_admin_notice_to_dismiss',
+            'gamb-wp-migrator_pro_admin_notice_to_dismiss',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_BASIC
         );

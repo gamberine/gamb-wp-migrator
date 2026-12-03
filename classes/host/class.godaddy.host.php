@@ -11,22 +11,22 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-class GAMB_DUPLICA_WP_GoDaddy_Host implements GAMB_DUPLICA_WP_Host_interface
+class GAMB_WP_MIGRATOR_GoDaddy_Host implements GAMB_WP_MIGRATOR_Host_interface
 {
     public static function getIdentifier(): string
     {
-        return GAMB_DUPLICA_WP_Custom_Host_Manager::HOST_GODADDY;
+        return GAMB_WP_MIGRATOR_Custom_Host_Manager::HOST_GODADDY;
     }
 
     public function isHosting()
     {
-        return apply_filters('gamb-duplica-wp_pro_godaddy_host_check', file_exists(WPMU_PLUGIN_DIR . '/gd-system-plugin.php'));
+        return apply_filters('gamb-wp-migrator_pro_godaddy_host_check', file_exists(WPMU_PLUGIN_DIR . '/gd-system-plugin.php'));
     }
 
     public function init()
     {
-        add_filter('gamb-duplica-wp_pro_default_archive_build_mode', [self::class, 'defaultArchiveBuildMode'], 20, 1);
-        add_filter('gamb-duplica-wp_pro_overwrite_params_data', [self::class, 'installerParams']);
+        add_filter('gamb-wp-migrator_pro_default_archive_build_mode', [self::class, 'defaultArchiveBuildMode'], 20, 1);
+        add_filter('gamb-wp-migrator_pro_overwrite_params_data', [self::class, 'installerParams']);
     }
 
     /**
@@ -38,7 +38,7 @@ class GAMB_DUPLICA_WP_GoDaddy_Host implements GAMB_DUPLICA_WP_Host_interface
      */
     public static function defaultArchiveBuildMode($archiveBuildMode): int
     {
-        return GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+        return GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
     }
 
     /**

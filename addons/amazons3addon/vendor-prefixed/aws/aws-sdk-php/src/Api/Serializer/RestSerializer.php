@@ -1,21 +1,21 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Api\Serializer;
+namespace VendorGambWPMigrator\Aws\Api\Serializer;
 
-use VendorGambDuplicaWP\Aws\Api\MapShape;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\Operation;
-use VendorGambDuplicaWP\Aws\Api\Shape;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\Api\TimestampShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointV2SerializerTrait;
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\RulesetEndpoint;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\UriResolver;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\MapShape;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\Operation;
+use VendorGambWPMigrator\Aws\Api\Shape;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\Api\TimestampShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointV2SerializerTrait;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\RulesetEndpoint;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\UriResolver;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Serializes HTTP locations like header, uri, payload, etc...
  * @internal

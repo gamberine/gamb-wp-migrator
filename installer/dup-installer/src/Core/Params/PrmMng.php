@@ -1,29 +1,29 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params;
+namespace GambWPMigrator\Installer\Core\Params;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Core\Hooks\HooksMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamsDescriptors;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapString;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Hooks\HooksMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamsDescriptors;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapString;
 
 /**
  * Params Manager
  */
 class PrmMng
 {
-    const ENV_PARAMS_KEY = 'gamb-duplica-wp_PRO_PARAMS';
+    const ENV_PARAMS_KEY = 'gamb-wp-migrator_PRO_PARAMS';
 
     /**
      * overwrite file content example
@@ -43,7 +43,7 @@ class PrmMng
      * JSON;
      * // OVERWRITE FILE END
      */
-    const LOCAL_OVERWRITE_PARAMS           = 'gamb-duplica-wp_pro_params_overwrite';
+    const LOCAL_OVERWRITE_PARAMS           = 'gamb-wp-migrator_pro_params_overwrite';
     const LOCAL_OVERWRITE_PARAMS_EXTENSION = '.php';
     // actionsLOCAL_OVERWRITE_PARAMS
     const PARAM_INSTALLER_MODE             = 'inst_mode';

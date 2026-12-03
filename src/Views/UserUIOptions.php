@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
 class UserUIOptions
 {
-    const USER_UI_OPTION_META_KEY = 'gamb-duplica-wp_user_ui_option';
+    const USER_UI_OPTION_META_KEY = 'gamb-wp-migrator_user_ui_option';
 
     const VAL_PACKAGES_PER_PAGE   = 'num_packages_list';
     const VAL_CREATED_DATE_FORMAT = 'created_date_format';
@@ -113,18 +113,18 @@ class UserUIOptions
     {
         $save = false;
         //Inheriting the value of the old created format option to the screen option
-        $createdFormat = get_user_meta($this->userId, 'gamb-duplica-wp_pro_created_format', true);
+        $createdFormat = get_user_meta($this->userId, 'gamb-wp-migrator_pro_created_format', true);
         if (is_numeric($createdFormat)) {
             $save = true;
             $this->options[self::VAL_CREATED_DATE_FORMAT] = $createdFormat;
-            delete_user_meta($this->userId, 'gamb-duplica-wp_pro_created_format');
+            delete_user_meta($this->userId, 'gamb-wp-migrator_pro_created_format');
         }
 
-        $perPage = get_user_meta($this->userId, 'gamb-duplica-wp_pro_opts_per_page', true);
+        $perPage = get_user_meta($this->userId, 'gamb-wp-migrator_pro_opts_per_page', true);
         if (is_numeric($perPage)) {
             $save = true;
             $this->options[self::VAL_PACKAGES_PER_PAGE] = $perPage;
-            delete_user_meta($this->userId, 'gamb-duplica-wp_pro_opts_per_page');
+            delete_user_meta($this->userId, 'gamb-wp-migrator_pro_opts_per_page');
         }
 
         if ($save) {

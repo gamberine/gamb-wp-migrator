@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint\UseFipsEndpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint\UseFipsEndpoint;
 
-use VendorGambDuplicaWP\Aws\AbstractConfigurationProvider;
-use VendorGambDuplicaWP\Aws\CacheInterface;
-use VendorGambDuplicaWP\Aws\ConfigurationProviderInterface;
-use VendorGambDuplicaWP\Aws\Endpoint\UseFipsEndpoint\Exception\ConfigurationException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Aws\AbstractConfigurationProvider;
+use VendorGambWPMigrator\Aws\CacheInterface;
+use VendorGambWPMigrator\Aws\ConfigurationProviderInterface;
+use VendorGambWPMigrator\Aws\Endpoint\UseFipsEndpoint\Exception\ConfigurationException;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
 /**
  * A configuration provider is a function that returns a promise that is
  * fulfilled with a {@see \Aws\Endpoint\UseFipsEndpoint\onfigurationInterface}
@@ -113,7 +113,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider implements Con
                 return self::reject("Cannot read configuration from {$filename}");
             }
             // Use INI_SCANNER_NORMAL instead of INI_SCANNER_TYPED for PHP 5.5 compatibility
-            $data = \VendorGambDuplicaWP\Aws\parse_ini_file($filename, \true, \INI_SCANNER_NORMAL);
+            $data = \VendorGambWPMigrator\Aws\parse_ini_file($filename, \true, \INI_SCANNER_NORMAL);
             if ($data === \false) {
                 return self::reject("Invalid config file: {$filename}");
             }

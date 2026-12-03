@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Identity\S3;
+namespace VendorGambWPMigrator\Aws\Identity\S3;
 
-use VendorGambDuplicaWP\Aws;
-use VendorGambDuplicaWP\Aws\LruArrayCache;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Aws;
+use VendorGambWPMigrator\Aws\LruArrayCache;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
 class S3ExpressIdentityProvider
 {
     private $cache;

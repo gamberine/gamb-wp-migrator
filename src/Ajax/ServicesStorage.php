@@ -1,25 +1,25 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Addons\OneDriveAddon\Models\OneDriveStorage;
-use GambDuplicaWP\Controllers\SchedulePageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StorageAuthInterface;
-use GambDuplicaWP\Models\Storages\UnknownStorage;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Addons\OneDriveAddon\Models\OneDriveStorage;
+use GambWPMigrator\Controllers\SchedulePageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StorageAuthInterface;
+use GambWPMigrator\Models\Storages\UnknownStorage;
 use Exception;
 
 class ServicesStorage extends AbstractAjaxService
@@ -34,13 +34,13 @@ class ServicesStorage extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_pro_storage_bulk_actions", "bulkActions");
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_storage_details', 'packageStoragesDetails');
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_pro_storage_test", "testStorage");
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_pro_auth_storage", "authorizeStorage");
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_pro_revoke_storage", "revokeStorage");
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_pro_storage_bulk_actions", "bulkActions");
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_storage_details', 'packageStoragesDetails');
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_pro_storage_test", "testStorage");
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_pro_auth_storage", "authorizeStorage");
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_pro_revoke_storage", "revokeStorage");
 
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_pro_onedrive_all_perms_update", "onedriveAllPermsUpdate");
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_pro_onedrive_all_perms_update", "onedriveAllPermsUpdate");
     }
 
     /**
@@ -51,8 +51,8 @@ class ServicesStorage extends AbstractAjaxService
      */
     public function bulkActions()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_storage_bulk_actions', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_storage_bulk_actions', 'nonce');
 
         $json       = [
             'success'   => false,
@@ -83,7 +83,7 @@ class ServicesStorage extends AbstractAjaxService
             CapMng::can(CapMng::CAP_STORAGE);
 
             if (!$isValid) {
-                throw new \Exception(__("Invalid Request.", 'gamb-duplica-wp'));
+                throw new \Exception(__("Invalid Request.", 'gamb-wp-migrator'));
             }
 
             foreach ($storageIDs as $id) {
@@ -92,7 +92,7 @@ class ServicesStorage extends AbstractAjaxService
                         AbstractStorageEntity::deleteById($id);
                         break;
                     case self::STORAGE_GET_SCHEDULES:
-                        foreach (GAMB_DUPLICA_WP_Schedule_Entity::get_schedules_by_storage_id($id) as $schedule) {
+                        foreach (GAMB_WP_MIGRATOR_Schedule_Entity::get_schedules_by_storage_id($id) as $schedule) {
                             $json["schedules"][] = [
                                 "id"            => $schedule->getId(),
                                 "name"          => $schedule->name,
@@ -127,14 +127,14 @@ class ServicesStorage extends AbstractAjaxService
                 self::class,
                 'packageStoragesDetailsCallback',
             ],
-            'gamb-duplica-wp_pro_get_storage_details',
+            'gamb-wp-migrator_pro_get_storage_details',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_CREATE
         );
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_get_storage_details
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_get_storage_details
      *
      * @return array<string,mixed>
      */
@@ -149,12 +149,12 @@ class ServicesStorage extends AbstractAjaxService
 
         try {
             if (($package_id = SnapUtil::sanitizeIntInput(INPUT_POST, 'package_id', -1)) < 0) {
-                throw new Exception(__("Invalid Request.", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid Request.", 'gamb-wp-migrator'));
             }
 
-            $package = GAMB_DUPLICA_WP_Package::get_by_id($package_id);
+            $package = GAMB_WP_MIGRATOR_Package::get_by_id($package_id);
             if ($package == false) {
-                throw new Exception(sprintf(__('Unknown Backup %1$d', 'gamb-duplica-wp'), $package_id));
+                throw new Exception(sprintf(__('Unknown Backup %1$d', 'gamb-wp-migrator'), $package_id));
             }
 
             $providers = [];
@@ -181,13 +181,13 @@ class ServicesStorage extends AbstractAjaxService
             }
 
             $result['success']           = true;
-            $result['message']           = __('Retrieved storage information', 'gamb-duplica-wp');
-            $result['logURL']            = $package->getLocalPackageFileURL(GAMB_DUPLICA_WP_Package_File_Type::Log);
+            $result['message']           = __('Retrieved storage information', 'gamb-wp-migrator');
+            $result['logURL']            = $package->getLocalPackageFileURL(GAMB_WP_MIGRATOR_Package_File_Type::Log);
             $result['storage_providers'] = $providers;
         } catch (Exception $ex) {
             $result['success'] = false;
             $result['message'] = $ex->getMessage();
-            GAMB_DUPLICA_WP_Log::traceError($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError($ex->getMessage());
         }
 
         return $result;
@@ -205,7 +205,7 @@ class ServicesStorage extends AbstractAjaxService
                 self::class,
                 'testStorageCallback',
             ],
-            'gamb-duplica-wp_pro_storage_test',
+            'gamb-wp-migrator_pro_storage_test',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_STORAGE
         );
@@ -226,8 +226,8 @@ class ServicesStorage extends AbstractAjaxService
 
         $storageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_id', -1);
         if ($storageId < 0 || ($storage = AbstractStorageEntity::getById($storageId)) === false) {
-            $result['message']     = __('Invalid storage', 'gamb-duplica-wp');
-            $result['status_msgs'] = __('Invalid storage', 'gamb-duplica-wp');
+            $result['message']     = __('Invalid storage', 'gamb-wp-migrator');
+            $result['status_msgs'] = __('Invalid storage', 'gamb-wp-migrator');
         } else {
             $result['success']     = $storage->test($result['message']);
             $result['status_msgs'] = $storage->getTestLog();
@@ -248,7 +248,7 @@ class ServicesStorage extends AbstractAjaxService
                 self::class,
                 'authorizeStorageCallback',
             ],
-            'gamb-duplica-wp_pro_auth_storage',
+            'gamb-wp-migrator_pro_auth_storage',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_STORAGE
         );
@@ -274,31 +274,31 @@ class ServicesStorage extends AbstractAjaxService
             $storageType = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_type', $intMin);
             $storage     = AbstractStorageEntity::getNewStorageByType($storageType);
             if ($storage instanceof UnknownStorage) {
-                $result['message'] = __('Invalid storage type', 'gamb-duplica-wp');
+                $result['message'] = __('Invalid storage type', 'gamb-wp-migrator');
                 return $result;
             }
         } elseif (($storage = AbstractStorageEntity::getById($storageId)) === false) {
-            $result['message'] = __('Invalid storage', 'gamb-duplica-wp');
+            $result['message'] = __('Invalid storage', 'gamb-wp-migrator');
             return $result;
         } else {
             $result['storage_id'] = $storage->getId();
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Auth storage: " . $storage->getName() . "[ID:" . $storage->getId() . "] type: " . $storage->getStypeName());
+        GAMB_WP_MIGRATOR_Log::trace("Auth storage: " . $storage->getName() . "[ID:" . $storage->getId() . "] type: " . $storage->getStypeName());
         if (!$storage instanceof StorageAuthInterface) {
-            $result['message'] = __('Storage does not support authorization', 'gamb-duplica-wp');
+            $result['message'] = __('Storage does not support authorization', 'gamb-wp-migrator');
             return $result;
         }
 
         if ($storage->authorizeFromRequest($result['message'])) {
             if (($result['success'] = $storage->save()) == false) {
-                $result['message'] = __('Failed to update storage', 'gamb-duplica-wp');
+                $result['message'] = __('Failed to update storage', 'gamb-wp-migrator');
             }
         }
 
         // Make suge storage id is set for new storage
         $result['storage_id'] = $storage->getId();
-        GAMB_DUPLICA_WP_Log::trace('Auth result: ' . SnapLog::v2str($result['success']) . ' msg: ' . $result['message']);
+        GAMB_WP_MIGRATOR_Log::trace('Auth result: ' . SnapLog::v2str($result['success']) . ' msg: ' . $result['message']);
         return $result;
     }
 
@@ -314,7 +314,7 @@ class ServicesStorage extends AbstractAjaxService
                 self::class,
                 'revokeStorageCallback',
             ],
-            'gamb-duplica-wp_pro_revoke_storage',
+            'gamb-wp-migrator_pro_revoke_storage',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_STORAGE
         );
@@ -334,23 +334,23 @@ class ServicesStorage extends AbstractAjaxService
 
         $storageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_id', -1);
         if ($storageId < 0 || ($storage = AbstractStorageEntity::getById($storageId)) === false) {
-            $result['message'] = __('Invalid storage', 'gamb-duplica-wp');
+            $result['message'] = __('Invalid storage', 'gamb-wp-migrator');
             return $result;
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Revoke storage: " . $storage->getName() . "[ID:" . $storage->getId() . "] type: " . $storage->getStypeName());
+        GAMB_WP_MIGRATOR_Log::trace("Revoke storage: " . $storage->getName() . "[ID:" . $storage->getId() . "] type: " . $storage->getStypeName());
         if (!$storage instanceof StorageAuthInterface) {
-            $result['message'] = __('Storage does not support authorization', 'gamb-duplica-wp');
-            GAMB_DUPLICA_WP_Log::trace($result['message']);
+            $result['message'] = __('Storage does not support authorization', 'gamb-wp-migrator');
+            GAMB_WP_MIGRATOR_Log::trace($result['message']);
             return $result;
         }
 
         if ($storage->revokeAuthorization($result['message'])) {
             if (($result['success'] = $storage->save()) == false) {
-                $result['message'] = __('Failed to update storage', 'gamb-duplica-wp');
+                $result['message'] = __('Failed to update storage', 'gamb-wp-migrator');
             }
         }
-        GAMB_DUPLICA_WP_Log::trace('Revoke result: ' . SnapLog::v2str($result['success']) . ' msg: ' . $result['message']);
+        GAMB_WP_MIGRATOR_Log::trace('Revoke result: ' . SnapLog::v2str($result['success']) . ' msg: ' . $result['message']);
         return $result;
     }
 }

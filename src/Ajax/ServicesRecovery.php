@@ -1,28 +1,28 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
-use GambDuplicaWP\Ajax\AbstractAjaxService;
-use GambDuplicaWP\Ajax\AjaxWrapper;
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Package\Recovery\BackupPackage;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
+use GambWPMigrator\Ajax\AbstractAjaxService;
+use GambWPMigrator\Ajax\AjaxWrapper;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Package\Recovery\BackupPackage;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 use Exception;
 
 class ServicesRecovery extends AbstractAjaxService
@@ -34,13 +34,13 @@ class ServicesRecovery extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_recovery_widget', 'getWidget');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_set_recovery', 'setRecovery');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_reset_recovery', 'resetRecovery');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_backup_redirect', 'restoreBackupRedirect');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_disaster_launcher_download', 'launcherDownload');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_recovery_box_content', 'recoveryBoxContent');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_restore_backup_prepare', 'restoreBackupPrepare');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_recovery_widget', 'getWidget');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_set_recovery', 'setRecovery');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_reset_recovery', 'resetRecovery');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_backup_redirect', 'restoreBackupRedirect');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_disaster_launcher_download', 'launcherDownload');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_recovery_box_content', 'recoveryBoxContent');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_restore_backup_prepare', 'restoreBackupPrepare');
     }
 
     /**
@@ -85,23 +85,23 @@ class ServicesRecovery extends AbstractAjaxService
     public static function setRecoveryCallback()
     {
         $recPackageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'recovery_package', -1);
-        GAMB_DUPLICA_WP_Log::trace("SET RECOVERY PACKAGE ID {$recPackageId}");
+        GAMB_WP_MIGRATOR_Log::trace("SET RECOVERY PACKAGE ID {$recPackageId}");
         if ($recPackageId !== RecoveryPackage::getRecoverPackageId()) {
-            GAMB_DUPLICA_WP_Log::trace("RESET OLD RECORY PACKAGE ID " . RecoveryPackage::getRecoverPackageId());
+            GAMB_WP_MIGRATOR_Log::trace("RESET OLD RECORY PACKAGE ID " . RecoveryPackage::getRecoverPackageId());
             RecoveryPackage::removeRecoveryFolder();
 
             $errorMessage = '';
             if (!RecoveryPackage::setRecoveablePackage($recPackageId, $errorMessage)) {
                 $urlImport = ControllersManager::getMenuLink(ControllersManager::SETTINGS_SUBMENU_SLUG, SettingsPageController::L2_SLUG_IMPORT);
 
-                $msg  = sprintf(__("Error: <b>%s</b>", 'gamb-duplica-wp'), $errorMessage) . '<br><br>';
-                $msg .= __("The old Recovery Point was removed but this Backup can’t be set as the Recovery Point.", 'gamb-duplica-wp') . '<br>';
-                $msg .= __("Possible solutions:", 'gamb-duplica-wp') . '<br>';
+                $msg  = sprintf(__("Error: <b>%s</b>", 'gamb-wp-migrator'), $errorMessage) . '<br><br>';
+                $msg .= __("The old Recovery Point was removed but this Backup can’t be set as the Recovery Point.", 'gamb-wp-migrator') . '<br>';
+                $msg .= __("Possible solutions:", 'gamb-wp-migrator') . '<br>';
                 $msg .= sprintf(
                     _x(
                         '- In some hosting the execution of PHP scripts are blocked in the wp-content folder, %1$s[try set a custom recovery path]%2$s',
                         '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     '<a href="' . esc_url($urlImport) . '" target="_blank">',
                     '</a>'
@@ -109,23 +109,23 @@ class ServicesRecovery extends AbstractAjaxService
                 $msg .= __(
                     "- you may still be able to to download the Backup manually and perform an import or a classic backup installation.
                     If you wish to install the Backup on the site where it was create the restore backup mode should be activated.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 throw new Exception($msg);
             }
-            GAMB_DUPLICA_WP_Log::trace("RECOVER PACKAGE SET");
+            GAMB_WP_MIGRATOR_Log::trace("RECOVER PACKAGE SET");
         }
 
         $recoverPackage = RecoveryPackage::getRecoverPackage();
-        GAMB_DUPLICA_WP_Log::trace("RECOVER PACKAGE READED");
+        GAMB_WP_MIGRATOR_Log::trace("RECOVER PACKAGE READED");
         if (!$recoverPackage instanceof RecoveryPackage) {
-            throw new Exception(esc_html__('Can\'t get recover Backup', 'gamb-duplica-wp'));
+            throw new Exception(esc_html__('Can\'t get recover Backup', 'gamb-wp-migrator'));
         }
         $fromPageTab    = SnapUtil::sanitizeDefaultInput(INPUT_POST, 'fromPageTab', false);
         $detailsOptions = self::getRecoveryDetailsOptions($fromPageTab);
-        GAMB_DUPLICA_WP_Log::trace("RECOVER PACKAGE DETAILS OPTIONS READED");
+        GAMB_WP_MIGRATOR_Log::trace("RECOVER PACKAGE DETAILS OPTIONS READED");
 
-        $subtitle = __('Copy the Link and keep it in case of need or download Disaster Recovery Launcher.', 'gamb-duplica-wp');
+        $subtitle = __('Copy the Link and keep it in case of need or download Disaster Recovery Launcher.', 'gamb-wp-migrator');
         return [
             'id'             => $recoverPackage->getPackageId(),
             'name'           => $recoverPackage->getPackageName(),
@@ -155,7 +155,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'setRecoveryCallback',
             ],
-            'gamb-duplica-wp_pro_set_recovery',
+            'gamb-wp-migrator_pro_set_recovery',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -188,7 +188,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'getWidgetCallback',
             ],
-            'gamb-duplica-wp_pro_get_recovery_widget',
+            'gamb-wp-migrator_pro_get_recovery_widget',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -226,7 +226,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'resetRecoveryCallback',
             ],
-            'gamb-duplica-wp_pro_reset_recovery',
+            'gamb-wp-migrator_pro_reset_recovery',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -248,17 +248,17 @@ class ServicesRecovery extends AbstractAjaxService
         try {
             $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'packageId', 0);
 
-            if (($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-                throw new Exception(__('Backup is invalid', 'gamb-duplica-wp'));
+            if (($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+                throw new Exception(__('Backup is invalid', 'gamb-wp-migrator'));
             }
 
             if (!$package->haveLocalStorage()) {
-                throw new Exception(__('Backup isn\'t local', 'gamb-duplica-wp'));
+                throw new Exception(__('Backup isn\'t local', 'gamb-wp-migrator'));
             }
 
-            $arachivePath = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive);
+            $arachivePath = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive);
             if (!file_exists($arachivePath)) {
-                throw new Exception(__('Backup archive file doesn\'t exist', 'gamb-duplica-wp'));
+                throw new Exception(__('Backup archive file doesn\'t exist', 'gamb-wp-migrator'));
             }
 
             $restore = new BackupPackage($arachivePath, $package);
@@ -268,7 +268,7 @@ class ServicesRecovery extends AbstractAjaxService
         } catch (Exception $ex) {
             $result['success'] = false;
             $result['message'] = $ex->getMessage();
-            GAMB_DUPLICA_WP_Log::traceError($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError($ex->getMessage());
         }
 
         return $result;
@@ -286,7 +286,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'restoreBackupRedirectCallback',
             ],
-            'gamb-duplica-wp_pro_backup_redirect',
+            'gamb-wp-migrator_pro_backup_redirect',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -309,7 +309,7 @@ class ServicesRecovery extends AbstractAjaxService
 
         try {
             if (($recoverPackage = RecoveryPackage::getRecoverPackage()) == false) {
-                throw new Exception(__('Can\'t get recover Backup', 'gamb-duplica-wp'));
+                throw new Exception(__('Can\'t get recover Backup', 'gamb-wp-migrator'));
             }
 
             $result['fileContent'] = TplMng::getInstance()->render(
@@ -323,7 +323,7 @@ class ServicesRecovery extends AbstractAjaxService
         } catch (Exception $ex) {
             $result['success'] = false;
             $result['message'] = $ex->getMessage();
-            GAMB_DUPLICA_WP_Log::traceError($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError($ex->getMessage());
         }
 
         return $result;
@@ -341,7 +341,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'launcherDownloadCallback',
             ],
-            'gamb-duplica-wp_pro_disaster_launcher_download',
+            'gamb-wp-migrator_pro_disaster_launcher_download',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -365,8 +365,8 @@ class ServicesRecovery extends AbstractAjaxService
         try {
             $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'packageId', 0);
 
-            if (($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-                throw new Exception(__('Backup is invalid', 'gamb-duplica-wp'));
+            if (($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+                throw new Exception(__('Backup is invalid', 'gamb-wp-migrator'));
             }
 
             $result['content']      = TplMng::getInstance()->render(
@@ -379,7 +379,7 @@ class ServicesRecovery extends AbstractAjaxService
         } catch (Exception $ex) {
             $result['success'] = false;
             $result['message'] = $ex->getMessage();
-            GAMB_DUPLICA_WP_Log::traceError($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError($ex->getMessage());
         }
 
         return $result;
@@ -397,7 +397,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'recoveryBoxContentCallback',
             ],
-            'gamb-duplica-wp_pro_get_recovery_box_content',
+            'gamb-wp-migrator_pro_get_recovery_box_content',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce', ''),
             CapMng::CAP_BACKUP_RESTORE
         );
@@ -416,23 +416,23 @@ class ServicesRecovery extends AbstractAjaxService
         }
         $result = [];
 
-        if (($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-            throw new Exception(esc_html__('Invalid Backup ID', 'gamb-duplica-wp'));
+        if (($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+            throw new Exception(esc_html__('Invalid Backup ID', 'gamb-wp-migrator'));
         }
         $updDirs = wp_upload_dir();
 
-        $result = GambDuplicaWP_PRO_SSDIR_URL . '/' . $package->Installer->getInstallerName() . '?dup_folder=dupinst_' . $package->getHash();
+        $result = GambWPMigrator_PRO_SSDIR_URL . '/' . $package->Installer->getInstallerName() . '?dup_folder=dupinst_' . $package->getHash();
 
         $installerParams = [
             'inst_mode'              => ['value' => 2 ], // mode restore backup
             'url_old'                => ['formStatus' => "st_skip"],
             'url_new'                => [
-                'value'      => GAMB_DUPLICA_WP_Archive::getOriginalUrls('home'),
+                'value'      => GAMB_WP_MIGRATOR_Archive::getOriginalUrls('home'),
                 'formStatus' => "st_infoonly",
             ],
             'path_old'               => ['formStatus' => "st_skip"],
             'path_new'               => [
-                'value'      => GambDuplicaWP_pro_get_home_path(),
+                'value'      => GambWPMigrator_pro_get_home_path(),
                 'formStatus' => "st_infoonly",
             ],
             'dbaction'               => [
@@ -510,7 +510,7 @@ class ServicesRecovery extends AbstractAjaxService
                 'formStatus' => "st_infoonly",
             ],
         ];
-        $localParamsFile = GambDuplicaWP_PRO_SSDIR_PATH . '/' . GambDuplicaWP_PRO_LOCAL_OVERWRITE_PARAMS . '_' . $package->getPackageHash() . '.json';
+        $localParamsFile = GambWPMigrator_PRO_SSDIR_PATH . '/' . GambWPMigrator_PRO_LOCAL_OVERWRITE_PARAMS . '_' . $package->getPackageHash() . '.json';
         file_put_contents($localParamsFile, SnapJson::jsonEncodePPrint($installerParams));
 
         return $result;
@@ -528,7 +528,7 @@ class ServicesRecovery extends AbstractAjaxService
                 self::class,
                 'restoreBackupPrepareCallback',
             ],
-            'gamb-duplica-wp_pro_restore_backup_prepare',
+            'gamb-wp-migrator_pro_restore_backup_prepare',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_BACKUP_RESTORE
         );

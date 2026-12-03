@@ -12,10 +12,10 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Models\ScanInfo;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Models\ScanInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class DUPX_Validation_test_disk_space extends DUPX_Validation_abstract_item
 {

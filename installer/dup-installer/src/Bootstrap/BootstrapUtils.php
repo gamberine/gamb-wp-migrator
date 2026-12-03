@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Bootstrap;
+namespace GambWPMigrator\Installer\Bootstrap;
 
-use GambDuplicaWP\Installer\Bootstrap\BootstrapRunner;
-use GambDuplicaWP\Libs\Shell\Shell;
+use GambWPMigrator\Installer\Bootstrap\BootstrapRunner;
+use GambWPMigrator\Libs\Shell\Shell;
 use Exception;
 use ZipArchive;
 
@@ -63,11 +63,11 @@ class BootstrapUtils
                 <head>
                     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
                     <meta name="robots" content="noindex,nofollow">
-                    <title>gamb-duplica-wp Professional - issue</title>
+                    <title>gamb-wp-migrator Professional - issue</title>
                 </head>
                 <body>
                     <div>
-                        <h1>gamb-duplica-wp PRO ISSUE: PHP <?php echo $minPhpVer; ?> REQUIRED</h1>
+                        <h1>gamb-wp-migrator PRO ISSUE: PHP <?php echo $minPhpVer; ?> REQUIRED</h1>
                         <p>
                             This server is running PHP: <b><?php echo $phpVersion; ?></b>. <i>A minimum of <b>PHP 
                         <?php echo $minPhpVer; ?></b> is required</i>.<br><br>
@@ -215,7 +215,7 @@ class BootstrapUtils
         if ($zipMode == BootstrapRunner::ZIP_MODE_NONE) {
             throw new Exception("NOTICE: ZipArchive and Shell Exec are not enabled on this server. Please " .
                 "talk to your host or server admin about enabling " .
-                "<a target='_blank' href='https://gamb-duplica-wp.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
+                "<a target='_blank' href='https://gamb-wp-migrator.com/knowledge-base/how-to-fix-installer-archive-extraction-issues'>ZipArchive</a> " .
                 "or <a target='_blank' href='http://php.net/manual/en/function.shell-exec.php'>Shell Exec</a> " .
                 "on this server or manually extract archive then choose Advanced > Manual Extract in installer.");
         }

@@ -1,24 +1,24 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\DefaultLocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\DefaultLocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
@@ -75,7 +75,7 @@ $storage_count = count($storages);
         <?php disabled($storage_count, 0); ?>
     >
         <option value="-1" selected="selected" disabled="true">
-            <?php esc_html_e('Copy From', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Copy From', 'gamb-wp-migrator'); ?>
         </option>
         <?php foreach ($storages as $copy_storage) { ?>
             <option value="<?php echo (int) $copy_storage->getId(); ?>">
@@ -86,7 +86,7 @@ $storage_count = count($storages);
     <input 
         type="button" 
         class="button hollow secondary small action" 
-        value="<?php esc_attr_e("Apply", 'gamb-duplica-wp') ?>" 
+        value="<?php esc_attr_e("Apply", 'gamb-wp-migrator') ?>"
         onclick="DupPro.Storage.Copy()"
         <?php disabled($storage_count, 0); ?>
     >
@@ -94,9 +94,9 @@ $storage_count = count($storages);
     <a 
         href="<?php echo esc_url($storage_tab_url); ?>" 
         class="button hollow secondary small "
-        title="<?php esc_attr_e('Back to storages list.', 'gamb-duplica-wp'); ?>"
+        title="<?php esc_attr_e('Back to storages list.', 'gamb-wp-migrator'); ?>"
     > 
-        <i class="fas fa-server fa-sm"></i> <?php esc_html_e('Storages', 'gamb-duplica-wp'); ?>
+        <i class="fas fa-server fa-sm"></i> <?php esc_html_e('Storages', 'gamb-wp-migrator'); ?>
     </a>
 </div>
 

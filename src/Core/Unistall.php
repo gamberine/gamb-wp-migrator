@@ -1,18 +1,18 @@
 <?php
 
 /**
- * Interface that collects the functions of initial gamb-duplica-wp Bootstrap
+ * Interface that collects the functions of initial gamb-wp-migrator Bootstrap
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core;
+namespace GambWPMigrator\Core;
 
-use GambDuplicaWP\MuPlugin\MuGenerator;
-use GambDuplicaWP\Utils\ExpireOptions;
-use GambDuplicaWP\Utils\UsageStatistics\CommStats;
-use GambDuplicaWP\Utils\UsageStatistics\PluginData;
+use GambWPMigrator\MuPlugin\MuGenerator;
+use GambWPMigrator\Utils\ExpireOptions;
+use GambWPMigrator\Utils\UsageStatistics\CommStats;
+use GambWPMigrator\Utils\UsageStatistics\PluginData;
 
 /**
  * Uninstall class
@@ -27,7 +27,7 @@ class Unistall
     public static function registreHooks()
     {
         if (is_admin()) {
-            register_deactivation_hook(GambDuplicaWP____FILE, [self::class, 'deactivate']);
+            register_deactivation_hook(GambWPMigrator____FILE, [self::class, 'deactivate']);
         }
     }
 
@@ -44,9 +44,9 @@ class Unistall
 
         //Logic has been added to uninstall.php
         //Force recalculation of next run time on activation
-        //see the function \GAMB_DUPLICA_WP_Package_Runner::calculate_earliest_schedule_run_time()
-        \GAMB_DUPLICA_WP_Log::trace("Resetting next run time for active schedules");
-        $activeSchedules = \GAMB_DUPLICA_WP_Schedule_Entity::get_active();
+        //see the function \GAMB_WP_MIGRATOR_Package_Runner::calculate_earliest_schedule_run_time()
+        \GAMB_WP_MIGRATOR_Log::trace("Resetting next run time for active schedules");
+        $activeSchedules = \GAMB_WP_MIGRATOR_Schedule_Entity::get_active();
         ExpireOptions::deleteAll();
         foreach ($activeSchedules as $activeSchedule) {
             $activeSchedule->next_run_time = -1;
@@ -54,14 +54,14 @@ class Unistall
         }
 
         // Unschedule custom cron event for cleanup if it's scheduled
-        if (wp_next_scheduled(\GAMB_DUPLICA_WP_Global_Entity::CLEANUP_HOOK)) {
+        if (wp_next_scheduled(\GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_HOOK)) {
             // Unschedule the hook
-            $timestamp = wp_next_scheduled(\GAMB_DUPLICA_WP_Global_Entity::CLEANUP_HOOK);
-            wp_unschedule_event($timestamp, \GAMB_DUPLICA_WP_Global_Entity::CLEANUP_HOOK);
+            $timestamp = wp_next_scheduled(\GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_HOOK);
+            wp_unschedule_event($timestamp, \GAMB_WP_MIGRATOR_Global_Entity::CLEANUP_HOOK);
         }
 
         MuGenerator::remove();
 
-        do_action('gamb-duplica-wp_pro_after_deactivation');
+        do_action('gamb-wp-migrator_pro_after_deactivation');
     }
 }

@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Decorator used to return only a subset of a stream.
  */

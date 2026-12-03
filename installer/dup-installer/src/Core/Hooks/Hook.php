@@ -4,7 +4,7 @@
  * From WordPress WP_Hook class
  */
 
-namespace GambDuplicaWP\Installer\Core\Hooks;
+namespace GambWPMigrator\Installer\Core\Hooks;
 
 /**
  * Core class used to implement action and filter hook functionality.

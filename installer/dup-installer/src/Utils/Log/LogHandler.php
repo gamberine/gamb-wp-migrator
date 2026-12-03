@@ -10,9 +10,9 @@
  * @package SC\DUPX\Log
  */
 
-namespace GambDuplicaWP\Installer\Utils\Log;
+namespace GambWPMigrator\Installer\Utils\Log;
 
-use GambDuplicaWP\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Bootstrap;
 
 class LogHandler
 {

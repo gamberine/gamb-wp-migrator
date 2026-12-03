@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-class GAMB_DUPLICA_WP_WordpressCom_Host implements GAMB_DUPLICA_WP_Host_interface
+class GAMB_WP_MIGRATOR_WordpressCom_Host implements GAMB_WP_MIGRATOR_Host_interface
 {
     /**
      * Get the identifier for this host
@@ -20,7 +20,7 @@ class GAMB_DUPLICA_WP_WordpressCom_Host implements GAMB_DUPLICA_WP_Host_interfac
      */
     public static function getIdentifier(): string
     {
-        return GAMB_DUPLICA_WP_Custom_Host_Manager::HOST_WORDPRESSCOM;
+        return GAMB_WP_MIGRATOR_Custom_Host_Manager::HOST_WORDPRESSCOM;
     }
 
     /**
@@ -28,14 +28,14 @@ class GAMB_DUPLICA_WP_WordpressCom_Host implements GAMB_DUPLICA_WP_Host_interfac
      */
     public function isHosting()
     {
-        return apply_filters('gamb-duplica-wp_pro_wordpress_host_check', file_exists(WPMU_PLUGIN_DIR . '/wpcomsh-loader.php'));
+        return apply_filters('gamb-wp-migrator_pro_wordpress_host_check', file_exists(WPMU_PLUGIN_DIR . '/wpcomsh-loader.php'));
     }
 
     public function init()
     {
-        add_filter('gamb-duplica-wp_pro_is_shellzip_available', '__return_false');
-        add_filter('gamb-duplica-wp_pro_overwrite_params_data', [self::class, 'installerParams']);
-        add_filter('gamb-duplica-wp_import_restore_backup_only', '__return_true');
+        add_filter('gamb-wp-migrator_pro_is_shellzip_available', '__return_false');
+        add_filter('gamb-wp-migrator_pro_overwrite_params_data', [self::class, 'installerParams']);
+        add_filter('gamb-wp-migrator_import_restore_backup_only', '__return_true');
     }
 
     /**

@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Plugins;
+namespace GambWPMigrator\Installer\Core\Deploy\Plugins;
 
-use GambDuplicaWP\Installer\Core\Deploy\Helpers;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Package\DescriptorPlugin;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Deploy\Helpers;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Package\DescriptorPlugin;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_ArchiveConfig;
 use DUPX_NOTICE_ITEM;
 use DUPX_NOTICE_MANAGER;

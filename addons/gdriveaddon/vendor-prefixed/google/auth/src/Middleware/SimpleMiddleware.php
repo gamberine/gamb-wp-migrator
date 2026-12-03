@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Middleware;
+namespace VendorGambWPMigrator\Google\Auth\Middleware;
 
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Query;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Query;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * SimpleMiddleware is a Guzzle Middleware that implements Google's Simple API
  * access.

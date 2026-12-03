@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-interface GAMB_DUPLICA_WP_Host_interface
+interface GAMB_WP_MIGRATOR_Host_interface
 {
     /**
      * return the current host itentifier

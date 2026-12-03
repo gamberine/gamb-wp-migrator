@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Promise;
+namespace VendorGambWPMigrator\GuzzleHttp\Promise;
 
 /**
  * Interface used with classes that return a promise.

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Exception;
+namespace VendorGambWPMigrator\Aws\Exception;
 
 class CommonRuntimeException extends \RuntimeException
 {

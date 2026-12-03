@@ -2,7 +2,7 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -11,14 +11,14 @@
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
 <div id="addonsites-block"  class="scan-item">
     <div class='title' onclick="DupPro.Pack.toggleScanItem(this);">
-        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Addon Sites', 'gamb-duplica-wp');?></div>
+        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Addon Sites', 'gamb-wp-migrator');?></div>
         <div id="data-arc-status-addonsites"></div>
     </div>
     <div class="info">
@@ -28,14 +28,14 @@
                 If you confirm these to be separate sites, then it is recommended that you exclude them by checking
                 the corresponding boxes below and clicking the \'Add Filters & Rescan\' button. To backup the other
                 sites install the plugin on the sites needing to be backed-up.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ); ?>
         </div>
         <script id="hb-addon-sites" type="text/x-handlebars-template">
             <div class="container">
                 <div class="hdrs">
                     <span style="font-weight:bold">
-                        <?php esc_html_e('Quick Filters', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('Quick Filters', 'gamb-wp-migrator'); ?>
                     </span>
                 </div>
                 <div class="data">
@@ -50,22 +50,22 @@
                         {{/each}}
                     {{else}}
                         <div class="data-padded">
-                            <?php esc_html_e('No add on sites found.', 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e('No add on sites found.', 'gamb-wp-migrator'); ?>
                          </div>
                     {{/if}}
                 </div>
             </div>
             <div class="apply-btn">
                 <div class="apply-warn">
-                    <?php esc_html_e('*Checking a directory will exclude all items in that path recursively.', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('*Checking a directory will exclude all items in that path recursively.', 'gamb-wp-migrator'); ?>
                 </div>
                 <button 
                     type="button" 
-                    class="button gray hollow tiny gamb-duplica-wp-quick-filter-btn"
+                    class="button gray hollow tiny gamb-wp-migrator-quick-filter-btn"
                     disabled="disabled"
                     onclick="DupPro.Pack.applyFilters(this, 'addon')"
                 >
-                    <i class="fa fa-filter fa-sm"></i> <?php esc_html_e('Add Filters &amp; Rescan', 'gamb-duplica-wp');?>
+                    <i class="fa fa-filter fa-sm"></i> <?php esc_html_e('Add Filters &amp; Rescan', 'gamb-wp-migrator');?>
                 </button>
             </div>
         </script>

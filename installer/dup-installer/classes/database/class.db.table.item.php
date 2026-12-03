@@ -12,12 +12,12 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescMultisite;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescUsers;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescMultisite;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescUsers;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
 /**
  * This class manages the installer table, all table management refers to the table name in the original site.
@@ -408,7 +408,7 @@ class DUPX_DB_Table_item
      */
     protected function restoreBackupCheck()
     {
-        if (!$this->havePrefix || $this->tableWithoutPrefix != DUPX_DB_Functions::TABLE_NAME_GambDuplicaWP_PACKAGES) {
+        if (!$this->havePrefix || $this->tableWithoutPrefix != DUPX_DB_Functions::TABLE_NAME_GambWPMigrator_PACKAGES) {
             return true;
         }
 

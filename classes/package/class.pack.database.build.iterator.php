@@ -9,14 +9,14 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapLog;
 
 /**
  * Dump database tables for PHPDump (single and multi)
  *
  * @implements Iterator<mixed,mixed>
  */
-class GAMB_DUPLICA_WP_DB_Build_Iterator implements Iterator
+class GAMB_WP_MIGRATOR_DB_Build_Iterator implements Iterator
 {
     const TEMP_COUNTER_FILE_PREFIX      = 'dup_pro_db_build_progress_';
     const UPDATE_POINTER_FILE_EACH_ROWS = 500;
@@ -91,7 +91,7 @@ class GAMB_DUPLICA_WP_DB_Build_Iterator implements Iterator
             return;
         }
 
-        GAMB_DUPLICA_WP_Log::trace("LOAD DATA DATABASE ITERATOR");
+        GAMB_WP_MIGRATOR_Log::trace("LOAD DATA DATABASE ITERATOR");
 
         if (($content = file_get_contents($this->storeProgressFile)) === false) {
             throw new Exception('Can\'t read database store progress file');
@@ -114,7 +114,7 @@ class GAMB_DUPLICA_WP_DB_Build_Iterator implements Iterator
         $this->fileSize             = $data[6];
         $this->isValid              = $data[7];
 
-        GAMB_DUPLICA_WP_Log::trace("SET POSITION TABLE INDEX " . $this->tableIndex . " OFFSET INDEX " . SnapLog::v2str($this->lastIndexOffset));
+        GAMB_WP_MIGRATOR_Log::trace("SET POSITION TABLE INDEX " . $this->tableIndex . " OFFSET INDEX " . SnapLog::v2str($this->lastIndexOffset));
     }
 
     /**
@@ -163,7 +163,7 @@ class GAMB_DUPLICA_WP_DB_Build_Iterator implements Iterator
     #[\ReturnTypeWillChange]
     public function rewind()
     {
-        GAMB_DUPLICA_WP_Log::infoTrace("REWIND DATABASE ITERATOR");
+        GAMB_WP_MIGRATOR_Log::infoTrace("REWIND DATABASE ITERATOR");
         $this->tableIndex           = -1;
         $this->tableOffset          = 0;
         $this->lastIndexOffset      = 0;
@@ -242,13 +242,13 @@ class GAMB_DUPLICA_WP_DB_Build_Iterator implements Iterator
         $this->tableIndex++;
 
         if (($this->isValid = ($this->tableIndex < $this->numTables))) {
-            $res             = GAMB_DUPLICA_WP_DB::getTablesRows($this->current());
+            $res             = GAMB_WP_MIGRATOR_DB::getTablesRows($this->current());
             $this->tableRows = $res[$this->current()];
 
             if (is_callable($this->startTableCallback)) {
                 call_user_func($this->startTableCallback, $this);
             }
-            GAMB_DUPLICA_WP_Log::infoTrace("INSERT ROWS TABLE[INDEX:" . $this->tableIndex . "] " . $this->tables[$this->tableIndex] . " NUM ROWS: " . $this->tableRows);
+            GAMB_WP_MIGRATOR_Log::infoTrace("INSERT ROWS TABLE[INDEX:" . $this->tableIndex . "] " . $this->tables[$this->tableIndex] . " NUM ROWS: " . $this->tableRows);
         }
         $this->saveCounterFile();
         return $this->isValid;

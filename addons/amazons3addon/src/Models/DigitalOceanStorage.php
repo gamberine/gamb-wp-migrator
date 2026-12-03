@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class DigitalOceanStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class DigitalOceanStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Digital Ocean Spaces', 'gamb-duplica-wp');
+        return __('Digital Ocean Spaces', 'gamb-wp-migrator');
     }
 
     /**
@@ -57,7 +57,7 @@ class DigitalOceanStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/digital-ocean.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/digital-ocean.svg';
     }
 
     /**
@@ -79,11 +79,11 @@ class DigitalOceanStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Spaces Object Storage', 'gamb-duplica-wp'),
+                'label' => __('Spaces Object Storage', 'gamb-wp-migrator'),
                 'url'   => 'https://docs.digitalocean.com/products/spaces/',
             ],
             [
-                'label' => __('Spaces API', 'gamb-duplica-wp'),
+                'label' => __('Spaces API', 'gamb-wp-migrator'),
                 'url'   => 'https://docs.digitalocean.com/reference/api/spaces-api/',
             ],
         ];

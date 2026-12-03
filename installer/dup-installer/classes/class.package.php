@@ -13,12 +13,12 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Libs\Index\FileIndexManager;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Bootstrap;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
+use GambWPMigrator\Libs\Index\FileIndexManager;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Bootstrap;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
 
 /**
  * Package related functions

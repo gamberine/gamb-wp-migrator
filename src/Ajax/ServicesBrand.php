@@ -1,17 +1,17 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Handler;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Models\BrandEntity;
+use GAMB_WP_MIGRATOR_Handler;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Models\BrandEntity;
 use Exception;
 
 class ServicesBrand extends AbstractAjaxService
@@ -27,18 +27,18 @@ class ServicesBrand extends AbstractAjaxService
             return;
         }
 
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_brand_delete', 'brandDelete');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_brand_delete', 'brandDelete');
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_brand_delete
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_brand_delete
      *
      * @return never
      */
     public function brandDelete()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_brand_delete', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_brand_delete', 'nonce');
 
         $json      = [
             'success' => false,
@@ -62,7 +62,7 @@ class ServicesBrand extends AbstractAjaxService
         try {
             CapMng::can(CapMng::CAP_CREATE);
             if (!$isValid) {
-                throw new Exception(__('Invalid Request.', 'gamb-duplica-wp'));
+                throw new Exception(__('Invalid Request.', 'gamb-wp-migrator'));
             }
 
             foreach ($brandIDs as $id) {

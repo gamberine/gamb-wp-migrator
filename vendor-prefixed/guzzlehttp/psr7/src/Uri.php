@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace VendorGambDuplicaWP\GuzzleHttp\Psr7;
+namespace VendorGambWPMigrator\GuzzleHttp\Psr7;
 
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Exception\MalformedUriException;
-use VendorGambDuplicaWP\Psr\Http\Message\UriInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Exception\MalformedUriException;
+use VendorGambWPMigrator\Psr\Http\Message\UriInterface;
 /**
  * PSR-7 URI implementation.
  *

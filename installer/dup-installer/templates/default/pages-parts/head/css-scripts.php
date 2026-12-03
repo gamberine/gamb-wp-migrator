@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Installer\ViewHelpers\Resources;
+use GambWPMigrator\Installer\ViewHelpers\Resources;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
@@ -24,7 +24,7 @@ $jsList = [
     'assets/inc.libs.js',
     'assets/js/popper/popper.min.js',
     'assets/js/tippy/tippy-bundle.umd.min.js',
-    'assets/js/gamb-duplica-wp-tooltip.js',
+    'assets/js/gamb-wp-migrator-tooltip.js',
     'assets/js/select2/js/select2.js',
     'assets/js/password-strength/password.js',
 ];

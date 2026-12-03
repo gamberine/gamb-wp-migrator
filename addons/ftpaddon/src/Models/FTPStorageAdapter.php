@@ -2,16 +2,16 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon\Models;
+namespace GambWPMigrator\Addons\FtpAddon\Models;
 
-use GambDuplicaWP\Addons\FtpAddon\Utils\FTPUtils;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Addons\FtpAddon\Utils\FTPUtils;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
 use FTP\Connection;
 use Exception;
 
@@ -502,7 +502,7 @@ class FTPStorageAdapter extends AbstractStorageAdapter
                 return false;
             }
 
-            $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-duplica-wp-');
+            $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-wp-migrator-');
             if (($bytesWritten = file_put_contents($tmpFile, $content)) === false) {
                 return false;
             }
@@ -778,7 +778,7 @@ class FTPStorageAdapter extends AbstractStorageAdapter
             return false;
         }
 
-        $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-duplica-wp');
+        $tmpFile = tempnam(sys_get_temp_dir(), 'gamb-wp-migrator');
         if (@ftp_get($connection, $tmpFile, $fullPath, FTP_BINARY) === false) {
             SnapIO::unlink($tmpFile);
             return false;

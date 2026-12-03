@@ -1,5 +1,5 @@
 /**
- * gamb-duplica-wp Pro Admin Notifications.
+ * gamb-wp-migrator Pro Admin Notifications.
  */
 
 'use strict';
@@ -78,7 +78,7 @@ var DupAdminNotifications = window.DupAdminNotifications || (function (document,
 
             // AJAX call - update option.
             var data = {
-                action: 'gamb-duplica-wp_notification_dismiss',
+                action: 'gamb-wp-migrator_notification_dismiss',
                 nonce: dup_admin_notifications.nonce,
                 id: messageId,
             };

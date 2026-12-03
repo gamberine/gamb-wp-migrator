@@ -5,7 +5,7 @@
  *
  * @package Requests\Transport
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests;
+namespace VendorGambWPMigrator\WpOrg\Requests;
 
 /**
  * Base HTTP transport

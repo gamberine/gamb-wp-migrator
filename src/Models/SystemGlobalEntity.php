@@ -2,19 +2,19 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Models;
+namespace GambWPMigrator\Models;
 
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
-use GambDuplicaWP\Models\RecommendedFix;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Models\RecommendedFix;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * System global entity
- * GAMB_DUPLICA_WP_System_Global_Entity
+ * GAMB_WP_MIGRATOR_System_Global_Entity
  */
 class SystemGlobalEntity extends AbstractEntitySingleton
 {
@@ -61,7 +61,7 @@ class SystemGlobalEntity extends AbstractEntitySingleton
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_System_Global_Entity';
+        return 'GAMB_WP_MIGRATOR_System_Global_Entity';
     }
 
     /**

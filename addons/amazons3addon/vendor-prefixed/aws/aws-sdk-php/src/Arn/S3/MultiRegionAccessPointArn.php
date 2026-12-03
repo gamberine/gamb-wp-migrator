@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn\S3;
+namespace VendorGambWPMigrator\Aws\Arn\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\Arn;
-use VendorGambDuplicaWP\Aws\Arn\ResourceTypeAndIdTrait;
+use VendorGambWPMigrator\Aws\Arn\Arn;
+use VendorGambWPMigrator\Aws\Arn\ResourceTypeAndIdTrait;
 /**
  * This class represents an S3 multi-region bucket ARN, which is in the
  * following format:

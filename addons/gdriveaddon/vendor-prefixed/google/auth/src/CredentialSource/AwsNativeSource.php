@@ -15,12 +15,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\CredentialSource;
+namespace VendorGambWPMigrator\Google\Auth\CredentialSource;
 
-use VendorGambDuplicaWP\Google\Auth\ExternalAccountCredentialSourceInterface;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpClientCache;
-use VendorGambDuplicaWP\Google\Auth\HttpHandler\HttpHandlerFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Request;
+use VendorGambWPMigrator\Google\Auth\ExternalAccountCredentialSourceInterface;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpClientCache;
+use VendorGambWPMigrator\Google\Auth\HttpHandler\HttpHandlerFactory;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Request;
 /**
  * Authenticates requests using AWS credentials.
  */

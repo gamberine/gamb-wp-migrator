@@ -1,26 +1,26 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core;
+namespace GambWPMigrator\Installer\Core;
 
-use GambDuplicaWP\Installer\Core\Addons\InstAddonsManager;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\InstallerOrigFileMng;
-use GambDuplicaWP\Installer\Utils\InstDescMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Installer\Utils\Log\LogHandler;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Addons\InstAddonsManager;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\InstallerOrigFileMng;
+use GambWPMigrator\Installer\Utils\InstDescMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\LogHandler;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_U;
 
 /**
- * Class that collects the functions of initial gamb-duplica-wp Bootstrap
+ * Class that collects the functions of initial gamb-wp-migrator Bootstrap
  */
 class Bootstrap
 {
@@ -61,7 +61,7 @@ class Bootstrap
         }
         if (self::initPhpErrorLog(false) === false) {
             // Enable this only for debugging. Generate a log too alarmist.
-            SnapUtil::errorLog('gamb-duplica-wp CAN\'T CHANGE THE PATH OF PHP ERROR LOG FILE');
+            SnapUtil::errorLog('gamb-wp-migrator CAN\'T CHANGE THE PATH OF PHP ERROR LOG FILE');
         }
 
         /*
@@ -132,8 +132,8 @@ class Bootstrap
         if (!defined('GB_IN_BYTES')) {
             define('GB_IN_BYTES', 1024 * MB_IN_BYTES);
         }
-        if (!defined('GambDuplicaWP_PRO_PHP_MAX_MEMORY')) {
-            define('GambDuplicaWP_PRO_PHP_MAX_MEMORY', 4096 * MB_IN_BYTES);
+        if (!defined('GambWPMigrator_PRO_PHP_MAX_MEMORY')) {
+            define('GambWPMigrator_PRO_PHP_MAX_MEMORY', 4096 * MB_IN_BYTES);
         }
 
         date_default_timezone_set('UTC'); // Some machines don’t have this set so just do it here.
@@ -150,7 +150,7 @@ class Bootstrap
             @ini_set("default_charset", 'utf-8');
         }
         if (SnapUtil::isIniValChangeable('memory_limit')) {
-            @ini_set('memory_limit', (string) GambDuplicaWP_PRO_PHP_MAX_MEMORY);
+            @ini_set('memory_limit', (string) GambWPMigrator_PRO_PHP_MAX_MEMORY);
         }
         if (SnapUtil::isIniValChangeable('max_input_time')) {
             @ini_set('max_input_time', '-1');
@@ -216,7 +216,7 @@ class Bootstrap
      * This function moves the error_log.php into the dup-installer directory.
      * It is called before including any other file so it uses only native PHP functions.
      *
-     * !!! Don't use any gamb-duplica-wp function within this function. !!!
+     * !!! Don't use any gamb-wp-migrator function within this function. !!!
      *
      * @param bool $reset if true reset log file
      *
@@ -257,7 +257,7 @@ class Bootstrap
     /**
      * It is called before including any other file so it uses only native PHP functions.
      *
-     * !!! Don't use any gamb-duplica-wp function within this function. !!!
+     * !!! Don't use any gamb-wp-migrator function within this function. !!!
      *
      * @return bool|string package hash or false if fail
      */
@@ -330,7 +330,7 @@ class Bootstrap
             self::initPhpErrorLog(true);
             Log::clearLog();
             Log::info("********************************************************************************");
-            Log::info('* gamb-duplica-wp: Install-Log');
+            Log::info('* gamb-wp-migrator: Install-Log');
             Log::info('* STEP-0 START @ ' . @date('h:i:s'));
             Log::info('* NOTICE: Do NOT post to public sites or forums!!');
             Log::info("********************************************************************************");
@@ -378,7 +378,7 @@ class Bootstrap
 
             self::initParamsBase();
 
-            \GAMB_DUPLICA_WP_Extraction::resetData();
+            \GAMB_WP_MIGRATOR_Extraction::resetData();
             \DUPX_DBInstall::resetData();
             \DUPX_S3_Funcs::resetData();
             self::renameHtaccess();
@@ -492,7 +492,7 @@ class Bootstrap
      *
      * After the plugin is initialized it will be set as a shudwon ​​function LogHandler::shutdown
      *
-     * !!! Don't use any gamb-duplica-wp function within this function. !!!
+     * !!! Don't use any gamb-wp-migrator function within this function. !!!
      *
      * @return void
      */
@@ -516,7 +516,7 @@ class Bootstrap
     }
 
     /**
-     * this function is called before anything else. do not use gamb-duplica-wp functions because nothing is included at this level.
+     * this function is called before anything else. do not use gamb-wp-migrator functions because nothing is included at this level.
      *
      * @return boolean
      */

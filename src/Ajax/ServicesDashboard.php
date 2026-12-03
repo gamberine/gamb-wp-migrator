@@ -1,17 +1,17 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Ajax\AjaxWrapper;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Views\DashboardWidget;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Ajax\AjaxWrapper;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Views\DashboardWidget;
 
 class ServicesDashboard extends AbstractAjaxService
 {
@@ -22,8 +22,8 @@ class ServicesDashboard extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_dashboad_widget_info', 'dashboardWidgetInfo');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_dismiss_recommended_plugin', 'dismissRecommendedPlugin');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_dashboad_widget_info', 'dashboardWidgetInfo');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_dismiss_recommended_plugin', 'dismissRecommendedPlugin');
     }
 
     /**
@@ -34,7 +34,7 @@ class ServicesDashboard extends AbstractAjaxService
     public static function dashboardWidgetInfoCallback()
     {
         return [
-            'isRunning'      => GAMB_DUPLICA_WP_Package::isPackageRunning() || GAMB_DUPLICA_WP_Package::isPackageCancelling(),
+            'isRunning'      => GAMB_WP_MIGRATOR_Package::isPackageRunning() || GAMB_WP_MIGRATOR_Package::isPackageCancelling(),
             'lastBackupInfo' => DashboardWidget::getLastBackupString(),
         ];
     }
@@ -51,7 +51,7 @@ class ServicesDashboard extends AbstractAjaxService
                 self::class,
                 'dashboardWidgetInfoCallback',
             ],
-            'gamb-duplica-wp_pro_dashboad_widget_info',
+            'gamb-wp-migrator_pro_dashboad_widget_info',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_BASIC
         );
@@ -79,7 +79,7 @@ class ServicesDashboard extends AbstractAjaxService
                 self::class,
                 'dismissRecommendedPluginCallback',
             ],
-            'gamb-duplica-wp_pro_dashboad_widget_dismiss_recommended',
+            'gamb-wp-migrator_pro_dashboad_widget_dismiss_recommended',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_BASIC
         );

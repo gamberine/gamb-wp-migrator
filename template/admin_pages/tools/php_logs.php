@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
@@ -9,13 +9,13 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
 if (isset($_POST['clear_log']) && $_POST['clear_log'] == 'true') {
-    GAMB_DUPLICA_WP_PHP_Log::clear_log();
+    GAMB_WP_MIGRATOR_PHP_Log::clear_log();
 }
 
 $refresh = (isset($_POST['refresh']) && $_POST['refresh'] == 1) ? 1 : 0;
@@ -26,8 +26,8 @@ $error = false;
 
 $lines = 200;
 
-$log_path  = GAMB_DUPLICA_WP_PHP_Log::get_path(null, true);
-$error_log = GAMB_DUPLICA_WP_PHP_Log::get_log($lines, "M d, H:i:s");
+$log_path  = GAMB_WP_MIGRATOR_PHP_Log::get_path(null, true);
+$error_log = GAMB_WP_MIGRATOR_PHP_Log::get_log($lines, "M d, H:i:s");
 
 $log_path_size = 0;
 if ($log_path !== false) {
@@ -37,7 +37,7 @@ if ($log_path !== false) {
         $error = sprintf(
             __(
                 "PHP error log is available on location %s but is not readable. Try setting the permissions to 755.",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             '<b>' . esc_html($log_path) . '</b>'
         );
@@ -46,17 +46,17 @@ if ($log_path !== false) {
             $error = sprintf(
                 __(
                     "PHP error log is available on location %1\$s but can't be read because file size is over %2\$s. You must open this file manualy.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 '<b>' . esc_html($log_path) . '</b>',
-                '<b>' . GAMB_DUPLICA_WP_U::byteSize($log_path_size) . '</b>'
+                '<b>' . GAMB_WP_MIGRATOR_U::byteSize($log_path_size) . '</b>'
             );
         } else {
             $error = sprintf(
                 __(
                     "PHP error log is available on location %s but can't be read because some unexpected error. 
                     Try to open file manually and investigate all problems what can cause this error.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 '<b>' . esc_html($log_path) . '</b>'
             );
@@ -64,7 +64,7 @@ if ($log_path !== false) {
     } else {
     }
 } else {
-    $error = __('This can be good for you because there is no errors.', 'gamb-duplica-wp') . '<br><br>';
+    $error = __('This can be good for you because there is no errors.', 'gamb-wp-migrator') . '<br><br>';
 
     $error .= sprintf(
         _x(
@@ -72,7 +72,7 @@ if ($log_path !== false) {
             that mean your error log file is placed on some unusual location or can\'t be created because some %1$s setup. 
             In that case you must open %2$s file and define %3$s or call your system administrator to setup it properly.',
             '1 and 2 stand for the word "php.ini", 3 stands for the word "error_log"',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
         "<b><i>php.ini</i></b>",
         "<b><i>php.ini</i></b>",
@@ -84,9 +84,9 @@ if ($log_path !== false) {
         __(
             'It would be great if you define new error log path to be inside root of your WordPress 
             installation ( %1$s ) and name of file to be %2$s. That will solve this problem.',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         ),
-        '<i><b>' . GambDuplicaWP_pro_get_home_path() . '</b></i>',
+        '<i><b>' . GambWPMigrator_pro_get_home_path() . '</b></i>',
         '<b>error.log</b>'
     );
 }
@@ -95,9 +95,9 @@ if ($log_path !== false) {
     <?php if ($error) : ?>
         <h2><?php
         if ($log_path !== false) {
-            esc_html_e("Log file is found but have error or is unreadable", 'gamb-duplica-wp');
+            esc_html_e("Log file is found but have error or is unreadable", 'gamb-wp-migrator');
         } else {
-            esc_html_e("PHP error log not found", 'gamb-duplica-wp');
+            esc_html_e("PHP error log not found", 'gamb-wp-migrator');
         }
         ?></h2>
         <?php echo $error; ?>
@@ -108,24 +108,24 @@ if ($log_path !== false) {
                 <div class="name"><i class="fas fa-file-contract fa-fw"></i> <?php echo esc_html($log_path); ?></div>
                 <div class="opts">
                     <a href="javascript:void(0)" id="dup-options">
-                        <?php esc_html_e('Options', 'gamb-duplica-wp'); ?> <i class="fa fa-angle-double-right"></i>
+                        <?php esc_html_e('Options', 'gamb-wp-migrator'); ?> <i class="fa fa-angle-double-right"></i>
                     </a> &nbsp;</div>
                 <div id="tableContainer" class="tableContainer">
                     <table class="wp-list-table fixed striped" id="error-log">
                         <thead>
                             <tr>
-                                <th scope="col" style="width: 10%; text-align: center"><?php esc_html_e('Date', 'gamb-duplica-wp'); ?></th>
-                                <th scope="col" style="width: 8%; text-align: center"><?php esc_html_e('Type', 'gamb-duplica-wp'); ?></th>
-                                <th scope="col" style="width: 34%;"><?php esc_html_e('Error', 'gamb-duplica-wp'); ?></th>
-                                <th scope="col" style="width: 30%;"><?php esc_html_e('File', 'gamb-duplica-wp'); ?></th>
-                                <th scope="col" style="width: 6%;"><?php esc_html_e('Line', 'gamb-duplica-wp'); ?></th>
+                                <th scope="col" style="width: 10%; text-align: center"><?php esc_html_e('Date', 'gamb-wp-migrator'); ?></th>
+                                <th scope="col" style="width: 8%; text-align: center"><?php esc_html_e('Type', 'gamb-wp-migrator'); ?></th>
+                                <th scope="col" style="width: 34%;"><?php esc_html_e('Error', 'gamb-wp-migrator'); ?></th>
+                                <th scope="col" style="width: 30%;"><?php esc_html_e('File', 'gamb-wp-migrator'); ?></th>
+                                <th scope="col" style="width: 6%;"><?php esc_html_e('Line', 'gamb-wp-migrator'); ?></th>
                             </tr>
                         </thead>
                         <tbody id="the-list"<?php echo (count($error_log) === 0) ? ' style="overflow: hidden;"' : ''; ?>>
                             <?php if (count($error_log) === 0) : ?>
                                 <tr>
                                     <td colspan="5">
-                                        <h3><?php esc_html_e('PHP Error Log is empty.', 'gamb-duplica-wp'); ?></h3>
+                                        <h3><?php esc_html_e('PHP Error Log is empty.', 'gamb-wp-migrator'); ?></h3>
                                     </td>
                                 </tr>
                             <?php else : ?>
@@ -141,7 +141,7 @@ if ($log_path !== false) {
                                         <?php echo esc_html($log['message']); ?>
                                         <?php if (count($log['stackTrace']) > 0) : ?>
                                         <ul>
-                                            <li class="title"><?php esc_html_e('Stack trace:', 'gamb-duplica-wp'); ?></li>
+                                            <li class="title"><?php esc_html_e('Stack trace:', 'gamb-wp-migrator'); ?></li>
                                             <?php foreach ($log['stackTrace'] as $i => $trace) : ?>
                                             <li><b>#<?php echo esc_html($i); ?></b> <?php echo esc_html($trace); ?></li>
                                             <?php endforeach; ?>
@@ -158,21 +158,21 @@ if ($log_path !== false) {
                 </div>
             </td>
             <td id="dpro-log-pnl-right">
-                <h2><?php esc_html_e("Options", 'gamb-duplica-wp') ?></h2>
+                <h2><?php esc_html_e("Options", 'gamb-wp-migrator') ?></h2>
                 <form id="dup-form-logs" method="post" action="">
 
                     <div class="dpro-opts-items">
-                        <strong><?php esc_html_e('PHP Error Filter:', 'gamb-duplica-wp'); ?></strong>
+                        <strong><?php esc_html_e('PHP Error Filter:', 'gamb-wp-migrator'); ?></strong>
                         <select type="text" id="filter" name="filter" style="width:100%;">
-                            <option value="">--- <?php esc_html_e('None', 'gamb-duplica-wp'); ?> ---</option>
+                            <option value="">--- <?php esc_html_e('None', 'gamb-wp-migrator'); ?> ---</option>
                             <?php
                             foreach (
                                 [
-                                    'WARNING'   => __('Warnings', 'gamb-duplica-wp'),
-                                    'NOTICE'    => __('Notices', 'gamb-duplica-wp'),
-                                    'FATAL'     => __('Fatal Error', 'gamb-duplica-wp'),
-                                    'SYNTAX'    => __('Syntax Error', 'gamb-duplica-wp'),
-                                    'EXCEPTION' => __('Exceptions', 'gamb-duplica-wp'),
+                                    'WARNING'   => __('Warnings', 'gamb-wp-migrator'),
+                                    'NOTICE'    => __('Notices', 'gamb-wp-migrator'),
+                                    'FATAL'     => __('Fatal Error', 'gamb-wp-migrator'),
+                                    'SYNTAX'    => __('Syntax Error', 'gamb-wp-migrator'),
+                                    'EXCEPTION' => __('Exceptions', 'gamb-wp-migrator'),
                                 ] as $option => $name
                             ) :
                                 ?>
@@ -185,12 +185,12 @@ if ($log_path !== false) {
                         <div class="horizontal-input-row">
                             <input
                                 type="button"
-                                class="button secondary hollow small" id="dup-refresh" value="<?php esc_attr_e("Refresh", 'gamb-duplica-wp') ?>"
+                                class="button secondary hollow small" id="dup-refresh" value="<?php esc_attr_e("Refresh", 'gamb-wp-migrator') ?>"
                             >
                             <input type="hidden" name="auto" id="auto" value="<?php echo $auto ? 1 : 0 ?>">
                             <input type='checkbox' id="dup-auto-refresh"/>
                             <label id="dup-auto-refresh-lbl" for="dup-auto-refresh">
-                                <?php esc_html_e("Auto Refresh", 'gamb-duplica-wp') ?>  [<span id="dup-refresh-count"></span>]
+                                <?php esc_html_e("Auto Refresh", 'gamb-wp-migrator') ?>  [<span id="dup-refresh-count"></span>]
                             </label>
                         </div>
                     </div>
@@ -203,10 +203,10 @@ if ($log_path !== false) {
                             _x(
                                 'You see only last %1$s logs inside %2$s file.',
                                 '1 stands for the number of lines, 2 stands for the log file name',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ),
                             $line,
-                            esc_html(GAMB_DUPLICA_WP_PHP_Log::get_filename($log_path))
+                            esc_html(GAMB_WP_MIGRATOR_PHP_Log::get_filename($log_path))
                         );
                         ?>
                     </div>
@@ -214,7 +214,7 @@ if ($log_path !== false) {
                     <?php if (isset($line)) : ?>
                     <br>
                         <button class="button secondary hollow small" type="button" onclick="return DupPro.Tools.ClearLog();">
-                            <?php esc_html_e('Clear Log', 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e('Clear Log', 'gamb-wp-migrator'); ?>
                         </button>
                     <?php endif; ?>
                 </form>
@@ -226,12 +226,12 @@ if ($log_path !== false) {
     </form>
 </div>
         <?php
-        $confirm1               = new GAMB_DUPLICA_WP_UI_Dialog();
-        $confirm1->title        = __('Clear PHP Log?', 'gamb-duplica-wp');
-        $confirm1->message      = __('Are you sure you want to clear PHP log??', 'gamb-duplica-wp');
+        $confirm1               = new GAMB_WP_MIGRATOR_UI_Dialog();
+        $confirm1->title        = __('Clear PHP Log?', 'gamb-wp-migrator');
+        $confirm1->message      = __('Are you sure you want to clear PHP log??', 'gamb-wp-migrator');
         $confirm1->message     .= '<br/>';
-        $confirm1->message     .= '<small><i>' . __('Note: This action will delete all data and can\'t be stopped.', 'gamb-duplica-wp') . '</i></small>';
-        $confirm1->progressText = __('Clear PHP log, Please Wait...', 'gamb-duplica-wp');
+        $confirm1->message     .= '<small><i>' . __('Note: This action will delete all data and can\'t be stopped.', 'gamb-wp-migrator') . '</i></small>';
+        $confirm1->progressText = __('Clear PHP log, Please Wait...', 'gamb-wp-migrator');
         $confirm1->jsCallback   = 'DupPro.Tools.ClearLogSubmit()';
         $confirm1->initConfirm();
         ?>

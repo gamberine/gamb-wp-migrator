@@ -1,10 +1,10 @@
 <?php
 
-namespace GambDuplicaWP\Installer\REST;
+namespace GambWPMigrator\Installer\REST;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Auth;
-use VendorGambDuplicaWP\WpOrg\Requests\Auth\Basic;
-use VendorGambDuplicaWP\WpOrg\Requests\Hooks;
+use VendorGambWPMigrator\WpOrg\Requests\Auth;
+use VendorGambWPMigrator\WpOrg\Requests\Auth\Basic;
+use VendorGambWPMigrator\WpOrg\Requests\Hooks;
 
 class RESTAuth implements Auth
 {

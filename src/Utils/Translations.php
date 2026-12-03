@@ -1,13 +1,13 @@
 <?php
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /**
  * This class pulls in translations
  */
 class Translations
 {
-    const BASE_KEY       = 'gamb-duplica-wp_translations_';
+    const BASE_KEY       = 'gamb-wp-migrator_translations_';
     const CACHE_LIFESPAN = 15; // seconds
 
     /**

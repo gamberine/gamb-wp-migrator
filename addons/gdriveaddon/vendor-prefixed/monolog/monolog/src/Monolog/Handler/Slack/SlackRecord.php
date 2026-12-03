@@ -9,12 +9,12 @@ declare (strict_types=1);
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-namespace VendorGambDuplicaWP\Monolog\Handler\Slack;
+namespace VendorGambWPMigrator\Monolog\Handler\Slack;
 
-use VendorGambDuplicaWP\Monolog\Logger;
-use VendorGambDuplicaWP\Monolog\Utils;
-use VendorGambDuplicaWP\Monolog\Formatter\NormalizerFormatter;
-use VendorGambDuplicaWP\Monolog\Formatter\FormatterInterface;
+use VendorGambWPMigrator\Monolog\Logger;
+use VendorGambWPMigrator\Monolog\Utils;
+use VendorGambWPMigrator\Monolog\Formatter\NormalizerFormatter;
+use VendorGambWPMigrator\Monolog\Formatter\FormatterInterface;
 /**
  * Slack record utility helping to log to Slack webhooks or API.
  *

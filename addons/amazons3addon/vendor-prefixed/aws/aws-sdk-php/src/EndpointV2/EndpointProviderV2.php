@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2;
+namespace VendorGambWPMigrator\Aws\EndpointV2;
 
-use VendorGambDuplicaWP\Aws\EndpointV2\Ruleset\Ruleset;
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
-use VendorGambDuplicaWP\Aws\LruArrayCache;
+use VendorGambWPMigrator\Aws\EndpointV2\Ruleset\Ruleset;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\LruArrayCache;
 /**
  * Given a service's Ruleset and client-provided input parameters, provides
  * either an object reflecting the properties of a resolved endpoint,

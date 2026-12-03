@@ -1,25 +1,25 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\Snap\SnapJson;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\Snap\SnapJson;
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -37,73 +37,73 @@ $reloadPackagesURL = $ctrlMng->getCurrentLink(
 
 /* ------------------------------------------
  * ALERT:  Remote > Storage items          */
-$remoteDlg           = new GAMB_DUPLICA_WP_UI_Dialog();
+$remoteDlg           = new GAMB_WP_MIGRATOR_UI_Dialog();
 $remoteDlg->width    = 750;
 $remoteDlg->height   = 475;
-$remoteDlg->title    = __('Storage Locations', 'gamb-duplica-wp');
-$remoteDlg->message  = __('Loading. Please Wait...', 'gamb-duplica-wp');
+$remoteDlg->title    = __('Storage Locations', 'gamb-wp-migrator');
+$remoteDlg->message  = __('Loading. Please Wait...', 'gamb-wp-migrator');
 $remoteDlg->boxClass = 'dup-packs-remote-store-dlg';
 $remoteDlg->initAlert();
 
 /* ------------------------------------------
  * ALERT:  Bulk action > no selection      */
-$alert1               = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert1->title        = __('Bulk Action Required', 'gamb-duplica-wp');
+$alert1               = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert1->title        = __('Bulk Action Required', 'gamb-wp-migrator');
 $alert1->templatePath = 'parts/dialogs/contents/bulk-action-not-selected';
 $alert1->initAlert();
 
 /* ------------------------------------------
  * ALERT:  Bulk action > no backup selected  */
-$alert2                      = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert2->title               = __('Selection Required', 'gamb-duplica-wp');
+$alert2                      = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert2->title               = __('Selection Required', 'gamb-wp-migrator');
 $alert2->wrapperClassButtons = 'dpro-dlg-nopackage-sel-bulk-action-btns';
 $alert2->templatePath        = 'parts/dialogs/contents/bulk-action-delete-not-selected';
 $alert2->initAlert();
 
 /* ------------------------------------------
  * ALERT: Process > Error undefined        */
-$alert4          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert4->title   = __('ERROR!', 'gamb-duplica-wp');
-$alert4->message = __('Got an error or a warning: undefined', 'gamb-duplica-wp');
+$alert4          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert4->title   = __('ERROR!', 'gamb-wp-migrator');
+$alert4->message = __('Got an error or a warning: undefined', 'gamb-wp-migrator');
 $alert4->initAlert();
 
 /* ------------------------------------------
  * ALERT: Process > Error no details       */
-$alert5          = new GAMB_DUPLICA_WP_UI_Dialog();
+$alert5          = new GAMB_WP_MIGRATOR_UI_Dialog();
 $alert5->title   = $alert4->title;
-$alert5->message = __('Failed to get details.', 'gamb-duplica-wp');
+$alert5->message = __('Failed to get details.', 'gamb-wp-migrator');
 $alert5->initAlert();
 
 /* ------------------------------------------
  * CONFIRM: Delete Backups?               */
-$confirm1                      = new GAMB_DUPLICA_WP_UI_Dialog();
+$confirm1                      = new GAMB_WP_MIGRATOR_UI_Dialog();
 $confirm1->height              = 280;
-$confirm1->title               = __('Delete Backups?', 'gamb-duplica-wp');
+$confirm1->title               = __('Delete Backups?', 'gamb-wp-migrator');
 $confirm1->wrapperClassButtons = 'dpro-dlg-detete-packages-btns';
-$confirm1->message             = __('Are you sure you want to delete the selected Backup(s)?', 'gamb-duplica-wp');
+$confirm1->message             = __('Are you sure you want to delete the selected Backup(s)?', 'gamb-wp-migrator');
 $confirm1->message            .= '<br/><br/>';
 $confirm1->message            .= '<small><i>' . __(
     'Note: This action removes only Backups located on this server. If a remote Backup was created then it will not be removed or affected.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 ) . '</i></small>';
-$confirm1->progressText        = __('Removing Backups, Please Wait...', 'gamb-duplica-wp');
+$confirm1->progressText        = __('Removing Backups, Please Wait...', 'gamb-wp-migrator');
 $confirm1->jsCallback          = 'DupPro.Pack.Delete()';
 $confirm1->initConfirm();
 
 /* ------------------------------------------
  * ALERT: Recovery > toolbar button        */
-$toolBarRecoveryButtonInfo               = new GAMB_DUPLICA_WP_UI_Dialog();
+$toolBarRecoveryButtonInfo               = new GAMB_WP_MIGRATOR_UI_Dialog();
 $toolBarRecoveryButtonInfo->showButtons  = false;
 $toolBarRecoveryButtonInfo->height       = 600;
 $toolBarRecoveryButtonInfo->width        = 600;
-$toolBarRecoveryButtonInfo->title        = __('Disaster Recovery', 'gamb-duplica-wp');
+$toolBarRecoveryButtonInfo->title        = __('Disaster Recovery', 'gamb-wp-migrator');
 $toolBarRecoveryButtonInfo->templatePath = 'admin_pages/packages/recovery_info/info';
 $toolBarRecoveryButtonInfo->initAlert();
 
 /* ------------------------------------------
  * ALERT: Recovery                         */
-$availableRecoveryBox              = new GAMB_DUPLICA_WP_UI_Dialog();
-$availableRecoveryBox->title       = __('Disaster Recovery Available', 'gamb-duplica-wp');
+$availableRecoveryBox              = new GAMB_WP_MIGRATOR_UI_Dialog();
+$availableRecoveryBox->title       = __('Disaster Recovery Available', 'gamb-wp-migrator');
 $availableRecoveryBox->boxClass    = 'dup-recovery-box-info';
 $availableRecoveryBox->showButtons = false;
 $availableRecoveryBox->width       = 600;
@@ -111,8 +111,8 @@ $availableRecoveryBox->height      = 400;
 $availableRecoveryBox->message     = '';
 $availableRecoveryBox->initAlert();
 
-$unavailableRecoveryBox              = new GAMB_DUPLICA_WP_UI_Dialog();
-$unavailableRecoveryBox->title       = __('Disaster Recovery Unavailable', 'gamb-duplica-wp');
+$unavailableRecoveryBox              = new GAMB_WP_MIGRATOR_UI_Dialog();
+$unavailableRecoveryBox->title       = __('Disaster Recovery Unavailable', 'gamb-wp-migrator');
 $unavailableRecoveryBox->boxClass    = 'dup-recovery-box-info';
 $unavailableRecoveryBox->showButtons = false;
 $unavailableRecoveryBox->width       = 600;
@@ -122,10 +122,10 @@ $unavailableRecoveryBox->initAlert();
 
 /* ------------------------------------------
  * ALERT: Package overeview > Help   */
-$linkInfoDlg               = new GAMB_DUPLICA_WP_UI_Dialog();
+$linkInfoDlg               = new GAMB_WP_MIGRATOR_UI_Dialog();
 $linkInfoDlg->width        = 700;
 $linkInfoDlg->height       = 550;
-$linkInfoDlg->title        = __('gamb-duplica-wp Pro Tutorial', 'gamb-duplica-wp');
+$linkInfoDlg->title        = __('gamb-wp-migrator Pro Tutorial', 'gamb-wp-migrator');
 $linkInfoDlg->templatePath = 'admin_pages/packages/packages_overview_help';
 $linkInfoDlg->initAlert();
 
@@ -193,12 +193,12 @@ jQuery(document).ready(function($) {
                 loading: function() {
                     $this.prop('disabled', true)
                         .addClass('disabled')
-                        .html('<i class="fas fa-circle-notch fa-spin fa-fw"></i> <?php esc_html_e('Please Wait...', 'GambDuplicaWP') ?>');
+                        .html('<i class="fas fa-circle-notch fa-spin fa-fw"></i> <?php esc_html_e('Please Wait...', 'GambWPMigrator') ?>');
                 },
                 reset: function() {
                     $this.prop('disabled', false)
                         .removeClass('disabled')
-                        .html("<i class='fa fa-wrench' aria-hidden='true'></i>&nbsp; <?php esc_html_e('Resolve This', 'gamb-duplica-wp') ?>");
+                        .html("<i class='fa fa-wrench' aria-hidden='true'></i>&nbsp; <?php esc_html_e('Resolve This', 'gamb-wp-migrator') ?>");
                 }
             },
             error = {
@@ -218,12 +218,12 @@ jQuery(document).ready(function($) {
         error.remove();
         button.loading();
 
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
            {
-                action: 'gamb-duplica-wp_pro_quick_fix',
+                action: 'gamb-wp-migrator_pro_quick_fix',
                 setup: params,
                 id: id,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_quick_fix')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_quick_fix')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {
@@ -237,7 +237,7 @@ jQuery(document).ready(function($) {
                     }
 
                     DupPro.addAdminMessage(
-                        "<?php esc_html_e('Successfully applied quick fix!', 'gamb-duplica-wp'); ?>",
+                        "<?php esc_html_e('Successfully applied quick fix!', 'gamb-wp-migrator'); ?>",
                         'success',
                         {hideDelay: 5000}
                     );
@@ -249,7 +249,7 @@ jQuery(document).ready(function($) {
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 button.reset();
-                error.message('<?php esc_html_e('Unexpected Error!', 'GambDuplicaWP') ?>');
+                error.message('<?php esc_html_e('Unexpected Error!', 'GambWPMigrator') ?>');
                 console.log(data);
                 return '';
             }
@@ -302,10 +302,10 @@ jQuery(document).ready(function($) {
     }
 
     DupPro.Pack.BackupRestore = function() {
-        GambDuplicaWP.Util.ajaxWrapper({
-                action: 'gamb-duplica-wp_pro_restore_backup_prepare',
+        GambWPMigrator.Util.ajaxWrapper({
+                action: 'gamb-wp-migrator_pro_restore_backup_prepare',
                 packageId: DupPro.Pack.RestorePackageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_restore_backup_prepare')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_restore_backup_prepare')); ?>'
             },
             function(result, data, funcData, textStatus, jqXHR) {
                 window.location.href = data.funcData;
@@ -338,18 +338,18 @@ jQuery(document).ready(function($) {
         var pageCount = $('#current-page-selector').val();
         var pageItems = $('input[name="delete_confirm"]');
         
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_package_delete',
+                action: 'gamb-wp-migrator_pro_package_delete',
                 package_ids: packageIds,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_package_delete')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_package_delete')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 //Increment back a page-set if no items are left
-                if ($('#form-gamb-duplica-wp-nav').length) {
+                if ($('#form-gamb-wp-migrator-nav').length) {
                     if (pageItems.length == packageIds.length)
                         $('#current-page-selector').val(pageCount - 1);
-                    $('#form-gamb-duplica-wp-nav').submit();
+                    $('#form-gamb-wp-migrator-nav').submit();
                 } else {
                     window.location.reload();
                 }
@@ -373,9 +373,9 @@ jQuery(document).ready(function($) {
     /* Stops the build from running */
     DupPro.Pack.StopBuild = function(packageID) {
         $('#stop-backup-id').val(packageID);
-        $('#form-gamb-duplica-wp').submit();
+        $('#form-gamb-wp-migrator').submit();
         
-        $('.dup-build-stop-btn').html('<?php esc_html_e("Cancelling...", 'GambDuplicaWP'); ?>');
+        $('.dup-build-stop-btn').html('<?php esc_html_e("Cancelling...", 'GambWPMigrator'); ?>');
         $('.dup-build-stop-btn').prop('disabled', true);
     }
 
@@ -388,15 +388,15 @@ jQuery(document).ready(function($) {
     DupPro.Pack.ShowRemote = function(package_id, name) {
         <?php $remoteDlg->showAlert(); ?>
         
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_get_storage_details',
+                action: 'gamb-wp-migrator_pro_get_storage_details',
                 package_id: package_id,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_get_storage_details')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_storage_details')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (!funcData.success) {
-                    var text = "<?php esc_html_e('Got an error or a warning', 'gamb-duplica-wp'); ?>: " + funcData.message;
+                    var text = "<?php esc_html_e('Got an error or a warning', 'gamb-wp-migrator'); ?>: " + funcData.message;
                     $('#TB_window .dpro-dlg-alert-txt').html(text);
                     return false;
                 }
@@ -408,7 +408,7 @@ jQuery(document).ready(function($) {
                 }
                 info += '</div>';
                 info += "<small><a href='" + funcData.logURL + "' class='dup-dlg-store-log-link' target='_blank'>" + 
-                    '<?php echo esc_html__('[Backup Build Log]', 'GambDuplicaWP'); ?>' + "</a></small>";
+                    '<?php echo esc_html__('[Backup Build Log]', 'GambWPMigrator'); ?>' + "</a></small>";
                 $('#TB_window .dpro-dlg-alert-txt').html(info);
             },
             function(data) {
@@ -439,15 +439,15 @@ jQuery(document).ready(function($) {
     });
 
     DupPro.Pack.ShowRestoreModal = function(packageId) {
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_backup_redirect',
+                action: 'gamb-wp-migrator_pro_backup_redirect',
                 packageId: packageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_backup_redirect')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_backup_redirect')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {
-                    let box = new GambDuplicaWPModalBox({
+                    let box = new GambWPMigratorModalBox({
                         url: data.funcData.redirect_url, 
                         openCallback: function (iframe, modalObj) {
                             let body = $(iframe.contentWindow.document.body);
@@ -504,8 +504,8 @@ jQuery(document).ready(function($) {
         let packagesTables = $('.dup-packtbl');
 
         var data = {
-            action: 'gamb-duplica-wp_pro_get_package_statii',
-            nonce: '<?php echo esc_js(wp_create_nonce("gamb-duplica-wp_pro_get_package_statii")); ?>',
+            action: 'gamb-wp-migrator_pro_get_package_statii',
+            nonce: '<?php echo esc_js(wp_create_nonce("gamb-wp-migrator_pro_get_package_statii")); ?>',
             offset: <?php echo (int) $offset; ?>,
             limit: <?php echo (int) $perPage; ?>,
         }
@@ -636,11 +636,11 @@ jQuery(document).ready(function($) {
 
         let packageId = $(this).data('package-id');
         
-        GambDuplicaWP.Util.ajaxWrapper(
+        GambWPMigrator.Util.ajaxWrapper(
             {
-                action: 'gamb-duplica-wp_pro_get_recovery_box_content',
+                action: 'gamb-wp-migrator_pro_get_recovery_box_content',
                 packageId: packageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambDuplicaWP_pro_get_recovery_box_content')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_recovery_box_content')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {

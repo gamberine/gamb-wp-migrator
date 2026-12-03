@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Utils\Help\Category;
-use GambDuplicaWP\Utils\Help\Help;
+use GambWPMigrator\Utils\Help\Category;
+use GambWPMigrator\Utils\Help\Help;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -27,17 +27,17 @@ if (empty($categories)) : ?>
                 esc_html_x(
                     'Could not fetch help information. Please try again later or visit the %1$sonline docs%2$s.',
                     '%1$s and %2$s are the opening and closing tags for the link to the online docs.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
-                '<a href="' . esc_url(GambDuplicaWP_PRO_BLOG_URL . 'docs') . '" target="_blank">',
+                '<a href="' . esc_url(GambWPMigrator_PRO_BLOG_URL . 'docs') . '" target="_blank">',
                 '</a>'
             );
         ?>
     </p>
 <?php else : ?>
-    <ul class="gamb-duplica-wp-help-category-list">
+    <ul class="gamb-wp-migrator-help-category-list">
     <?php foreach ($categories as $category) : ?>
-        <li class="gamb-duplica-wp-help-category">
+        <li class="gamb-wp-migrator-help-category">
             <header>
                 <i class="fa fa-folder-open"></i>
                 <span><?php echo esc_html($category->getName()); ?></span>
@@ -51,7 +51,7 @@ if (empty($categories)) : ?>
                     'parts/help/article-list',
                     [
                         'articles'   => Help::getInstance()->getArticlesByCategory($category->getId()),
-                        'list_class' => 'gamb-duplica-wp-help-article-list',
+                        'list_class' => 'gamb-wp-migrator-help-article-list',
                     ]
                 ); ?>
             <?php endif; ?>

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn\Exception;
+namespace VendorGambWPMigrator\Aws\Arn\Exception;
 
 /**
  * Represents a failed attempt to construct an Arn

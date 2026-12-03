@@ -3,22 +3,22 @@
 /**
  * Schedule page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\License\LicenseNotices;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Upgrade\UpgradePlugin;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\License\LicenseNotices;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Upgrade\UpgradePlugin;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class SchedulePageController extends AbstractMenuPageController
 {
@@ -38,15 +38,15 @@ class SchedulePageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::SCHEDULES_SUBMENU_SLUG;
-        $this->pageTitle    = __('Schedule Backups', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Schedule Backups', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Schedule Backups', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Schedule Backups', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_SCHEDULE;
         $this->menuPos      = 30;
 
-        add_filter('gamb-duplica-wp_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
-        add_filter('gamb-duplica-wp_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
+        add_filter('gamb-wp-migrator_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
+        add_filter('gamb-wp-migrator_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
     }
 
     /**
@@ -106,7 +106,7 @@ class SchedulePageController extends AbstractMenuPageController
                 break;
             case self::INNER_PAGE_LIST:
             default:
-                $tplData['pageTitle']             =  __('Schedule Backup', 'gamb-duplica-wp');
+                $tplData['pageTitle']             =  __('Schedule Backup', 'gamb-wp-migrator');
                 $tplData['templateSecondaryPart'] = 'admin_pages/schedules/schedule_create_button';
                 break;
         }
@@ -127,22 +127,22 @@ class SchedulePageController extends AbstractMenuPageController
 
         $schedule_id = $result['actionScheduleId'];
         if ($schedule_id == -1) {
-            $schedule = new GAMB_DUPLICA_WP_Schedule_Entity();
+            $schedule = new GAMB_WP_MIGRATOR_Schedule_Entity();
         } else {
-            $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($schedule_id);
+            $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($schedule_id);
         }
 
         if ($schedule == false) {
-            $result['errorMessage'] = __('Schedule not found', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Schedule not found', 'gamb-wp-migrator');
             return $result;
         }
 
         $schedule->setFromInput(SnapUtil::INPUT_REQUEST);
         if ($schedule->save() == false) {
-            $result['errorMessage'] = __('Is not possible to update the schedule settings', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Is not possible to update the schedule settings', 'gamb-wp-migrator');
         } else {
             $result['saveSuccess']    = true;
-            $result['successMessage'] = __('Schedule saved', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Schedule saved', 'gamb-wp-migrator');
         }
 
         $result['actionScheduleId'] = $schedule->getId();
@@ -165,28 +165,28 @@ class SchedulePageController extends AbstractMenuPageController
         $schedule_id = $result['actionScheduleId'];
         $source_id   = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'duppro-source-schedule-id', -1);
 
-        if ($source_id == -1 || !GAMB_DUPLICA_WP_Schedule_Entity::exists($source_id)) {
-            $result['errorMessage'] = __('Schedule to copy not found', 'gamb-duplica-wp');
+        if ($source_id == -1 || !GAMB_WP_MIGRATOR_Schedule_Entity::exists($source_id)) {
+            $result['errorMessage'] = __('Schedule to copy not found', 'gamb-wp-migrator');
             return $result;
         }
 
         if ($schedule_id == -1) {
-            $schedule = new GAMB_DUPLICA_WP_Schedule_Entity();
+            $schedule = new GAMB_WP_MIGRATOR_Schedule_Entity();
         } else {
-            $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($schedule_id);
+            $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($schedule_id);
         }
 
         if ($schedule == false) {
-            $result['errorMessage'] = __('Schedule not found', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Schedule not found', 'gamb-wp-migrator');
             return $result;
         }
 
         $schedule->copy_from_source_id($source_id);
         if ($schedule->save() == false) {
-            $result['errorMessage'] = __('Is not possible to update the schedule settings', 'gamb-duplica-wp');
+            $result['errorMessage'] = __('Is not possible to update the schedule settings', 'gamb-wp-migrator');
         } else {
             $result['saveSuccess']    = true;
-            $result['successMessage'] = __('Schedule copied.', 'gamb-duplica-wp');
+            $result['successMessage'] = __('Schedule copied.', 'gamb-wp-migrator');
         }
 
         $result['actionScheduleId'] = $schedule->getId();
@@ -211,9 +211,9 @@ class SchedulePageController extends AbstractMenuPageController
                     SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'schedule_id', -1)
                 );
                 if ($scheduleId == -1) {
-                    $schedule = new GAMB_DUPLICA_WP_Schedule_Entity();
+                    $schedule = new GAMB_WP_MIGRATOR_Schedule_Entity();
                 } else {
-                    $schedule = GAMB_DUPLICA_WP_Schedule_Entity::getById($scheduleId);
+                    $schedule = GAMB_WP_MIGRATOR_Schedule_Entity::getById($scheduleId);
                 }
                 TplMng::getInstance()->render(
                     'admin_pages/schedules/schedule_edit',

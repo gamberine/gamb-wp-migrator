@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Api\ApiProvider;
-use VendorGambDuplicaWP\Aws\Api\DocModel;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Auth\AuthSelectionMiddleware;
-use VendorGambDuplicaWP\Aws\Auth\AuthSchemeResolverInterface;
-use VendorGambDuplicaWP\Aws\EndpointDiscovery\EndpointDiscoveryMiddleware;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointProviderV2;
-use VendorGambDuplicaWP\Aws\EndpointV2\EndpointV2Middleware;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Signature\SignatureProvider;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Api\ApiProvider;
+use VendorGambWPMigrator\Aws\Api\DocModel;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Auth\AuthSelectionMiddleware;
+use VendorGambWPMigrator\Aws\Auth\AuthSchemeResolverInterface;
+use VendorGambWPMigrator\Aws\EndpointDiscovery\EndpointDiscoveryMiddleware;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointProviderV2;
+use VendorGambWPMigrator\Aws\EndpointV2\EndpointV2Middleware;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Signature\SignatureProvider;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Default AWS client implementation
  */
@@ -355,7 +355,7 @@ class AwsClient implements AwsClientInterface
             return ['', AwsException::class];
         }
         $service = substr($klass, strrpos($klass, '\\') + 1, -6);
-        return [strtolower($service), "VendorGambDuplicaWP\\Aws\\{$service}\\Exception\\{$service}Exception"];
+        return [strtolower($service), "VendorGambWPMigrator\\Aws\\{$service}\\Exception\\{$service}Exception"];
     }
     private function addEndpointParameterMiddleware($args)
     {
@@ -448,7 +448,7 @@ class AwsClient implements AwsClientInterface
             if (is_null($file)) {
                 $file = __DIR__ . '/data/aliases.json';
             }
-            $aliases = \VendorGambDuplicaWP\Aws\load_compiled_json($file);
+            $aliases = \VendorGambWPMigrator\Aws\load_compiled_json($file);
             $serviceId = $this->api->getServiceId();
             $version = $this->getApi()->getApiVersion();
             if (!empty($aliases['operations'][$serviceId][$version])) {
@@ -594,7 +594,7 @@ class AwsClient implements AwsClientInterface
      */
     public static function applyDocFilters(array $api, array $docs)
     {
-        $aliases = \VendorGambDuplicaWP\Aws\load_compiled_json(__DIR__ . '/data/aliases.json');
+        $aliases = \VendorGambWPMigrator\Aws\load_compiled_json(__DIR__ . '/data/aliases.json');
         $serviceId = $api['metadata']['serviceId'] ?? '';
         $version = $api['metadata']['apiVersion'];
         // Replace names for any operations with SDK aliases

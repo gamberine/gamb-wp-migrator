@@ -3,23 +3,23 @@
 /**
  * Generic params descriptions
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Descriptors;
+namespace GambWPMigrator\Installer\Core\Params\Descriptors;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamFormPass;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Items\ParamFormPass;
 use DUPX_ArchiveConfig;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_View_Funcs;
 
 /**

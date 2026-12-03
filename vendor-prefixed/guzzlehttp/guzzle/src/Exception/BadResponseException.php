@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Exception;
+namespace VendorGambWPMigrator\GuzzleHttp\Exception;
 
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * Exception when an HTTP error occurs (4xx or 5xx error)
  */

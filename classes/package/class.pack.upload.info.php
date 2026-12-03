@@ -1,13 +1,13 @@
 <?php
 
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\DefaultLocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\Storages\UnknownStorage;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\DefaultLocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\Storages\UnknownStorage;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 defined("ABSPATH") or die("");
-abstract class GAMB_DUPLICA_WP_Upload_Status
+abstract class GAMB_WP_MIGRATOR_Upload_Status
 {
     const Pending   = 0;
     const Running   = 1;
@@ -18,7 +18,7 @@ abstract class GAMB_DUPLICA_WP_Upload_Status
 
 // Tracks the progress of the Backup with relation to a specific storage provider
 // Used to track a specific upload as well as later report on its' progress
-class GAMB_DUPLICA_WP_Package_Upload_Info
+class GAMB_WP_MIGRATOR_Package_Upload_Info
 {
     /** @var int<-1,max> */
     protected $storage_id = -1;
@@ -246,17 +246,17 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
     public function get_status_text()
     {
         $status      = $this->get_status();
-        $status_text = __('Unknown', 'gamb-duplica-wp');
-        if ($status == GAMB_DUPLICA_WP_Upload_Status::Pending) {
-            $status_text = __('Pending', 'gamb-duplica-wp');
-        } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Running) {
-            $status_text = __('Running', 'gamb-duplica-wp');
-        } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Succeeded) {
-            $status_text = __('Succeeded', 'gamb-duplica-wp');
-        } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Failed) {
-            $status_text = __('Failed', 'gamb-duplica-wp');
-        } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Cancelled) {
-            $status_text = __('Cancelled', 'gamb-duplica-wp');
+        $status_text = __('Unknown', 'gamb-wp-migrator');
+        if ($status == GAMB_WP_MIGRATOR_Upload_Status::Pending) {
+            $status_text = __('Pending', 'gamb-wp-migrator');
+        } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Running) {
+            $status_text = __('Running', 'gamb-wp-migrator');
+        } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Succeeded) {
+            $status_text = __('Succeeded', 'gamb-wp-migrator');
+        } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Failed) {
+            $status_text = __('Failed', 'gamb-wp-migrator');
+        } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Cancelled) {
+            $status_text = __('Cancelled', 'gamb-wp-migrator');
         }
 
         return $status_text;
@@ -270,15 +270,15 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
     public function get_status()
     {
         if ($this->cancelled) {
-            $status = GAMB_DUPLICA_WP_Upload_Status::Cancelled;
+            $status = GAMB_WP_MIGRATOR_Upload_Status::Cancelled;
         } elseif ($this->failed) {
-            $status = GAMB_DUPLICA_WP_Upload_Status::Failed;
+            $status = GAMB_WP_MIGRATOR_Upload_Status::Failed;
         } elseif ($this->has_started() === false) {
-            $status = GAMB_DUPLICA_WP_Upload_Status::Pending;
+            $status = GAMB_WP_MIGRATOR_Upload_Status::Pending;
         } elseif ($this->has_completed(true)) {
-            $status = GAMB_DUPLICA_WP_Upload_Status::Succeeded;
+            $status = GAMB_WP_MIGRATOR_Upload_Status::Succeeded;
         } else {
-            $status = GAMB_DUPLICA_WP_Upload_Status::Running;
+            $status = GAMB_WP_MIGRATOR_Upload_Status::Running;
         }
 
         return $status;
@@ -308,20 +308,20 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
         $storage    = AbstractStorageEntity::getById($this->storage_id);
         $isDownload = $this->isDownloadFromRemote();
         if ($storage !== false) {
-            if ($status == GAMB_DUPLICA_WP_Upload_Status::Pending) {
+            if ($status == GAMB_WP_MIGRATOR_Upload_Status::Pending) {
                 $message = $storage->getPendingText($isDownload);
-            } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Failed) {
+            } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Failed) {
                 $message = $storage->getFailedText($isDownload);
-            } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Cancelled) {
+            } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Cancelled) {
                 $message = $storage->getCancelledText($isDownload);
-            } elseif ($status == GAMB_DUPLICA_WP_Upload_Status::Succeeded) {
+            } elseif ($status == GAMB_WP_MIGRATOR_Upload_Status::Succeeded) {
                 $message = $storage->getSuccessText($isDownload);
             } else {
                 $message = $storage->getActionText($isDownload);
             }
         } else {
             $message = "Error. Unknown storage id {$this->storage_id}";
-            GAMB_DUPLICA_WP_Log::trace($message);
+            GAMB_WP_MIGRATOR_Log::trace($message);
         }
 
         $message_details = $this->status_message_details == '' ? '' : " ($this->status_message_details)";
@@ -359,11 +359,11 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
      */
     public function increaseFailureCount()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->failure_count++;
-        GAMB_DUPLICA_WP_Log::infoTrace("Failure count increasing to $this->failure_count [Storage Id: $this->storage_id]");
+        GAMB_WP_MIGRATOR_Log::infoTrace("Failure count increasing to $this->failure_count [Storage Id: $this->storage_id]");
         if ($this->failure_count > $global->max_storage_retries) {
-            GAMB_DUPLICA_WP_Log::infoTrace("* Failure count reached to max level, Storage Status updated to failed [Storage Id: $this->storage_id]");
+            GAMB_WP_MIGRATOR_Log::infoTrace("* Failure count reached to max level, Storage Status updated to failed [Storage Id: $this->storage_id]");
             $this->uploadFailed();
         }
     }
@@ -389,7 +389,7 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
             return;
         }
 
-        do_action('gamb-duplica-wp_pro_transfer_cancelled', $this);
+        do_action('gamb-wp-migrator_pro_transfer_cancelled', $this);
 
         $this->cancelled = true;
     }
@@ -405,7 +405,7 @@ class GAMB_DUPLICA_WP_Package_Upload_Info
             return;
         }
 
-        do_action('gamb-duplica-wp_pro_transfer_failed', $this);
+        do_action('gamb-wp-migrator_pro_transfer_failed', $this);
 
         $this->failed = true;
     }

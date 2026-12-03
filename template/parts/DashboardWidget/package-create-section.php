@@ -1,36 +1,36 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Core\CapMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$tooltipTitle   = esc_attr__('Backup creation', 'gamb-duplica-wp');
+$tooltipTitle   = esc_attr__('Backup creation', 'gamb-wp-migrator');
 $tooltipContent = esc_attr__(
     'This will create a new Backup. If a Backup is currently running then this button will be disabled.',
-    'gamb-duplica-wp'
+    'gamb-wp-migrator'
 );
-$disableCreate  = GAMB_DUPLICA_WP_Package::isPackageRunning() || GAMB_DUPLICA_WP_Package::isPackageCancelling();
+$disableCreate  = GAMB_WP_MIGRATOR_Package::isPackageRunning() || GAMB_WP_MIGRATOR_Package::isPackageCancelling();
 ?>
 <div class="dup-section-package-create dup-flex-content">
     <span>
-        <?php esc_html_e('Last backup:', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Last backup:', 'gamb-wp-migrator'); ?>
         <span class="dup-last-backup-info">
             <?php
                 echo wp_kses(
@@ -56,7 +56,7 @@ $disableCreate  = GAMB_DUPLICA_WP_Package::isPackageRunning() || GAMB_DUPLICA_WP
             class="button button-primary <?php echo $disableCreate ? 'disabled' : ''; ?>"
             href="<?php echo esc_url(PackagesPageController::getInstance()->getPackageBuildS1Url()); ?>"
         >
-            <?php esc_html_e('Create New', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Create New', 'gamb-wp-migrator'); ?>
         </a>
     </span>
     <?php } ?>

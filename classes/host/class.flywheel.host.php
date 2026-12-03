@@ -9,24 +9,24 @@
  * @link    http://www.php-fig.org/psr/psr-2/
  */
 
-use GambDuplicaWP\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapWP;
 
-class GAMB_DUPLICA_WP_Flywheel_Host implements GAMB_DUPLICA_WP_Host_interface
+class GAMB_WP_MIGRATOR_Flywheel_Host implements GAMB_WP_MIGRATOR_Host_interface
 {
     public static function getIdentifier(): string
     {
-        return GAMB_DUPLICA_WP_Custom_Host_Manager::HOST_FLYWHEEL;
+        return GAMB_WP_MIGRATOR_Custom_Host_Manager::HOST_FLYWHEEL;
     }
 
     public function isHosting()
     {
-        return apply_filters('gamb-duplica-wp_pro_host_check', file_exists(self::getFlywheelMainPluginPaht()), self::getIdentifier());
+        return apply_filters('gamb-wp-migrator_pro_host_check', file_exists(self::getFlywheelMainPluginPaht()), self::getIdentifier());
     }
 
     public function init()
     {
-        add_filter('gamb-duplica-wp_pro_overwrite_params_data', [self::class, 'installerParams']);
-        add_filter('gamb-duplica-wp_pro_global_file_filters', [self::class, 'filterPluginFile']);
+        add_filter('gamb-wp-migrator_pro_overwrite_params_data', [self::class, 'installerParams']);
+        add_filter('gamb-wp-migrator_pro_global_file_filters', [self::class, 'filterPluginFile']);
     }
 
     /**

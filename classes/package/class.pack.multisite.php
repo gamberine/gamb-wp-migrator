@@ -1,8 +1,8 @@
 <?php
 
-use GambDuplicaWP\Libs\Snap\SnapDB;
+use GambWPMigrator\Libs\Snap\SnapDB;
 
-class GAMB_DUPLICA_WP_Multisite
+class GAMB_WP_MIGRATOR_Multisite
 {
     /** @var int[] */
     public $FilterSites = [];
@@ -44,7 +44,7 @@ class GAMB_DUPLICA_WP_Multisite
             $wp_content_dir = str_replace("\\", "/", WP_CONTENT_DIR);
             foreach ($this->FilterSites as $site_id) {
                 if ($site_id == 1) {
-                    if (GAMB_DUPLICA_WP_MU::getGeneration() == GAMB_DUPLICA_WP_MU_Generations::ThreeFivePlus) {
+                    if (GAMB_WP_MIGRATOR_MU::getGeneration() == GAMB_WP_MIGRATOR_MU_Generations::ThreeFivePlus) {
                             $uploads_dir = $wp_content_dir . '/uploads';
                         foreach (scandir($uploads_dir) as $node) {
                             $fullpath = $uploads_dir . '/' . $node;
@@ -116,12 +116,12 @@ class GAMB_DUPLICA_WP_Multisite
                     }
                     $regex     = '^(' . implode('|', $prefixes) . ').+';
                     $sql_query = "SHOW TABLES WHERE Tables_in_" . esc_sql(DB_NAME) . " REGEXP '" . esc_sql($regex) . "'";
-                    GAMB_DUPLICA_WP_Log::trace('TABLE QUERY PREFIX FILTER: ' . $sql_query);
+                    GAMB_WP_MIGRATOR_Log::trace('TABLE QUERY PREFIX FILTER: ' . $sql_query);
                     $sub_tables          = $wpdb->get_col($sql_query);
                     $this->tablesFilters = array_merge($this->tablesFilters, $sub_tables);
                 }
             }
-            GAMB_DUPLICA_WP_Log::traceObject('TABLES TO FILTERS:', $this->tablesFilters);
+            GAMB_WP_MIGRATOR_Log::traceObject('TABLES TO FILTERS:', $this->tablesFilters);
         }
         return $this->tablesFilters;
     }

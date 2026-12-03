@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn;
+namespace VendorGambWPMigrator\Aws\Arn;
 
-use VendorGambDuplicaWP\Aws\Arn\Exception\InvalidArnException;
+use VendorGambWPMigrator\Aws\Arn\Exception\InvalidArnException;
 /**
  * @internal
  */

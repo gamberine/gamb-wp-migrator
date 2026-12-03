@@ -2,15 +2,15 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\ProBase;
+namespace GambWPMigrator\Addons\ProBase;
 
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
 
 class DrmHandler
 {
@@ -51,7 +51,7 @@ class DrmHandler
      */
     public static function getDaysTillScheduleDRM()
     {
-        if (count(GAMB_DUPLICA_WP_Schedule_Entity::get_active()) == 0) {
+        if (count(GAMB_WP_MIGRATOR_Schedule_Entity::get_active()) == 0) {
             // No active schedules, no need to check DRM
             return -1;
         }

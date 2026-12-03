@@ -1,16 +1,16 @@
 <?php
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
 
 /**
  * Lock utility
  */
 class LockUtil
 {
-    const TEST_SQL_LOCK_NAME = 'gamb-duplica-wp_pro_test_lock';
+    const TEST_SQL_LOCK_NAME = 'gamb-wp-migrator_pro_test_lock';
     const LOCK_MODE_FILE     = 0;
     const LOCK_MODE_SQL      = 1;
 
@@ -30,7 +30,7 @@ class LockUtil
             $lockType = (self::checkSqlLock(self::TEST_SQL_LOCK_NAME) ? self::LOCK_MODE_SQL : self::LOCK_MODE_FILE);
             self::releaseSqlLock(self::TEST_SQL_LOCK_NAME);
         }
-        GAMB_DUPLICA_WP_Log::trace("Lock type auto set to {$lockType}");
+        GAMB_WP_MIGRATOR_Log::trace("Lock type auto set to {$lockType}");
         return $lockType;
     }
 
@@ -41,7 +41,7 @@ class LockUtil
      */
     public static function getLockMode()
     {
-        return GAMB_DUPLICA_WP_Global_Entity::getInstance()->lock_mode;
+        return GAMB_WP_MIGRATOR_Global_Entity::getInstance()->lock_mode;
     }
 
     /**
@@ -79,25 +79,25 @@ class LockUtil
      */
     protected static function getFileLock()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         if ($global->lock_mode == self::LOCK_MODE_SQL) {
             return false;
         }
 
         if (
             self::$lockingFile === false &&
-            (self::$lockingFile = fopen(GambDuplicaWP_PRO_LOCKING_FILE_FILENAME, 'c+')) === false
+            (self::$lockingFile = fopen(GambWPMigrator_PRO_LOCKING_FILE_FILENAME, 'c+')) === false
         ) {
             // Problem opening the locking file report this is a critical error
-            GAMB_DUPLICA_WP_Log::trace("Problem opening locking file so auto switching to SQL lock mode");
+            GAMB_WP_MIGRATOR_Log::trace("Problem opening locking file so auto switching to SQL lock mode");
             $global->lock_mode = self::LOCK_MODE_SQL;
             $global->save();
         }
 
         if (($acquired_lock = flock(self::$lockingFile, LOCK_EX | LOCK_NB)) !== false) {
-            GAMB_DUPLICA_WP_Log::trace("File lock acquired " . GambDuplicaWP_PRO_LOCKING_FILE_FILENAME);
+            GAMB_WP_MIGRATOR_Log::trace("File lock acquired " . GambWPMigrator_PRO_LOCKING_FILE_FILENAME);
         } else {
-            GAMB_DUPLICA_WP_Log::trace("File lock denied " . GambDuplicaWP_PRO_LOCKING_FILE_FILENAME);
+            GAMB_WP_MIGRATOR_Log::trace("File lock denied " . GambWPMigrator_PRO_LOCKING_FILE_FILENAME);
         }
 
         return $acquired_lock;
@@ -116,14 +116,14 @@ class LockUtil
 
         $success = true;
         if (!flock(self::$lockingFile, LOCK_UN)) {
-            GAMB_DUPLICA_WP_Log::trace("File lock can't release");
+            GAMB_WP_MIGRATOR_Log::trace("File lock can't release");
             $success = false;
         } else {
-            GAMB_DUPLICA_WP_Log::trace("File lock released");
+            GAMB_WP_MIGRATOR_Log::trace("File lock released");
         }
 
         if (fclose(self::$lockingFile) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Can't close file lock file");
+            GAMB_WP_MIGRATOR_Log::trace("Can't close file lock file");
         }
 
         self::$lockingFile = false;
@@ -139,7 +139,7 @@ class LockUtil
      *
      * @return bool Returns true if an SQL lock request was successful
      */
-    protected static function getSqlLock($lock_name = 'gamb-duplica-wp_pro_lock'): bool
+    protected static function getSqlLock($lock_name = 'gamb-wp-migrator_pro_lock'): bool
     {
         global $wpdb;
 
@@ -147,14 +147,14 @@ class LockUtil
         $ret_val      = $wpdb->get_var($query_string);
 
         if ($ret_val == 0) {
-            GAMB_DUPLICA_WP_Log::trace("Mysql lock {$lock_name} denied");
+            GAMB_WP_MIGRATOR_Log::trace("Mysql lock {$lock_name} denied");
             return false;
         } elseif ($ret_val == null) {
-            GAMB_DUPLICA_WP_Log::trace("Error retrieving mysql lock {$lock_name}");
+            GAMB_WP_MIGRATOR_Log::trace("Error retrieving mysql lock {$lock_name}");
             return false;
         }
 
-        GAMB_DUPLICA_WP_Log::trace("Mysql lock {$lock_name} acquired");
+        GAMB_WP_MIGRATOR_Log::trace("Mysql lock {$lock_name} acquired");
         return true;
     }
 
@@ -165,7 +165,7 @@ class LockUtil
      *
      * @return bool
      */
-    protected static function checkSqlLock($lock_name = 'gamb-duplica-wp_pro_lock')
+    protected static function checkSqlLock($lock_name = 'gamb-wp-migrator_pro_lock')
     {
         global $wpdb;
 
@@ -184,7 +184,7 @@ class LockUtil
      *
      * @return bool
      */
-    protected static function releaseSqlLock($lock_name = 'gamb-duplica-wp_pro_lock'): bool
+    protected static function releaseSqlLock($lock_name = 'gamb-wp-migrator_pro_lock'): bool
     {
         global $wpdb;
 
@@ -192,14 +192,14 @@ class LockUtil
         $ret_val      = $wpdb->get_var($query_string);
 
         if ($ret_val == 0) {
-            GAMB_DUPLICA_WP_Log::trace("Failed releasing sql lock {$lock_name} because it wasn't established by this thread");
+            GAMB_WP_MIGRATOR_Log::trace("Failed releasing sql lock {$lock_name} because it wasn't established by this thread");
             return false;
         } elseif ($ret_val == null) {
-            GAMB_DUPLICA_WP_Log::trace("Tried to release sql lock {$lock_name} but it didn't exist");
+            GAMB_WP_MIGRATOR_Log::trace("Tried to release sql lock {$lock_name} but it didn't exist");
             return false;
         } else {
             // Lock was released
-            GAMB_DUPLICA_WP_Log::trace("SQL lock {$lock_name} released");
+            GAMB_WP_MIGRATOR_Log::trace("SQL lock {$lock_name} released");
         }
 
         return true;

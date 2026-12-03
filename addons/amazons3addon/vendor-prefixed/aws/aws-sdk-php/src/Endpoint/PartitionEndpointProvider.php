@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint;
 
-use VendorGambDuplicaWP\JmesPath\Env;
+use VendorGambWPMigrator\JmesPath\Env;
 class PartitionEndpointProvider
 {
     /** @var Partition[] */
@@ -81,8 +81,8 @@ class PartitionEndpointProvider
      */
     public static function defaultProvider($options = [])
     {
-        $data = \VendorGambDuplicaWP\Aws\load_compiled_json(__DIR__ . '/../data/endpoints.json');
-        $prefixData = \VendorGambDuplicaWP\Aws\load_compiled_json(__DIR__ . '/../data/endpoints_prefix_history.json');
+        $data = \VendorGambWPMigrator\Aws\load_compiled_json(__DIR__ . '/../data/endpoints.json');
+        $prefixData = \VendorGambWPMigrator\Aws\load_compiled_json(__DIR__ . '/../data/endpoints_prefix_history.json');
         $mergedData = self::mergePrefixData($data, $prefixData);
         return new self($mergedData['partitions'], 'aws', $options);
     }

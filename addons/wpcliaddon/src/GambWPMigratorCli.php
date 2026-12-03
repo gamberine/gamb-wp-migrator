@@ -1,57 +1,57 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\WpCliAddon;
+namespace GambWPMigrator\Addons\WpCliAddon;
 
-use GAMB_DUPLICA_WP_Archive_Build_Mode;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_PackageType;
-use GAMB_DUPLICA_WP_Server;
-use GAMB_DUPLICA_WP_ZipArchive_Mode;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Utils\LockUtil;
+use GAMB_WP_MIGRATOR_Archive_Build_Mode;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_PackageType;
+use GAMB_WP_MIGRATOR_Server;
+use GAMB_WP_MIGRATOR_ZipArchive_Mode;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Utils\LockUtil;
 use Error;
 use Exception;
 use WP_CLI;
 
-class GambDuplicaWPCli
+class GambWPMigratorCli
 {
     /**
-     * gamb-duplica-wpCli constructor.
+     * gamb-wp-migratorCli constructor.
      */
     public function __construct()
     {
         if (defined('WP_CLI') && WP_CLI) {
-            WP_CLI::add_command('gamb-duplica-wp', self::class);
+            WP_CLI::add_command('gamb-wp-migrator', self::class);
         }
     }
 
     /**
-     * gamb-duplica-wp Info
+     * gamb-wp-migrator Info
      *
      * @return void
      */
     public function info()
     {
-        WP_CLI::line('gamb-duplica-wp WP-CLI Addon');
-        WP_CLI::line('gamb-duplica-wp Version: ' . GambDuplicaWP_PRO_VERSION);
+        WP_CLI::line('gamb-wp-migrator WP-CLI Addon');
+        WP_CLI::line('gamb-wp-migrator Version: ' . GambWPMigrator_PRO_VERSION);
         WP_CLI::line('PHP Version: ' . PHP_VERSION);
         global $wp_version;
         WP_CLI::line('WordPress Version: ' . $wp_version);
     }
 
     /**
-     * Build gamb-duplica-wp Backup
+     * Build gamb-wp-migrator Backup
      *
      * Options
      *
@@ -83,7 +83,7 @@ class GambDuplicaWPCli
         try {
             $failed = false;
             WP_CLI::debug("Excecute Backup Build");
-            GAMB_DUPLICA_WP_Log::trace('WP-CLI: Backup Build Command');
+            GAMB_WP_MIGRATOR_Log::trace('WP-CLI: Backup Build Command');
             $assocArgs = wp_parse_args(
                 $assocArgs,
                 [
@@ -98,8 +98,8 @@ class GambDuplicaWPCli
 
             $tempalteId = $assocArgs['template'];
 
-            if (!is_writable(GambDuplicaWP_PRO_SSDIR_PATH_TMP)) {
-                throw new Exception('Current user does not have permission to write to the gamb-duplica-wp temporary directory');
+            if (!is_writable(GambWPMigrator_PRO_SSDIR_PATH_TMP)) {
+                throw new Exception('Current user does not have permission to write to the gamb-wp-migrator temporary directory');
             }
 
             if (strlen($assocArgs['dir']) > 0 && !is_dir($assocArgs['dir'])) {
@@ -111,11 +111,11 @@ class GambDuplicaWPCli
             }
 
             if ($tempalteId == 0) {
-                if (($template = GAMB_DUPLICA_WP_Package_Template_Entity::get_default_template()) == null) {
+                if (($template = GAMB_WP_MIGRATOR_Package_Template_Entity::get_default_template()) == null) {
                     throw new Exception('No default template found');
                 }
             } else {
-                if (($template = GAMB_DUPLICA_WP_Package_Template_Entity::getById($tempalteId)) == null) {
+                if (($template = GAMB_WP_MIGRATOR_Package_Template_Entity::getById($tempalteId)) == null) {
                     throw new Exception("Template {$tempalteId} not found");
                 }
             }
@@ -126,23 +126,23 @@ class GambDuplicaWPCli
             }
 
             if (!LockUtil::lockProcess()) {
-                GAMB_DUPLICA_WP_Log::trace("File locked so skipping");
+                GAMB_WP_MIGRATOR_Log::trace("File locked so skipping");
                 throw new Exception("Another cron already running so skipping");
             }
 
-            $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+            $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
             if ($assocArgs['phpzip']) {
-                $archiveMode = GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive;
+                $archiveMode = GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive;
             } elseif ($assocArgs['duparchive']) {
-                $archiveMode = GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+                $archiveMode = GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
             } else {
-                $archiveMode = GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec;
+                $archiveMode = GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec;
             }
-            $global->setArchiveMode($archiveMode, GAMB_DUPLICA_WP_ZipArchive_Mode::SingleThread, true, true);
+            $global->setArchiveMode($archiveMode, GAMB_WP_MIGRATOR_ZipArchive_Mode::SingleThread, true, true);
             $global->setDbMode('mysql');
 
-            $package = new GAMB_DUPLICA_WP_Package(
-                GAMB_DUPLICA_WP_PackageType::MANUAL,
+            $package = new GAMB_WP_MIGRATOR_Package(
+                GAMB_WP_MIGRATOR_PackageType::MANUAL,
                 [StoragesUtil::getDefaultStorageId()],
                 $template,
                 null
@@ -151,22 +151,22 @@ class GambDuplicaWPCli
             $package->set_temporary_package();
             WP_CLI::success("Building Backup[{$package->ID}] {$package->getName()} ...");
 
-            GAMB_DUPLICA_WP_Log::trace('WP-CLI: Backup Build Command: Start build');
+            GAMB_WP_MIGRATOR_Log::trace('WP-CLI: Backup Build Command: Start build');
             WP_CLI::debug("Run Process");
 
             do {
                 BackupBuild::process($package);
                 WP_CLI::debug("Run build end Package status " . $package->Status);
 
-                if ($package->Status < GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS) {
+                if ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS) {
                     throw new Exception('Package status error: ' . $package->Status);
                 }
-            } while ($package->Status < GAMB_DUPLICA_WP_PackageStatus::COMPLETE);
+            } while ($package->Status < GAMB_WP_MIGRATOR_PackageStatus::COMPLETE);
             $package->save();
 
             if (strlen($assocArgs['dir']) > 0) {
-                $backupFile    = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive);
-                $installerFile = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Installer);
+                $backupFile    = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive);
+                $installerFile = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Installer);
                 $targetDir     = $assocArgs['dir'];
 
                 if (!file_exists($backupFile)) {
@@ -206,8 +206,8 @@ class GambDuplicaWPCli
             $failed = true;
         } finally {
             LockUtil::unlockProcess();
-            GAMB_DUPLICA_WP_Log::trace('WP-CLI: Backup Build Command end');
-            GAMB_DUPLICA_WP_Log::close();
+            GAMB_WP_MIGRATOR_Log::trace('WP-CLI: Backup Build Command end');
+            GAMB_WP_MIGRATOR_Log::close();
         }
 
         if ($failed) {
@@ -218,8 +218,8 @@ class GambDuplicaWPCli
     }
 
     /**
-     * gamb-duplica-wp Full Cleanup
-     * Remove all gamb-duplica-wp backup files and temporary files
+     * gamb-wp-migrator Full Cleanup
+     * Remove all gamb-wp-migrator backup files and temporary files
      *
      * @return void
      */
@@ -227,17 +227,17 @@ class GambDuplicaWPCli
     {
         try {
             // first last package id
-            $ids = GAMB_DUPLICA_WP_Package::get_ids_by_status();
+            $ids = GAMB_WP_MIGRATOR_Package::get_ids_by_status();
             foreach ($ids as $id) {
-                $package = GAMB_DUPLICA_WP_Package::get_by_id($id);
+                $package = GAMB_WP_MIGRATOR_Package::get_by_id($id);
                 WP_CLI::line("Delete Backup[{$package->ID}] {$package->getName()}");
                 // A smooth deletion is not performed because it is a forced reset.
-                GAMB_DUPLICA_WP_Package::force_delete($id);
+                GAMB_WP_MIGRATOR_Package::force_delete($id);
             }
 
 
 
-            foreach (GAMB_DUPLICA_WP_Server::getOrphanedPackageFiles() as $filepath) {
+            foreach (GAMB_WP_MIGRATOR_Server::getOrphanedPackageFiles() as $filepath) {
                 if (is_writable($filepath)) {
                     WP_CLI::line("Delete Orphaned Backup File: {$filepath}");
                     unlink($filepath);
@@ -246,12 +246,12 @@ class GambDuplicaWPCli
                 }
             }
 
-            GAMB_DUPLICA_WP_Package::tmp_cleanup(true);
+            GAMB_WP_MIGRATOR_Package::tmp_cleanup(true);
         } catch (Exception | Error $e) {
             WP_CLI::warning($e->getMessage());
         } finally {
-            GAMB_DUPLICA_WP_Log::trace('WP-CLI: Backup Build Command end');
-            GAMB_DUPLICA_WP_Log::close();
+            GAMB_WP_MIGRATOR_Log::trace('WP-CLI: Backup Build Command end');
+            GAMB_WP_MIGRATOR_Log::close();
         }
 
         WP_CLI::success("Build Cleanup Completed");

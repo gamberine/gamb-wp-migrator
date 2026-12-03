@@ -1,14 +1,14 @@
 <?php
 
-namespace GambDuplicaWP\Addons\OneDriveAddon;
+namespace GambWPMigrator\Addons\OneDriveAddon;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Models\Storages\AbstractStorageAdapter;
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
-use GambDuplicaWP\Utils\OAuth\TokenEntity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Models\Storages\AbstractStorageAdapter;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Utils\OAuth\TokenEntity;
 use Exception;
-use VendorGambDuplicaWP\WpOrg\Requests\Requests;
-use VendorGambDuplicaWP\WpOrg\Requests\Response;
+use VendorGambWPMigrator\WpOrg\Requests\Requests;
+use VendorGambWPMigrator\WpOrg\Requests\Response;
 
 /**
  * @method OneDriveStoragePathInfo getPathInfo($path)
@@ -65,11 +65,11 @@ class OnedriveAdapter extends AbstractStorageAdapter
     public function initialize(&$errorMsg = ''): bool
     {
         if (! $this->token->isValid()) {
-            $errorMsg = __('Invalid token supplied for OneDrive', 'gamb-duplica-wp');
+            $errorMsg = __('Invalid token supplied for OneDrive', 'gamb-wp-migrator');
             return false;
         }
         if (! $this->exists('/') && ! $this->createDir('/')) {
-            $errorMsg = __('Unable to create root directory for OneDrive', 'gamb-duplica-wp');
+            $errorMsg = __('Unable to create root directory for OneDrive', 'gamb-wp-migrator');
             return false;
         }
         if (empty($this->storageFolderId)) {
@@ -180,7 +180,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
             $response = $this->request("/me/drive/items/{$this->storageFolderId}:/{$file}:/content", ['Content-Type' => 'text/plain'], $content, Requests::PUT);
         } catch (Exception $e) {
             // Request failed from curl
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to create file in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to create file in OneDrive: {$e->getMessage()}");
             return false;
         }
         $response = $response->decode_body();
@@ -217,7 +217,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
             $response = $this->request("/me/drive/items/{$info['id']}", [], [], Requests::DELETE);
         } catch (Exception $e) {
             // Request failed from curl
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to delete file in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to delete file in OneDrive: {$e->getMessage()}");
             return false;
         }
 
@@ -288,7 +288,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
             );
         } catch (Exception $e) {
             // Request failed error from curl
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to move file in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to move file in OneDrive: {$e->getMessage()}");
             return false;
         }
         $response = $response->decode_body();
@@ -313,7 +313,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
         try {
             $response = $this->request("/me/drive/items/{$this->storageFolderId}{$path}/children");
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to scan dir in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to scan dir in OneDrive: {$e->getMessage()}");
             return [];
         }
         $items = $response->decode_body();
@@ -440,11 +440,11 @@ class OnedriveAdapter extends AbstractStorageAdapter
         $sessionKey = md5($sourceFile . $storageFile);
         if (! isset($extraData[$sessionKey]) || ! isset($extraData[$sessionKey]['uploadUrl'])) {
             $extraData[$sessionKey] = $this->createUploadSession($storageFile);
-            GAMB_DUPLICA_WP_Log::infoTrace("Created upload session for {$storageFile}, current session is: " . print_r($extraData, true));
+            GAMB_WP_MIGRATOR_Log::infoTrace("Created upload session for {$storageFile}, current session is: " . print_r($extraData, true));
         }
         $uploadSession = $extraData[$sessionKey];
         if (! $uploadSession || ! isset($uploadSession['uploadUrl'])) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to create upload session for {$storageFile}, try uploading again.");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to create upload session for {$storageFile}, try uploading again.");
             return false;
         }
         $expiration       = strtotime($uploadSession['expirationDateTime']);
@@ -459,14 +459,14 @@ class OnedriveAdapter extends AbstractStorageAdapter
         // We stop uploading if we have reached the timeout or if we have uploaded the entire file.
         while ($bytesRemaining > 0 && ! $this->hasReachedTimeout($timeout)) {
             if (time() > $expiration) {
-                GAMB_DUPLICA_WP_Log::infoTrace("OneDrive Upload session expired for {$storageFile}, try uploading again.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("OneDrive Upload session expired for {$storageFile}, try uploading again.");
                 unset($extraData[$sessionKey]);
                 return false;
             }
 
             $chunkSize = min($chunkSize, $bytesRemaining);
             if (($chunk = fread($stream, $chunkSize)) === false) {
-                GAMB_DUPLICA_WP_Log::infoTrace("Failed to read file chunk for {$storageFile}, try uploading again.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("Failed to read file chunk for {$storageFile}, try uploading again.");
                 return false;
             }
 
@@ -484,9 +484,9 @@ class OnedriveAdapter extends AbstractStorageAdapter
 
                 $code = $response->status_code;
                 if ($code === 416) {
-                    GAMB_DUPLICA_WP_Log::infoTrace("Wrong Chunk uploaded, trying to recover...");
+                    GAMB_WP_MIGRATOR_Log::infoTrace("Wrong Chunk uploaded, trying to recover...");
                     if (($nextOffset = $this->getOffsetFromAPI($uploadSession['uploadUrl'])) === false) {
-                        GAMB_DUPLICA_WP_Log::infoTrace("Failed to get offset from API, try uploading again.");
+                        GAMB_WP_MIGRATOR_Log::infoTrace("Failed to get offset from API, try uploading again.");
                         return false;
                     }
 
@@ -494,7 +494,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
                     $bytesRemaining = $fileSize - $nextOffset;
 
                     if (@fseek($stream, $bytesUploaded) === -1) {
-                        GAMB_DUPLICA_WP_Log::infoTrace("Failed to seek file to offset {$nextOffset}, try uploading again.");
+                        GAMB_WP_MIGRATOR_Log::infoTrace("Failed to seek file to offset {$nextOffset}, try uploading again.");
                         return false;
                     }
 
@@ -502,13 +502,13 @@ class OnedriveAdapter extends AbstractStorageAdapter
                     continue;
                 }
             } catch (Exception $e) {
-                GAMB_DUPLICA_WP_Log::infoTrace("Failed to copy file to OneDrive: {$e->getMessage()}");
+                GAMB_WP_MIGRATOR_Log::infoTrace("Failed to copy file to OneDrive: {$e->getMessage()}");
                 return false;
             }
 
             if ($code > 499 && $code < 600) {
                 // 5XX means we can resume uploading later, so we don't consider this as an error.
-                GAMB_DUPLICA_WP_Log::infoTrace("OneDrive 5XX error for {$storageFile}, will try later.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("OneDrive 5XX error for {$storageFile}, will try later.");
                 break;
             }
 
@@ -524,8 +524,8 @@ class OnedriveAdapter extends AbstractStorageAdapter
             // At this point only 202 is expected, which means we have to continue uploading
             if ($code !== 202) {
                 // 4XX means we cannot resume uploading.
-                GAMB_DUPLICA_WP_Log::infoTrace("OneDrive Upload error for {$storageFile}, try uploading again.");
-                GAMB_DUPLICA_WP_Log::infoTrace("OneDrive responded with code {$code} & sent us: " . $response->body);
+                GAMB_WP_MIGRATOR_Log::infoTrace("OneDrive Upload error for {$storageFile}, try uploading again.");
+                GAMB_WP_MIGRATOR_Log::infoTrace("OneDrive responded with code {$code} & sent us: " . $response->body);
                 return false;
             }
             $responseData = $response->decode_body();
@@ -558,17 +558,17 @@ class OnedriveAdapter extends AbstractStorageAdapter
     {
         $statusResponse = $this->request($uploadUrl);
         if ($statusResponse->status_code !== 200) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to get upload status.");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to get upload status.");
             return false;
         }
 
         if (($statusData = json_decode($statusResponse->body, true)) === null) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to decode upload status.");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to decode upload status.");
             return false;
         }
 
         if (!isset($statusData['nextExpectedRanges'][0])) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to get next expected range.");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to get next expected range.");
             return false;
         }
 
@@ -592,7 +592,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
         try {
             $response = $this->request('/me/drive/special/approot');
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to get app folder in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to get app folder in OneDrive: {$e->getMessage()}");
             return false;
         }
 
@@ -623,7 +623,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
             $path     = implode('/', array_map('rawurlencode', explode('/', $path)));
             $response = $this->request("/me/drive/items/{$parent}:{$path}");
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to get item details in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to get item details in OneDrive: {$e->getMessage()}");
             return false;
         }
 
@@ -653,9 +653,9 @@ class OnedriveAdapter extends AbstractStorageAdapter
                 ],
                 Requests::POST
             );
-            GAMB_DUPLICA_WP_Log::traceObject("Response", $response);
+            GAMB_WP_MIGRATOR_Log::traceObject("Response", $response);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to create directory in OneDrive: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to create directory in OneDrive: {$e->getMessage()}");
             return [];
         }
 
@@ -693,13 +693,13 @@ class OnedriveAdapter extends AbstractStorageAdapter
             );
         } catch (Exception $e) {
             // Request failed from curl
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to create upload session: {$e->getMessage()}, token " . print_r($this->token, true));
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to create upload session: {$e->getMessage()}, token " . print_r($this->token, true));
             return false;
         }
 
         if ($response->status_code !== 200) {
             // Failed to create the upload session, error exists in the response body
-            GAMB_DUPLICA_WP_Log::infoTrace("Failed to create upload session, response: {$response['body']}, token " . print_r($this->token, true));
+            GAMB_WP_MIGRATOR_Log::infoTrace("Failed to create upload session, response: {$response['body']}, token " . print_r($this->token, true));
             return false;
         }
         return $response->decode_body();
@@ -818,7 +818,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
             }
             $extraData['downloadUrl'] = $item['@microsoft.graph.downloadUrl'];
             if (file_put_contents($destFile, '') === false) {
-                GAMB_DUPLICA_WP_Log::infoTrace("[OnedriveAddon] Failed to open file for writing: {$destFile}");
+                GAMB_WP_MIGRATOR_Log::infoTrace("[OnedriveAddon] Failed to open file for writing: {$destFile}");
                 return false;
             }
         }
@@ -829,11 +829,11 @@ class OnedriveAdapter extends AbstractStorageAdapter
         try {
             $response = $this->request($downloadUrl, ['Range' => $range], [], Requests::GET, false);
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::infoTrace("[OnedriveAddon] Failed to download file: {$storageFile}. Error: {$e->getMessage()}");
+            GAMB_WP_MIGRATOR_Log::infoTrace("[OnedriveAddon] Failed to download file: {$storageFile}. Error: {$e->getMessage()}");
             return false;
         }
         if ($response->status_code !== 206 && $response->status_code !== 200) {
-            GAMB_DUPLICA_WP_Log::infoTrace("[OnedriveAddon] Failed to download file: {$storageFile}. Response " . $response->body);
+            GAMB_WP_MIGRATOR_Log::infoTrace("[OnedriveAddon] Failed to download file: {$storageFile}. Response " . $response->body);
             return false;
         }
         file_put_contents($destFile, $response->body, FILE_APPEND);
@@ -851,7 +851,7 @@ class OnedriveAdapter extends AbstractStorageAdapter
      * @param string              $type    HTTP request type (use Requests constants)
      * @param bool                $auth    Include authorization headers
      *
-     * @return \Vendorgamb-duplica-wp\WpOrg\Requests\Response
+     * @return \Vendorgamb-wp-migrator\WpOrg\Requests\Response
      */
     protected function request($url, array $headers = [], $data = [], string $type = Requests::GET, $auth = true): Response
     {

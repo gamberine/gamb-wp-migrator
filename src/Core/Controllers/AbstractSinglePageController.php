@@ -4,17 +4,17 @@
  * Abstract class that manages a single page in WordPress administration without an entry in the menu.
  * The basic render function doesn't handle anything and all content must be generated in the content, including the wrapper.
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core\Controllers;
+namespace GambWPMigrator\Core\Controllers;
 
-use GAMB_DUPLICA_WP_Handler;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GAMB_WP_MIGRATOR_Handler;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use Error;
 use Exception;
 
@@ -120,7 +120,7 @@ abstract class AbstractSinglePageController implements ControllerInterface
         $tplMng     = TplMng::getInstance();
 
         try {
-            do_action('gamb-duplica-wp_before_run_actions_' . $this->pageSlug);
+            do_action('gamb-wp-migrator_before_run_actions_' . $this->pageSlug);
             $isActionCalled = false;
             if (($currentAction = ControllersManager::getAction()) !== false) {
                 $actions = $this->getActions();
@@ -134,7 +134,7 @@ abstract class AbstractSinglePageController implements ControllerInterface
                     }
                 }
             }
-            do_action('gamb-duplica-wp_after_run_actions_' . $this->pageSlug, $isActionCalled);
+            do_action('gamb-wp-migrator_after_run_actions_' . $this->pageSlug, $isActionCalled);
         } catch (Exception | Error $e) {
             $resultData['actionsError']  = true;
             $resultData['errorMessage'] .= '<b>' . $e->getMessage() . '</b><pre>' . SnapLog::getTextException($e, false) . '</pre>';
@@ -195,11 +195,11 @@ abstract class AbstractSinglePageController implements ControllerInterface
 
         $invalidOutput = '';
         ob_start();
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
         $this->setTemplateData();
         $this->capabilityCheck();
         $tplMng  = TplMng::getInstance();
-        $tplData = apply_filters('gamb-duplica-wp_page_template_data_' . $this->pageSlug, $tplMng->getGlobalData());
+        $tplData = apply_filters('gamb-wp-migrator_page_template_data_' . $this->pageSlug, $tplMng->getGlobalData());
         $tplMng->updateGlobalData($tplData);
         $this->setActionsAvailables();
         $this->runActions();
@@ -220,7 +220,7 @@ abstract class AbstractSinglePageController implements ControllerInterface
     {
         try {
             do_action(
-                'gamb-duplica-wp_before_render_page_' . $this->pageSlug,
+                'gamb-wp-migrator_before_render_page_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 static::getCurrentInnerPage()
             );
@@ -228,13 +228,13 @@ abstract class AbstractSinglePageController implements ControllerInterface
             $tplMng = TplMng::getInstance();
             $tplMng->render('parts/messages');
             do_action(
-                'gamb-duplica-wp_render_page_content_' . $this->pageSlug,
+                'gamb-wp-migrator_render_page_content_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 static::getCurrentInnerPage()
             );
 
             do_action(
-                'gamb-duplica-wp_after_render_page_' . $this->pageSlug,
+                'gamb-wp-migrator_after_render_page_' . $this->pageSlug,
                 $this->getCurrentMenuSlugs(),
                 static::getCurrentInnerPage()
             );
@@ -250,7 +250,7 @@ abstract class AbstractSinglePageController implements ControllerInterface
      */
     public function getActions()
     {
-        return apply_filters('gamb-duplica-wp_page_actions_' . $this->pageSlug, []);
+        return apply_filters('gamb-wp-migrator_page_actions_' . $this->pageSlug, []);
     }
 
     /**
@@ -311,7 +311,7 @@ abstract class AbstractSinglePageController implements ControllerInterface
             return false;
         }
 
-        $pageTitle = apply_filters('gamb-duplica-wp_page_title_' . $this->pageSlug, $this->pageTitle);
+        $pageTitle = apply_filters('gamb-wp-migrator_page_title_' . $this->pageSlug, $this->pageTitle);
         add_action('admin_init', [$this, 'run']);
 
         $this->menuHookSuffix = add_submenu_page('', $pageTitle, '', $this->capatibility, $this->pageSlug, [$this, 'render']);
@@ -385,6 +385,6 @@ abstract class AbstractSinglePageController implements ControllerInterface
      */
     protected static function notPermsDie()
     {
-        wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'gamb-duplica-wp'));
+        wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'gamb-wp-migrator'));
     }
 }

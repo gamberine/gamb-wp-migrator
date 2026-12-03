@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log;
+namespace VendorGambWPMigrator\Psr\Log;
 
 /**
  * Basic Implementation of LoggerAwareInterface.

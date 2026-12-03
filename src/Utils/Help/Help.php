@@ -1,19 +1,19 @@
 <?php
 
-namespace GambDuplicaWP\Utils\Help;
+namespace GambWPMigrator\Utils\Help;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Controllers\HelpPageController;
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Controllers\SchedulePageController;
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapJson;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\ExpireOptions;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Controllers\HelpPageController;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Controllers\SchedulePageController;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapJson;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\ExpireOptions;
 
 /*
  * Dynamic Help from site documentation
@@ -21,13 +21,13 @@ use GambDuplicaWP\Utils\ExpireOptions;
 class Help
 {
     /** @var string The doc article endpoint */
-    const ARTICLE_ENDPOINT = 'https://www.gamb-duplica-wp.com/wp-json/wp/v2/ht-kb';
+    const ARTICLE_ENDPOINT = 'https://www.gamb-wp-migrator.com/wp-json/wp/v2/ht-kb';
 
     /** @var string The doc categories endpoint */
-    const CATEGORY_ENDPOINT = 'https://www.gamb-duplica-wp.com/wp-json/wp/v2/ht-kb-category';
+    const CATEGORY_ENDPOINT = 'https://www.gamb-wp-migrator.com/wp-json/wp/v2/ht-kb-category';
 
     /** @var string The doc tags endpoint */
-    const TAGS_ENDPOINT = 'https://www.gamb-duplica-wp.com/wp-json/wp/v2/ht-kb-tag';
+    const TAGS_ENDPOINT = 'https://www.gamb-wp-migrator.com/wp-json/wp/v2/ht-kb-tag';
 
     /** @var int Maximum number of articles to load */
     const MAX_ARTICLES = 500;
@@ -42,7 +42,7 @@ class Help
     const PER_PAGE = 100;
 
     /** @var string Cron hook */
-    const DOCS_EXPIRE_OPT_KEY = 'gamb-duplica-wp_pro_help_docs_expire';
+    const DOCS_EXPIRE_OPT_KEY = 'gamb-wp-migrator_pro_help_docs_expire';
 
     /** @var Article[] The articles */
     private $articles = [];
@@ -177,7 +177,7 @@ class Help
         );
 
         if ($categories === [] || $articles === [] || $tags === []) {
-            GAMB_DUPLICA_WP_Log::trace('Failed to load from API. No data.');
+            GAMB_WP_MIGRATOR_Log::trace('Failed to load from API. No data.');
             return [];
         }
 
@@ -213,20 +213,20 @@ class Help
                 ['timeout' => 15]
             );
             if (is_wp_error($response)) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to load from API: {$endpointUrl}");
-                GAMB_DUPLICA_WP_Log::trace($response->get_error_message());
+                GAMB_WP_MIGRATOR_Log::trace("Failed to load from API: {$endpointUrl}");
+                GAMB_WP_MIGRATOR_Log::trace($response->get_error_message());
                 return [];
             }
 
             $code = wp_remote_retrieve_response_code($response);
             if ($code !== 200) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to load from API: {$endpointUrl}, code: {$code}");
+                GAMB_WP_MIGRATOR_Log::trace("Failed to load from API: {$endpointUrl}, code: {$code}");
                 return [];
             }
 
             $body = wp_remote_retrieve_body($response);
             if (($data = json_decode($body, true)) === null) {
-                GAMB_DUPLICA_WP_Log::trace("Failed to decode response: {$body}");
+                GAMB_WP_MIGRATOR_Log::trace("Failed to decode response: {$body}");
                 return [];
             }
 
@@ -293,7 +293,7 @@ class Help
             case ControllersManager::SETTINGS_SUBMENU_SLUG:
                 return 'settings';
             default:
-                GAMB_DUPLICA_WP_Log::trace("No tag for page.");
+                GAMB_WP_MIGRATOR_Log::trace("No tag for page.");
         }
 
         return '';
@@ -306,7 +306,7 @@ class Help
      */
     private static function getCacheFilePath()
     {
-        return GambDuplicaWP_PRO_SSDIR_PATH . '/cache_' . md5(CryptBlowfish::getDefaultKey()) . '/gamb-duplica-wp_pro_help_cache.json';
+        return GambWPMigrator_PRO_SSDIR_PATH . '/cache_' . md5(CryptBlowfish::getDefaultKey()) . '/gamb-wp-migrator_pro_help_cache.json';
     }
 
     /**
@@ -319,7 +319,7 @@ class Help
     private function setFromArray($data): bool
     {
         if (!isset($data['articles']) || !isset($data['categories']) || !isset($data['tags'])) {
-            GAMB_DUPLICA_WP_Log::trace("Invalid data.");
+            GAMB_WP_MIGRATOR_Log::trace("Invalid data.");
             return false;
         }
 
@@ -368,17 +368,17 @@ class Help
     private function loadData()
     {
         if (!file_exists(self::getCacheFilePath())) {
-            GAMB_DUPLICA_WP_Log::trace("Cache file does not exist: " . self::getCacheFilePath());
+            GAMB_WP_MIGRATOR_Log::trace("Cache file does not exist: " . self::getCacheFilePath());
             return false;
         }
 
         if (($contents = file_get_contents(self::getCacheFilePath())) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to read cache file: " . self::getCacheFilePath());
+            GAMB_WP_MIGRATOR_Log::trace("Failed to read cache file: " . self::getCacheFilePath());
             return false;
         }
 
         if (($data = json_decode($contents, true)) === null) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to decode cache file: " . self::getCacheFilePath());
+            GAMB_WP_MIGRATOR_Log::trace("Failed to decode cache file: " . self::getCacheFilePath());
             return false;
         }
 
@@ -393,24 +393,24 @@ class Help
     public function updateData()
     {
         if (($data = $this->getDataFromApi()) === []) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to load data from API.");
+            GAMB_WP_MIGRATOR_Log::trace("Failed to load data from API.");
             return false;
         }
 
         $cachePath = self::getCacheFilePath();
         $cacheDir  = dirname($cachePath);
         if (!file_exists($cacheDir) && !SnapIO::mkdir($cacheDir, 0755, true)) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to create cache directory: {$cacheDir}");
+            GAMB_WP_MIGRATOR_Log::trace("Failed to create cache directory: {$cacheDir}");
             return false;
         }
 
         if (($encoded = SnapJson::jsonEncode($data)) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to encode cache data.");
+            GAMB_WP_MIGRATOR_Log::trace("Failed to encode cache data.");
             return false;
         }
 
         if (file_put_contents(self::getCacheFilePath(), $encoded) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Failed to write cache file: {$cachePath}");
+            GAMB_WP_MIGRATOR_Log::trace("Failed to write cache file: {$cachePath}");
             return false;
         }
 

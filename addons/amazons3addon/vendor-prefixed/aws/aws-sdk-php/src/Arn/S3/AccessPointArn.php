@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn\S3;
+namespace VendorGambWPMigrator\Aws\Arn\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\AccessPointArn as BaseAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\AccessPointArnInterface;
-use VendorGambDuplicaWP\Aws\Arn\ArnInterface;
-use VendorGambDuplicaWP\Aws\Arn\Exception\InvalidArnException;
+use VendorGambWPMigrator\Aws\Arn\AccessPointArn as BaseAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\AccessPointArnInterface;
+use VendorGambWPMigrator\Aws\Arn\ArnInterface;
+use VendorGambWPMigrator\Aws\Arn\Exception\InvalidArnException;
 /**
  * @internal
  */

@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\UseArnRegion;
+namespace VendorGambWPMigrator\Aws\S3\UseArnRegion;
 
 interface ConfigurationInterface
 {

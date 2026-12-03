@@ -1,17 +1,17 @@
 <?php
 
 /**
- * REST point to get gamb-duplica-wp and WordPress versions
+ * REST point to get gamb-wp-migrator and WordPress versions
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\RESTPoints;
+namespace GambWPMigrator\RESTPoints;
 
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Core\CapMng;
 
-class Versions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
+class Versions extends \GambWPMigrator\Core\REST\AbstractRESTPoint
 {
     /**
      * return REST point route string
@@ -37,7 +37,7 @@ class Versions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
         $response = $responseBase;
 
         $response['wp']  = $wp_version;
-        $response['dup'] = GambDuplicaWP_PRO_VERSION;
+        $response['dup'] = GambWPMigrator_PRO_VERSION;
 
         return new \WP_REST_Response($response, 200);
     }
@@ -52,7 +52,7 @@ class Versions extends \GambDuplicaWP\Core\REST\AbstractRESTPoint
     {
         $nonce = $request->get_header('X-WP-Nonce') ?: $request->get_param('_wpnonce');
         if (!CapMng::can(CapMng::CAP_BASIC, false) || !wp_verify_nonce((string) $nonce, 'wp_rest')) {
-            return new \WP_Error('rest_forbidden', esc_html__('You cannot execute this action.', 'gamb-duplica-wp'), ['status' => is_user_logged_in() ? 403 : 401]);
+            return new \WP_Error('rest_forbidden', esc_html__('You cannot execute this action.', 'gamb-wp-migrator'), ['status' => is_user_logged_in() ? 403 : 401]);
         }
         return true;
     }

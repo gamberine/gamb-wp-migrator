@@ -2,17 +2,17 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 use Exception;
 
 /** @property S3StorageAdapter $adapter */
@@ -60,17 +60,17 @@ class AmazonS3Storage extends AbstractStorageEntity
     {
         switch ($field) {
             case 'accessKey':
-                return __('Access Key', 'gamb-duplica-wp');
+                return __('Access Key', 'gamb-wp-migrator');
             case 'secretKey':
-                return __('Secret Key', 'gamb-duplica-wp');
+                return __('Secret Key', 'gamb-wp-migrator');
             case 'region':
-                return __('Region', 'gamb-duplica-wp');
+                return __('Region', 'gamb-wp-migrator');
             case 'endpoint':
-                return __('Endpoint', 'gamb-duplica-wp');
+                return __('Endpoint', 'gamb-wp-migrator');
             case 'bucket':
-                return __('Bucket', 'gamb-duplica-wp');
+                return __('Bucket', 'gamb-wp-migrator');
             case 'aclFullControl':
-                return __('Additional Settings', 'gamb-duplica-wp');
+                return __('Additional Settings', 'gamb-wp-migrator');
             default:
                 throw new Exception("Unknown field: $field");
         }
@@ -144,7 +144,7 @@ class AmazonS3Storage extends AbstractStorageEntity
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/aws.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/aws.svg';
     }
 
 
@@ -155,7 +155,7 @@ class AmazonS3Storage extends AbstractStorageEntity
      */
     public static function getStypeName()
     {
-        return __('Amazon S3', 'gamb-duplica-wp');
+        return __('Amazon S3', 'gamb-wp-migrator');
     }
 
     /**
@@ -238,7 +238,7 @@ class AmazonS3Storage extends AbstractStorageEntity
             $result = sprintf(
                 __(
                     "The Storage %s requires the PHP cURL extension and related functions to be enabled.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 static::getStypeName()
             );
@@ -246,7 +246,7 @@ class AmazonS3Storage extends AbstractStorageEntity
             $result = sprintf(
                 __(
                     "The Storage %s requires 'curl_multi_' type functions to be enabled. One or more are disabled on your server.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 static::getStypeName()
             );
@@ -254,7 +254,7 @@ class AmazonS3Storage extends AbstractStorageEntity
             $result = sprintf(
                 __(
                     'The Storage %s is not supported on this server.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 static::getStypeName()
             );
@@ -341,7 +341,7 @@ class AmazonS3Storage extends AbstractStorageEntity
         $this->config['bucket']        = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 's3_bucket');
 
 
-        $message = __('Storage Updated.', 'gamb-duplica-wp');
+        $message = __('Storage Updated.', 'gamb-wp-migrator');
 
         return true;
     }
@@ -357,7 +357,7 @@ class AmazonS3Storage extends AbstractStorageEntity
             return $this->adapter;
         }
 
-        $global        = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global        = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         $this->adapter = new S3StorageAdapter(
             $this->config['access_key'],
             $this->config['secret_key'],
@@ -368,7 +368,7 @@ class AmazonS3Storage extends AbstractStorageEntity
             $this->config['storage_class'],
             $global->ipv4_only,
             !$global->ssl_disableverify,
-            ($global->ssl_useservercerts ? '' : GambDuplicaWP_PRO_CERT_PATH),
+            ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
             $this->config['ACL_full_control']
         );
 
@@ -383,30 +383,30 @@ class AmazonS3Storage extends AbstractStorageEntity
     protected static function regionOptions()
     {
         return [
-            "us-east-1"      => __("US East (N. Virginia)", 'gamb-duplica-wp'),
-            "us-east-2"      => __("US East (Ohio)", 'gamb-duplica-wp'),
-            "us-west-1"      => __("US West (N. California)", 'gamb-duplica-wp'),
-            "us-west-2"      => __("US West (Oregon)", 'gamb-duplica-wp'),
-            "af-south-1"     => __("Africa (Cape Town)", 'gamb-duplica-wp'),
-            "ap-east-1"      => __("Asia Pacific (Hong Kong)", 'gamb-duplica-wp'),
-            "ap-south-1"     => __("Asia Pacific (Mumbai)", 'gamb-duplica-wp'),
-            "ap-northeast-1" => __("Asia Pacific (Tokyo)", 'gamb-duplica-wp'),
-            "ap-northeast-2" => __("Asia Pacific (Seoul)", 'gamb-duplica-wp'),
-            "ap-northeast-3" => __("Asia Pacific (Osaka)", 'gamb-duplica-wp'),
-            "ap-southeast-1" => __("Asia Pacific (Singapore)", 'gamb-duplica-wp'),
-            "ap-southeast-2" => __("Asia Pacific (Sydney)", 'gamb-duplica-wp'),
-            "ap-southeast-3" => __("Asia Pacific (Jakarta)", 'gamb-duplica-wp'),
-            "ca-central-1"   => __("Canada (Central)", 'gamb-duplica-wp'),
-            "cn-north-1"     => __("China (Beijing)", 'gamb-duplica-wp'),
-            "cn-northwest-1" => __("China (Ningxia)", 'gamb-duplica-wp'),
-            "eu-central-1"   => __("EU (Frankfurt)", 'gamb-duplica-wp'),
-            "eu-west-1"      => __("EU (Ireland)", 'gamb-duplica-wp'),
-            "eu-west-2"      => __("EU (London)", 'gamb-duplica-wp'),
-            "eu-west-3"      => __("EU (Paris)", 'gamb-duplica-wp'),
-            "eu-south-1"     => __("Europe (Milan)", 'gamb-duplica-wp'),
-            "eu-north-1"     => __("Europe (Stockholm)", 'gamb-duplica-wp'),
-            "me-south-1"     => __("Middle East (Bahrain)", 'gamb-duplica-wp'),
-            "sa-east-1"      => __("South America (Sao Paulo)", 'gamb-duplica-wp'),
+            "us-east-1"      => __("US East (N. Virginia)", 'gamb-wp-migrator'),
+            "us-east-2"      => __("US East (Ohio)", 'gamb-wp-migrator'),
+            "us-west-1"      => __("US West (N. California)", 'gamb-wp-migrator'),
+            "us-west-2"      => __("US West (Oregon)", 'gamb-wp-migrator'),
+            "af-south-1"     => __("Africa (Cape Town)", 'gamb-wp-migrator'),
+            "ap-east-1"      => __("Asia Pacific (Hong Kong)", 'gamb-wp-migrator'),
+            "ap-south-1"     => __("Asia Pacific (Mumbai)", 'gamb-wp-migrator'),
+            "ap-northeast-1" => __("Asia Pacific (Tokyo)", 'gamb-wp-migrator'),
+            "ap-northeast-2" => __("Asia Pacific (Seoul)", 'gamb-wp-migrator'),
+            "ap-northeast-3" => __("Asia Pacific (Osaka)", 'gamb-wp-migrator'),
+            "ap-southeast-1" => __("Asia Pacific (Singapore)", 'gamb-wp-migrator'),
+            "ap-southeast-2" => __("Asia Pacific (Sydney)", 'gamb-wp-migrator'),
+            "ap-southeast-3" => __("Asia Pacific (Jakarta)", 'gamb-wp-migrator'),
+            "ca-central-1"   => __("Canada (Central)", 'gamb-wp-migrator'),
+            "cn-north-1"     => __("China (Beijing)", 'gamb-wp-migrator'),
+            "cn-northwest-1" => __("China (Ningxia)", 'gamb-wp-migrator'),
+            "eu-central-1"   => __("EU (Frankfurt)", 'gamb-wp-migrator'),
+            "eu-west-1"      => __("EU (Ireland)", 'gamb-wp-migrator'),
+            "eu-west-2"      => __("EU (London)", 'gamb-wp-migrator'),
+            "eu-west-3"      => __("EU (Paris)", 'gamb-wp-migrator'),
+            "eu-south-1"     => __("Europe (Milan)", 'gamb-wp-migrator'),
+            "eu-north-1"     => __("Europe (Stockholm)", 'gamb-wp-migrator'),
+            "me-south-1"     => __("Middle East (Bahrain)", 'gamb-wp-migrator'),
+            "sa-east-1"      => __("South America (Sao Paulo)", 'gamb-wp-migrator'),
         ];
     }
 
@@ -419,7 +419,7 @@ class AmazonS3Storage extends AbstractStorageEntity
     {
         parent::registerType();
 
-        add_action('gamb-duplica-wp_update_global_storage_settings', function (): void {
+        add_action('gamb-wp-migrator_update_global_storage_settings', function (): void {
             $dGlobal = DynamicGlobalEntity::getInstance();
 
             foreach (static::getDefaultSettings() as $key => $default) {
@@ -459,7 +459,7 @@ class AmazonS3Storage extends AbstractStorageEntity
      */
     public function getUploadChunkTimeout()
     {
-        $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+        $global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
         return (int) ($global->php_max_worker_time_in_sec <= 0 ? 0 :  $global->php_max_worker_time_in_sec * SECONDS_IN_MICROSECONDS);
     }
 

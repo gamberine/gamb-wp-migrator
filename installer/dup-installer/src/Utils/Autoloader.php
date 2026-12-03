@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package gamb-duplica-wp\Installer
+ * @package gamb-wp-migrator\Installer
  */
 
-namespace GambDuplicaWP\Installer\Utils;
+namespace GambWPMigrator\Installer\Utils;
 
 /**
  * Autoloader class
  */
 final class Autoloader
 {
-    const ROOT_NAMESPACE                 = 'GambDuplicaWP\\';
+    const ROOT_NAMESPACE                 = 'GambWPMigrator\\';
     const ROOT_INSTALLER_NAMESPACE       = self::ROOT_NAMESPACE . 'Installer\\';
     const ROOT_ADDON_INSTALLER_NAMESPACE = self::ROOT_INSTALLER_NAMESPACE . 'Addons\\';
     const ROOT_LIBS_NAMESPACE            = self::ROOT_NAMESPACE . 'Libs\\';
-    const ROOT_VENDOR                    = 'VendorGambDuplicaWP\\';
+    const ROOT_VENDOR                    = 'VendorGambWPMigrator\\';
     const VENDOR_PATH                    = DUPX_INIT . '/vendor-prefixed/';
 
     /**
@@ -95,7 +95,7 @@ final class Autoloader
     protected static function getAddonFile($class)
     {
         $matches = null;
-        if (preg_match('/^\\\\?GambDuplicaWP\\\\Installer\\\\Addons\\\\(.+?)\\\\(.+)$/', $class, $matches) !== 1) {
+        if (preg_match('/^\\\\?GambWPMigrator\\\\Installer\\\\Addons\\\\(.+?)\\\\(.+)$/', $class, $matches) !== 1) {
             return false;
         }
 
@@ -111,7 +111,7 @@ final class Autoloader
     }
 
     /**
-     * Return gamb-duplica-wp clases mapping
+     * Return gamb-wp-migrator clases mapping
      *
      * @return string[]
      */

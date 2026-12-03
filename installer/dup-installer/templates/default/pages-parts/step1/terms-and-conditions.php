@@ -12,7 +12,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
         <b>TERMS &amp; NOTICES</b> <br/><br/>
 
         <b>Disclaimer:</b>
-        The gamb-duplica-wp Pro software and installer should be used at your own risk. 
+        The gamb-wp-migrator Pro software and installer should be used at your own risk.
         Users should always back up or have backups of your database and files before running this installer.
         If you're not sure about how to use this tool then please enlist the guidance of a technical professional. 
         <u>Always</u> test this installer in a sandbox environment
@@ -52,7 +52,7 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
         <br/><br/>
 
         <b>License Overview</b><br/>
-        gamb-duplica-wp Pro is licensed under the GPL v3 https://www.gnu.org/licenses/gpl-3.0.en.html 
+        gamb-wp-migrator Pro is licensed under the GPL v3 https://www.gnu.org/licenses/gpl-3.0.en.html
         including the following disclaimers and limitation of liability.
         <br/><br/>
 

@@ -8,9 +8,9 @@
  * @package SC\DUPX
  */
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 

@@ -5,10 +5,10 @@
  *
  * @package Requests\Exceptions
  */
-namespace VendorGambDuplicaWP\WpOrg\Requests\Exception\Http;
+namespace VendorGambWPMigrator\WpOrg\Requests\Exception\Http;
 
-use VendorGambDuplicaWP\WpOrg\Requests\Exception\Http;
-use VendorGambDuplicaWP\WpOrg\Requests\Response;
+use VendorGambWPMigrator\WpOrg\Requests\Exception\Http;
+use VendorGambWPMigrator\WpOrg\Requests\Response;
 /**
  * Exception for unknown status responses
  *

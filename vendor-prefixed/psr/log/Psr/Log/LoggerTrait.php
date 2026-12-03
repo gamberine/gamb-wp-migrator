@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log;
+namespace VendorGambWPMigrator\Psr\Log;
 
 /**
  * This is a simple Logger trait that classes unable to extend AbstractLogger
@@ -128,7 +128,7 @@ trait LoggerTrait
      *
      * @return void
      *
-     * @throws \VendorGambDuplicaWP\Psr\Log\InvalidArgumentException
+     * @throws \VendorGambWPMigrator\Psr\Log\InvalidArgumentException
      */
     abstract public function log($level, $message, array $context = array());
 }

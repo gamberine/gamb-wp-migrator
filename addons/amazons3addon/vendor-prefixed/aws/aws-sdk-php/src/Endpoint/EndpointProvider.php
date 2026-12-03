@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint;
 
-use VendorGambDuplicaWP\Aws\Exception\UnresolvedEndpointException;
+use VendorGambWPMigrator\Aws\Exception\UnresolvedEndpointException;
 /**
  * Endpoint providers.
  *

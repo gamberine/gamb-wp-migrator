@@ -1,18 +1,18 @@
 <?php
 
 /**
- * These functions are performed before including any other gamb-duplica-wp file so
- * do not use any gamb-duplica-wp library or feature and use code compatible with PHP 5.2
+ * These functions are performed before including any other gamb-wp-migrator file so
+ * do not use any gamb-wp-migrator library or feature and use code compatible with PHP 5.2
  */
 
 defined('ABSPATH') || exit;
 // In the future it will be included on both PRO and LITE so you need to check if the define exists.
-if (!class_exists('GambDuplicaWPPhpVersionCheck')) {
+if (!class_exists('GambWPMigratorPhpVersionCheck')) {
 
     /**
      * PHP Version
      */
-    class GambDuplicaWPPhpVersionCheck // phpcs:ignore
+    class GambWPMigratorPhpVersionCheck // phpcs:ignore
     {
         /** @var string */
         protected static $minVer = '';
@@ -63,8 +63,8 @@ if (!class_exists('GambDuplicaWPPhpVersionCheck')) {
                     echo wp_kses(
                         sprintf(
                             __(
-                                'gamb-duplica-wp PRO: Action Required - <b>PHP Version Update Needed</b>, Your site is running PHP version %s.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator PRO: Action Required - <b>PHP Version Update Needed</b>, Your site is running PHP version %s.',
+                                'gamb-wp-migrator'
                             ),
                             esc_html($phpVersion)
                         ),
@@ -77,8 +77,8 @@ if (!class_exists('GambDuplicaWPPhpVersionCheck')) {
                     echo wp_kses(
                         sprintf(
                             __(
-                                'Starting from <b>gamb-duplica-wp PRO %1$s</b>, gamb-duplica-wp will require <b>PHP %2$s or higher</b> to receive new updates.',
-                                'gamb-duplica-wp'
+                                'Starting from <b>gamb-wp-migrator PRO %1$s</b>, gamb-wp-migrator will require <b>PHP %2$s or higher</b> to receive new updates.',
+                                'gamb-wp-migrator'
                             ),
                             '4.5.21',
                             esc_html(self::$minVer)
@@ -90,21 +90,21 @@ if (!class_exists('GambDuplicaWPPhpVersionCheck')) {
                     ?><br>
                     <?php
                     esc_html_e(
-                        'While your current version of gamb-duplica-wp will continue to work,
+                        'While your current version of gamb-wp-migrator will continue to work,
                         you\'ll need to upgrade your PHP version to receive future features, improvements, and security updates.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     ?><br>
                     <?php
                     esc_html_e(
                         'Please contact your hosting provider to upgrade your PHP version.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     ?>
                 </p>
                 <p>
-                    <a href="https://gamb-duplica-wp.com/knowledge-base/updating-your-php-version-in-wordpress/" target="_blank">
-                        <?php esc_html_e('Learn more about this change and how to upgrade', 'gamb-duplica-wp'); ?>
+                    <a href="https://gamb-wp-migrator.com/knowledge-base/updating-your-php-version-in-wordpress/" target="_blank">
+                        <?php esc_html_e('Learn more about this change and how to upgrade', 'gamb-wp-migrator'); ?>
                     </a>
                 </p>
             </div>

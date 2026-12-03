@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Addons\OneDriveAddon;
+namespace GambWPMigrator\Addons\OneDriveAddon;
 
-use GambDuplicaWP\Models\Storages\StoragePathInfo;
+use GambWPMigrator\Models\Storages\StoragePathInfo;
 
 class OneDriveStoragePathInfo extends StoragePathInfo
 {

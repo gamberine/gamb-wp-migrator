@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Package\Create\DupArchive;
+namespace GambWPMigrator\Package\Create\DupArchive;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveLoggerBase;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Libs\DupArchive\DupArchiveLoggerBase;
 
 /**
  * Dup archive logger
@@ -28,6 +28,6 @@ class Logger extends DupArchiveLoggerBase
     public function log($s, $flush = false, $callingFunctionOverride = null)
     {
         // rsr todo ignoring flush for now
-        GAMB_DUPLICA_WP_Log::trace($s, true, $callingFunctionOverride);
+        GAMB_WP_MIGRATOR_Log::trace($s, true, $callingFunctionOverride);
     }
 }

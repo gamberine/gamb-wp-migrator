@@ -1,47 +1,47 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Core;
+namespace GambWPMigrator\Core;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Schedule_Entity;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Upgrade\UpgradeFunctions;
-use GambDuplicaWP\Core\Upgrade\UpgradePlugin;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Models\MigrateData;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Package\Import\PackageImporter;
-use GambDuplicaWP\Package\PackageUtils;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Utils\CachesPurge\CachesPurge;
-use GambDuplicaWP\Utils\Email\EmailSummary;
-use GambDuplicaWP\Utils\UsageStatistics\CommStats;
-use GambDuplicaWP\Utils\UsageStatistics\PluginData;
-use GambDuplicaWP\Views\AdminNotices;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Schedule_Entity;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Upgrade\UpgradeFunctions;
+use GambWPMigrator\Core\Upgrade\UpgradePlugin;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Models\MigrateData;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Package\Import\PackageImporter;
+use GambWPMigrator\Package\PackageUtils;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Utils\CachesPurge\CachesPurge;
+use GambWPMigrator\Utils\Email\EmailSummary;
+use GambWPMigrator\Utils\UsageStatistics\CommStats;
+use GambWPMigrator\Utils\UsageStatistics\PluginData;
+use GambWPMigrator\Views\AdminNotices;
 use Error;
 use Exception;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 
 /**
  * After install migration class
  */
 class MigrationMng
 {
-    const HOOK_FIRST_LOGIN_AFTER_INSTALL = 'gamb-duplica-wp_pro_first_login_after_install';
-    const HOOK_BOTTOM_MIGRATION_MESSAGE  = 'gamb-duplica-wp_pro_bottom_migration_message';
-    const FIRST_LOGIN_OPTION             = 'gamb-duplica-wp_pro_first_login_after_install';
-    const MIGRATION_DATA_OPTION          = 'gamb-duplica-wp_pro_migration_data';
-    const CLEAN_INSTALL_REPORT_OPTION    = 'gamb-duplica-wp_pro_clean_install_report';
+    const HOOK_FIRST_LOGIN_AFTER_INSTALL = 'gamb-wp-migrator_pro_first_login_after_install';
+    const HOOK_BOTTOM_MIGRATION_MESSAGE  = 'gamb-wp-migrator_pro_bottom_migration_message';
+    const FIRST_LOGIN_OPTION             = 'gamb-wp-migrator_pro_first_login_after_install';
+    const MIGRATION_DATA_OPTION          = 'gamb-wp-migrator_pro_migration_data';
+    const CLEAN_INSTALL_REPORT_OPTION    = 'gamb-wp-migrator_pro_clean_install_report';
 
     /**
      * messages to be displayed in the successful migration box
@@ -247,7 +247,7 @@ class MigrationMng
             !$migrationData->restoreBackupMode &&
             !$isAddSiteOnMultisite
         ) {
-            GAMB_DUPLICA_WP_Global_Entity::getInstance()->updateAftreInstall();
+            GAMB_WP_MIGRATOR_Global_Entity::getInstance()->updateAftreInstall();
         }
 
         if (!$isAddSiteOnMultisite) {
@@ -338,10 +338,10 @@ class MigrationMng
         switch (self::getMigrationData()->safeMode) {
             case 1:
                 //safe_mode basic
-                return __('NOTICE: Safe mode (Basic) was enabled during install, be sure to re-enable all your plugins.', 'gamb-duplica-wp');
+                return __('NOTICE: Safe mode (Basic) was enabled during install, be sure to re-enable all your plugins.', 'gamb-wp-migrator');
             case 2:
                 //safe_mode advance
-                return __('NOTICE: Safe mode (Advanced) was enabled during install, be sure to re-enable all your plugins.', 'gamb-duplica-wp');
+                return __('NOTICE: Safe mode (Advanced) was enabled during install, be sure to re-enable all your plugins.', 'gamb-wp-migrator');
             case 0:
             default:
                 return '';
@@ -414,16 +414,16 @@ class MigrationMng
             $hash        = $matches[2];
             $matches     = null;
 
-            if (preg_match(GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN, $archiveName, $matches) !== 1) {
+            if (preg_match(GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN, $archiveName, $matches) !== 1) {
                 if (SnapIO::unlink($file)) {
                     self::$migrationCleanupReport['instFile'][] = "<div class='failure'>"
                         . "<i class='fa fa-check green'></i> "
-                        . sprintf(__('Installer file <b>%s</b> removed for security reasons', 'gamb-duplica-wp'), esc_html($fileName))
+                        . sprintf(__('Installer file <b>%s</b> removed for security reasons', 'gamb-wp-migrator'), esc_html($fileName))
                         . "</div>";
                 } else {
                     self::$migrationCleanupReport['instFile'][] = "<div class='success'>"
                         . '<i class="fa fa-exclamation-triangle red"></i> '
-                        . sprintf(__('Can\'t remove installer file <b>%s</b>, please remove it for security reasons', 'gamb-duplica-wp'), esc_html($fileName))
+                        . sprintf(__('Can\'t remove installer file <b>%s</b>, please remove it for security reasons', 'gamb-wp-migrator'), esc_html($fileName))
                         . '</div>';
                 }
                 continue;
@@ -434,13 +434,13 @@ class MigrationMng
                 if (SnapIO::rename($file, dirname($file) . '/' . $archiveHash . '_installer.php', true)) {
                     self::$migrationCleanupReport['instFile'][] = "<div class='failure'>"
                         . "<i class='fa fa-check green'></i> "
-                        . sprintf(__('Installer file <b>%s</b> renamed with HASH', 'gamb-duplica-wp'), esc_html($fileName))
+                        . sprintf(__('Installer file <b>%s</b> renamed with HASH', 'gamb-wp-migrator'), esc_html($fileName))
                         . "</div>";
                 } else {
                     self::$migrationCleanupReport['instFile'][] = "<div class='success'>"
                         . '<i class="fa fa-exclamation-triangle red"></i> '
                         . sprintf(
-                            __('Can\'t rename installer file <b>%s</b> with HASH, please remove it for security reasons', 'gamb-duplica-wp'),
+                            __('Can\'t rename installer file <b>%s</b> with HASH, please remove it for security reasons', 'gamb-wp-migrator'),
                             esc_html($fileName)
                         )
                         . '</div>';
@@ -458,9 +458,9 @@ class MigrationMng
      */
     public static function storeMigrationFiles(MigrateData $migrationData)
     {
-        wp_mkdir_p(GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER);
-        SnapIO::emptyDir(GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER);
-        SnapIO::createSilenceIndex(GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER);
+        wp_mkdir_p(GambWPMigrator_PRO_SSDIR_PATH_INSTALLER);
+        SnapIO::emptyDir(GambWPMigrator_PRO_SSDIR_PATH_INSTALLER);
+        SnapIO::createSilenceIndex(GambWPMigrator_PRO_SSDIR_PATH_INSTALLER);
 
         $filesToMove = [
             $migrationData->installerLog,
@@ -470,15 +470,15 @@ class MigrationMng
 
         foreach ($filesToMove as $path) {
             if (file_exists($path)) {
-                if (SnapIO::rcopy($path, GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER . '/' . basename($path))) {
+                if (SnapIO::rcopy($path, GambWPMigrator_PRO_SSDIR_PATH_INSTALLER . '/' . basename($path))) {
                     self::$migrationCleanupReport['stored'][] = "<div class='success'>"
                         . "<i class='fa fa-check'></i> "
-                        . __('Original files folder moved in installer backup directory', 'gamb-duplica-wp') . " - " . esc_html($path) .
+                        . __('Original files folder moved in installer backup directory', 'gamb-wp-migrator') . " - " . esc_html($path) .
                         "</div>";
                 } else {
                     self::$migrationCleanupReport['stored'][] = "<div class='success'>"
                         . '<i class="fa fa-exclamation-triangle"></i> '
-                        . sprintf(__('Can\'t move %1$s to %2$s', 'gamb-duplica-wp'), esc_html($path), GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER)
+                        . sprintf(__('Can\'t move %1$s to %2$s', 'gamb-wp-migrator'), esc_html($path), GambWPMigrator_PRO_SSDIR_PATH_INSTALLER)
                         . '</div>';
                 }
             }
@@ -496,16 +496,16 @@ class MigrationMng
             $filesToCheck = [];
         } else {
             $filesToCheck = [
-                $migrationData->installerLog       => __('Installer log', 'gamb-duplica-wp'),
-                $migrationData->installerBootLog   => __('Installer boot log', 'gamb-duplica-wp'),
-                $migrationData->origFileFolderPath => __('Original files folder', 'gamb-duplica-wp'),
+                $migrationData->installerLog       => __('Installer log', 'gamb-wp-migrator'),
+                $migrationData->installerBootLog   => __('Installer boot log', 'gamb-wp-migrator'),
+                $migrationData->origFileFolderPath => __('Original files folder', 'gamb-wp-migrator'),
             ];
         }
 
         $result = [];
 
         foreach ($filesToCheck as $path => $label) {
-            $storedPath = GambDuplicaWP_PRO_SSDIR_PATH_INSTALLER . '/' . basename($path);
+            $storedPath = GambWPMigrator_PRO_SSDIR_PATH_INSTALLER . '/' . basename($path);
             if (!file_exists($storedPath)) {
                 continue;
             }
@@ -567,7 +567,7 @@ class MigrationMng
         if (!empty($migrationData)) {
             if (
                 file_exists($migrationData->archivePath) &&
-                !GAMB_DUPLICA_WP_Archive::isBackupPathChild($migrationData->archivePath) &&
+                !GAMB_WP_MIGRATOR_Archive::isBackupPathChild($migrationData->archivePath) &&
                 !PackageImporter::isImportPath($migrationData->archivePath) &&
                 !RecoveryPackage::isRecoverPath($migrationData->archivePath) &&
                 !StoragesUtil::isLocalStorageChildPath($migrationData->archivePath)
@@ -577,7 +577,7 @@ class MigrationMng
             if (
                 file_exists($migrationData->installerPath) &&
                 self::isInstallerFile($migrationData->installerPath) &&
-                !GAMB_DUPLICA_WP_Archive::isBackupPathChild($migrationData->installerPath) &&
+                !GAMB_WP_MIGRATOR_Archive::isBackupPathChild($migrationData->installerPath) &&
                 !RecoveryPackage::isRecoverPath($migrationData->installerPath) &&
                 !StoragesUtil::isLocalStorageChildPath($migrationData->installerPath)
             ) {
@@ -594,12 +594,12 @@ class MigrationMng
         foreach ($foldersToChkeck as $folder) {
             $result = array_merge($result, SnapIO::regexGlob($folder, [
                 'regexFile'   => [
-                    GambDuplicaWP_PRO_ARCHIVE_REGEX_PATTERN,
-                    GambDuplicaWP_PRO_INSTALLER_REGEX_PATTERN,
-                    GambDuplicaWP_PRO_DUP_INSTALLER_BOOTLOG_REGEX_PATTERN,
-                    GambDuplicaWP_PRO_DUP_INSTALLER_OWRPARAM_REGEX_PATTERN,
+                    GambWPMigrator_PRO_ARCHIVE_REGEX_PATTERN,
+                    GambWPMigrator_PRO_INSTALLER_REGEX_PATTERN,
+                    GambWPMigrator_PRO_DUP_INSTALLER_BOOTLOG_REGEX_PATTERN,
+                    GambWPMigrator_PRO_DUP_INSTALLER_OWRPARAM_REGEX_PATTERN,
                 ],
-                'regexFolder' => [GambDuplicaWP_PRO_DUP_INSTALLER_FOLDER_REGEX_PATTERN],
+                'regexFolder' => [GambWPMigrator_PRO_DUP_INSTALLER_FOLDER_REGEX_PATTERN],
             ]));
         }
 
@@ -620,7 +620,7 @@ class MigrationMng
             return false;
         }
 
-        return strpos(implode("", $last5Lines), "gamb-duplica-wp_PRO_INSTALLER_EOF") !== false;
+        return strpos(implode("", $last5Lines), "gamb-wp-migrator_PRO_INSTALLER_EOF") !== false;
     }
 
     /**
@@ -667,7 +667,7 @@ class MigrationMng
      */
     public static function updateNextSchedules()
     {
-        $schedules = GAMB_DUPLICA_WP_Schedule_Entity::get_active();
+        $schedules = GAMB_WP_MIGRATOR_Schedule_Entity::get_active();
         foreach ($schedules as $schedule) {
             $schedule->updateNextRuntime();
         }

@@ -1,23 +1,23 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Utils\Logging\TraceLogMng;
+use GambWPMigrator\Utils\Logging\TraceLogMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$trace_log_enabled       = (bool) get_option('gamb-duplica-wp_pro_trace_log_enabled');
-$send_trace_to_error_log = (bool) get_option('gamb-duplica-wp_pro_send_trace_to_error_log');
+$trace_log_enabled       = (bool) get_option('gamb-wp-migrator_pro_trace_log_enabled');
+$send_trace_to_error_log = (bool) get_option('gamb-wp-migrator_pro_send_trace_to_error_log');
 
 if ($trace_log_enabled) {
     $logging_mode = ($send_trace_to_error_log) ?  'enhanced' : 'on';
@@ -29,38 +29,38 @@ if ($trace_log_enabled) {
 <div class="dup-accordion-wrapper display-separators close">
     <div class="accordion-header">
         <h3 class="title">
-            <?php esc_html_e('Debug', 'gamb-duplica-wp') ?>
+            <?php esc_html_e('Debug', 'gamb-wp-migrator') ?>
         </h3>
     </div>
     <div class="accordion-content">
         <label class="lbl-larger">
-            <?php esc_html_e('Trace Log', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Trace Log', 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <select
                 name="_logging_mode"
                 class="margin-0 width-medium">
                 <option value="off" <?php selected($logging_mode, 'off'); ?>>
-                    <?php esc_html_e('Off', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Off', 'gamb-wp-migrator'); ?>
                 </option>
                 <option value="on" <?php selected($logging_mode, 'on'); ?>>
-                    <?php esc_html_e('On', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('On', 'gamb-wp-migrator'); ?>
                 </option>
                 <option value="enhanced" <?php selected($logging_mode, 'enhanced'); ?>>
-                    <?php esc_html_e('On (Enhanced)', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('On (Enhanced)', 'gamb-wp-migrator'); ?>
                 </option>
             </select>
             <p class="description">
                 <?php
-                esc_html_e("Turning on log initially clears it out. The enhanced setting writes to both trace and PHP error logs.", 'gamb-duplica-wp');
+                esc_html_e("Turning on log initially clears it out. The enhanced setting writes to both trace and PHP error logs.", 'gamb-wp-migrator');
                 echo "<br/>";
-                esc_html_e("WARNING: Only turn on this setting when asked to by support as tracing will impact performance.", 'gamb-duplica-wp');
+                esc_html_e("WARNING: Only turn on this setting when asked to by support as tracing will impact performance.", 'gamb-wp-migrator');
                 ?>
             </p>
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e('Trace Log Max Size', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Trace Log Max Size', 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <?php
@@ -75,8 +75,8 @@ if ($trace_log_enabled) {
                 name="trace_max_size"
                 id="trace_max_size"
                 value="<?php echo (int) $maxSizeMB; ?>">
-            <span>&nbsp;<?php esc_html_e('MB', 'gamb-duplica-wp'); ?></span>
-            <div id="trace_max_size_error_container" class="gamb-duplica-wp-error-container"></div>
+            <span>&nbsp;<?php esc_html_e('MB', 'gamb-wp-migrator'); ?></span>
+            <div id="trace_max_size_error_container" class="gamb-wp-migrator-error-container"></div>
             <p class="description">
                 <?php
                 wp_kses(
@@ -87,7 +87,7 @@ if ($trace_log_enabled) {
                         Setting this to 0 means unlimited size (logs will never be automatically deleted). <br/>
                         <b>Caution:</b> leaving trace logging enabled with unlimited size for extended periods can consume 
                         significant disk space and require manual cleanup.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
                     [
                         'br' => [],
@@ -98,15 +98,15 @@ if ($trace_log_enabled) {
         </div>
 
         <label class="lbl-larger">
-            <?php esc_html_e('Download Trace Log', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Download Trace Log', 'gamb-wp-migrator'); ?>
         </label>
         <div class="margin-bottom-1">
             <button
                 class="button secondary hollow small margin-0"
-                <?php disabled(GAMB_DUPLICA_WP_Log::traceFileExists(), false); ?>
+                <?php disabled(GAMB_WP_MIGRATOR_Log::traceFileExists(), false); ?>
                 onclick="DupPro.Pack.DownloadTraceLog(); return false">
                 <i class="fa fa-download"></i>
-                <?php echo esc_html__('Trace Log', 'gamb-duplica-wp') . ' (' . esc_html(GAMB_DUPLICA_WP_Log::getTraceStatus()) . ')'; ?>
+                <?php echo esc_html__('Trace Log', 'gamb-wp-migrator') . ' (' . esc_html(GAMB_WP_MIGRATOR_Log::getTraceStatus()) . ')'; ?>
             </button>
         </div>
     </div>

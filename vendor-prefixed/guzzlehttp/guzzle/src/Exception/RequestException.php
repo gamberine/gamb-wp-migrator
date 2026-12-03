@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\GuzzleHttp\Exception;
+namespace VendorGambWPMigrator\GuzzleHttp\Exception;
 
-use VendorGambDuplicaWP\GuzzleHttp\BodySummarizer;
-use VendorGambDuplicaWP\GuzzleHttp\BodySummarizerInterface;
-use VendorGambDuplicaWP\Psr\Http\Client\RequestExceptionInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\GuzzleHttp\BodySummarizer;
+use VendorGambWPMigrator\GuzzleHttp\BodySummarizerInterface;
+use VendorGambWPMigrator\Psr\Http\Client\RequestExceptionInterface;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
 /**
  * HTTP Request exception
  */
@@ -65,7 +65,7 @@ class RequestException extends TransferException implements RequestExceptionInte
             $label = 'Unsuccessful request';
             $className = __CLASS__;
         }
-        $uri = \VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils::redactUserInfo($request->getUri());
+        $uri = \VendorGambWPMigrator\GuzzleHttp\Psr7\Utils::redactUserInfo($request->getUri());
         // Client Error: `GET /` resulted in a `404 Not Found` response:
         // <html> ... (truncated)
         $message = \sprintf('%s: `%s %s` resulted in a `%s %s` response', $label, $request->getMethod(), $uri->__toString(), $response->getStatusCode(), $response->getReasonPhrase());

@@ -26,14 +26,14 @@
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  * @link      http://phpseclib.sourceforge.net
  */
-namespace VendorGambDuplicaWP\phpseclib3\Crypt;
+namespace VendorGambWPMigrator\phpseclib3\Crypt;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\Common\AsymmetricKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA\Parameters;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA\PrivateKey;
-use VendorGambDuplicaWP\phpseclib3\Crypt\DSA\PublicKey;
-use VendorGambDuplicaWP\phpseclib3\Exception\InsufficientSetupException;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Crypt\Common\AsymmetricKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA\Parameters;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA\PrivateKey;
+use VendorGambWPMigrator\phpseclib3\Crypt\DSA\PublicKey;
+use VendorGambWPMigrator\phpseclib3\Exception\InsufficientSetupException;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
 /**
  * Pure-PHP FIPS 186-4 compliant implementation of DSA.
  *

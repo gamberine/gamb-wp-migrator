@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Token;
+namespace VendorGambWPMigrator\Aws\Token;
 
-use VendorGambDuplicaWP\Aws\Exception\TokenException;
-use VendorGambDuplicaWP\Aws\SSOOIDC\SSOOIDCClient;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Aws\Exception\TokenException;
+use VendorGambWPMigrator\Aws\SSOOIDC\SSOOIDCClient;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
 /**
  * Token that comes from the SSO provider
  */

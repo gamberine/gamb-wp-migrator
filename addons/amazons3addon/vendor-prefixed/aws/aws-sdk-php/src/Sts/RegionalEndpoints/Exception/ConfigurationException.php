@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints\Exception;
+namespace VendorGambWPMigrator\Aws\Sts\RegionalEndpoints\Exception;
 
-use VendorGambDuplicaWP\Aws\HasMonitoringEventsTrait;
-use VendorGambDuplicaWP\Aws\MonitoringEventsInterface;
+use VendorGambWPMigrator\Aws\HasMonitoringEventsTrait;
+use VendorGambWPMigrator\Aws\MonitoringEventsInterface;
 /**
  * Represents an error interacting with configuration for sts regional endpoints
  */

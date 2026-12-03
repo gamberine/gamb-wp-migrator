@@ -1,22 +1,22 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp/Installer
+ * @package   gamb-wp-migrator/Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\Database;
+namespace GambWPMigrator\Installer\Core\Deploy\Database;
 
-use GambDuplicaWP\Installer\Core\Deploy\Multisite;
-use GambDuplicaWP\Installer\Core\Params\Models\SiteOwrMap;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\Deploy\Multisite;
+use GambWPMigrator\Installer\Core\Params\Models\SiteOwrMap;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use DUPX_ArchiveConfig;
 use DUPX_DB_Tables;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Utils\ReplaceEngine\ReplaceItem;
-use GambDuplicaWP\Installer\Utils\ReplaceEngine\ReplaceMng;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Utils\ReplaceEngine\ReplaceItem;
+use GambWPMigrator\Installer\Utils\ReplaceEngine\ReplaceMng;
 use DUPX_U;
 use DUPX_UpdateEngine;
 use Exception;

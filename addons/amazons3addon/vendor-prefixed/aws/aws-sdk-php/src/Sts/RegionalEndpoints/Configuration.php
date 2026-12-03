@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints;
+namespace VendorGambWPMigrator\Aws\Sts\RegionalEndpoints;
 
 class Configuration implements ConfigurationInterface
 {

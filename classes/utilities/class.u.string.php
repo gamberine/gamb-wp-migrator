@@ -14,7 +14,7 @@ defined("ABSPATH") or die("");
  * @license    https://opensource.org/licenses/GPL-3.0 GNU Public License
  * @since      3.0.0
  */
-class GAMB_DUPLICA_WP_STR
+class GAMB_WP_MIGRATOR_STR
 {
     /**
      * Append the value to the string if it doesn't already exist
@@ -74,7 +74,7 @@ class GAMB_DUPLICA_WP_STR
      */
     public static function boolToString($b)
     {
-        return ($b ? __('True', 'gamb-duplica-wp') : __('False', 'gamb-duplica-wp'));
+        return ($b ? __('True', 'gamb-wp-migrator') : __('False', 'gamb-wp-migrator'));
     }
 
     /**

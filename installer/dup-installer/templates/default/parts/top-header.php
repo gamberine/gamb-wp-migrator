@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Hooks\HooksMng;
+use GambWPMigrator\Installer\Core\Hooks\HooksMng;
 
 /**
  * Variables
@@ -26,7 +26,7 @@ $archiveConfig = DUPX_ArchiveConfig::getInstance();
                     echo $archiveConfig->brand['logo'];
                 } else {
                     ?>
-                    <i class="fa fa-bolt fa-sm"></i> <?php echo HooksMng::getInstance()->applyFilters('dupx_main_header', 'gamb-duplica-wp PRO'); ?>
+                    <i class="fa fa-bolt fa-sm"></i> <?php echo HooksMng::getInstance()->applyFilters('dupx_main_header', 'gamb-wp-migrator PRO'); ?>
                     <?php
                 }
                 ?>

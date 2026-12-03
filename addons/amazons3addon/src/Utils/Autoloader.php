@@ -3,17 +3,17 @@
 /**
  * Auloader calsses
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
- namespace GambDuplicaWP\Addons\AmazonS3Addon\Utils;
+ namespace GambWPMigrator\Addons\AmazonS3Addon\Utils;
 
-use GambDuplicaWP\Addons\AmazonS3Addon\AmazonS3Addon;
-use GambDuplicaWP\Utils\AbstractAutoloader;
+use GambWPMigrator\Addons\AmazonS3Addon\AmazonS3Addon;
+use GambWPMigrator\Utils\AbstractAutoloader;
 
 /**
- * Autoloader calss, dont user gamb-duplica-wp library here
+ * Autoloader calss, dont user gamb-wp-migrator library here
  */
 final class Autoloader extends AbstractAutoloader
 {

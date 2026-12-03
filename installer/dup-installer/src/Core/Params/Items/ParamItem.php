@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Items;
+namespace GambWPMigrator\Installer\Core\Params\Items;
 
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Utils\Log\Log;
 
 /**
  * this class describes the value of a parameter.

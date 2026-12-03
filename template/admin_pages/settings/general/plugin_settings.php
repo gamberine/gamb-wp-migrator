@@ -1,39 +1,39 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
-$global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
+$global = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
 
 ?>
 
 <h3 class="title">
-    <?php esc_html_e("Plugin", 'gamb-duplica-wp') ?>
+    <?php esc_html_e("Plugin", 'gamb-wp-migrator') ?>
 </h3>
 <hr size="1" />
 
 <label class="lbl-larger">
-    <?php esc_html_e("Version", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Version", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
-    <?php echo esc_html(GambDuplicaWP_PRO_VERSION); ?>
+    <?php echo esc_html(GambWPMigrator_PRO_VERSION); ?>
 </div>
 
 <label class="lbl-larger">
-    <?php esc_html_e("Uninstall", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Uninstall", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input
@@ -44,7 +44,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
         class="margin-0"
         <?php checked($global->uninstall_settings); ?>
     >
-    <label for="uninstall_settings"><?php esc_html_e("Delete plugin settings", 'gamb-duplica-wp'); ?> </label><br />
+    <label for="uninstall_settings"><?php esc_html_e("Delete plugin settings", 'gamb-wp-migrator'); ?> </label><br />
 
     <input
         type="checkbox"
@@ -54,11 +54,11 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
         class="margin-0"
         <?php checked($global->uninstall_packages); ?>
     >
-    <label for="uninstall_packages"><?php esc_html_e("Delete entire storage directory", 'gamb-duplica-wp'); ?></label><br />
+    <label for="uninstall_packages"><?php esc_html_e("Delete entire storage directory", 'gamb-wp-migrator'); ?></label><br />
 </div>
 
 <label class="lbl-larger">
-    <?php esc_html_e("Encrypt Settings", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Encrypt Settings", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input
@@ -69,29 +69,29 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
         class="margin-0"
         <?php checked($global->isEncryptionEnabled()); ?>
     >
-    <label for="crypt"><?php esc_html_e("Enable settings encryption", 'gamb-duplica-wp'); ?> </label><br />
+    <label for="crypt"><?php esc_html_e("Enable settings encryption", 'gamb-wp-migrator'); ?> </label><br />
     <p class="description">
         <?php if (CryptBlowfish::isEncryptAvailable()) { ?>
             <?php esc_html_e(
                 "When this option is enabled, all sensitive data (such as passwords, storage data, and license data) 
                 will be saved encrypted in the database. Disable this option only in case of problems in saving data.",
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ); ?>
         <?php } else { ?>
             <span class="maroon">
-                <?php esc_html_e('Encryption is not available on this server.', 'gamb-duplica-wp'); ?>
+                <?php esc_html_e('Encryption is not available on this server.', 'gamb-wp-migrator'); ?>
             </span>
         <?php } ?>
     </p>
 </div>
 
 <label class="lbl-larger">
-    <?php esc_html_e("Usage statistics", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Usage statistics", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
-    <?php if (GambDuplicaWP_USTATS_DISALLOW) {  // @phpstan-ignore-line ?>
+    <?php if (GambWPMigrator_USTATS_DISALLOW) {  // @phpstan-ignore-line ?>
         <span class="maroon">
-            <?php esc_html_e('Usage statistics are hardcoded disallowed.', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Usage statistics are hardcoded disallowed.', 'gamb-wp-migrator'); ?>
         </span>
     <?php } else { ?>
         <input
@@ -102,10 +102,10 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
             class="margin-0"
             <?php checked($global->getUsageTracking()); ?>
         >
-        <label for="usage_tracking"><?php esc_html_e("Enable usage tracking", 'gamb-duplica-wp'); ?> </label>
+        <label for="usage_tracking"><?php esc_html_e("Enable usage tracking", 'gamb-wp-migrator'); ?> </label>
         <i 
             class="fa-solid fa-question-circle fa-sm dark-gray-color" 
-            data-tooltip-title="<?php esc_attr_e("Usage Tracking", 'gamb-duplica-wp'); ?>" 
+            data-tooltip-title="<?php esc_attr_e("Usage Tracking", 'gamb-wp-migrator'); ?>"
             data-tooltip="<?php echo esc_attr($tplMng->render('admin_pages/settings/general/usage_tracking_tooltip', [], false)); ?>"
             data-tooltip-width="600"
         >
@@ -114,7 +114,7 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
 </div>
 
 <label class="lbl-larger">
-    <?php esc_html_e("Hide Announcements", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Hide Announcements", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input
@@ -126,6 +126,6 @@ $global = GAMB_DUPLICA_WP_Global_Entity::getInstance();
         <?php checked(!$global->isAmNoticesEnabled()); ?>
     >
     <label for="dup_am_notices">
-        <?php esc_html_e("Check this option to hide plugin announcements and update details.", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Check this option to hide plugin announcements and update details.", 'gamb-wp-migrator'); ?>
     </label>
 </div>

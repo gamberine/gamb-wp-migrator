@@ -1,22 +1,22 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\StoragePageController;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Controllers\StoragePageController;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var AbstractStorageEntity $storage
  */
@@ -61,11 +61,11 @@ if (!$packageExists) {
             <?php echo esc_html($storage->getName()); ?>
             <i>
             <?php if ($failed) { ?>
-                (<?php esc_html_e('failed', 'gamb-duplica-wp'); ?>)
+                (<?php esc_html_e('failed', 'gamb-wp-migrator'); ?>)
             <?php } elseif ($cancelled) { ?>
-                (<?php esc_html_e('cancelled', 'gamb-duplica-wp'); ?>)
+                (<?php esc_html_e('cancelled', 'gamb-wp-migrator'); ?>)
             <?php } elseif (!$packageExists) { ?>
-                (<?php esc_html_e('backup not found', 'gamb-duplica-wp'); ?>)
+                (<?php esc_html_e('backup not found', 'gamb-wp-migrator'); ?>)
             <?php } ?>
             </i>
         </span>
@@ -85,7 +85,7 @@ if (!$packageExists) {
     </div>
     <div class="dup-dlg-store-test">
         <a href="<?php echo esc_url(StoragePageController::getEditUrl($storage)); ?>" target='_blank'>
-            [ <?php esc_html_e('Test Storage', 'gamb-duplica-wp'); ?> ]
+            [ <?php esc_html_e('Test Storage', 'gamb-wp-migrator'); ?> ]
         </a>
     </div>
 </div>

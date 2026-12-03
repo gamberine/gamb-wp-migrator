@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -34,14 +34,14 @@ if (
 <div class="dup-pro-import-header" >
     <h2 class="title">
         <b>
-            <?php printf(esc_html__("Step %s of 2: Confirmation", 'gamb-duplica-wp'), '<span class="red">2</span>'); ?>
+            <?php printf(esc_html__("Step %s of 2: Confirmation", 'gamb-wp-migrator'), '<span class="red">2</span>'); ?>
         </b>
     </h2>
 </div>
 <div class="dup-pro-recovery-details-max-width-wrapper" >
     <div class="dup-pro-import-box closable opened" >
         <div class="box-title" >
-            <?php esc_html_e('Disaster Recovery', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Disaster Recovery', 'gamb-wp-migrator'); ?>
             <div class="badge <?php echo esc_attr($badgeClass); ?> margin-right-1">
                 <?php echo esc_html($badgeLabel); ?>
             </div>
@@ -69,7 +69,7 @@ if (
                     'The Recovery Point is not mandatory to perform an import. 
                     However, it can assist in restoring this site if there is a problem during install. 
                     If you have no need to recover this site then you can continue without creating the Recovery Point.',
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 );
                 ?>
             </div>
@@ -79,12 +79,12 @@ if (
 
     <div class="dup-pro-import-box closable opened" >
         <div class="box-title" >
-            <?php esc_html_e('System Overview', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('System Overview', 'gamb-wp-migrator'); ?>
         </div>
         <div class="box-content">
             <div id="dup-pro-recovery-details-overview" >
                 <div>
-                    <?php esc_html_e("This site currently contains", 'gamb-duplica-wp'); ?>:
+                    <?php esc_html_e("This site currently contains", 'gamb-wp-migrator'); ?>:
                 </div>
 
                 <table class="margin-left-2" >
@@ -96,12 +96,12 @@ if (
                     <?php } ?>
                 </table>
                 <p>
-                    <?php esc_html_e("This process will:", 'gamb-duplica-wp') ?>
+                    <?php esc_html_e("This process will:", 'gamb-wp-migrator') ?>
                 </p>
                 <ul>
                     <li>
                         <i class="far fa-check-circle"></i>&nbsp;
-                        <?php esc_html_e("Launch the interactive installer wizard to install this new Backup.", 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e("Launch the interactive installer wizard to install this new Backup.", 'gamb-wp-migrator'); ?>
                     </li>
                 </ul>
             </div>
@@ -112,7 +112,7 @@ if (
         <input 
             id="dup-pro-import-launch-installer-cancel" 
             type="button" class="button secondary hollow small recovery-reset" 
-            value="<?php esc_attr_e('Cancel', 'gamb-duplica-wp'); ?>"
+            value="<?php esc_attr_e('Cancel', 'gamb-wp-migrator'); ?>"
         >&nbsp;
         <button 
             id="dup-pro-import-launch-installer-confirm" 
@@ -120,7 +120,7 @@ if (
             class="button primary small" 
             onclick="DupPro.ImportManager.confirmLaunchInstaller();"
         >
-            <i class="fa fa-bolt fa-sm"></i> <?php esc_html_e('Launch Installer', 'gamb-duplica-wp'); ?>
+            <i class="fa fa-bolt fa-sm"></i> <?php esc_html_e('Launch Installer', 'gamb-wp-migrator'); ?>
         </button>
     </div>
 </div>

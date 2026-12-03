@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Utils\OAuth;
+namespace GambWPMigrator\Utils\OAuth;
 
-use GAMB_DUPLICA_WP_Log;
+use GAMB_WP_MIGRATOR_Log;
 
 /**
  * This class represents an OAuth2 token.
@@ -105,13 +105,13 @@ class TokenEntity
             try {
                 (new TokenService($this->storage_type))->refreshToken($this);
             } catch (\Exception $e) {
-                GAMB_DUPLICA_WP_Log::infoTrace("Could not refresh token: " . $e->getMessage());
+                GAMB_WP_MIGRATOR_Log::infoTrace("Could not refresh token: " . $e->getMessage());
                 return false;
             }
         }
 
         if (!$this->isValid()) {
-            GAMB_DUPLICA_WP_Log::trace("Could not refresh token", wp_json_encode($this));
+            GAMB_WP_MIGRATOR_Log::trace("Could not refresh token", wp_json_encode($this));
             return false;
         }
         return true;

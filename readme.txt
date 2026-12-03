@@ -1,4 +1,4 @@
-=== Gamb Duplica WP ===
+=== Gamb WP Migrator ===
 Contributors: gamberine
 Tags: backup, migration, zip, database
 Requires at least: 5.3
@@ -29,7 +29,7 @@ Confira o SHA-256 do pacote, instale e homologue em ambiente isolado.
 Gere uma cópia, aguarde a conclusão e ensaie a recuperação antes de uso operacional.
 Proteja o diretório de backups contra acesso HTTP direto. Não publique pacotes reais.
 
-Diretório padrão: wp-content/gamb-duplica-wp-backups.
+Diretório padrão: wp-content/gamb-wp-migrator-backups.
 Pacotes anteriores em backups-dup-pro não são migrados nem excluídos automaticamente.
 Downloads assinados exigem reserva de seus tokens. A telemetria está desabilitada.
 
@@ -48,4 +48,4 @@ Base histórica não operacional, com credencial removida antes da importação 
 
 == Documentação ==
 
-https://github.com/gamberine/gamb-duplica-wp
+https://github.com/gamberine/gamb-wp-migrator

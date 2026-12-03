@@ -3,18 +3,18 @@
 /**
  * License class
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  */
 
-namespace GambDuplicaWP\Installer\Addons\ProBase;
+namespace GambWPMigrator\Installer\Addons\ProBase;
 
-use GambDuplicaWP\Installer\Core\Params\Descriptors\DescriptorInterface;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\Descriptors\DescriptorInterface;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 use DUPX_U;
 
 class AdvancedParams implements DescriptorInterface
@@ -22,7 +22,7 @@ class AdvancedParams implements DescriptorInterface
     /**
      * Init advanced params
      *
-     * @param \gamb-duplica-wp\Installer\Core\Params\Items\ParamItem[] $params params list
+     * @param \gamb-wp-migrator\Installer\Core\Params\Items\ParamItem[] $params params list
      *
      * @return void
      */
@@ -45,7 +45,7 @@ class AdvancedParams implements DescriptorInterface
     /**
      * Update params after overwrite
      *
-     * @param \gamb-duplica-wp\Installer\Core\Params\Items\ParamItem[] $params params list
+     * @param \gamb-wp-migrator\Installer\Core\Params\Items\ParamItem[] $params params list
      *
      * @return void
      */

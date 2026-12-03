@@ -1,20 +1,20 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Controllers\RecoveryController;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
-use GambDuplicaWP\Views\ViewHelper;
+use GambWPMigrator\Controllers\RecoveryController;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Views\ViewHelper;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $blur
  */
@@ -27,20 +27,20 @@ $recoverablePackages = RecoveryPackage::getRecoverablesPackages();
 
 ?>
 <h2 class="margin-bottom-0">
-    <?php ViewHelper::disasterIcon(); ?>&nbsp;<?php esc_html_e("Disaster Recovery", 'gamb-duplica-wp'); ?>
+    <?php ViewHelper::disasterIcon(); ?>&nbsp;<?php esc_html_e("Disaster Recovery", 'gamb-wp-migrator'); ?>
 </h2>
 <hr/>
 
 <p class="margin-bottom-1">
-    <?php esc_html_e("Quickly restore this site to a specific Backup in time.", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Quickly restore this site to a specific Backup in time.", 'gamb-wp-migrator'); ?>
     <span class="link-style dup-global-help">
-        <?php esc_html_e("Need more help?", 'gamb-duplica-wp'); ?>
+        <?php esc_html_e("Need more help?", 'gamb-wp-migrator'); ?>
     </span>
 </p>
 <div class="dup-pro-recovery-details-max-width-wrapper <?php echo ($blur ? 'dup-mock-blur' : ''); ?>" >
     <?php if (RecoveryController::isDisallow()) { ?>
         <p>
-            <?php esc_html_e("The import function is disabled", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("The import function is disabled", 'gamb-wp-migrator'); ?>
         </p>
         <?php
         return;

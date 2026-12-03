@@ -5,11 +5,11 @@ defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 /**
  * @copyright 2016 Snap Creek LLC
  */
-class GAMB_DUPLICA_WP_Constants
+class GAMB_WP_MIGRATOR_Constants
 {
-    const PLUGIN_SLUG                              = 'gamb-duplica-wp';
+    const PLUGIN_SLUG                              = 'gamb-wp-migrator';
     const DAYS_TO_RETAIN_DUMP_FILES                = 1;
-    const ZIPPED_LOG_FILENAME                      = 'gamb-duplica-wp_pro_log.zip';
+    const ZIPPED_LOG_FILENAME                      = 'gamb-wp-migrator_pro_log.zip';
     const TEMP_CLEANUP_SECONDS                     = 900;   // 15 min = How many seconds to keep temp files around when delete is requested
     const IMPORTS_CLEANUP_SECS                     = 86400; // 24 hours - how old files in import directory can be before getting cleane up
     const MAX_BUILD_RETRIES                        = 15; // Max number of tries doing the same part of the Backup before auto cancelling
@@ -19,7 +19,7 @@ class GAMB_DUPLICA_WP_Constants
     const DEFAULT_MAX_WORKER_TIME                  = 20;
     const DEFAULT_ZIP_ARCHIVE_CHUNK                = 32;
     const ORPAHN_CLEANUP_DELAY_MAX_PACKAGE_RUNTIME = 60;
-    const TRANSLATIONS_API_URL                     = 'https://translations.gamb-duplica-wp.com/packages/gamb-duplica-wp/packages.json';
+    const TRANSLATIONS_API_URL                     = 'https://translations.gamb-wp-migrator.com/packages/gamb-wp-migrator/packages.json';
 
     // SQL CONSTANTS
     const PHP_DUMP_READ_PAGE_SIZE         = 500;

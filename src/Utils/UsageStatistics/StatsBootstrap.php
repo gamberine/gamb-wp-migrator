@@ -1,19 +1,19 @@
 <?php
 
-namespace GambDuplicaWP\Utils\UsageStatistics;
+namespace GambWPMigrator\Utils\UsageStatistics;
 
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GambDuplicaWP\Package\Create\BuildComponents;
-use GambDuplicaWP\Utils\CronUtils;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GambWPMigrator\Package\Create\BuildComponents;
+use GambWPMigrator\Utils\CronUtils;
 
 /**
  * StatsBootstrap
  */
 class StatsBootstrap
 {
-    const USAGE_TRACKING_CRON_HOOK = 'gamb-duplica-wp_usage_tracking_cron';
+    const USAGE_TRACKING_CRON_HOOK = 'gamb-wp-migrator_usage_tracking_cron';
 
     /**
      * Init WordPress hooks
@@ -22,12 +22,12 @@ class StatsBootstrap
      */
     public static function init()
     {
-        add_action('gamb-duplica-wp_pro_after_activation', [self::class, 'activationAction']);
-        add_action('gamb-duplica-wp_pro_after_deactivation', [self::class, 'deactivationAction']);
-        add_action('gamb-duplica-wp_pro_package_transfer_completed', [self::class, 'addPackageBuild']);
-        add_action('gamb-duplica-wp_pro_build_fail', [self::class, 'addPackageBuild']);
-        add_action('gamb-duplica-wp_after_scan_report', [self::class, 'addSiteSizes'], 10, 2);
-        add_action('gamb-duplica-wp_usage_tracking_cron', [self::class, 'sendPluginStatCron']);
+        add_action('gamb-wp-migrator_pro_after_activation', [self::class, 'activationAction']);
+        add_action('gamb-wp-migrator_pro_after_deactivation', [self::class, 'deactivationAction']);
+        add_action('gamb-wp-migrator_pro_package_transfer_completed', [self::class, 'addPackageBuild']);
+        add_action('gamb-wp-migrator_pro_build_fail', [self::class, 'addPackageBuild']);
+        add_action('gamb-wp-migrator_after_scan_report', [self::class, 'addSiteSizes'], 10, 2);
+        add_action('gamb-wp-migrator_usage_tracking_cron', [self::class, 'sendPluginStatCron']);
     }
 
     /**
@@ -71,11 +71,11 @@ class StatsBootstrap
      * Add Backup build,
      * don't use PluginData::getInstance()->addPackageBuild() directly in hook to avoid useless init
      *
-     * @param GAMB_DUPLICA_WP_Package $package Backup
+     * @param GAMB_WP_MIGRATOR_Package $package Backup
      *
      * @return void
      */
-    public static function addPackageBuild(GAMB_DUPLICA_WP_Package $package)
+    public static function addPackageBuild(GAMB_WP_MIGRATOR_Package $package)
     {
         PluginData::getInstance()->addPackageBuild($package);
     }
@@ -83,12 +83,12 @@ class StatsBootstrap
     /**
      * Add site size statistics
      *
-     * @param GAMB_DUPLICA_WP_Package      $package Backup
+     * @param GAMB_WP_MIGRATOR_Package      $package Backup
      * @param array<string, mixed> $report  Scan report
      *
      * @return void
      */
-    public static function addSiteSizes(GAMB_DUPLICA_WP_Package $package, $report)
+    public static function addSiteSizes(GAMB_WP_MIGRATOR_Package $package, $report)
     {
         $minComponents = [
             BuildComponents::COMP_DB,
@@ -119,11 +119,11 @@ class StatsBootstrap
      */
     public static function isTrackingAllowed()
     {
-        if (GambDuplicaWP_USTATS_DISALLOW) { // @phpstan-ignore-line
+        if (GambWPMigrator_USTATS_DISALLOW) { // @phpstan-ignore-line
             return false;
         }
 
-        return GAMB_DUPLICA_WP_Global_Entity::getInstance()->getUsageTracking();
+        return GAMB_WP_MIGRATOR_Global_Entity::getInstance()->getUsageTracking();
     }
 
     /**
@@ -137,7 +137,7 @@ class StatsBootstrap
             return;
         }
 
-        GAMB_DUPLICA_WP_Log::trace("CRON: Sending plugin statistics");
+        GAMB_WP_MIGRATOR_Log::trace("CRON: Sending plugin statistics");
         CommStats::pluginSend();
     }
 }

@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\GDriveAddon\Models\GDriveStorage;
+use GambWPMigrator\Addons\GDriveAddon\Models\GDriveStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var GDriveStorage $storage
  */
@@ -24,7 +24,7 @@ $storage = $tplData["storage"];
 $storageFolder = $tplData["storageFolder"];
 /** @var int */
 $maxPackages =  $tplData["maxPackages"];
-/** @var \Vendorgamb-duplica-wp\Google\Service\Drive\User $userInfo */
+/** @var \Vendorgamb-wp-migrator\Google\Service\Drive\User $userInfo */
 $userInfo = $tplData["userInfo"];
 /** @var string */
 $quotaString = $tplData["quotaString"];
@@ -32,7 +32,7 @@ $quotaString = $tplData["quotaString"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr>
-    <th scope="row"><label for=""><?php esc_html_e("Authorization", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for=""><?php esc_html_e("Authorization", 'gamb-wp-migrator'); ?></label></th>
     <td>
     <?php if (!$storage->isAuthorized()) : ?>
             <div class='gdrive-authorization-state' id="gdrive-state-unauthorized">
@@ -44,16 +44,16 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                         class="button secondary hollow"
                         onclick="DupPro.Storage.GDrive.GoogleGetAuthUrl();"
                     >
-                        <i class="fa fa-plug"></i> <?php esc_html_e('Connect to Google Drive', 'gamb-duplica-wp'); ?>
+                        <i class="fa fa-plug"></i> <?php esc_html_e('Connect to Google Drive', 'gamb-wp-migrator'); ?>
                         <img
-                            src="<?php echo esc_url(GambDuplicaWP_PRO_IMG_URL . '/google-drive.svg'); ?>"
+                            src="<?php echo esc_url(GambWPMigrator_PRO_IMG_URL . '/google-drive.svg'); ?>"
                             style='vertical-align: middle; margin:-2px 0 0 3px; height:18px; width:18px'
                         />
                     </button>
                 </div>
                 <div class="authorization-state" id="dpro-gdrive-connect-progress">
                     <div style="padding:10px">
-                        <i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Getting Google Drive Request Token...', 'gamb-duplica-wp'); ?>
+                        <i class="fas fa-circle-notch fa-spin"></i> <?php esc_html_e('Getting Google Drive Request Token...', 'gamb-wp-migrator'); ?>
                     </div>
                 </div>
 
@@ -61,21 +61,21 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 <div id="dpro-gdrive-steps">
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e('Step 1:', 'gamb-duplica-wp'); ?></b>&nbsp;
+                            <b><?php esc_html_e('Step 1:', 'gamb-wp-migrator'); ?></b>&nbsp;
                             <?php
                             esc_html_e(
-                                "gamb-duplica-wp needs to authorize Google Drive. Make sure to allow all required permissions.",
-                                'gamb-duplica-wp'
+                                "gamb-wp-migrator needs to authorize Google Drive. Make sure to allow all required permissions.",
+                                'gamb-wp-migrator'
                             ); ?>
                         </p>
                         <div class="auth-code-popup-note">
                             <?php esc_html_e(
                                 'Note: Clicking the button below will open a new tab/window. Please be sure your browser does not block popups.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ); ?>
                             <?php esc_html_e(
                                 'If a new tab/window does not open check your browsers address bar to allow popups from this URL.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ); ?>
                         </div>
                         <button 
@@ -83,29 +83,29 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                              class="button secondary hollow margin-bottom-0" 
                              onclick="DupPro.Storage.GDrive.OpenAuthPage(); return false;"
                          >
-                            <i class="fa fa-user"></i> <?php esc_html_e("Authorize Google Drive", 'gamb-duplica-wp'); ?>
+                            <i class="fa fa-user"></i> <?php esc_html_e("Authorize Google Drive", 'gamb-wp-migrator'); ?>
                         </button>
                     </div>
 
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e('Step 2:', 'gamb-duplica-wp'); ?></b>
-                            <?php esc_html_e("Paste code from Google authorization page.", 'gamb-duplica-wp'); ?>
+                            <b><?php esc_html_e('Step 2:', 'gamb-wp-migrator'); ?></b>
+                            <?php esc_html_e("Paste code from Google authorization page.", 'gamb-wp-migrator'); ?>
                         </p>
                         <input style="width:400px" id="gdrive-auth-code" name="gdrive-auth-code" type="text"/>
                     </div>
 
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e('Step 3:', 'gamb-duplica-wp'); ?></b>
-                            <?php esc_html_e('Finalize Google Drive setup by clicking the "Finalize Setup" button.', 'gamb-duplica-wp') ?>
+                            <b><?php esc_html_e('Step 3:', 'gamb-wp-migrator'); ?></b>
+                            <?php esc_html_e('Finalize Google Drive setup by clicking the "Finalize Setup" button.', 'gamb-wp-migrator') ?>
                         </p>
                         <button
                             id="gdrive-finalize-setup"
                             type="button"
                             class="button secondary margin-bottom-0"
                         >
-                            <i class="fa fa-check-square"></i> <?php esc_html_e('Finalize Setup', 'gamb-duplica-wp'); ?>
+                            <i class="fa fa-check-square"></i> <?php esc_html_e('Finalize Setup', 'gamb-wp-migrator'); ?>
                         </button>
                     </div>
                 </div>
@@ -114,23 +114,23 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             <div class='gdrive-authorization-state' id="gdrive-state-authorized" style="margin-top:-10px">
             <?php if ($userInfo != null) : ?>
                 <h3>
-                    <?php esc_html_e('Google Drive Account', 'gamb-duplica-wp'); ?><br/>
+                    <?php esc_html_e('Google Drive Account', 'gamb-wp-migrator'); ?><br/>
                     <i class="dpro-edit-info">
-                        <?php esc_html_e('gamb-duplica-wp has been authorized to access this user\'s Google Drive account', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('gamb-wp-migrator has been authorized to access this user\'s Google Drive account', 'gamb-wp-migrator'); ?>
                     </i>
                 </h3>
                 <div id="gdrive-account-info">
-                    <label><?php esc_html_e('Name', 'gamb-duplica-wp'); ?>:</label>
+                    <label><?php esc_html_e('Name', 'gamb-wp-migrator'); ?>:</label>
                     <?php echo esc_html($userInfo->getDisplayName()); ?><br/>
 
-                    <label><?php esc_html_e('Email', 'gamb-duplica-wp'); ?>:</label> <?php echo esc_html($userInfo->getEmailAddress()); ?>
+                    <label><?php esc_html_e('Email', 'gamb-wp-migrator'); ?>:</label> <?php echo esc_html($userInfo->getEmailAddress()); ?>
                     <?php if (strlen($quotaString) > 0) { ?>
                         <br>
-                        <label><?php esc_html_e('Quota', 'gamb-duplica-wp'); ?>:</label> <?php echo esc_html($quotaString); ?>
+                        <label><?php esc_html_e('Quota', 'gamb-wp-migrator'); ?>:</label> <?php echo esc_html($quotaString); ?>
                     <?php } ?>
                 </div><br/>
             <?php else : ?>
-                <div><?php esc_html_e('Error retrieving user information.', 'gamb-duplica-wp'); ?></div>
+                <div><?php esc_html_e('Error retrieving user information.', 'gamb-wp-migrator'); ?></div>
             <?php endif ?>
 
                 <button
@@ -138,13 +138,13 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     type="button"
                     class="button secondary hollow"
                 >
-                    <?php esc_html_e('Cancel Authorization', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Cancel Authorization', 'gamb-wp-migrator'); ?>
                 </button><br/>
                 <i class="dpro-edit-info">
                     <?php
                     esc_html_e(
                         'Disassociates storage provider with the Google Drive account. Will require re-authorization.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                 </i>
             </div>
@@ -154,7 +154,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
 <tr>
     <th scope="row">
         <label for="_gdrive_storage_folder">
-            <?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?>
+            <?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?>
         </label>
     </th>
     <td>
@@ -174,19 +174,19 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             <i>
                 <?php
                 esc_html_e(
-                    "Folder where backups will be stored. This should be unique for each web-site using gamb-duplica-wp.",
-                    'gamb-duplica-wp'
+                    "Folder where backups will be stored. This should be unique for each web-site using gamb-wp-migrator.",
+                    'gamb-wp-migrator'
                 ); ?>
             </i>
             <?php
             $tipContent = __(
                 'If the directory path above is already in Google Drive before connecting then a duplicate folder name will be made in the same path.',
-                'gamb-duplica-wp'
-            ) . ' google_drive.php' . __('This is because the plugin only has rights to folders it creates.', 'gamb-duplica-wp');
+                'gamb-wp-migrator'
+            ) . ' google_drive.php' . __('This is because the plugin only has rights to folders it creates.', 'gamb-wp-migrator');
             ?>
             <i
                 class="fa-solid fa-question-circle fa-sm dark-gray-color"
-                data-tooltip-title="<?php esc_attr_e("Storage Folder Notice", 'gamb-duplica-wp'); ?>"
+                data-tooltip-title="<?php esc_attr_e("Storage Folder Notice", 'gamb-wp-migrator'); ?>"
                 data-tooltip="<?php esc_attr($tipContent); ?>"
                 >
             </i>
@@ -195,7 +195,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input
@@ -211,19 +211,19 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-min="0"
             >&nbsp;
             <label for="gdrive_max_files">
-                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?> <br/>
+                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?> <br/>
             </label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="gdrive_max_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="gdrive_max_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php
 $tplMng->render('admin_pages/storages/parts/provider_foot');
 
 // Alerts for Google Drive
-$alertConnStatus          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alertConnStatus->title   = __('Google Drive Authorization Error', 'gamb-duplica-wp');
+$alertConnStatus          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alertConnStatus->title   = __('Google Drive Authorization Error', 'gamb-wp-migrator');
 $alertConnStatus->message = ''; // javascript inserted message
 $alertConnStatus->initAlert();
 
@@ -271,7 +271,7 @@ $alertConnStatus->initAlert();
             } else {
                 <?php $alertConnStatus->showAlert(); ?>
                 let alertMsg = "<i class='fas fa-exclamation-triangle'></i> " +
-                    "<?php esc_html_e('Please enter your Google Drive authorization code!', 'gamb-duplica-wp'); ?>";
+                    "<?php esc_html_e('Please enter your Google Drive authorization code!', 'gamb-wp-migrator'); ?>";
                 <?php $alertConnStatus->updateMessage("alertMsg"); ?>
             }
 

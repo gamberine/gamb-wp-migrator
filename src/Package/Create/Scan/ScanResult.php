@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Package\Create\Scan;
+namespace GambWPMigrator\Package\Create\Scan;
 
 class ScanResult
 {

@@ -12,14 +12,14 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Deploy\Plugins\PluginsManager;
-use GambDuplicaWP\Installer\Core\Deploy\ServerConfigs;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescDatabase;
-use GambDuplicaWP\Installer\Core\Params\Descriptors\ParamDescEngines;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\Deploy\Plugins\PluginsManager;
+use GambWPMigrator\Installer\Core\Deploy\ServerConfigs;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescDatabase;
+use GambWPMigrator\Installer\Core\Params\Descriptors\ParamDescEngines;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Utils\Log\Log;
 
 /**
  * singleton class
@@ -156,8 +156,8 @@ final class DUPX_Ctrl_Params
             if ($paramsManager->getValue(PrmMng::PARAM_SAFE_MODE) > 0) {
                 $forceDisable = PluginsManager::getInstance()->getAllPluginsSlugs();
 
-                // EXCLUDE gamb-duplica-wp PRO
-                if (($key = array_search(PluginsManager::SLUG_GambDuplicaWP_PRO, $forceDisable)) !== false) {
+                // EXCLUDE gamb-wp-migrator PRO
+                if (($key = array_search(PluginsManager::SLUG_GambWPMigrator_PRO, $forceDisable)) !== false) {
                     unset($forceDisable[$key]);
                 }
 
@@ -435,8 +435,8 @@ final class DUPX_Ctrl_Params
         }
 
         $paramsManager->setValue(PrmMng::PARAM_DB_ACTION, DUPX_DBInstall::DBACTION_REMOVE_ONLY_TABLES);
-        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES, GAMB_DUPLICA_WP_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES);
-        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ACTION, GAMB_DUPLICA_WP_Extraction::ACTION_REMOVE_UPLOADS);
+        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ENGINE_SKIP_WP_FILES, GAMB_WP_MIGRATOR_Extraction::FILTER_ONLY_MEDIA_PLUG_THEMES);
+        $paramsManager->setValue(PrmMng::PARAM_ARCHIVE_ACTION, GAMB_WP_MIGRATOR_Extraction::ACTION_REMOVE_UPLOADS);
         $paramsManager->setValue(PrmMng::PARAM_WP_CONFIG, 'nothing');
         $paramsManager->setValue(PrmMng::PARAM_HTACCESS_CONFIG, 'nothing');
         $paramsManager->setValue(PrmMng::PARAM_OTHER_CONFIG, 'nothing');

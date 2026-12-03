@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 $paramsManager = PrmMng::getInstance();
 $recoveryLink  = $paramsManager->getValue(PrmMng::PARAM_RECOVERY_LINK);

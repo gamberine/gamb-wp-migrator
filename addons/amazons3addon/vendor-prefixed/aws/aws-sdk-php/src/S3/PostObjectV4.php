@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Credentials\CredentialsInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
-use VendorGambDuplicaWP\Aws\Signature\SignatureTrait;
-use VendorGambDuplicaWP\Aws\Signature\SignatureV4 as SignatureV4;
-use VendorGambDuplicaWP\Aws\Api\TimestampShape as TimestampShape;
+use VendorGambWPMigrator\Aws\Credentials\CredentialsInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\Aws\Signature\SignatureTrait;
+use VendorGambWPMigrator\Aws\Signature\SignatureV4 as SignatureV4;
+use VendorGambWPMigrator\Aws\Api\TimestampShape as TimestampShape;
 /**
  * Encapsulates the logic for getting the data for an S3 object POST upload form
  *

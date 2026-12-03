@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Credentials;
+namespace VendorGambWPMigrator\Aws\Credentials;
 
-use VendorGambDuplicaWP\Aws\Identity\AwsCredentialIdentity;
+use VendorGambWPMigrator\Aws\Identity\AwsCredentialIdentity;
 /**
  * Basic implementation of the AWS Credentials interface that allows callers to
  * pass in the AWS Access Key and AWS Secret Access Key in the constructor.

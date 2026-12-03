@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Auth;
+namespace VendorGambWPMigrator\Aws\Auth;
 
-use VendorGambDuplicaWP\Aws\Auth\Exception\UnresolvedAuthSchemeException;
-use VendorGambDuplicaWP\Aws\Identity\AwsCredentialIdentity;
-use VendorGambDuplicaWP\Aws\Identity\BearerTokenIdentity;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Aws\Auth\Exception\UnresolvedAuthSchemeException;
+use VendorGambWPMigrator\Aws\Identity\AwsCredentialIdentity;
+use VendorGambWPMigrator\Aws\Identity\BearerTokenIdentity;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 /**
  * Houses logic for selecting an auth scheme modeled in a service's `auth` trait.
  * The `auth` trait can be modeled either in a service's metadata, or at the operation level.

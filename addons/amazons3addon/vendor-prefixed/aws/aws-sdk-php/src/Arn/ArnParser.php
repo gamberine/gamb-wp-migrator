@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Arn;
+namespace VendorGambWPMigrator\Aws\Arn;
 
-use VendorGambDuplicaWP\Aws\Arn\S3\AccessPointArn as S3AccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\ObjectLambdaAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\MultiRegionAccessPointArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\OutpostsBucketArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\RegionalBucketArn;
-use VendorGambDuplicaWP\Aws\Arn\S3\OutpostsAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\AccessPointArn as S3AccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\ObjectLambdaAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\MultiRegionAccessPointArn;
+use VendorGambWPMigrator\Aws\Arn\S3\OutpostsBucketArn;
+use VendorGambWPMigrator\Aws\Arn\S3\RegionalBucketArn;
+use VendorGambWPMigrator\Aws\Arn\S3\OutpostsAccessPointArn;
 /**
  * This class provides functionality to parse ARN strings and return a
  * corresponding ARN object. ARN-parsing logic may be subject to change in the

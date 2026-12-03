@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\Aws\S3\Exception\PermanentRedirectException;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\Aws\S3\Exception\PermanentRedirectException;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Throws a PermanentRedirectException exception when a 301 redirect is
  * encountered.

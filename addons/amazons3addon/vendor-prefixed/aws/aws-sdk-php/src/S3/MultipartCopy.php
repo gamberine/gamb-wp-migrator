@@ -1,11 +1,11 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\Aws\Multipart\AbstractUploadManager;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\Aws\Multipart\AbstractUploadManager;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
 class MultipartCopy extends AbstractUploadManager
 {
     use MultipartUploadingTrait;

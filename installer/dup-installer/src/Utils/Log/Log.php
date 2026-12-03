@@ -10,12 +10,12 @@
  * @package SC\DUPX\Log
  */
 
-namespace GambDuplicaWP\Installer\Utils\Log;
+namespace GambWPMigrator\Installer\Utils\Log;
 
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\ViewHelpers\Resources;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\ViewHelpers\Resources;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Error;
 use Exception;
 

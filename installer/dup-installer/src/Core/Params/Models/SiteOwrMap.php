@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp\Installer
+ * @package   gamb-wp-migrator\Installer
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Models;
+namespace GambWPMigrator\Installer\Core\Params\Models;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use VendorGambDuplicaWP\Amk\JsonSerialize\AbstractJsonSerializable;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use VendorGambWPMigrator\Amk\JsonSerialize\AbstractJsonSerializable;
 use DUPX_ArchiveConfig;
 use Exception;
 

@@ -1,34 +1,34 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Ajax;
+namespace GambWPMigrator\Ajax;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_Archive_Build_Mode;
-use GAMB_DUPLICA_WP_DATE;
-use GAMB_DUPLICA_WP_Handler;
-use GAMB_DUPLICA_WP_Log;
-use GAMB_DUPLICA_WP_Package;
-use GAMB_DUPLICA_WP_Package_File_Type;
-use GAMB_DUPLICA_WP_Package_Runner;
-use GAMB_DUPLICA_WP_Package_Template_Entity;
-use GAMB_DUPLICA_WP_Package_Upload_Info;
-use GAMB_DUPLICA_WP_PackageStatus;
-use GAMB_DUPLICA_WP_Tree_files;
-use GAMB_DUPLICA_WP_U;
-use GAMB_DUPLICA_WP_Upload_Status;
-use GAMB_DUPLICA_WP_ZipArchive_Mode;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Utils\LockUtil;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_Archive_Build_Mode;
+use GAMB_WP_MIGRATOR_DATE;
+use GAMB_WP_MIGRATOR_Handler;
+use GAMB_WP_MIGRATOR_Log;
+use GAMB_WP_MIGRATOR_Package;
+use GAMB_WP_MIGRATOR_Package_File_Type;
+use GAMB_WP_MIGRATOR_Package_Runner;
+use GAMB_WP_MIGRATOR_Package_Template_Entity;
+use GAMB_WP_MIGRATOR_Package_Upload_Info;
+use GAMB_WP_MIGRATOR_PackageStatus;
+use GAMB_WP_MIGRATOR_Tree_files;
+use GAMB_WP_MIGRATOR_U;
+use GAMB_WP_MIGRATOR_Upload_Status;
+use GAMB_WP_MIGRATOR_ZipArchive_Mode;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Utils\LockUtil;
 use Error;
 use Exception;
 use stdClass;
@@ -52,25 +52,25 @@ class ServicesPackage extends AbstractAjaxService
      */
     public function init()
     {
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_process_worker', 'processWorker');
-        $this->addAjaxCall('wp_ajax_nopriv_gamb-duplica-wp_pro_process_worker', 'processWorker');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_process_worker', 'processWorker');
+        $this->addAjaxCall('wp_ajax_nopriv_gamb-wp-migrator_pro_process_worker', 'processWorker');
 
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_download_package_file', 'downloadPackageFile');
-        $this->addAjaxCall('wp_ajax_nopriv_gamb-duplica-wp_pro_download_package_file', 'downloadPackageFile');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_download_package_file', 'downloadPackageFile');
+        $this->addAjaxCall('wp_ajax_nopriv_gamb-wp-migrator_pro_download_package_file', 'downloadPackageFile');
 
         if (!License::can(License::CAPABILITY_PRO_BASE)) {
             return;
         }
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_add_quick_filters', 'addQuickFilters');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_package_scan', 'packageScan');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_package_delete', 'packageDelete');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_reset_packages', 'resetPackages');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_package_statii', 'packageStatii');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_package_stop_build', 'stopBuild');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_manual_transfer_storage', 'manualTransferStorage');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_packages_details_transfer_get_package_vm', 'detailsTransferGetPackageVM');
-        $this->addAjaxCall('wp_ajax_gamb-duplica-wp_pro_get_folder_children', 'getFolderChildren');
-        $this->addAjaxCall("wp_ajax_gamb-duplica-wp_get_remote_restore_download_options", "remoteRestoreDownloadOptions");
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_add_quick_filters', 'addQuickFilters');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_package_scan', 'packageScan');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_package_delete', 'packageDelete');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_reset_packages', 'resetPackages');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_package_statii', 'packageStatii');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_package_stop_build', 'stopBuild');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_manual_transfer_storage', 'manualTransferStorage');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_packages_details_transfer_get_package_vm', 'detailsTransferGetPackageVM');
+        $this->addAjaxCall('wp_ajax_gamb-wp-migrator_pro_get_folder_children', 'getFolderChildren');
+        $this->addAjaxCall("wp_ajax_gamb-wp-migrator_get_remote_restore_download_options", "remoteRestoreDownloadOptions");
     }
 
     /**
@@ -80,8 +80,8 @@ class ServicesPackage extends AbstractAjaxService
      */
     public function addQuickFilters()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_add_quick_filters', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_add_quick_filters', 'nonce');
         $inputData = filter_input_array(INPUT_POST, [
             'dir_paths'  => [
                 'filter'  => FILTER_DEFAULT,
@@ -107,9 +107,9 @@ class ServicesPackage extends AbstractAjaxService
             // 1) We need to preserve preferences of this build for future manual builds - the manual template is used for this.
             // 2) Temporary Backup is used during this build - keeps all the settings/storage information.
             // Will be inserted into the Backup table after they ok the scan results.
-            $template  = GAMB_DUPLICA_WP_Package_Template_Entity::get_manual_template();
-            $dirPaths  = GAMB_DUPLICA_WP_Archive::parseDirectoryFilter(SnapUtil::sanitizeNSChars($inputData['dir_paths']));
-            $filePaths = GAMB_DUPLICA_WP_Archive::parseFileFilter(SnapUtil::sanitizeNSChars($inputData['file_paths']));
+            $template  = GAMB_WP_MIGRATOR_Package_Template_Entity::get_manual_template();
+            $dirPaths  = GAMB_WP_MIGRATOR_Archive::parseDirectoryFilter(SnapUtil::sanitizeNSChars($inputData['dir_paths']));
+            $filePaths = GAMB_WP_MIGRATOR_Archive::parseFileFilter(SnapUtil::sanitizeNSChars($inputData['file_paths']));
 
             // If we are adding a new filter & we have filters disabled, clear out the old filters.
             if (!$template->archive_filter_on && (strlen($dirPaths) > 0 || strlen($filePaths) > 0)) {
@@ -133,8 +133,8 @@ class ServicesPackage extends AbstractAjaxService
             $template->archive_filter_names = true;
             $template->save();
 
-            $temporary_package                       = GAMB_DUPLICA_WP_Package::get_temporary_package();
-            $temporary_package->Status               = GAMB_DUPLICA_WP_PackageStatus::PRE_PROCESS;
+            $temporary_package                       = GAMB_WP_MIGRATOR_Package::get_temporary_package();
+            $temporary_package->Status               = GAMB_WP_MIGRATOR_PackageStatus::PRE_PROCESS;
             $temporary_package->Archive->FilterDirs  = $template->archive_filter_dirs;
             $temporary_package->Archive->FilterFiles = $template->archive_filter_files;
             $temporary_package->Archive->FilterOn    = true;
@@ -154,9 +154,9 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     *  gamb-duplica-wp_PRO_PACKAGE_SCAN
+     *  gamb-wp-migrator_PRO_PACKAGE_SCAN
      *
-     *  @example to test: /wp-admin/admin-ajax.php?action=gamb-duplica-wp_pro_package_scan
+     *  @example to test: /wp-admin/admin-ajax.php?action=gamb-wp-migrator_pro_package_scan
      *
      *  @return void
      */
@@ -167,27 +167,27 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'packageScanCallback',
             ],
-            'gamb-duplica-wp_pro_package_scan',
+            'gamb-wp-migrator_pro_package_scan',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce'),
             CapMng::CAP_CREATE
         );
     }
 
     /**
-     *  gamb-duplica-wp_PRO_PACKAGE_SCAN
+     *  gamb-wp-migrator_PRO_PACKAGE_SCAN
      *
-     *  @example to test: /wp-admin/admin-ajax.php?action=gamb-duplica-wp_pro_package_scan
+     *  @example to test: /wp-admin/admin-ajax.php?action=gamb-wp-migrator_pro_package_scan
      *
      *  @return array<string, mixed>
      */
     public static function packageScanCallback()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
         try {
             // Keep the locking file opening and closing just to avoid adding even more complexity
             if (!LockUtil::lockProcess()) {
                 // File is already locked indicating schedule is running
-                GAMB_DUPLICA_WP_Log::trace("Already locked when attempting manual build - schedule running");
+                GAMB_WP_MIGRATOR_Log::trace("Already locked when attempting manual build - schedule running");
 
                 return ['Status' => self::EXEC_STATUS_SCHEDULE_RUNNING];
             }
@@ -196,17 +196,17 @@ class ServicesPackage extends AbstractAjaxService
             StoragesUtil::getDefaultStorage()->initStorageDirectory(true);
 
             $report      = [];
-            $package     = GAMB_DUPLICA_WP_Package::get_temporary_package();
+            $package     = GAMB_WP_MIGRATOR_Package::get_temporary_package();
             $package->ID = null;
 
             $firstChunk = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'firstChunk', false);
-            GAMB_DUPLICA_WP_Log::trace('First Chunk: ' . ($firstChunk ? 'true' : 'false'));
+            GAMB_WP_MIGRATOR_Log::trace('First Chunk: ' . ($firstChunk ? 'true' : 'false'));
             if ($firstChunk) {
-                GAMB_DUPLICA_WP_Log::trace('First Scan Chunk');
+                GAMB_WP_MIGRATOR_Log::trace('First Scan Chunk');
                 $fileScanDone = $package->Archive->scanFiles(true);
-                GAMB_DUPLICA_WP_Package::set_temporary_package_member('Status', GAMB_DUPLICA_WP_PackageStatus::SCANNING);
+                GAMB_WP_MIGRATOR_Package::set_temporary_package_member('Status', GAMB_WP_MIGRATOR_PackageStatus::SCANNING);
             } else {
-                GAMB_DUPLICA_WP_Log::trace('Continuing Scan');
+                GAMB_WP_MIGRATOR_Log::trace('Continuing Scan');
                 $fileScanDone = $package->Archive->scanFiles();
             }
 
@@ -218,11 +218,11 @@ class ServicesPackage extends AbstractAjaxService
 
                 $package->set_temporary_package();
 
-                GAMB_DUPLICA_WP_Package::set_temporary_package_member('ScanFile', $package->ScanFile);
-                GAMB_DUPLICA_WP_Package::tmp_cleanup();
-                GAMB_DUPLICA_WP_Package::set_temporary_package_member('Status', GAMB_DUPLICA_WP_PackageStatus::AFTER_SCAN);
+                GAMB_WP_MIGRATOR_Package::set_temporary_package_member('ScanFile', $package->ScanFile);
+                GAMB_WP_MIGRATOR_Package::tmp_cleanup();
+                GAMB_WP_MIGRATOR_Package::set_temporary_package_member('Status', GAMB_WP_MIGRATOR_PackageStatus::AFTER_SCAN);
             } else {
-                GAMB_DUPLICA_WP_Log::trace('Scan not done yet');
+                GAMB_WP_MIGRATOR_Log::trace('Scan not done yet');
                 $report = ['Status' => self::EXEC_STATUS_MORE_TO_SCAN];
             }
 
@@ -230,7 +230,7 @@ class ServicesPackage extends AbstractAjaxService
         } catch (Exception $ex) {
             return [
                 'Status'  =>  self::EXEC_STATUS_FAIL,
-                'Message' => sprintf(__("Exception occurred. Exception message: %s", 'gamb-duplica-wp'), $ex->getMessage()),
+                'Message' => sprintf(__("Exception occurred. Exception message: %s", 'gamb-wp-migrator'), $ex->getMessage()),
                 'File'    => $ex->getFile(),
                 'Line'    => $ex->getLine(),
                 'Trace'   => $ex->getTrace(),
@@ -239,7 +239,7 @@ class ServicesPackage extends AbstractAjaxService
             return [
                 'Status'  =>  self::EXEC_STATUS_FAIL,
                 'Message' =>  sprintf(
-                    esc_html__("Fatal Error occurred. Error message: %1\$s<br>\nTrace: %2\$s", 'gamb-duplica-wp'),
+                    esc_html__("Fatal Error occurred. Error message: %1\$s<br>\nTrace: %2\$s", 'gamb-wp-migrator'),
                     $ex->getMessage(),
                     $ex->getTraceAsString()
                 ),
@@ -253,7 +253,7 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_package_delete
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_package_delete
      * Deletes the files and database record entries
      *
      * @return void
@@ -265,14 +265,14 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'packageDeleteCallback',
             ],
-            'gamb-duplica-wp_pro_package_delete',
+            'gamb-wp-migrator_pro_package_delete',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce'),
             CapMng::CAP_CREATE
         );
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_package_delete
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_package_delete
      * Deletes the files and database record entries
      *
      * @return array<string, mixed>
@@ -291,12 +291,12 @@ class ServicesPackage extends AbstractAjaxService
         $packageIDList = $inputData['package_ids'];
 
         if (empty($packageIDList) || in_array(false, $packageIDList)) {
-            throw new Exception(__("Invalid request.", 'gamb-duplica-wp'));
+            throw new Exception(__("Invalid request.", 'gamb-wp-migrator'));
         }
 
-        GAMB_DUPLICA_WP_Log::traceObject("Starting deletion of Backups by ids: ", $packageIDList);
+        GAMB_WP_MIGRATOR_Log::traceObject("Starting deletion of Backups by ids: ", $packageIDList);
         foreach ($packageIDList as $id) {
-            if ($package = GAMB_DUPLICA_WP_Package::get_by_id($id)) {
+            if ($package = GAMB_WP_MIGRATOR_Package::get_by_id($id)) {
                 if ($package->delete()) {
                     $deletedCount++;
                 }
@@ -312,7 +312,7 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_reset_packages
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_reset_packages
      *
      * @return never
      */
@@ -320,7 +320,7 @@ class ServicesPackage extends AbstractAjaxService
     {
         ob_start();
         try {
-            GAMB_DUPLICA_WP_Handler::init_error_handler();
+            GAMB_WP_MIGRATOR_Handler::init_error_handler();
 
             $error  = false;
             $result = [
@@ -330,18 +330,18 @@ class ServicesPackage extends AbstractAjaxService
             ];
 
             $nonce = SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce');
-            if (!wp_verify_nonce($nonce, 'gamb-duplica-wp_pro_reset_packages')) {
-                GAMB_DUPLICA_WP_Log::trace('Security issue');
+            if (!wp_verify_nonce($nonce, 'gamb-wp-migrator_pro_reset_packages')) {
+                GAMB_WP_MIGRATOR_Log::trace('Security issue');
                 throw new Exception('Security issue');
             }
             CapMng::can(CapMng::CAP_SETTINGS);
 
             // first last Backup id
-            $ids = GAMB_DUPLICA_WP_Package::get_ids_by_status(
+            $ids = GAMB_WP_MIGRATOR_Package::get_ids_by_status(
                 [
                     [
                         'op'     => '<',
-                        'status' => GAMB_DUPLICA_WP_PackageStatus::COMPLETE,
+                        'status' => GAMB_WP_MIGRATOR_PackageStatus::COMPLETE,
                     ],
                 ],
                 0,
@@ -350,7 +350,7 @@ class ServicesPackage extends AbstractAjaxService
             );
             foreach ($ids as $id) {
                 // A smooth deletion is not performed because it is a forced reset.
-                GAMB_DUPLICA_WP_Package::force_delete($id);
+                GAMB_WP_MIGRATOR_Package::force_delete($id);
             }
         } catch (Exception $e) {
             $error             = true;
@@ -366,7 +366,7 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_get_package_statii
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_get_package_statii
      *
      * @return void
      */
@@ -377,14 +377,14 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'packageStatiiCallback',
             ],
-            'gamb-duplica-wp_pro_get_package_statii',
+            'gamb-wp-migrator_pro_get_package_statii',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_BASIC
         );
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_get_package_statii
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_get_package_statii
      *
      * @return array<mixed>
      */
@@ -395,16 +395,16 @@ class ServicesPackage extends AbstractAjaxService
         $packageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'packageId', -1);
 
         if ($packageId > 0) {
-            if (($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-                throw new Exception(__('Couldn\'t get Backup.', 'gamb-duplica-wp'));
+            if (($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+                throw new Exception(__('Couldn\'t get Backup.', 'gamb-wp-migrator'));
             }
 
             return [self::getPackageStatusInfo($package)];
         }
 
         $resultData = [];
-        GAMB_DUPLICA_WP_Package::by_status_callback(
-            function (GAMB_DUPLICA_WP_Package $package) use (&$resultData): void {
+        GAMB_WP_MIGRATOR_Package::by_status_callback(
+            function (GAMB_WP_MIGRATOR_Package $package) use (&$resultData): void {
                 $resultData[] = self::getPackageStatusInfo($package);
             },
             [],
@@ -419,11 +419,11 @@ class ServicesPackage extends AbstractAjaxService
     /**
      * Returns the Backup status info
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup
      *
      * @return array<string, mixed> The status data
      */
-    protected static function getPackageStatusInfo(GAMB_DUPLICA_WP_Package $package): array
+    protected static function getPackageStatusInfo(GAMB_WP_MIGRATOR_Package $package): array
     {
         $status                         = [];
         $status['ID']                   = $package->ID;
@@ -432,7 +432,7 @@ class ServicesPackage extends AbstractAjaxService
         $status['size']                 = $package->get_display_size();
         $status['status_progress_text'] = '';
 
-        if ($status['status'] < GAMB_DUPLICA_WP_PackageStatus::COMPLETE) {
+        if ($status['status'] < GAMB_WP_MIGRATOR_PackageStatus::COMPLETE) {
             $active_storage = $package->get_active_storage();
             if ($active_storage !== false) {
                 $isDownload                     = $package->isDownloadInProgress();
@@ -448,32 +448,32 @@ class ServicesPackage extends AbstractAjaxService
     /**
      * Get the Backup status
      *
-     * @param GAMB_DUPLICA_WP_Package $package The Backup to get the status for
+     * @param GAMB_WP_MIGRATOR_Package $package The Backup to get the status for
      *
      * @return int|float
      */
-    private static function getAdjustedPackageStatus(GAMB_DUPLICA_WP_Package $package)
+    private static function getAdjustedPackageStatus(GAMB_WP_MIGRATOR_Package $package)
     {
         if ($package->is_cancel_pending()) {
-            return GAMB_DUPLICA_WP_PackageStatus::PENDING_CANCEL;
+            return GAMB_WP_MIGRATOR_PackageStatus::PENDING_CANCEL;
         }
 
-        $estimated_progress = ($package->build_progress->current_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec) ||
-            ($package->ziparchive_mode == GAMB_DUPLICA_WP_ZipArchive_Mode::SingleThread);
+        $estimated_progress = ($package->build_progress->current_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec) ||
+            ($package->ziparchive_mode == GAMB_WP_MIGRATOR_ZipArchive_Mode::SingleThread);
 
-        if (($package->Status == GAMB_DUPLICA_WP_PackageStatus::ARCSTART) && $estimated_progress) {
+        if (($package->Status == GAMB_WP_MIGRATOR_PackageStatus::ARCSTART) && $estimated_progress) {
             // Amount of time passing before we give them a 1%
             $time_per_percent       = 11;
             $thread_age             = time() - $package->build_progress->thread_start_time;
-            $total_percentage_delta = GAMB_DUPLICA_WP_PackageStatus::ARCDONE - GAMB_DUPLICA_WP_PackageStatus::ARCSTART;
+            $total_percentage_delta = GAMB_WP_MIGRATOR_PackageStatus::ARCDONE - GAMB_WP_MIGRATOR_PackageStatus::ARCSTART;
 
             if ($thread_age > ($total_percentage_delta * $time_per_percent)) {
                 // It's maxed out so just give them the done condition for the rest of the time
-                return GAMB_DUPLICA_WP_PackageStatus::ARCDONE;
+                return GAMB_WP_MIGRATOR_PackageStatus::ARCDONE;
             } else {
                 $percentage_delta = (int) ($thread_age / $time_per_percent);
 
-                return GAMB_DUPLICA_WP_PackageStatus::ARCSTART + $percentage_delta;
+                return GAMB_WP_MIGRATOR_PackageStatus::ARCSTART + $percentage_delta;
             }
         } else {
             return $package->Status;
@@ -481,7 +481,7 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_package_stop_build
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_package_stop_build
      *
      * @return void
      */
@@ -492,7 +492,7 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'stopBuildCallback',
             ],
-            'gamb-duplica-wp_pro_package_stop_build',
+            'gamb-wp-migrator_pro_package_stop_build',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_CREATE
         );
@@ -524,19 +524,19 @@ class ServicesPackage extends AbstractAjaxService
         try {
             $package = null;
             if ($stopActive) {
-                GAMB_DUPLICA_WP_Log::trace("Web service stop build of $packageId");
-                $package = GAMB_DUPLICA_WP_Package::get_next_active_package();
+                GAMB_WP_MIGRATOR_Log::trace("Web service stop build of $packageId");
+                $package = GAMB_WP_MIGRATOR_Package::get_next_active_package();
             } elseif ($packageId != false) {
-                GAMB_DUPLICA_WP_Log::trace("Web service stop build of $packageId");
-                $package = GAMB_DUPLICA_WP_Package::get_by_id($packageId);
+                GAMB_WP_MIGRATOR_Log::trace("Web service stop build of $packageId");
+                $package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId);
             }
 
             if ($package == null && $stopActive !== true) {
-                GAMB_DUPLICA_WP_Log::trace(
+                GAMB_WP_MIGRATOR_Log::trace(
                     "Could not find Backup so attempting hard delete. 
                     Old files may end up sticking around although chances are there isnt much if we couldnt nicely cancel it."
                 );
-                $result = GAMB_DUPLICA_WP_Package::force_delete($packageId);
+                $result = GAMB_WP_MIGRATOR_Package::force_delete($packageId);
 
                 if (!$result) {
                     throw new Exception('Hard delete failure');
@@ -547,11 +547,11 @@ class ServicesPackage extends AbstractAjaxService
                     'message' => 'Hard delete success',
                 ];
             } else {
-                GAMB_DUPLICA_WP_Log::trace("set $package->ID for cancel");
+                GAMB_WP_MIGRATOR_Log::trace("set $package->ID for cancel");
                 $package->set_for_cancel();
             }
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($ex->getMessage());
             throw $ex;
         }
 
@@ -565,26 +565,26 @@ class ServicesPackage extends AbstractAjaxService
      */
     public function processWorker()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        GAMB_DUPLICA_WP_U::checkAjax();
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        GAMB_WP_MIGRATOR_U::checkAjax();
         header("HTTP/1.1 200 OK");
 
-        GAMB_DUPLICA_WP_Log::trace("Process worker request");
-        GAMB_DUPLICA_WP_Package_Runner::process();
-        GAMB_DUPLICA_WP_Log::trace("Exiting process worker request");
+        GAMB_WP_MIGRATOR_Log::trace("Process worker request");
+        GAMB_WP_MIGRATOR_Package_Runner::process();
+        GAMB_WP_MIGRATOR_Log::trace("Exiting process worker request");
 
         echo 'ok';
         exit();
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_download_package_file
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_download_package_file
      *
      * @return never
      */
     public function downloadPackageFile()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
         $inputData = filter_input_array(INPUT_GET, [
             'fileType' => [
                 'filter'  => FILTER_VALIDATE_INT,
@@ -608,36 +608,36 @@ class ServicesPackage extends AbstractAjaxService
                 $inputData['token'] === false ||
                 $inputData['hash'] === false ||
                 $inputData["fileType"] === false ||
-                GAMB_DUPLICA_WP_Package::getLocalPackageAjaxDownloadToken($inputData['hash']) !== $inputData['token'] ||
-                ($package = GAMB_DUPLICA_WP_Package::get_by_hash($inputData['hash'])) == false
+                GAMB_WP_MIGRATOR_Package::getLocalPackageAjaxDownloadToken($inputData['hash']) !== $inputData['token'] ||
+                ($package = GAMB_WP_MIGRATOR_Package::get_by_hash($inputData['hash'])) == false
             ) {
-                throw new Exception(__("Invalid request.", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid request.", 'gamb-wp-migrator'));
             }
 
             switch ($inputData['fileType']) {
-                case GAMB_DUPLICA_WP_Package_File_Type::Installer:
-                    $filePath = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Installer);
+                case GAMB_WP_MIGRATOR_Package_File_Type::Installer:
+                    $filePath = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Installer);
                     $fileName = $package->Installer->getDownloadName();
                     break;
-                case GAMB_DUPLICA_WP_Package_File_Type::Archive:
-                    $filePath = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Archive);
+                case GAMB_WP_MIGRATOR_Package_File_Type::Archive:
+                    $filePath = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Archive);
                     $fileName = basename($filePath);
                     break;
-                case GAMB_DUPLICA_WP_Package_File_Type::Log:
-                    $filePath = $package->getLocalPackageFilePath(GAMB_DUPLICA_WP_Package_File_Type::Log);
+                case GAMB_WP_MIGRATOR_Package_File_Type::Log:
+                    $filePath = $package->getLocalPackageFilePath(GAMB_WP_MIGRATOR_Package_File_Type::Log);
                     $fileName = basename($filePath);
                     break;
                 default:
-                    throw new Exception(__("File type not supported.", 'gamb-duplica-wp'));
+                    throw new Exception(__("File type not supported.", 'gamb-wp-migrator'));
             }
 
             if ($filePath == false) {
-                throw new Exception(__("File don\'t exists", 'gamb-duplica-wp'));
+                throw new Exception(__("File don\'t exists", 'gamb-wp-migrator'));
             }
 
-            \GambDuplicaWP\Libs\Snap\SnapIO::serveFileForDownload($filePath, $fileName, GambDuplicaWP_PRO_BUFFER_DOWNLOAD_SIZE);
+            \GambWPMigrator\Libs\Snap\SnapIO::serveFileForDownload($filePath, $fileName, GambWPMigrator_PRO_BUFFER_DOWNLOAD_SIZE);
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace('Unable to download Backup file: ' . $ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace('Unable to download Backup file: ' . $ex->getMessage());
             wp_die(esc_html($ex->getMessage()));
         }
     }
@@ -654,7 +654,7 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'detailsTransferGetPackageVMCallback',
             ],
-            'gamb-duplica-wp_pro_packages_details_transfer_get_package_vm',
+            'gamb-wp-migrator_pro_packages_details_transfer_get_package_vm',
             SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'nonce'),
             CapMng::CAP_CREATE
         );
@@ -682,16 +682,16 @@ class ServicesPackage extends AbstractAjaxService
 
         $package_id = $inputData['package_id'];
         if (!$package_id) {
-            throw new Exception(__("Invalid request.", 'gamb-duplica-wp'));
+            throw new Exception(__("Invalid request.", 'gamb-wp-migrator'));
         }
 
         if (!CapMng::can(CapMng::CAP_STORAGE, false)) {
             throw new Exception('Security issue.');
         }
 
-        $package = GAMB_DUPLICA_WP_Package::get_by_id($package_id);
+        $package = GAMB_WP_MIGRATOR_Package::get_by_id($package_id);
         if (!$package) {
-            $msg = sprintf(__('Could not get Backup by ID %s', 'gamb-duplica-wp'), $package_id);
+            $msg = sprintf(__('Could not get Backup by ID %s', 'gamb-wp-migrator'), $package_id);
             throw new Exception($msg);
         }
 
@@ -717,21 +717,21 @@ class ServicesPackage extends AbstractAjaxService
             $transfer_log = new stdClass();
 
             if ($upload_info->get_started_timestamp() == null) {
-                $transfer_log->started = __('N/A', 'gamb-duplica-wp');
+                $transfer_log->started = __('N/A', 'gamb-wp-migrator');
             } else {
-                $transfer_log->started = GAMB_DUPLICA_WP_DATE::getLocalTimeFromGMTTicks($upload_info->get_started_timestamp());
+                $transfer_log->started = GAMB_WP_MIGRATOR_DATE::getLocalTimeFromGMTTicks($upload_info->get_started_timestamp());
             }
 
             if ($upload_info->get_stopped_timestamp() == null) {
-                $transfer_log->stopped = __('N/A', 'gamb-duplica-wp');
+                $transfer_log->stopped = __('N/A', 'gamb-wp-migrator');
             } else {
-                $transfer_log->stopped = GAMB_DUPLICA_WP_DATE::getLocalTimeFromGMTTicks($upload_info->get_stopped_timestamp());
+                $transfer_log->stopped = GAMB_WP_MIGRATOR_DATE::getLocalTimeFromGMTTicks($upload_info->get_stopped_timestamp());
             }
 
             $transfer_log->status_text = $status_text;
             $transfer_log->message     = $upload_info->get_status_message();
 
-            $transfer_log->storage_type_text = __('Unknown', 'gamb-duplica-wp');
+            $transfer_log->storage_type_text = __('Unknown', 'gamb-wp-migrator');
             foreach ($storages as $storage) {
                 if ($storage->getId() == $upload_info->getStorageId()) {
                     $transfer_log->storage_type_text = $storage->getStypeName();
@@ -741,9 +741,9 @@ class ServicesPackage extends AbstractAjaxService
 
             array_unshift($vm->transfer_logs, $transfer_log);
 
-            if ($status == GAMB_DUPLICA_WP_Upload_Status::Running) {
+            if ($status == GAMB_WP_MIGRATOR_Upload_Status::Running) {
                 if ($active_upload_info != null) {
-                    GAMB_DUPLICA_WP_Log::trace("More than one upload info is running at the same time for Backup {$package->ID}");
+                    GAMB_WP_MIGRATOR_Log::trace("More than one upload info is running at the same time for Backup {$package->ID}");
                 }
 
                 $active_upload_info = &$upload_info;
@@ -751,12 +751,12 @@ class ServicesPackage extends AbstractAjaxService
         }
 
         /* -- Now populate the activa Backup information -- */
-        $active_package = GAMB_DUPLICA_WP_Package::get_next_active_package();
+        $active_package = GAMB_WP_MIGRATOR_Package::get_next_active_package();
 
         if ($active_package == null) {
             // No active Backup
             $vm->active_package_id = -1;
-            $vm->text              = __('No Backup is building.', 'gamb-duplica-wp');
+            $vm->text              = __('No Backup is building.', 'gamb-wp-migrator');
         } else {
             $vm->active_package_id = $active_package->ID;
 
@@ -767,15 +767,15 @@ class ServicesPackage extends AbstractAjaxService
                 } else {
                     // We see this condition at the beginning and end of the transfer so throw up a generic message
                     $vm->percent_text = "";
-                    $vm->text         = __("Synchronizing with server...", 'gamb-duplica-wp');
+                    $vm->text         = __("Synchronizing with server...", 'gamb-wp-migrator');
                 }
             } else {
-                $vm->text = __("Another Backup is presently running.", 'gamb-duplica-wp');
+                $vm->text = __("Another Backup is presently running.", 'gamb-wp-migrator');
             }
 
             if ($active_package->is_cancel_pending()) {
                 // If it's getting cancelled override the normal text
-                $vm->text = __("Cancellation pending...", 'gamb-duplica-wp');
+                $vm->text = __("Cancellation pending...", 'gamb-wp-migrator');
             }
         }
 
@@ -797,7 +797,7 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'manualTransferStorageCallback',
             ],
-            'gamb-duplica-wp_pro_manual_transfer_storage',
+            'gamb-wp-migrator_pro_manual_transfer_storage',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             CapMng::CAP_CREATE
         );
@@ -836,23 +836,23 @@ class ServicesPackage extends AbstractAjaxService
 
         try {
             if (!$isValid) {
-                throw new Exception(__("Invalid request.", 'gamb-duplica-wp'));
+                throw new Exception(__("Invalid request.", 'gamb-wp-migrator'));
             }
 
-            GAMB_DUPLICA_WP_Log::trace("Test if Backup is Running");
-            if (GAMB_DUPLICA_WP_Package::isPackageRunning()) {
-                GAMB_DUPLICA_WP_Log::trace("Package running.");
-                $msg = sprintf(__('Trying to queue a transfer for Backup %d but a Backup is already active!', 'gamb-duplica-wp'), $package_id);
+            GAMB_WP_MIGRATOR_Log::trace("Test if Backup is Running");
+            if (GAMB_WP_MIGRATOR_Package::isPackageRunning()) {
+                GAMB_WP_MIGRATOR_Log::trace("Package running.");
+                $msg = sprintf(__('Trying to queue a transfer for Backup %d but a Backup is already active!', 'gamb-wp-migrator'), $package_id);
                 throw new Exception($msg);
             } else {
-                GAMB_DUPLICA_WP_Log::trace("Package not running.");
+                GAMB_WP_MIGRATOR_Log::trace("Package not running.");
             }
 
-            $package = GAMB_DUPLICA_WP_Package::get_by_id($package_id);
-            GAMB_DUPLICA_WP_Log::open($package->getNameHash());
+            $package = GAMB_WP_MIGRATOR_Package::get_by_id($package_id);
+            GAMB_WP_MIGRATOR_Log::open($package->getNameHash());
 
             if (!$package) {
-                throw new Exception(sprintf(esc_html__('Could not find Backup ID %d!', 'gamb-duplica-wp'), $package_id));
+                throw new Exception(sprintf(esc_html__('Could not find Backup ID %d!', 'gamb-wp-migrator'), $package_id));
             }
 
             if (empty($storage_ids)) {
@@ -865,31 +865,31 @@ class ServicesPackage extends AbstractAjaxService
             $info .= "PACKAGE MANUAL TRANSFER REQUESTED: " . @date("Y-m-d H:i:s") . "\n";
             $info .= "********************************************************************************\n";
             $info .= "********************************************************************************\n\n";
-            GAMB_DUPLICA_WP_Log::infoTrace($info);
+            GAMB_WP_MIGRATOR_Log::infoTrace($info);
 
             foreach ($storage_ids as $storage_id) {
                 if (($storage = AbstractStorageEntity::getById($storage_id)) === false) {
-                    throw new Exception(sprintf(__('Could not find storage ID %d!', 'gamb-duplica-wp'), $storage_id));
+                    throw new Exception(sprintf(__('Could not find storage ID %d!', 'gamb-wp-migrator'), $storage_id));
                 }
 
-                GAMB_DUPLICA_WP_Log::infoTrace(
+                GAMB_WP_MIGRATOR_Log::infoTrace(
                     'Storage adding to the Backup "' . $package->getName() .
                     ' [Package Id: ' . $package_id . ']":: Storage Id: "' . $storage_id .
                     '" Storage Name: "' . esc_html($storage->getName()) .
                     '" Storage Type: "' . esc_html($storage->getStypeName()) . '"'
                 );
 
-                $upload_info = new GAMB_DUPLICA_WP_Package_Upload_Info($storage_id);
+                $upload_info = new GAMB_WP_MIGRATOR_Package_Upload_Info($storage_id);
                 $upload_info->setDownloadFromRemote($isDownload);
                 array_push($package->upload_infos, $upload_info);
             }
 
-            $package->set_status(GAMB_DUPLICA_WP_PackageStatus::STORAGE_PROCESSING);
-            $package->timer_start = GAMB_DUPLICA_WP_U::getMicrotime();
+            $package->set_status(GAMB_WP_MIGRATOR_PackageStatus::STORAGE_PROCESSING);
+            $package->timer_start = GAMB_WP_MIGRATOR_U::getMicrotime();
 
             $package->update();
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($ex->getMessage());
             throw $ex;
         }
 
@@ -897,14 +897,14 @@ class ServicesPackage extends AbstractAjaxService
     }
 
     /**
-     * Hook ajax wp_ajax_gamb-duplica-wp_pro_get_folder_children
+     * Hook ajax wp_ajax_gamb-wp-migrator_pro_get_folder_children
      *
      * @return never
      */
     public function getFolderChildren()
     {
-        GAMB_DUPLICA_WP_Handler::init_error_handler();
-        check_ajax_referer('gamb-duplica-wp_pro_get_folder_children', 'nonce');
+        GAMB_WP_MIGRATOR_Handler::init_error_handler();
+        check_ajax_referer('gamb-wp-migrator_pro_get_folder_children', 'nonce');
 
         $json      = [];
         $isValid   = true;
@@ -934,26 +934,26 @@ class ServicesPackage extends AbstractAjaxService
             CapMng::can(CapMng::CAP_BASIC);
 
             if (!$isValid) {
-                throw new Exception(__('Invalid request.', 'gamb-duplica-wp'));
+                throw new Exception(__('Invalid request.', 'gamb-wp-migrator'));
             }
             if (is_dir($folder)) {
                 try {
-                    $Package = GAMB_DUPLICA_WP_Package::get_temporary_package();
+                    $Package = GAMB_WP_MIGRATOR_Package::get_temporary_package();
                 } catch (Exception $e) {
                     $Package = null;
                 }
 
-                $treeObj = new GAMB_DUPLICA_WP_Tree_files($folder, true, $exclude);
-                $treeObj->uasort(['GAMB_DUPLICA_WP_Archive', 'sortTreeByFolderWarningName']);
+                $treeObj = new GAMB_WP_MIGRATOR_Tree_files($folder, true, $exclude);
+                $treeObj->uasort(['GAMB_WP_MIGRATOR_Archive', 'sortTreeByFolderWarningName']);
                 if (!is_null($Package)) {
                     $treeObj->treeTraverseCallback([$Package->Archive, 'checkTreeNodesFolder']);
                 }
 
-                $jsTreeData = GAMB_DUPLICA_WP_Archive::getJsTreeStructure($treeObj, '', false);
+                $jsTreeData = GAMB_WP_MIGRATOR_Archive::getJsTreeStructure($treeObj, '', false);
                 $json       = $jsTreeData['children'];
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace($e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($e->getMessage());
             $json['message'] = $e->getMessage();
         }
         ob_clean();
@@ -972,7 +972,7 @@ class ServicesPackage extends AbstractAjaxService
                 self::class,
                 'remoteRestoreDownloadOptionsCallback',
             ],
-            'gamb-duplica-wp_get_remote_restore_download_options',
+            'gamb-wp-migrator_get_remote_restore_download_options',
             SnapUtil::sanitizeTextInput(INPUT_POST, 'nonce'),
             [
                 CapMng::CAP_BACKUP_RESTORE,
@@ -1007,20 +1007,20 @@ class ServicesPackage extends AbstractAjaxService
                     $action = 'restore';
                     break;
                 default:
-                    throw new Exception(__('Invalid action.', 'gamb-duplica-wp'));
+                    throw new Exception(__('Invalid action.', 'gamb-wp-migrator'));
             }
 
-            if ($packageId < 0 || ($package = GAMB_DUPLICA_WP_Package::get_by_id($packageId)) === false) {
-                throw new Exception(__('Invalid Backup ID.', 'gamb-duplica-wp'));
+            if ($packageId < 0 || ($package = GAMB_WP_MIGRATOR_Package::get_by_id($packageId)) === false) {
+                throw new Exception(__('Invalid Backup ID.', 'gamb-wp-migrator'));
             }
 
             if ($package->haveLocalStorage()) {
-                throw new Exception(__('Backup already exists locally.', 'gamb-duplica-wp'));
+                throw new Exception(__('Backup already exists locally.', 'gamb-wp-migrator'));
             }
 
-            if (GAMB_DUPLICA_WP_Package::isPackageRunning()) {
+            if (GAMB_WP_MIGRATOR_Package::isPackageRunning()) {
                 $result['cancelNeeded'] = true;
-                $activePackage          = GAMB_DUPLICA_WP_Package::get_next_active_package();
+                $activePackage          = GAMB_WP_MIGRATOR_Package::get_next_active_package();
 
                 if ($activePackage !== null && $packageId === $activePackage->ID) {
                     $result['alreadyInUse'] = true;
@@ -1033,7 +1033,7 @@ class ServicesPackage extends AbstractAjaxService
 
             if (count($storages) === 0) {
                 $result['packageExists'] = false;
-                $result['message']       = __('Backup does not exist in any remote storage.', 'gamb-duplica-wp');
+                $result['message']       = __('Backup does not exist in any remote storage.', 'gamb-wp-migrator');
                 return $result;
             }
 
@@ -1050,7 +1050,7 @@ class ServicesPackage extends AbstractAjaxService
                 'storages'      => $storages,
             ], false);
         } catch (Exception $ex) {
-            GAMB_DUPLICA_WP_Log::trace($ex->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace($ex->getMessage());
             throw $ex;
         }
 

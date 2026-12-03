@@ -1,5 +1,5 @@
 <?php
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /** Alternativa ZIP32 baseada no PclZip distribuído pelo WordPress. Não simula ZipArchive. */
 final class WordPressZipBackend

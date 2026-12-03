@@ -3,23 +3,23 @@
 /**
  * Storage page controller
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Controllers;
+namespace GambWPMigrator\Controllers;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Controllers\AbstractMenuPageController;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Models\Storages\UnknownStorage;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Controllers\AbstractMenuPageController;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Models\Storages\UnknownStorage;
 use Exception;
 
 class StoragePageController extends AbstractMenuPageController
@@ -34,16 +34,16 @@ class StoragePageController extends AbstractMenuPageController
     {
         $this->parentSlug   = ControllersManager::MAIN_MENU_SLUG;
         $this->pageSlug     = ControllersManager::STORAGE_SUBMENU_SLUG;
-        $this->pageTitle    = __('Storage', 'gamb-duplica-wp');
-        $this->menuLabel    = __('Storage', 'gamb-duplica-wp');
+        $this->pageTitle    = __('Storage', 'gamb-wp-migrator');
+        $this->menuLabel    = __('Storage', 'gamb-wp-migrator');
         $this->capatibility = CapMng::CAP_STORAGE;
         $this->menuPos      = 40;
 
-        add_filter('gamb-duplica-wp_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
-        add_action('gamb-duplica-wp_after_run_actions_' . $this->pageSlug, [$this, 'pageAfterActions']);
-        add_filter('gamb-duplica-wp_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
-        add_action('gamb-duplica-wp_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
-        add_action('gamb-duplica-wp_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
+        add_filter('gamb-wp-migrator_page_actions_' . $this->pageSlug, [$this, 'pageActions']);
+        add_action('gamb-wp-migrator_after_run_actions_' . $this->pageSlug, [$this, 'pageAfterActions']);
+        add_filter('gamb-wp-migrator_page_template_data_' . $this->pageSlug, [$this, 'updatePackagePageTitle']);
+        add_action('gamb-wp-migrator_render_page_content_' . $this->pageSlug, [$this, 'renderContent'], 10, 2);
+        add_action('gamb-wp-migrator_before_render_page_' . $this->pageSlug, [$this, 'beforeRenderPage'], 10, 2);
     }
 
     /**
@@ -60,7 +60,7 @@ class StoragePageController extends AbstractMenuPageController
                 break;
             case self::INNER_PAGE_LIST:
             default:
-                $tplData['pageTitle']             =  __('Storage', 'gamb-duplica-wp');
+                $tplData['pageTitle']             =  __('Storage', 'gamb-wp-migrator');
                 $tplData['templateSecondaryPart'] = 'admin_pages/storages/storage_create_button';
                 break;
         }
@@ -191,7 +191,7 @@ class StoragePageController extends AbstractMenuPageController
                     break;
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::trace("Error while rendering storage: " . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::trace("Error while rendering storage: " . $e->getMessage());
             TplMng::getInstance()->render(
                 'admin_pages/storages/parts/storage_error',
                 ['exception' => $e]
@@ -213,19 +213,19 @@ class StoragePageController extends AbstractMenuPageController
         $storageType = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_type', UnknownStorage::getSType());
         $storage     = ($storageId == -1 ? AbstractStorageEntity::getNewStorageByType($storageType) : AbstractStorageEntity::getById($storageId));
         if ($storage === false) {
-            $error_message = __('Unable to load storage item', 'gamb-duplica-wp');
+            $error_message = __('Unable to load storage item', 'gamb-wp-migrator');
         }
         $message = '';
 
         if ($storage->updateFromHttpRequest($message) === false) {
             $error_message = $message;
-            GAMB_DUPLICA_WP_Log::trace('Storage update failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName() . ' Message:' . $message);
+            GAMB_WP_MIGRATOR_Log::trace('Storage update failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName() . ' Message:' . $message);
         } elseif ($storage->save() === false) {
-            $error_message   = __('Unable to save storage item', 'gamb-duplica-wp');
+            $error_message   = __('Unable to save storage item', 'gamb-wp-migrator');
             $success_message = '';
-            GAMB_DUPLICA_WP_Log::trace('Storage save failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
+            GAMB_WP_MIGRATOR_Log::trace('Storage save failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
         } else {
-            GAMB_DUPLICA_WP_Log::trace('Storage updated successfully ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
+            GAMB_WP_MIGRATOR_Log::trace('Storage updated successfully ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
             $success_message = $message;
         }
 
@@ -250,14 +250,14 @@ class StoragePageController extends AbstractMenuPageController
         $targetId        = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_id', -1);
 
         if (($storage = AbstractStorageEntity::getCopyStorage($sourceId, $targetId)) === false) {
-            $error_message = __('Unable to copy storage item', 'gamb-duplica-wp');
+            $error_message = __('Unable to copy storage item', 'gamb-wp-migrator');
             $storage       = AbstractStorageEntity::getById($targetId);
         } elseif ($storage->save() === false) {
-            $error_message   = __('Unable to copy storage item', 'gamb-duplica-wp');
+            $error_message   = __('Unable to copy storage item', 'gamb-wp-migrator');
             $success_message = '';
-            GAMB_DUPLICA_WP_Log::trace('Storage save failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
+            GAMB_WP_MIGRATOR_Log::trace('Storage save failed ID:' . $storage->getId() . ' Type:' . $storage->getStypeName());
         } else {
-            $success_message = __('Storage Copied Successfully.', 'gamb-duplica-wp');
+            $success_message = __('Storage Copied Successfully.', 'gamb-wp-migrator');
         }
 
         return [

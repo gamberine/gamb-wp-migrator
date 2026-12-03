@@ -1,24 +1,24 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Controllers\ToolsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Package\Recovery\RecoveryPackage;
+use GambWPMigrator\Controllers\ToolsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Package\Recovery\RecoveryPackage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -54,19 +54,19 @@ if (
                             '%s Schedule',
                             '%s Schedules',
                             $tplData['numSchedules'],
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         $tplData['numSchedules']
                     ));
                             ?></a>
             </span>
             <span>
-                <?php esc_html_e('Enabled', 'gamb-duplica-wp'); ?>: 
+                <?php esc_html_e('Enabled', 'gamb-wp-migrator'); ?>:
                 <b class="<?php echo ($tplData['numSchedulesEnabled'] ? 'green' : 'maroon'); ?>">
                     <?php echo (int) $tplData['numSchedulesEnabled']; ?>
                 </b>
                 <?php if (strlen($tplData['nextScheduleString'])) { ?>
-                    - <?php esc_html_e('Next', 'gamb-duplica-wp'); ?>: <b><?php echo esc_html($tplData['nextScheduleString']); ?></b>
+                    - <?php esc_html_e('Next', 'gamb-wp-migrator'); ?>: <b><?php echo esc_html($tplData['nextScheduleString']); ?></b>
                 <?php } ?>
             </span>
         </li>
@@ -81,7 +81,7 @@ if (
                             '%s Storage',
                             '%s Storages',
                             $tplData['numStorages'],
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         $tplData['numStorages']
                     ));
@@ -100,7 +100,7 @@ if (
                             '%s Template',
                             '%s Templates',
                             $tplData['numTemplates'],
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         $tplData['numTemplates']
                     ));
@@ -114,15 +114,15 @@ if (
             <span class="dup-section-label-fixed-width" >
                 <span class="dashicons dashicons-image-rotate gary"></span>
                 <a href="<?php echo esc_url($recoveryURl); ?>" ><?php
-                    esc_html_e('Recovery Point', 'gamb-duplica-wp');
+                    esc_html_e('Recovery Point', 'gamb-wp-migrator');
                 ?> 
                 </a>
             </span>
             <span>
                 <?php if (RecoveryPackage::getRecoverPackageId() === false) { ?>
-                    <span class="maroon"><b><?php esc_html_e('Not set', 'gamb-duplica-wp'); ?></b></span>
+                    <span class="maroon"><b><?php esc_html_e('Not set', 'gamb-wp-migrator'); ?></b></span>
                 <?php } else { ?>
-                    <span class="green"><b><?php esc_html_e('Set On', 'gamb-duplica-wp'); ?></b></span>&nbsp; 
+                    <span class="green"><b><?php esc_html_e('Set On', 'gamb-wp-migrator'); ?></b></span>&nbsp;
                     <b><?php echo esc_html($tplData['recoverDateString']); ?></b>
                 <?php } ?>
             </span>

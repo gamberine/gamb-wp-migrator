@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\FtpAddon\Models\FTPStorage;
+use GambWPMigrator\Addons\FtpAddon\Models\FTPStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var FTPStorage $storage
  */
@@ -47,10 +47,10 @@ $forceCurl = $tplData["forceCurl"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr>
-    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Credentials", 'gamb-duplica-wp'); ?></b></td>
+    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Credentials", 'gamb-wp-migrator'); ?></b></td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_server"><?php esc_html_e("Server", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_server"><?php esc_html_e("Server", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -64,7 +64,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-required="true"
             >
             <label for="ftp_server">
-                <?php esc_html_e("Port", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Port", 'gamb-wp-migrator'); ?>
             </label>
             <input 
                 name="ftp_port" 
@@ -80,11 +80,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-range="[1, 65535]"
             >
         </div>
-        <div id="ftp_server_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_server_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_username"><?php esc_html_e("Username", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_username"><?php esc_html_e("Username", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="ftp_username" 
@@ -96,11 +96,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#ftp_username_error_container" 
             data-parsley-required="true"
         >
-        <div id="ftp_username_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_username_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_password"><?php esc_html_e("Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_password"><?php esc_html_e("Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="ftp_password"
@@ -113,11 +113,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-errors-container="#ftp_password_error_container" 
             data-parsley-required="true"
         >
-        <div id="ftp_password_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_password_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_password2"><?php esc_html_e("Retype Password", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_password2"><?php esc_html_e("Retype Password", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <input 
             id="ftp_password2" 
@@ -131,16 +131,16 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             data-parsley-trigger="change" 
             data-parsley-equalto="#ftp_password" 
             data-parsley-required="true"
-            data-parsley-equalto-message="<?php esc_html_e("Passwords do not match", 'gamb-duplica-wp'); ?>"
+            data-parsley-equalto-message="<?php esc_html_e("Passwords do not match", 'gamb-wp-migrator'); ?>"
         ><br/>
-        <div id="ftp_password2_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_password2_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Settings", 'gamb-duplica-wp'); ?></b></td>
+    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Settings", 'gamb-wp-migrator'); ?></b></td>
 </tr>
 <tr>
-    <th scope="row"><label for="_ftp_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="_ftp_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -154,15 +154,15 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             <i>
                 <?php
                 esc_html_e(
-                    "Folder where backups will be stored. This should be unique for each web-site using gamb-duplica-wp.",
-                    'gamb-duplica-wp'
+                    "Folder where backups will be stored. This should be unique for each web-site using gamb-wp-migrator.",
+                    'gamb-wp-migrator'
                 ); ?>
             </i>
         </p>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_max_files"><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_max_files"><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <label for="ftp_max_files">
             <div class="horizontal-input-row">
@@ -178,15 +178,15 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     data-parsley-type="number"
                     data-parsley-min="0"
                 >
-                <label for="ftp_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?></label>
+                <label for="ftp_max_files"><?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?></label>
             </div>
             <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
         </label>
-        <div id="ftp_max_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_max_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_timeout_in_secs"><?php esc_html_e("Timeout", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_timeout_in_secs"><?php esc_html_e("Timeout", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -201,26 +201,26 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-min="10"
             > 
             <label for="ftp_timeout_in_secs">
-                <?php esc_html_e("seconds", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("seconds", 'gamb-wp-migrator'); ?>
             </label>
         </div>
         <p>
-            <i><?php esc_html_e("Do not modify this setting unless you know the expected result or have talked to support.", 'gamb-duplica-wp'); ?> </i>
+            <i><?php esc_html_e("Do not modify this setting unless you know the expected result or have talked to support.", 'gamb-wp-migrator'); ?> </i>
         </p>
-        <div id="ftp_timeout_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="ftp_timeout_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="ftp_ssl"><?php esc_html_e("Explicit SSL", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="ftp_ssl"><?php esc_html_e("Explicit SSL", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input name="_ftp_ssl" <?php checked($useSSL); ?> class="checkbox" value="1" type="checkbox" id="_ftp_ssl" >
-            <label for="_ftp_ssl"><?php esc_html_e("Enable", 'gamb-duplica-wp'); ?></label>
+            <label for="_ftp_ssl"><?php esc_html_e("Enable", 'gamb-wp-migrator'); ?></label>
         </div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="_ftp_passive_mode"><?php esc_html_e("Passive Mode", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="_ftp_passive_mode"><?php esc_html_e("Passive Mode", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -231,12 +231,12 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 name="_ftp_passive_mode" 
                 id="_ftp_passive_mode"
             >
-            <label for="_ftp_passive_mode"><?php esc_html_e("Enable", 'gamb-duplica-wp'); ?></label>
+            <label for="_ftp_passive_mode"><?php esc_html_e("Enable", 'gamb-wp-migrator'); ?></label>
         </div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="_ftp_use_curl"><?php esc_html_e("cURL", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="_ftp_use_curl"><?php esc_html_e("cURL", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input
@@ -247,7 +247,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 <?php checked($useCurl); ?>
                 <?php disabled($forceCurl); ?>
             >
-            <label for="_ftp_use_curl"><?php esc_html_e("Enable", 'gamb-duplica-wp'); ?></label>
+            <label for="_ftp_use_curl"><?php esc_html_e("Enable", 'gamb-wp-migrator'); ?></label>
         </div>
         <?php if ($forceCurl) : ?>
             <p>
@@ -255,12 +255,12 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     <?php
                     esc_html_e(
                         "cURL is enabled by default as the FTP extension is not available. This setting cannot be changed unless you enable the FTP extension.",
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>
                 </i>
             </p>
         <?php else : ?>
-            <p><i><?php esc_html_e("PHP cURL. Only check if connection test recommends it.", 'gamb-duplica-wp'); ?></i></p>
+            <p><i><?php esc_html_e("PHP cURL. Only check if connection test recommends it.", 'gamb-wp-migrator'); ?></i></p>
         <?php endif; ?>
         <p>
             <?php
@@ -268,7 +268,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 __(
                     "<b>Note:</b> This setting is for FTP and FTPS (FTP/SSL) only. 
                     To use SFTP (SSH File Transfer Protocol) change the type dropdown above.",
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 [
                     'b' => [],

@@ -15,9 +15,9 @@
  * License for the specific language governing permissions and limitations under
  * the License.
  */
-namespace VendorGambDuplicaWP\Google\Service\Drive;
+namespace VendorGambWPMigrator\Google\Service\Drive;
 
-class DriveFileImageMediaMetadataLocation extends \VendorGambDuplicaWP\Google\Model
+class DriveFileImageMediaMetadataLocation extends \VendorGambWPMigrator\Google\Model
 {
     public $altitude;
     public $latitude;
@@ -48,4 +48,4 @@ class DriveFileImageMediaMetadataLocation extends \VendorGambDuplicaWP\Google\Mo
     }
 }
 // Adding a class alias for backwards compatibility with the previous class name.
-class_alias(DriveFileImageMediaMetadataLocation::class, 'VendorGambDuplicaWP\Google_Service_Drive_DriveFileImageMediaMetadataLocation');
+class_alias(DriveFileImageMediaMetadataLocation::class, 'VendorGambWPMigrator\Google_Service_Drive_DriveFileImageMediaMetadataLocation');

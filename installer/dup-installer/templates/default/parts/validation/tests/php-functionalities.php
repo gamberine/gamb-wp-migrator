@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Libs\Snap\FunctionalityCheck;
+use GambWPMigrator\Libs\Snap\FunctionalityCheck;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 

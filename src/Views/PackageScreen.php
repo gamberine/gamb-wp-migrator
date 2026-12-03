@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
-use GambDuplicaWP\Controllers\PackagesPageController;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Controllers\PackagesPageController;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use WP_Screen;
 
 class PackageScreen extends ScreenBase
@@ -103,7 +103,7 @@ class PackageScreen extends ScreenBase
     }
 
     /**
-     * Set gamb-duplica-wp screen option
+     * Set gamb-wp-migrator screen option
      *
      * @param mixed  $screen_option The value to save instead of the option value. Default false (to skip saving the current option).
      * @param string $option        The option name.
@@ -115,10 +115,10 @@ class PackageScreen extends ScreenBase
     {
         $uiOpts = UserUIOptions::getInstance();
 
-        $perPage = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'gamb-duplica-wp_pro_opts_per_page', 10);
+        $perPage = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'gamb-wp-migrator_pro_opts_per_page', 10);
         $uiOpts->set(UserUIOptions::VAL_PACKAGES_PER_PAGE, $perPage);
 
-        $dateFormat = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'gamb-duplica-wp_pro_created_format', 1);
+        $dateFormat = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'gamb-wp-migrator_pro_created_format', 1);
         $uiOpts->set(UserUIOptions::VAL_CREATED_DATE_FORMAT, $dateFormat);
 
         $showNote = SnapUtil::sanitizeBoolInput(SnapUtil::INPUT_REQUEST, 'dup-note-hide');

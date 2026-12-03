@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Identity\S3;
+namespace VendorGambWPMigrator\Aws\Identity\S3;
 
-use VendorGambDuplicaWP\Aws\Credentials\Credentials;
+use VendorGambWPMigrator\Aws\Credentials\Credentials;
 class S3ExpressIdentity extends Credentials
 {
 }

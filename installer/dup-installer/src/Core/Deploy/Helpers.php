@@ -1,11 +1,11 @@
 <?php
 
-namespace GambDuplicaWP\Installer\Core\Deploy;
+namespace GambWPMigrator\Installer\Core\Deploy;
 
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Package\DescriptorTheme;
-use GambDuplicaWP\Installer\Utils\Log\Log;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Package\DescriptorTheme;
+use GambWPMigrator\Installer\Utils\Log\Log;
 use DUPX_DB;
 use DUPX_DB_Functions;
 use Exception;

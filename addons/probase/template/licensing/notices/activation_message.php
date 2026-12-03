@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -58,7 +58,7 @@ if (isset($tplData['license_request_error'])) {
 </p>
 <?php if (isset($tplData['license_request_error'])) { ?>
     <p>
-        <?php echo esc_html__('Error:', 'gamb-duplica-wp') ?> <b><?php echo esc_html($tplData['license_request_error']['message']); ?></b>
+        <?php echo esc_html__('Error:', 'gamb-wp-migrator') ?> <b><?php echo esc_html($tplData['license_request_error']['message']); ?></b>
     </p>
     <b>Details:</b>
     <textarea class="dup-error-message-textarea" disabled ><?php echo esc_textarea($details); ?></textarea>
@@ -67,7 +67,7 @@ if (isset($tplData['license_request_error'])) {
         data-dup-copy-title="<?php echo esc_attr("Copy Error Message to clipboard"); ?>"
         data-dup-copied-title="<?php echo esc_attr("Error Message copied to clipboard"); ?>"
         class="button dup-btn-copy-error-message">
-        <?php esc_html_e('Copy error details', 'gamb-duplica-wp'); ?>
+        <?php esc_html_e('Copy error details', 'gamb-wp-migrator'); ?>
     </button>
     <?php if (!SnapUtil::isCurlEnabled()) {
         $tplMng->render('licensing/notices/curl_message');
@@ -76,14 +76,14 @@ if (isset($tplData['license_request_error'])) {
         <?php
         printf(
             wp_kses(
-                __("If the error persists please open a ticket <a href=\"%s\">here</a> and attach the errors details.", 'gamb-duplica-wp'),
+                __("If the error persists please open a ticket <a href=\"%s\">here</a> and attach the errors details.", 'gamb-wp-migrator'),
                 [
                     'a' => [
                         'href' => [],
                     ],
                 ]
             ),
-            esc_url(GambDuplicaWP_PRO_BLOG_URL . 'my-account/support/')
+            esc_url(GambWPMigrator_PRO_BLOG_URL . 'my-account/support/')
         );
         ?>
     </p>

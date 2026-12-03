@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Libs\Shell;
+namespace GambWPMigrator\Libs\Shell;
 
 use Exception;
 

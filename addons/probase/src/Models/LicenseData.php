@@ -2,24 +2,24 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\ProBase\Models;
+namespace GambWPMigrator\Addons\ProBase\Models;
 
 use DateTime;
-use GAMB_DUPLICA_WP_Global_Entity;
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
-use GambDuplicaWP\Installer\Addons\ProBase\AbstractLicense;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\ExpireOptions;
+use GAMB_WP_MIGRATOR_Global_Entity;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Installer\Addons\ProBase\AbstractLicense;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\ExpireOptions;
 use Error;
 use Exception;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
 use WP_Error;
 
 class LicenseData extends AbstractEntitySingleton
@@ -31,7 +31,7 @@ class LicenseData extends AbstractEntitySingleton
     const LICENSE_FAILURE_DELAY_TIME  = 60 * MINUTE_IN_SECONDS;
     const LICENSE_FAILURE_OPT_KEY     = 'license_failure_request';
     const FAILURE_SKIP_EXCEPTION_CODE = 100;
-    const LICENSE_OLD_KEY_OPTION_NAME = 'gamb-duplica-wp_pro_license_key';
+    const LICENSE_OLD_KEY_OPTION_NAME = 'gamb-wp-migrator_pro_license_key';
 
     /**
      * LICENSE STATUS
@@ -126,7 +126,7 @@ class LicenseData extends AbstractEntitySingleton
     public function __serialize() // phpcs:ignore PHPCompatibility.FunctionNameRestrictions.NewMagicMethods.__serializeFound
     {
         $data = JsonSerialize::serializeToData($this, JsonSerialize::JSON_SKIP_MAGIC_METHODS |  JsonSerialize::JSON_SKIP_CLASS_NAME);
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->isEncryptionEnabled()) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isEncryptionEnabled()) {
             $data['licenseKey'] = CryptBlowfish::encryptIfAvaiable($data['licenseKey'], null, true);
             $data['status']     = CryptBlowfish::encryptIfAvaiable($data['status'], null, true);
             $data['type']       = CryptBlowfish::encryptIfAvaiable($data['type'], null, true);
@@ -145,7 +145,7 @@ class LicenseData extends AbstractEntitySingleton
      */
     public function __wakeup()
     {
-        if (GAMB_DUPLICA_WP_Global_Entity::getInstance()->isEncryptionEnabled()) {
+        if (GAMB_WP_MIGRATOR_Global_Entity::getInstance()->isEncryptionEnabled()) {
             $this->licenseKey = CryptBlowfish::decryptIfAvaiable((string) $this->licenseKey, null, true);
             $this->status     = (int) CryptBlowfish::decryptIfAvaiable((string) $this->status, null, true);
             $this->type       = (int) CryptBlowfish::decryptIfAvaiable((string) $this->type, null, true);
@@ -245,7 +245,7 @@ class LicenseData extends AbstractEntitySingleton
         }
 
         if ($force) {
-            GAMB_DUPLICA_WP_Log::trace("Force license data update resetting license data cache");
+            GAMB_WP_MIGRATOR_Log::trace("Force license data update resetting license data cache");
             $this->clearCache(false);
         }
 
@@ -285,11 +285,11 @@ class LicenseData extends AbstractEntitySingleton
                 ];
 
                 if (($remoteData = $this->request($api_params, $force)) === false) {
-                    GAMB_DUPLICA_WP_Log::trace("Error getting license check response for " . substr($this->licenseKey, 0, 5) . "*** so leaving status alone");
+                    GAMB_WP_MIGRATOR_Log::trace("Error getting license check response for " . substr($this->licenseKey, 0, 5) . "*** so leaving status alone");
                     $this->lastFailureTime = gmdate("Y-m-d H:i:s");
                 } elseif (count(array_diff(self::VALID_RESPONSE_REQUIRED_KEYS, array_keys(get_object_vars($remoteData)))) > 0) {
                     // If the response is not valid, do not update the license data
-                    GAMB_DUPLICA_WP_Log::traceObject(
+                    GAMB_WP_MIGRATOR_Log::traceObject(
                         "Invalid license data response for " . substr($this->licenseKey, 0, 5) . "*** so leaving status alone",
                         $remoteData
                     );
@@ -297,8 +297,8 @@ class LicenseData extends AbstractEntitySingleton
                 } else {
                     // Update license data only if the request is successful
                     if ($licenseEddStatus !== $remoteData->license) {
-                        GAMB_DUPLICA_WP_Log::trace("License " . substr($this->licenseKey, 0, 5) . "*** status changed from $licenseEddStatus to $remoteData->license");
-                        GAMB_DUPLICA_WP_Log::traceObject("Remote Data", $remoteData);
+                        GAMB_WP_MIGRATOR_Log::trace("License " . substr($this->licenseKey, 0, 5) . "*** status changed from $licenseEddStatus to $remoteData->license");
+                        GAMB_WP_MIGRATOR_Log::traceObject("Remote Data", $remoteData);
                     }
                     $this->clearCache(false);
                     foreach (self::DEFAULT_LICENSE_DATA as $key => $value) {
@@ -343,12 +343,12 @@ class LicenseData extends AbstractEntitySingleton
         }
 
         if ($responseData->license !== 'valid') {
-            GAMB_DUPLICA_WP_Log::traceObject("Problem activating license " . substr($this->licenseKey, 0, 5) . "***", $responseData);
+            GAMB_WP_MIGRATOR_Log::traceObject("Problem activating license " . substr($this->licenseKey, 0, 5) . "***", $responseData);
             return self::ACTIVATION_RESPONSE_INVALID;
         }
         $this->getLicenseData(true);
 
-        GAMB_DUPLICA_WP_Log::trace("License Activated " . substr($this->licenseKey, 0, 5) . "***");
+        GAMB_WP_MIGRATOR_Log::trace("License Activated " . substr($this->licenseKey, 0, 5) . "***");
         return self::ACTIVATION_RESPONSE_OK;
     }
 
@@ -420,12 +420,12 @@ class LicenseData extends AbstractEntitySingleton
         }
 
         if ($responseData->license !== 'deactivated') {
-            GAMB_DUPLICA_WP_Log::traceObject("Problems deactivating license " . $this->licenseKey, $responseData);
+            GAMB_WP_MIGRATOR_Log::traceObject("Problems deactivating license " . $this->licenseKey, $responseData);
             return self::ACTIVATION_RESPONSE_INVALID;
         }
         $this->getLicenseData(true);
 
-        GAMB_DUPLICA_WP_Log::trace("Deactivated license " . $this->licenseKey);
+        GAMB_WP_MIGRATOR_Log::trace("Deactivated license " . $this->licenseKey);
         return self::ACTIVATION_RESPONSE_OK;
     }
 
@@ -513,7 +513,7 @@ class LicenseData extends AbstractEntitySingleton
     {
         global $wp_version;
 
-        GAMB_DUPLICA_WP_Log::trace('LICENSE REMOTE REQUEST CMD: ' . $params['edd_action']);
+        GAMB_WP_MIGRATOR_Log::trace('LICENSE REMOTE REQUEST CMD: ' . $params['edd_action']);
 
         if (!is_array($params)) {
             $params = [];
@@ -544,7 +544,7 @@ class LicenseData extends AbstractEntitySingleton
                 $endTime = human_time_diff(time(), ExpireOptions::getExpireTime(self::LICENSE_FAILURE_OPT_KEY));
                 // Wait before try again
                 $this->lastRequestError['code']           = 1;
-                $this->lastRequestError['message']        = sprintf(__('License request failed recently. Wait %s and try again.', 'gamb-duplica-wp'), $endTime);
+                $this->lastRequestError['message']        = sprintf(__('License request failed recently. Wait %s and try again.', 'gamb-wp-migrator'), $endTime);
                 $this->lastRequestError['details']        = '';
                 $this->lastRequestError['requestDetails'] = '';
                 throw new Exception($this->lastRequestError['message'], self::FAILURE_SKIP_EXCEPTION_CODE);
@@ -570,7 +570,7 @@ class LicenseData extends AbstractEntitySingleton
             $data = json_decode(wp_remote_retrieve_body($response));
             if (!is_object($data) || !property_exists($data, 'license')) {
                 $this->lastRequestError['code']           = -1;
-                $this->lastRequestError['message']        = __('Invalid license data.', 'gamb-duplica-wp');
+                $this->lastRequestError['message']        = __('Invalid license data.', 'gamb-wp-migrator');
                 $this->lastRequestError['details']        = 'Response: ' . wp_remote_retrieve_body($response);
                 $this->lastRequestError['requestDetails'] = $requestDetails;
                 throw new Exception($this->lastRequestError['message']);
@@ -579,13 +579,13 @@ class LicenseData extends AbstractEntitySingleton
             if ($e->getCode() !== self::FAILURE_SKIP_EXCEPTION_CODE) {
                 ExpireOptions::set(self::LICENSE_FAILURE_OPT_KEY, true, self::LICENSE_FAILURE_DELAY_TIME);
             }
-            GAMB_DUPLICA_WP_Log::trace('LICENSE REQUEST FAILED: ' . $e->getMessage());
-            GAMB_DUPLICA_WP_Log::traceObject('** REQUEST DETAILS', $this->lastRequestError);
+            GAMB_WP_MIGRATOR_Log::trace('LICENSE REQUEST FAILED: ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceObject('** REQUEST DETAILS', $this->lastRequestError);
             return false;
         } catch (Error $e) {
             ExpireOptions::set(self::LICENSE_FAILURE_OPT_KEY, true, self::LICENSE_FAILURE_DELAY_TIME);
-            GAMB_DUPLICA_WP_Log::trace('LICENSE REQUEST FAILED: ' . $e->getMessage());
-            GAMB_DUPLICA_WP_Log::traceObject('** REQUEST DETAILS', $this->lastRequestError);
+            GAMB_WP_MIGRATOR_Log::trace('LICENSE REQUEST FAILED: ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceObject('** REQUEST DETAILS', $this->lastRequestError);
             return false;
         }
 
@@ -638,19 +638,19 @@ class LicenseData extends AbstractEntitySingleton
     {
         switch ($this->getStatus()) {
             case self::STATUS_VALID:
-                return __('Valid', 'gamb-duplica-wp');
+                return __('Valid', 'gamb-wp-migrator');
             case self::STATUS_INVALID:
-                return __('Invalid', 'gamb-duplica-wp');
+                return __('Invalid', 'gamb-wp-migrator');
             case self::STATUS_EXPIRED:
-                return __('Expired', 'gamb-duplica-wp');
+                return __('Expired', 'gamb-wp-migrator');
             case self::STATUS_DISABLED:
-                return __('Disabled', 'gamb-duplica-wp');
+                return __('Disabled', 'gamb-wp-migrator');
             case self::STATUS_SITE_INACTIVE:
-                return __('Site Inactive', 'gamb-duplica-wp');
+                return __('Site Inactive', 'gamb-wp-migrator');
             case self::STATUS_EXPIRED:
-                return __('Expired', 'gamb-duplica-wp');
+                return __('Expired', 'gamb-wp-migrator');
             default:
-                return __('Unknown', 'gamb-duplica-wp');
+                return __('Unknown', 'gamb-wp-migrator');
         }
     }
 }

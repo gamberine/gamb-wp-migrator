@@ -3,19 +3,19 @@
 /**
  * Dup archive expander
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Installer\Core\Deploy\DupArchive;
+namespace GambWPMigrator\Installer\Core\Deploy\DupArchive;
 
 use DupArchiveStateBase;
-use GambDuplicaWP\Installer\Core\Security;
-use GambDuplicaWP\Installer\Utils\Log\Log;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveEngine;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveFileProcessor;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Installer\Core\Security;
+use GambWPMigrator\Installer\Utils\Log\Log;
+use GambWPMigrator\Libs\DupArchive\DupArchiveEngine;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveFileProcessor;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 use DUPX_ArchiveConfig;
 use DUPX_Package;
 use Exception;

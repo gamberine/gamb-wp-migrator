@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class DreamStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class DreamStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Dream Objects', 'gamb-duplica-wp');
+        return __('Dream Objects', 'gamb-wp-migrator');
     }
 
     /**
@@ -37,7 +37,7 @@ class DreamStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/dreamhost.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/dreamhost.svg';
     }
 
     /**
@@ -77,7 +77,7 @@ class DreamStorage extends AmazonS3CompatibleStorage
      */
     protected function getLocationLabel()
     {
-        return __('Bucket List', 'gamb-duplica-wp');
+        return __('Bucket List', 'gamb-wp-migrator');
     }
 
     /**
@@ -89,11 +89,11 @@ class DreamStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Overview', 'gamb-duplica-wp'),
+                'label' => __('Overview', 'gamb-wp-migrator'),
                 'url'   => 'https://help.dreamhost.com/hc/en-us/articles/214823108-DreamObjects-overview',
             ],
             [
-                'label' => __('S3 Compatible API', 'gamb-duplica-wp'),
+                'label' => __('S3 Compatible API', 'gamb-wp-migrator'),
                 'url'   => 'https://help.dreamhost.com/hc/en-us/articles/217590537-How-To-Use-DreamObjects-S3-compatible-API',
             ],
         ];

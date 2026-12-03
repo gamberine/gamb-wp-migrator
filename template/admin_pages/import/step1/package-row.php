@@ -1,19 +1,19 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Package\Import\PackageImporter;
+use GambWPMigrator\Package\Import\PackageImporter;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -57,8 +57,8 @@ data-path="<?php echo esc_attr($archivePath); ?>" >
         </div>
     </td>
     <td class="size">
-        <span title="<?php printf(esc_attr__('Total %d bytes', 'gamb-duplica-wp'), esc_attr($size)); ?>" >
-            <?php echo esc_html(GAMB_DUPLICA_WP_U::byteSize($size)); ?>
+        <span title="<?php printf(esc_attr__('Total %d bytes', 'gamb-wp-migrator'), esc_attr($size)); ?>" >
+            <?php echo esc_html(GAMB_WP_MIGRATOR_U::byteSize($size)); ?>
         </span>
     </td>
     <td class="created">
@@ -67,21 +67,21 @@ data-path="<?php echo esc_attr($archivePath); ?>" >
     <td class="funcs">
         <div class="actions <?php echo $funcsEnalbed ? '' : 'no-display'; ?>" >
             <button type="button" class="button secondary hollow margin-bottom-0 small dup-pro-import-action-package-detail-toggle" >
-                <i class="fa fa-caret-down"></i> <?php esc_html_e('Details', 'gamb-duplica-wp'); ?>
+                <i class="fa fa-caret-down"></i> <?php esc_html_e('Details', 'gamb-wp-migrator'); ?>
             </button> 
             <span class="separator" ></span>
             <button type="button" class="dup-pro-import-action-remove button secondary hollow small margin-bottom-0 " >
-                <i class="fa fa-ban"></i> <?php esc_html_e('Remove', 'gamb-duplica-wp'); ?>
+                <i class="fa fa-ban"></i> <?php esc_html_e('Remove', 'gamb-wp-migrator'); ?>
             </button>
            <span class="separator" ></span>
             <button type="button" class="dup-pro-import-action-install button primary small margin-bottom-0" 
                 data-install-url="<?php echo esc_url($installPakageUrl); ?>" 
                 <?php echo $isImportable ? '' : 'disabled'; ?>>
-                <i class="fa fa-bolt fa-sm"></i> <?php esc_html_e('Continue', 'gamb-duplica-wp'); ?>
+                <i class="fa fa-bolt fa-sm"></i> <?php esc_html_e('Continue', 'gamb-wp-migrator'); ?>
             </button>
         </div>
         <div class="invalid no-display" >
-            <?php esc_html_e('Backup Invalid', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Backup Invalid', 'gamb-wp-migrator'); ?>
         </div>
         <div class="dup-pro-loader no-display" >
             <div class="dup-pro-meter-wrapper" >
@@ -91,7 +91,7 @@ data-path="<?php echo esc_attr($archivePath); ?>" >
                 <span class="text">0%</span>
             </div>
             <a href="" class="dup-pro-import-action-cancel-upload button secondary hollow small margin-bottom-0 button-cancel" >
-                <i class="fa fa-ban"></i> <?php esc_html_e('Cancel', 'gamb-duplica-wp'); ?>
+                <i class="fa fa-ban"></i> <?php esc_html_e('Cancel', 'gamb-wp-migrator'); ?>
             </a>
         </div>
     </td>

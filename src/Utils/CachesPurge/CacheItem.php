@@ -1,8 +1,8 @@
 <?php
 
-namespace GambDuplicaWP\Utils\CachesPurge;
+namespace GambWPMigrator\Utils\CachesPurge;
 
-use GAMB_DUPLICA_WP_Log;
+use GAMB_WP_MIGRATOR_Log;
 use Error;
 use Exception;
 
@@ -58,7 +58,7 @@ class CacheItem
          * That's why the check is performed only if you actually purge the plugin
          */
         $this->purgeCallback = $purgeCallback;
-        $this->purgedMessage = sprintf(__('All caches on <b>%s</b> have been purged.', 'gamb-duplica-wp'), $this->name);
+        $this->purgedMessage = sprintf(__('All caches on <b>%s</b> have been purged.', 'gamb-wp-migrator'), $this->name);
     }
 
     /**
@@ -87,7 +87,7 @@ class CacheItem
                 (is_bool($this->checkCallback) && $this->checkCallback) ||
                 (is_callable($this->checkCallback) && call_user_func($this->checkCallback) == true)
             ) {
-                GAMB_DUPLICA_WP_Log::trace('Purge ' . $this->name);
+                GAMB_WP_MIGRATOR_Log::trace('Purge ' . $this->name);
                 if (!is_callable($this->purgeCallback)) {
                     throw new Exception('purgeCallback must be callable');
                 }
@@ -96,8 +96,8 @@ class CacheItem
             }
             return true;
         } catch (Exception | Error $e) {
-            GAMB_DUPLICA_WP_Log::trace('Error purge ' . $this->name . ' message:' . $e->getMessage());
-            $message = sprintf(__('Error on caches purge of <b>%s</b>.', 'gamb-duplica-wp'), $this->name);
+            GAMB_WP_MIGRATOR_Log::trace('Error purge ' . $this->name . ' message:' . $e->getMessage());
+            $message = sprintf(__('Error on caches purge of <b>%s</b>.', 'gamb-wp-migrator'), $this->name);
             return false;
         }
     }

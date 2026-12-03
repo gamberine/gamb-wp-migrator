@@ -1,15 +1,15 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
-use GAMB_DUPLICA_WP_Archive;
-use GAMB_DUPLICA_WP_U;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GAMB_WP_MIGRATOR_Archive;
+use GAMB_WP_MIGRATOR_U;
+use GambWPMigrator\Libs\Snap\SnapIO;
 
 class PathUtil
 {
@@ -22,7 +22,7 @@ class PathUtil
      */
     public static function isPathInCoreDirs($path): bool
     {
-        $coreDirs       = array_map([SnapIO::class, 'safePathTrailingslashit'], GAMB_DUPLICA_WP_U::getWPCoreDirs(true));
+        $coreDirs       = array_map([SnapIO::class, 'safePathTrailingslashit'], GAMB_WP_MIGRATOR_U::getWPCoreDirs(true));
         $localPaths     = [SnapIO::safePathTrailingslashit($path)];
         $removeTempFile = false;
         if (!file_exists($path)) {
@@ -40,8 +40,8 @@ class PathUtil
             return true;
         }
 
-        $originalPaths = array_map('untrailingslashit', (array) GAMB_DUPLICA_WP_Archive::getOriginalPaths());
-        $archivePaths  = array_map('untrailingslashit', (array) GAMB_DUPLICA_WP_Archive::getArchiveListPaths());
+        $originalPaths = array_map('untrailingslashit', (array) GAMB_WP_MIGRATOR_Archive::getOriginalPaths());
+        $archivePaths  = array_map('untrailingslashit', (array) GAMB_WP_MIGRATOR_Archive::getArchiveListPaths());
         $mainPathsList = [
             $originalPaths['abs'] . '/wp-includes',
             $originalPaths['abs'] . '/wp-admin',

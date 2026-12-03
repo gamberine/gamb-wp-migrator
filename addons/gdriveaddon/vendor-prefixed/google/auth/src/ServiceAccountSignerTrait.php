@@ -15,10 +15,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth;
+namespace VendorGambWPMigrator\Google\Auth;
 
-use VendorGambDuplicaWP\phpseclib3\Crypt\PublicKeyLoader;
-use VendorGambDuplicaWP\phpseclib3\Crypt\RSA;
+use VendorGambWPMigrator\phpseclib3\Crypt\PublicKeyLoader;
+use VendorGambWPMigrator\phpseclib3\Crypt\RSA;
 /**
  * Sign a string using a Service Account private key.
  */

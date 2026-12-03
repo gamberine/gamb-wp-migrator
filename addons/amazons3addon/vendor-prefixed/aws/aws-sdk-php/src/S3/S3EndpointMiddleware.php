@@ -1,16 +1,16 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\Aws\Arn\ObjectLambdaAccessPointArn;
-use VendorGambDuplicaWP\Aws\ClientResolver;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Endpoint\EndpointProvider;
-use VendorGambDuplicaWP\Aws\Endpoint\PartitionEndpointProvider;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\InvalidArgumentException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Uri;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\Aws\Arn\ObjectLambdaAccessPointArn;
+use VendorGambWPMigrator\Aws\ClientResolver;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Endpoint\EndpointProvider;
+use VendorGambWPMigrator\Aws\Endpoint\PartitionEndpointProvider;
+use VendorGambWPMigrator\GuzzleHttp\Exception\InvalidArgumentException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Uri;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Used to update the URL used for S3 requests to support:
  * S3 Accelerate, S3 DualStack or Both. It will build to
@@ -144,8 +144,8 @@ class S3EndpointMiddleware
     {
         if ($command->getName() == 'WriteGetObjectResponse') {
             $dnsSuffix = $this->endpointProvider->getPartition($this->region, 's3')->getDnsSuffix();
-            $fips = \VendorGambDuplicaWP\Aws\is_fips_pseudo_region($this->region) ? "-fips" : "";
-            $region = \VendorGambDuplicaWP\Aws\strip_fips_pseudo_regions($this->region);
+            $fips = \VendorGambWPMigrator\Aws\is_fips_pseudo_region($this->region) ? "-fips" : "";
+            $region = \VendorGambWPMigrator\Aws\strip_fips_pseudo_regions($this->region);
             $host = "{$command['RequestRoute']}.s3-object-lambda{$fips}.{$region}.{$dnsSuffix}";
             $uri = $request->getUri();
             $request = $request->withUri($uri->withHost($host)->withPath($this->getBucketlessPath($uri->getPath(), $command)));

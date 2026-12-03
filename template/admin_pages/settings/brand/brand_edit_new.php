@@ -1,47 +1,47 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Models\BrandEntity;
+use GambWPMigrator\Models\BrandEntity;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
- * @var gamb-duplica-wp\Models\BrandEntity $brand
+ * @var gamb-wp-migrator\Models\BrandEntity $brand
  */
 $brand = $tplData['brand'];
 ?>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Name", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Name", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <input type="text" name="name" id="brand-name" value="<?php echo esc_attr($brand->name); ?>" data-parsley-required>
-    <p class="description"><?php esc_html_e("Displayed as the page title of the installer.", 'gamb-duplica-wp'); ?></p>
+    <p class="description"><?php esc_html_e("Displayed as the page title of the installer.", 'gamb-wp-migrator'); ?></p>
 </div>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Notes", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Notes", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <textarea name="notes" id="brand-notes"><?php echo esc_html($brand->notes); ?></textarea>
 </div>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Logo", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Logo", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1" >
     <div class="width-xlarge" >
         <div class="style-guide-link">
             <a href="javascript:void(0)" class="button secondary hollow small" onclick="DupPro.Brand.ShowStyleGuide();">
-                <?php esc_html_e("Style Guide", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Style Guide", 'gamb-wp-migrator'); ?>
             </a>
         </div>
         <div class="brand-logo-editor">
@@ -70,12 +70,12 @@ $brand = $tplData['brand'];
 </div>
 
 <label class="lbl-larger" >
-    <?php esc_html_e("Activation", 'gamb-duplica-wp'); ?>
+    <?php esc_html_e("Activation", 'gamb-wp-migrator'); ?>
 </label>
 <div class="margin-bottom-1 width-xlarge" >
     <?php esc_html_e(
         "This brand can be activated by using the installer brand drop-down during the Backup creation process. 
         It can also be set via a template.",
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     ); ?>
 </div>

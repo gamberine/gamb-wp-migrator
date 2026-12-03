@@ -1,6 +1,6 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\EndpointV2;
+namespace VendorGambWPMigrator\Aws\EndpointV2;
 
 /**
  * Provides Endpoint-related artifacts used for endpoint resolution
@@ -51,7 +51,7 @@ class EndpointDefinitionProvider
     }
     private static function getLatest($service)
     {
-        $manifest = \VendorGambDuplicaWP\Aws\manifest();
+        $manifest = \VendorGambWPMigrator\Aws\manifest();
         return $manifest[$service]['versions']['latest'];
     }
 }

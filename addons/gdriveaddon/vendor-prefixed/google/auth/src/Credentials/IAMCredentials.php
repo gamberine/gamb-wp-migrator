@@ -15,7 +15,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-namespace VendorGambDuplicaWP\Google\Auth\Credentials;
+namespace VendorGambWPMigrator\Google\Auth\Credentials;
 
 /**
  * Authenticates requests using IAM credentials.

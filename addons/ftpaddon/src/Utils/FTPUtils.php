@@ -1,11 +1,11 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snapcreek LLC
  */
 
-namespace GambDuplicaWP\Addons\FtpAddon\Utils;
+namespace GambWPMigrator\Addons\FtpAddon\Utils;
 
 use DateTime;
 

@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
 class CloudflareStorage extends AmazonS3CompatibleStorage
 {
@@ -27,7 +27,7 @@ class CloudflareStorage extends AmazonS3CompatibleStorage
      */
     public static function getStypeName()
     {
-        return __('Cloudflare R2', 'gamb-duplica-wp');
+        return __('Cloudflare R2', 'gamb-wp-migrator');
     }
 
     /**
@@ -47,7 +47,7 @@ class CloudflareStorage extends AmazonS3CompatibleStorage
      */
     protected function getLocationLabel()
     {
-        return __('Dashboard', 'gamb-duplica-wp');
+        return __('Dashboard', 'gamb-wp-migrator');
     }
 
     /**
@@ -57,7 +57,7 @@ class CloudflareStorage extends AmazonS3CompatibleStorage
      */
     protected static function getIconUrl()
     {
-        return GambDuplicaWP_PRO_IMG_URL . '/cloudflare.svg';
+        return GambWPMigrator_PRO_IMG_URL . '/cloudflare.svg';
     }
 
     /**
@@ -79,11 +79,11 @@ class CloudflareStorage extends AmazonS3CompatibleStorage
     {
         return [
             [
-                'label' => __('Overview', 'gamb-duplica-wp'),
+                'label' => __('Overview', 'gamb-wp-migrator'),
                 'url'   => 'https://developers.cloudflare.com/r2/',
             ],
             [
-                'label' => __('S3 Compatible API', 'gamb-duplica-wp'),
+                'label' => __('S3 Compatible API', 'gamb-wp-migrator'),
                 'url'   => 'https://developers.cloudflare.com/r2/api/s3/api/',
             ],
         ];

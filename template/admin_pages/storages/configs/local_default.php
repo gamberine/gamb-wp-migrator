@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var LocalStorage $storage
  */
@@ -30,11 +30,11 @@ $storageFolder = $tplData["storageFolder"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr valign="top">
-    <th scope="row"><label><?php esc_html_e("Location", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label><?php esc_html_e("Location", 'gamb-wp-migrator'); ?></label></th>
     <td><?php echo esc_html($storageFolder); ?></td>
 </tr>  
 <tr>
-<th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+<th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input 
@@ -49,11 +49,11 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 maxlength="4"
             >
             <label for="max_default_store_files">
-                <?php esc_html_e("Number of Backups to keep in folder. ", 'gamb-duplica-wp'); ?><br/>
+                <?php esc_html_e("Number of Backups to keep in folder. ", 'gamb-wp-migrator'); ?><br/>
             </label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="max_default_store_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="max_default_store_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php $tplMng->render('admin_pages/storages/parts/provider_foot'); ?>

@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws;
+namespace VendorGambWPMigrator\Aws;
 
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\Retry\ConfigurationInterface;
-use VendorGambDuplicaWP\Aws\Retry\QuotaManager;
-use VendorGambDuplicaWP\Aws\Retry\RateLimiter;
-use VendorGambDuplicaWP\Aws\Retry\RetryHelperTrait;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\Psr\Http\Message\RequestInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\Retry\ConfigurationInterface;
+use VendorGambWPMigrator\Aws\Retry\QuotaManager;
+use VendorGambWPMigrator\Aws\Retry\RateLimiter;
+use VendorGambWPMigrator\Aws\Retry\RetryHelperTrait;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\Psr\Http\Message\RequestInterface;
 /**
  * Middleware that retries failures. V2 implementation that supports 'standard'
  * and 'adaptive' modes.

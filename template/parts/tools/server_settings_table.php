@@ -1,9 +1,9 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -12,8 +12,8 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  */
 $serverSettings = $tplData['serverSettings'];
@@ -71,7 +71,7 @@ $serverSettings = $tplData['serverSettings'];
                 <?php if (!empty($setting['valueTooltip'])) : ?>
                     <i 
                       class="fa fa-question-circle data-size-help"
-                      data-tooltip-title="<?php echo __('Info', 'gamb-duplica-wp'); ?>"
+                      data-tooltip-title="<?php echo __('Info', 'gamb-wp-migrator'); ?>"
                       data-tooltip="<?php echo esc_attr($setting['valueTooltip']); ?>">
                     </i>
                 <?php endif; ?>

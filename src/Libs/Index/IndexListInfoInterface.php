@@ -1,6 +1,6 @@
 <?php
 
-namespace GambDuplicaWP\Libs\Index;
+namespace GambWPMigrator\Libs\Index;
 
 interface IndexListInfoInterface
 {

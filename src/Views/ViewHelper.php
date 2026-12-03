@@ -1,13 +1,13 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-namespace GambDuplicaWP\Views;
+namespace GambWPMigrator\Views;
 
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Core\Views\TplMng;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Core\Views\TplMng;
 
 class ViewHelper
 {
@@ -25,13 +25,13 @@ class ViewHelper
     ];
 
     /**
-     * Display gamb-duplica-wp Logo on all pages
+     * Display gamb-wp-migrator Logo on all pages
      *
      * @return void
      */
     public static function adminLogoHeader()
     {
-        if (!ControllersManager::getInstance()->isGambDuplicaWPPage()) {
+        if (!ControllersManager::getInstance()->isGambWPMigratorPage()) {
             return;
         }
 
@@ -39,7 +39,7 @@ class ViewHelper
     }
 
     /**
-     * Add class to all gamb-duplica-wp Pages
+     * Add class to all gamb-wp-migrator Pages
      *
      * @param string $classes Body classes separated by space
      *
@@ -47,8 +47,8 @@ class ViewHelper
      */
     public static function addBodyClass($classes)
     {
-        if (ControllersManager::getInstance()->isGambDuplicaWPPage()) {
-            $classes .= ' gamb-duplica-wp-page';
+        if (ControllersManager::getInstance()->isGambWPMigratorPage()) {
+            $classes .= ' gamb-wp-migrator-page';
         }
         return $classes;
     }

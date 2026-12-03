@@ -1,21 +1,21 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Models\BrandEntity;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Models\BrandEntity;
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -26,7 +26,7 @@ $brand_count    = count($brands);
 ?>
 
 <h3 class="title">
-    <?php esc_html_e('Installer Branding', 'gamb-duplica-wp'); ?>
+    <?php esc_html_e('Installer Branding', 'gamb-wp-migrator'); ?>
 </h3>
 <hr>
 
@@ -41,16 +41,16 @@ if (!License::can(License::CAPABILITY_BRAND)) {
     <label for="bulk_action" class="screen-reader-text">Select bulk action</label>
     <select id="bulk_action" class="small" >
         <option value="-1" selected="selected">
-            <?php esc_html_e('Bulk Actions', 'gamb-duplica-wp'); ?>
+            <?php esc_html_e('Bulk Actions', 'gamb-wp-migrator'); ?>
         </option>
-        <option value="delete" title="<?php esc_attr_e('Delete selected brand endpoint(s)', 'gamb-duplica-wp'); ?>">
-            <?php esc_html_e('Delete', 'gamb-duplica-wp'); ?>
+        <option value="delete" title="<?php esc_attr_e('Delete selected brand endpoint(s)', 'gamb-wp-migrator'); ?>">
+            <?php esc_html_e('Delete', 'gamb-wp-migrator'); ?>
         </option>
     </select>
     <input 
         type="button" 
         class="button hollow secondary small action" 
-        value="<?php esc_html_e("Apply", 'gamb-duplica-wp') ?>" 
+        value="<?php esc_html_e("Apply", 'gamb-wp-migrator') ?>"
         onclick="DupPro.Settings.Brand.BulkAction()"
     >
     <span class="separator"></span>
@@ -65,7 +65,7 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                 <th style='width:10px;'>
                     <input type="checkbox" id="dpro-chk-all" title="Select all brand endpoints" onclick="DupPro.Settings.Brand.SetAll(this)">
                 </th>
-                <th style='width:100%;'><?php esc_html_e('Name', 'gamb-duplica-wp'); ?></th>
+                <th style='width:100%;'><?php esc_html_e('Name', 'gamb-wp-migrator'); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -74,28 +74,28 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                     <input type="checkbox" disabled="disabled" />
                 </td>
                 <td>
-                    <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit(0)"><b><?php esc_html_e('Default', 'gamb-duplica-wp'); ?></b></a>
+                    <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit(0)"><b><?php esc_html_e('Default', 'gamb-wp-migrator'); ?></b></a>
                     <div class="sub-menu">
-                        <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit(0)"><?php esc_html_e('View', 'gamb-duplica-wp'); ?></a> |
+                        <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit(0)"><?php esc_html_e('View', 'gamb-wp-migrator'); ?></a> |
                         <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.View('<?php echo (int) $brands[0]->getId(); ?>');">
-                            <?php esc_html_e('Quick View', 'gamb-duplica-wp'); ?>
+                            <?php esc_html_e('Quick View', 'gamb-wp-migrator'); ?>
                         </a>
                     </div>
                 </td>
             </tr>
             <tr id="quick-view-<?php echo (int) $brands[0]->getId() ?>" class="brand-detail row-details">
                 <td colspan="3">
-                    <b><?php esc_html_e('QUICK VIEW', 'gamb-duplica-wp') ?></b> <br/>
+                    <b><?php esc_html_e('QUICK VIEW', 'gamb-wp-migrator') ?></b> <br/>
                     <div>
-                        <label><?php esc_html_e('Name', 'gamb-duplica-wp') ?>:</label>
+                        <label><?php esc_html_e('Name', 'gamb-wp-migrator') ?>:</label>
                         <?php echo esc_html($brands[0]->name) ?>
                     </div>
                     <div>
-                        <label><?php esc_html_e('Notes', 'gamb-duplica-wp') ?>:</label>
-                        <?php echo (strlen($brands[0]->notes)) ? esc_html($brands[0]->notes) : esc_html__('(no notes)', 'gamb-duplica-wp'); ?>
+                        <label><?php esc_html_e('Notes', 'gamb-wp-migrator') ?>:</label>
+                        <?php echo (strlen($brands[0]->notes)) ? esc_html($brands[0]->notes) : esc_html__('(no notes)', 'gamb-wp-migrator'); ?>
                     </div>
                     <div>
-                        <label><?php esc_html_e('Logo', 'gamb-duplica-wp') ?>:</label>
+                        <label><?php esc_html_e('Logo', 'gamb-wp-migrator') ?>:</label>
                         <?php
                         echo $brands[0]->logo  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         ?>
@@ -105,7 +105,7 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                         class="button hollow secondary small" 
                         onclick="DupPro.Settings.Brand.View('<?php echo (int) $brands[0]->getId(); ?>');"
                     >
-                        <?php esc_html_e('Close', 'gamb-duplica-wp') ?>
+                        <?php esc_html_e('Close', 'gamb-wp-migrator') ?>
                     </button>
                 </td>
             </tr>
@@ -134,22 +134,22 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                         <?php if ($brand->editable) : ?>
                             <div class="sub-menu">
                                 <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit('<?php echo (int) $brand->getId(); ?>')">
-                                    <?php esc_html_e('Edit', 'gamb-duplica-wp') ?>
+                                    <?php esc_html_e('Edit', 'gamb-wp-migrator') ?>
                                 </a> |
                                 <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.View('<?php echo (int) $brand->getId(); ?>');">
-                                    <?php esc_html_e('Quick View', 'gamb-duplica-wp') ?>
+                                    <?php esc_html_e('Quick View', 'gamb-wp-migrator') ?>
                                 </a> |
                                 <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Delete('<?php echo (int) $brand->getId(); ?>');">
-                                    <?php esc_html_e('Delete', 'gamb-duplica-wp') ?>
+                                    <?php esc_html_e('Delete', 'gamb-wp-migrator') ?>
                                 </a>
                             </div>
                         <?php else : ?>
                             <div class="sub-menu">
                                 <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.Edit(0)">
-                                    <?php esc_html_e('View', 'gamb-duplica-wp') ?>
+                                    <?php esc_html_e('View', 'gamb-wp-migrator') ?>
                                 </a> |
                                 <a href="javascript:void(0);" onclick="DupPro.Settings.Brand.View('<?php echo (int) $brand->getId(); ?>');">
-                                    <?php esc_html_e('Quick View', 'gamb-duplica-wp') ?>
+                                    <?php esc_html_e('Quick View', 'gamb-wp-migrator') ?>
                                 </a>
                             </div>
                         <?php endif; ?>
@@ -157,17 +157,17 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                 </tr>
                 <tr id='quick-view-<?php echo (int) $brand->getId() ?>' class='<?php echo ($i % 2) ? 'alternate ' : ''; ?>brand-detail row-details'>
                     <td colspan="3">
-                        <b><?php esc_html_e('QUICK VIEW', 'gamb-duplica-wp') ?></b> <br/>
+                        <b><?php esc_html_e('QUICK VIEW', 'gamb-wp-migrator') ?></b> <br/>
                         <div>
-                            <label><?php esc_html_e('Name', 'gamb-duplica-wp') ?>:</label>
+                            <label><?php esc_html_e('Name', 'gamb-wp-migrator') ?>:</label>
                             <?php echo esc_html($brand->name); ?>
                         </div>
                         <div>
-                            <label><?php esc_html_e('Notes', 'gamb-duplica-wp') ?>:</label>
-                            <?php echo (strlen($brand->notes)) ? esc_html($brand->notes) : esc_html__('(no notes)', 'gamb-duplica-wp'); ?>
+                            <label><?php esc_html_e('Notes', 'gamb-wp-migrator') ?>:</label>
+                            <?php echo (strlen($brand->notes)) ? esc_html($brand->notes) : esc_html__('(no notes)', 'gamb-wp-migrator'); ?>
                         </div>
                         <div>
-                            <label><?php esc_html_e('Logo', 'gamb-duplica-wp') ?>:</label>
+                            <label><?php esc_html_e('Logo', 'gamb-wp-migrator') ?>:</label>
                             <?php
                             echo $brand->logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                             ?>
@@ -176,7 +176,7 @@ if (!License::can(License::CAPABILITY_BRAND)) {
                             type="button" 
                             class="button hollow secondary small" 
                             onclick="DupPro.Settings.Brand.View('<?php echo (int) $brand->getId(); ?>');">
-                            <?php esc_html_e('Close', 'gamb-duplica-wp') ?>
+                            <?php esc_html_e('Close', 'gamb-wp-migrator') ?>
                         </button>
                     </td>
                 </tr>
@@ -187,7 +187,7 @@ if (!License::can(License::CAPABILITY_BRAND)) {
         <tfoot>
             <tr>
                 <th colspan="8" style="text-align:right; font-size:12px">
-                    <?php echo esc_html__('Total', 'gamb-duplica-wp') . ': ' . (int) $brand_count; ?>
+                    <?php echo esc_html__('Total', 'gamb-wp-migrator') . ': ' . (int) $brand_count; ?>
                 </th>
             </tr>
         </tfoot>
@@ -197,33 +197,33 @@ if (!License::can(License::CAPABILITY_BRAND)) {
 <!-- ==========================================
 THICK-BOX DIALOGS: -->
 <?php
-$alert1          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert1->title   = __('Bulk Action Required', 'gamb-duplica-wp');
-$alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-duplica-wp');
+$alert1          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert1->title   = __('Bulk Action Required', 'gamb-wp-migrator');
+$alert1->message = __('Please select an action from the "Bulk Actions" drop down menu!', 'gamb-wp-migrator');
 $alert1->initAlert();
 
-$alert2          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alert2->title   = __('Selection Required', 'gamb-duplica-wp');
-$alert2->message = __('Please select at least one brand to delete!', 'gamb-duplica-wp');
+$alert2          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alert2->title   = __('Selection Required', 'gamb-wp-migrator');
+$alert2->message = __('Please select at least one brand to delete!', 'gamb-wp-migrator');
 $alert2->initAlert();
 
-$confirm1               = new GAMB_DUPLICA_WP_UI_Dialog();
-$confirm1->title        = __('Delete Brand?', 'gamb-duplica-wp');
-$confirm1->message      = __('Are you sure you want to delete the selected brand(s)?', 'gamb-duplica-wp');
+$confirm1               = new GAMB_WP_MIGRATOR_UI_Dialog();
+$confirm1->title        = __('Delete Brand?', 'gamb-wp-migrator');
+$confirm1->message      = __('Are you sure you want to delete the selected brand(s)?', 'gamb-wp-migrator');
 $confirm1->message     .= '<br/>';
-$confirm1->message     .= '<small><i>' . __('Note: This action removes all brands.', 'gamb-duplica-wp') . '</i></small>';
-$confirm1->progressText = __('Removing Brands, Please Wait...', 'gamb-duplica-wp');
+$confirm1->message     .= '<small><i>' . __('Note: This action removes all brands.', 'gamb-wp-migrator') . '</i></small>';
+$confirm1->progressText = __('Removing Brands, Please Wait...', 'gamb-wp-migrator');
 $confirm1->jsCallback   = 'DupPro.Settings.Brand.BulkDelete()';
 $confirm1->initConfirm();
 
-$confirm2               = new GAMB_DUPLICA_WP_UI_Dialog();
-$confirm2->title        = __('Delete Brand?', 'gamb-duplica-wp');
-$confirm2->message      = __('Are you sure you want to delete the selected brand(s)?', 'gamb-duplica-wp');
-$confirm2->progressText = __('Removing Brands, Please Wait...', 'gamb-duplica-wp');
+$confirm2               = new GAMB_WP_MIGRATOR_UI_Dialog();
+$confirm2->title        = __('Delete Brand?', 'gamb-wp-migrator');
+$confirm2->message      = __('Are you sure you want to delete the selected brand(s)?', 'gamb-wp-migrator');
+$confirm2->progressText = __('Removing Brands, Please Wait...', 'gamb-wp-migrator');
 $confirm2->jsCallback   = 'DupPro.Settings.Brand.DeleteThis(this)';
 $confirm2->initConfirm();
 
-$delete_nonce = wp_create_nonce('gamb-duplica-wp_pro_brand_delete');
+$delete_nonce = wp_create_nonce('gamb-wp-migrator_pro_brand_delete');
 ?>
 <script>
     jQuery(document).ready(function ($) {
@@ -292,7 +292,7 @@ $delete_nonce = wp_create_nonce('gamb-duplica-wp_pro_brand_delete');
                 url: ajaxurl,
                 dataType: "json",
                 data: {
-                    action: 'gamb-duplica-wp_pro_brand_delete',
+                    action: 'gamb-wp-migrator_pro_brand_delete',
                     brand_ids: list,
                     nonce: <?php echo wp_json_encode($delete_nonce); ?>
                 },

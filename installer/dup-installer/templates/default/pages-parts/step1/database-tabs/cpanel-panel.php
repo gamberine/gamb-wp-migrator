@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
 
 $paramsManager = PrmMng::getInstance();
 ?>
@@ -27,7 +27,7 @@ $paramsManager = PrmMng::getInstance();
             </div>
             <small style="font-style: italic">
                 <a href="javascript:void()" onclick="$('#s2-cpnl-status-details').hide()">[Hide Message]</a> &nbsp;
-                <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-duplica-wp/' target='_blank'>[cPanel Supported Hosts]</a>
+                <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-wp-migrator/' target='_blank'>[cPanel Supported Hosts]</a>
             </small>
         </div>
     </div>

@@ -3,21 +3,21 @@
 /**
  * Configs(htaccess, wp-config ...) params descriptions
  *
- * @category  gamb-duplica-wp
+ * @category  gamb-wp-migrator
  * @package   Installer
  * @author    Snapcreek <admin@snapcreek.com>
  * @copyright 2011-2021  Snapcreek LLC
  * @license   https://www.gnu.org/licenses/gpl-3.0.html GPLv3
  */
 
-namespace GambDuplicaWP\Installer\Core\Params\Descriptors;
+namespace GambWPMigrator\Installer\Core\Params\Descriptors;
 
-use GambDuplicaWP\Installer\Core\Params\PrmMng;
-use GambDuplicaWP\Installer\Addons\ProBase\License;
-use GambDuplicaWP\Installer\Core\InstState;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamItem;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamForm;
-use GambDuplicaWP\Installer\Core\Params\Items\ParamOption;
+use GambWPMigrator\Installer\Core\Params\PrmMng;
+use GambWPMigrator\Installer\Addons\ProBase\License;
+use GambWPMigrator\Installer\Core\InstState;
+use GambWPMigrator\Installer\Core\Params\Items\ParamItem;
+use GambWPMigrator\Installer\Core\Params\Items\ParamForm;
+use GambWPMigrator\Installer\Core\Params\Items\ParamOption;
 use DUPX_Template;
 use DUPX_WPConfig;
 use Exception;

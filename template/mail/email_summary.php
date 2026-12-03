@@ -1,16 +1,16 @@
 <?php
 
 /**
- * gamb-duplica-wp schedule success mail
+ * gamb-wp-migrator schedule success mail
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
 defined("ABSPATH") or die("");
 
-use GambDuplicaWP\Utils\Email\EmailHelper;
-use GambDuplicaWP\Utils\Email\EmailSummary;
+use GambWPMigrator\Utils\Email\EmailHelper;
+use GambWPMigrator\Utils\Email\EmailSummary;
 
 /**
  * Variables
@@ -20,11 +20,11 @@ use GambDuplicaWP\Utils\Email\EmailSummary;
 
 $scheduleStorageMsg = '';
 if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
-    $scheduleStorageMsg = __('There were new storages and schedules created!', 'gamb-duplica-wp');
+    $scheduleStorageMsg = __('There were new storages and schedules created!', 'gamb-wp-migrator');
 } elseif (count($tplData['schedules']) > 0) {
-    $scheduleStorageMsg = __('There were new schedules created!', 'gamb-duplica-wp');
+    $scheduleStorageMsg = __('There were new schedules created!', 'gamb-wp-migrator');
 } elseif (count($tplData['storages']) > 0) {
-    $scheduleStorageMsg = __('There were new storages created!', 'gamb-duplica-wp');
+    $scheduleStorageMsg = __('There were new storages created!', 'gamb-wp-migrator');
 }
 ?>
 <html>
@@ -32,7 +32,7 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width">
-        <title><?php esc_html_e('gamb-duplica-wp Pro', 'gamb-duplica-wp'); ?></title>
+        <title><?php esc_html_e('gamb-wp-migrator Pro', 'gamb-wp-migrator'); ?></title>
         <style type="text/css">
             a {
               text-decoration: none;
@@ -65,7 +65,7 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                         <tr <?php EmailHelper::printStyle('tr'); ?>>
                             <td <?php EmailHelper::printStyle('td logo txt-center'); ?>>
                                <img 
-                                    src="<?php echo esc_url(GambDuplicaWP_PRO_PLUGIN_URL . 'assets/img/email-logo.png'); ?>"
+                                    src="<?php echo esc_url(GambWPMigrator_PRO_PLUGIN_URL . 'assets/img/email-logo.png'); ?>"
                                     alt="logo"
                                     <?php EmailHelper::printStyle('img'); ?>
                                 > 
@@ -83,7 +83,7 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                                     esc_html_x(
                                                         'Here\'s a quick overview of your backups and transfers in the past %s.',
                                                         '%s is the frequency of email summaries.',
-                                                        'gamb-duplica-wp'
+                                                        'gamb-wp-migrator'
                                                     ),
                                                     esc_html(EmailSummary::getFrequencyText())
                                                 );
@@ -91,18 +91,18 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                             </p>
                                             <?php if (count($tplData['packages']) > 0) : ?>
                                             <p <?php EmailHelper::printStyle('p stats-title'); ?>>
-                                                <strong><?php esc_html_e('Builds', 'gamb-duplica-wp'); ?></strong>
+                                                <strong><?php esc_html_e('Builds', 'gamb-wp-migrator'); ?></strong>
                                             </p>
                                             <table <?php EmailHelper::printStyle('table stats-tbl'); ?>>
                                                 <tr <?php EmailHelper::printStyle('tr'); ?>>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('By', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('By', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Storage(s)', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Storage(s)', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                     <th <?php EmailHelper::printStyle('th stats-count-cell'); ?>>
-                                                        <?php esc_html_e('Backups', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Backups', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                 </tr>
                                                 <?php foreach ($tplData['packages'] as $id => $packageInfo) : ?>
@@ -127,20 +127,20 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                             </table>
                                             <?php else : ?>
                                             <p <?php EmailHelper::printStyle('p'); ?>>
-                                                <?php esc_html_e('No backups were created in the past week.', 'gamb-duplica-wp'); ?>
+                                                <?php esc_html_e('No backups were created in the past week.', 'gamb-wp-migrator'); ?>
                                             </p>
                                             <?php endif; ?>
                                             <?php if (count($tplData['uploads']) > 0) : ?>
                                             <p <?php EmailHelper::printStyle('p stats-title'); ?>>
-                                                <strong><?php esc_html_e('Transfers', 'gamb-duplica-wp'); ?></strong>
+                                                <strong><?php esc_html_e('Transfers', 'gamb-wp-migrator'); ?></strong>
                                             </p>
                                             <table <?php EmailHelper::printStyle('table stats-tbl'); ?>>
                                                 <tr <?php EmailHelper::printStyle('tr'); ?>>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Storage', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Storage', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                     <th <?php EmailHelper::printStyle('th stats-count-cell'); ?>>
-                                                        <?php esc_html_e('Transfers', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Transfers', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                 </tr>
                                                 <?php foreach ($tplData['uploads'] as $id => $uploadInfo) : ?>
@@ -168,15 +168,15 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                             <?php endif; ?>
                                             <?php if (count($tplData['schedules']) > 0) : ?>
                                             <p <?php EmailHelper::printStyle('p stats-title'); ?>>
-                                                <strong><?php esc_html_e('New Schedules:', 'gamb-duplica-wp'); ?></strong>
+                                                <strong><?php esc_html_e('New Schedules:', 'gamb-wp-migrator'); ?></strong>
                                             </p>
                                             <table <?php EmailHelper::printStyle('table stats-tbl'); ?>>
                                                 <tr <?php EmailHelper::printStyle('tr'); ?>>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Schedule Name', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Schedule Name', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Storage(s)', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Storage(s)', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                 </tr>
                                                 <?php foreach ($tplData['schedules'] as $scheduleInfo) : ?>
@@ -193,15 +193,15 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                             <?php endif; ?>
                                             <?php if (count($tplData['storages']) > 0) : ?>
                                             <p <?php EmailHelper::printStyle('p stats-title'); ?>>
-                                            <strong><?php esc_html_e('New Storages:', 'gamb-duplica-wp'); ?></strong>
+                                            <strong><?php esc_html_e('New Storages:', 'gamb-wp-migrator'); ?></strong>
                                             </p>
                                             <table <?php EmailHelper::printStyle('table stats-tbl'); ?>>
                                                 <tr <?php EmailHelper::printStyle('tr'); ?>>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Storage Name', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Storage Name', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                     <th <?php EmailHelper::printStyle('th'); ?>>
-                                                        <?php esc_html_e('Provider', 'gamb-duplica-wp'); ?>
+                                                        <?php esc_html_e('Provider', 'gamb-wp-migrator'); ?>
                                                     </th>
                                                 </tr>
                                                 <?php foreach ($tplData['storages'] as $storageInfo) : ?>
@@ -228,7 +228,7 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                     esc_html_x(
                                         'This email was auto-generated and sent from %s.',
                                         '%s is an <a> tag with a link to the current website.',
-                                        'gamb-duplica-wp'
+                                        'gamb-wp-migrator'
                                     ),
                                     '<a href="' . esc_url(get_site_url()) . '" ' .
                                     'style="' . esc_attr(EmailHelper::getStyle('footer-link')) . '">'
@@ -241,9 +241,9 @@ if (count($tplData['schedules']) > 0 && count($tplData['storages']) > 0) {
                                     esc_html_x(
                                         'Learn %1$show to disable%2$s.',
                                         '%1$s and %2$s are opening and closing link tags to the documentation.',
-                                        'gamb-duplica-wp'
+                                        'gamb-wp-migrator'
                                     ),
-                                    '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-disable-email-summaries/') .
+                                    '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-disable-email-summaries/') .
                                     '" style="' . esc_attr(EmailHelper::getStyle('footer-link')) . '">',
                                     '</a>'
                                 );

@@ -1,34 +1,34 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Core\MigrationMng;
-use GambDuplicaWP\Core\Models\AbstractEntitySingleton;
-use GambDuplicaWP\Libs\Snap\SnapIO;
-use GambDuplicaWP\Libs\Snap\SnapLog;
-use GambDuplicaWP\Libs\Snap\SnapURL;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Models\DynamicGlobalEntity;
-use GambDuplicaWP\Models\Storages\AbstractStorageEntity;
-use GambDuplicaWP\Models\Storages\Local\LocalStorage;
-use GambDuplicaWP\Models\Storages\StoragesUtil;
-use GambDuplicaWP\Utils\Crypt\CryptBlowfish;
-use GambDuplicaWP\Utils\Email\EmailSummaryBootstrap;
-use GambDuplicaWP\Utils\Email\EmailSummary;
-use GambDuplicaWP\Utils\ZipArchiveExtended;
-use VendorGambDuplicaWP\Amk\JsonSerialize\JsonSerialize;
-use GambDuplicaWP\Utils\GroupOptions;
-use GambDuplicaWP\Utils\LockUtil;
-use GambDuplicaWP\Utils\PathUtil;
-use GambDuplicaWP\Utils\Settings\ModelMigrateSettingsInterface;
-use GambDuplicaWP\Utils\UsageStatistics\CommStats;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Core\MigrationMng;
+use GambWPMigrator\Core\Models\AbstractEntitySingleton;
+use GambWPMigrator\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\Snap\SnapLog;
+use GambWPMigrator\Libs\Snap\SnapURL;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Models\DynamicGlobalEntity;
+use GambWPMigrator\Models\Storages\AbstractStorageEntity;
+use GambWPMigrator\Models\Storages\Local\LocalStorage;
+use GambWPMigrator\Models\Storages\StoragesUtil;
+use GambWPMigrator\Utils\Crypt\CryptBlowfish;
+use GambWPMigrator\Utils\Email\EmailSummaryBootstrap;
+use GambWPMigrator\Utils\Email\EmailSummary;
+use GambWPMigrator\Utils\ZipArchiveExtended;
+use VendorGambWPMigrator\Amk\JsonSerialize\JsonSerialize;
+use GambWPMigrator\Utils\GroupOptions;
+use GambWPMigrator\Utils\LockUtil;
+use GambWPMigrator\Utils\PathUtil;
+use GambWPMigrator\Utils\Settings\ModelMigrateSettingsInterface;
+use GambWPMigrator\Utils\UsageStatistics\CommStats;
 
-abstract class GAMB_DUPLICA_WP_Dropbox_Transfer_Mode
+abstract class GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode
 {
     const Unconfigured = -1;
     const Disabled     = 0;
@@ -36,21 +36,21 @@ abstract class GAMB_DUPLICA_WP_Dropbox_Transfer_Mode
     const FOpen_URL    = 2;
 }
 
-abstract class GAMB_DUPLICA_WP_Google_Drive_Transfer_Mode
+abstract class GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode
 {
     const Unconfigured = -1;
     const Auto         = 0;
     const FOpen_URL    = 1;
 }
 
-abstract class GAMB_DUPLICA_WP_Email_Build_Mode
+abstract class GAMB_WP_MIGRATOR_Email_Build_Mode
 {
     const No_Emails           = 0;
     const Email_On_Failure    = 1;
     const Email_On_All_Builds = 2;
 }
 
-abstract class GAMB_DUPLICA_WP_Archive_Build_Mode
+abstract class GAMB_WP_MIGRATOR_Archive_Build_Mode
 {
     const Unconfigured = -1;
     const Shell_Exec   = 1;
@@ -58,7 +58,7 @@ abstract class GAMB_DUPLICA_WP_Archive_Build_Mode
     const DupArchive   = 3;
 }
 
-class GAMB_DUPLICA_WP_Server_Load_Reduction
+class GAMB_WP_MIGRATOR_Server_Load_Reduction
 {
     const None  = 0;
     const A_Bit = 1;
@@ -86,13 +86,13 @@ class GAMB_DUPLICA_WP_Server_Load_Reduction
     }
 }
 
-abstract class GAMB_DUPLICA_WP_ZipArchive_Mode
+abstract class GAMB_WP_MIGRATOR_ZipArchive_Mode
 {
     const Multithreaded = 0;
     const SingleThread  = 1;
 }
 
-class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements ModelMigrateSettingsInterface
+class GAMB_WP_MIGRATOR_Global_Entity extends AbstractEntitySingleton implements ModelMigrateSettingsInterface
 {
     const INSTALLER_NAME_MODE_WITH_HASH = 'withhash';
     const INSTALLER_NAME_MODE_SIMPLE    = 'simple';
@@ -106,8 +106,8 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     const CLEANUP_MODE_MAIL = 1;
     const CLEANUP_MODE_AUTO = 2;
 
-    const UNINSTALL_PACKAGE_OPTION_KEY  = 'gamb-duplica-wp_pro_uninstall_package';
-    const UNINSTALL_SETTINGS_OPTION_KEY = 'gamb-duplica-wp_pro_uninstall_settings';
+    const UNINSTALL_PACKAGE_OPTION_KEY  = 'gamb-wp-migrator_pro_uninstall_package';
+    const UNINSTALL_SETTINGS_OPTION_KEY = 'gamb-wp-migrator_pro_uninstall_settings';
 
     const INPUT_MYSQLDUMP_OPTION_PREFIX = 'package_mysqldump_';
 
@@ -132,32 +132,32 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     /** @var string */
     public $package_mysqldump_path = '';
     /** @var int<0, 1> ENUM */
-    public $package_phpdump_mode = GAMB_DUPLICA_WP_DB::PHPDUMP_MODE_MULTI;
+    public $package_phpdump_mode = GAMB_WP_MIGRATOR_DB::PHPDUMP_MODE_MULTI;
     /** @var int<0, max> */
-    public $package_mysqldump_qrylimit = GAMB_DUPLICA_WP_Constants::DEFAULT_MYSQL_DUMP_CHUNK_SIZE;
+    public $package_mysqldump_qrylimit = GAMB_WP_MIGRATOR_Constants::DEFAULT_MYSQL_DUMP_CHUNK_SIZE;
     /** @var GroupOptions[] */
     private $packageMysqldumpOptions = [];
     /** @var int<-1, 3> ENUM */
-    public $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::Unconfigured;
+    public $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::Unconfigured;
     /** @var bool */
     public $archive_compression = true;
     /** @var bool */
     public $ziparchive_validation = false;
     /** @var int<0, 1> ENUM */
-    public $ziparchive_mode = GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded;
+    public $ziparchive_mode = GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded;
     /** @var int<0, max> */
-    public $ziparchive_chunk_size_in_mb = GAMB_DUPLICA_WP_Constants::DEFAULT_ZIP_ARCHIVE_CHUNK;
+    public $ziparchive_chunk_size_in_mb = GAMB_WP_MIGRATOR_Constants::DEFAULT_ZIP_ARCHIVE_CHUNK;
     /** @var bool */
     public $homepath_as_abspath = false;
     //PACKAGES::Basic::Processing
     /** @var int<0, 3> ENUM */
-    public $server_load_reduction = GAMB_DUPLICA_WP_Server_Load_Reduction::None;
+    public $server_load_reduction = GAMB_WP_MIGRATOR_Server_Load_Reduction::None;
     /** @var int<0, max> */
-    public $max_package_runtime_in_min = GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN;
+    public $max_package_runtime_in_min = GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_RUNTIME_IN_MIN;
     /** @var int <0, max> */
-    public $max_package_transfer_time_in_min = GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_PACKAGE_TRANSFER_TIME_IN_MIN;
+    public $max_package_transfer_time_in_min = GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_PACKAGE_TRANSFER_TIME_IN_MIN;
     /** @var int<0, max> */
-    public $php_max_worker_time_in_sec = GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_WORKER_TIME;
+    public $php_max_worker_time_in_sec = GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_WORKER_TIME;
     //PACKAGES::Basic::Cleanup
     /** @var int<0,2> ENUM */
     public $cleanup_mode = self::CLEANUP_MODE_OFF;
@@ -183,12 +183,12 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     /** @var string ENUM */
     public $installer_name_mode = self::INSTALLER_NAME_MODE_SIMPLE;
     /** @var string */
-    public $installer_base_name = GAMB_DUPLICA_WP_Installer::DEFAULT_INSTALLER_FILE_NAME_WITHOUT_HASH;
+    public $installer_base_name = GAMB_WP_MIGRATOR_Installer::DEFAULT_INSTALLER_FILE_NAME_WITHOUT_HASH;
     /** @var bool */
     public $skip_archive_scan = false;
     //SCHEDULES
     /** @var int<0, 2> ENUM */
-    public $send_email_on_build_mode = GAMB_DUPLICA_WP_Email_Build_Mode::Email_On_Failure;
+    public $send_email_on_build_mode = GAMB_WP_MIGRATOR_Email_Build_Mode::Email_On_Failure;
     /** @var string */
     public $notification_email_address = '';
     //STORAGE
@@ -228,7 +228,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
      * @var        null|int<-1, 2> ENUM
      */
-    public $dropbox_transfer_mode = GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::Unconfigured;
+    public $dropbox_transfer_mode = GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::Unconfigured;
 
     /**
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
@@ -240,7 +240,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
      * @var        null|int<-1, 1> ENUM
      */
-    public $gdrive_transfer_mode = GAMB_DUPLICA_WP_Google_Drive_Transfer_Mode::Auto;
+    public $gdrive_transfer_mode = GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode::Auto;
 
     /**
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
@@ -252,7 +252,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
      * @var        null|int<0, max>
      */
-    public $onedrive_upload_chunksize_in_kb = GambDuplicaWP_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB;
+    public $onedrive_upload_chunksize_in_kb = GambWPMigrator_PRO_ONEDRIVE_UPLOAD_CHUNK_DEFAULT_SIZE_IN_KB;
 
     /**
      * @deprecated 4.5.15 use {@see DynamicEntity::get()} instead
@@ -277,7 +277,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     /** @var bool */
     public $ssl_disableverify = true;
     /** @var int<0, max> */
-    public $import_chunk_size = GambDuplicaWP_PRO_DEFAULT_CHUNK_UPLOAD_SIZE; // in KB, 0 no chunk
+    public $import_chunk_size = GambWPMigrator_PRO_DEFAULT_CHUNK_UPLOAD_SIZE; // in KB, 0 no chunk
     /** @var string */
     public $import_custom_path = '';
     /** @var bool */
@@ -304,7 +304,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      */
     public static function getType(): string
     {
-        return 'GAMB_DUPLICA_WP_Global_Entity';
+        return 'GAMB_WP_MIGRATOR_Global_Entity';
     }
 
     /**
@@ -420,7 +420,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
                 // Default is just a bit under the .7 max
                 return min(
                     floor(0.7 * SnapUtil::phpIniGet("max_execution_time", 30, 'int')),
-                    GAMB_DUPLICA_WP_Constants::DEFAULT_MAX_WORKER_TIME
+                    GAMB_WP_MIGRATOR_Constants::DEFAULT_MAX_WORKER_TIME
                 );
             case 'crypt':
                 return CryptBlowfish::isEncryptAvailable();
@@ -461,12 +461,12 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
                 throw new Exception('Can\'t reset global entity values');
             }
 
-            $sglobal = GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+            $sglobal = GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
             if ($sglobal->save() == false) {
                 throw new Exception('Can\'t save secure global');
             }
         } catch (Exception $e) {
-            GAMB_DUPLICA_WP_Log::traceError('Reset user settings error mrg: ' . $e->getMessage());
+            GAMB_WP_MIGRATOR_Log::traceError('Reset user settings error mrg: ' . $e->getMessage());
             return false;
         }
 
@@ -492,7 +492,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      */
     public function setUsageTracking($value)
     {
-        if (GambDuplicaWP_USTATS_DISALLOW) { // @phpstan-ignore-line
+        if (GambWPMigrator_USTATS_DISALLOW) { // @phpstan-ignore-line
             // If usagfe tracking is hardcoded disabled, don't change the setting value
             return;
         }
@@ -527,12 +527,12 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
             return '';
         }
 
-        if (SnapIO::isChildPath($this->recoveryCustomPath, GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent'), false, true, true)) {
-            $mainPath = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent');
-            $mainURL  = GAMB_DUPLICA_WP_Archive::getOriginalUrls('wpcontent');
+        if (SnapIO::isChildPath($this->recoveryCustomPath, GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent'), false, true, true)) {
+            $mainPath = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent');
+            $mainURL  = GAMB_WP_MIGRATOR_Archive::getOriginalUrls('wpcontent');
         } else {
-            $mainPath = GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home');
-            $mainURL  = GAMB_DUPLICA_WP_Archive::getOriginalUrls('home');
+            $mainPath = GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home');
+            $mainURL  = GAMB_WP_MIGRATOR_Archive::getOriginalUrls('home');
         }
 
         return $mainURL . '/' . SnapIo::getRelativePath($this->recoveryCustomPath, $mainPath, true);
@@ -562,23 +562,23 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
                     !is_dir($path) ||
                     !is_writable($path)
                 ) {
-                    throw new Exception(__('The Recovery custom path must be a folder with write permissions.', 'gamb-duplica-wp'));
+                    throw new Exception(__('The Recovery custom path must be a folder with write permissions.', 'gamb-wp-migrator'));
                 }
             } else {
                 if (wp_mkdir_p($path) == false) {
-                    throw new Exception(sprintf(__('It is not possible to create the folder %s', 'gamb-duplica-wp'), $path));
+                    throw new Exception(sprintf(__('It is not possible to create the folder %s', 'gamb-wp-migrator'), $path));
                 }
             }
 
             if (
-                !SnapIO::isChildPath($path, GAMB_DUPLICA_WP_Archive::getArchiveListPaths('home'), false, false, true) &&
-                !SnapIO::isChildPath($path, GAMB_DUPLICA_WP_Archive::getArchiveListPaths('wpcontent'), false, false, true)
+                !SnapIO::isChildPath($path, GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('home'), false, false, true) &&
+                !SnapIO::isChildPath($path, GAMB_WP_MIGRATOR_Archive::getArchiveListPaths('wpcontent'), false, false, true)
             ) {
-                throw new Exception(__('The custom Recovery path must be a child folder of the home path or wp-content', 'gamb-duplica-wp'));
+                throw new Exception(__('The custom Recovery path must be a child folder of the home path or wp-content', 'gamb-wp-migrator'));
             }
 
             if (PathUtil::isPathInCoreDirs($path)) {
-                throw new Exception(__('The Recovery custom path cannot be a wordpress core folder.', 'gamb-duplica-wp'));
+                throw new Exception(__('The Recovery custom path cannot be a wordpress core folder.', 'gamb-wp-migrator'));
             }
         } catch (Exception $e) {
             $remove      = true;
@@ -602,8 +602,8 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     public function updateAftreInstall()
     {
         $this->lock_mode     = LockUtil::getDefaultLockType();
-        $this->ajax_protocol = GambDuplicaWP_PRO_DEFAULT_AJAX_PROTOCOL;
-        if ($this->getBuildMode() !== GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
+        $this->ajax_protocol = GambWPMigrator_PRO_DEFAULT_AJAX_PROTOCOL;
+        if ($this->getBuildMode() !== GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
             $this->set_build_mode();
         }
         return $this->save();
@@ -708,13 +708,13 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     public static function isBuildModeAvailable($buildMode)
     {
         switch ($buildMode) {
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::Unconfigured:
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::Unconfigured:
                 return false;
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec:
-                return (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive:
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec:
+                return (GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath() != null);
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive:
                 return ZipArchiveExtended::isPhpZipAvailable();
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive:
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive:
                 return true;
             default:
                 throw new Exception('Invalid engine');
@@ -724,41 +724,41 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     /**
      * Return Backup build mode
      *
-     * @return int Return enum GAMB_DUPLICA_WP_Archive_Build_Mode
+     * @return int Return enum GAMB_WP_MIGRATOR_Archive_Build_Mode
      */
     public function getBuildMode()
     {
         $archive_build_mode = $this->archive_build_mode;
 
         switch ($archive_build_mode) {
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::Unconfigured:
-                if (self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec)) {
-                    $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec;
-                } elseif (self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive)) {
-                    $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive;
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::Unconfigured:
+                if (self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec)) {
+                    $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec;
+                } elseif (self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive)) {
+                    $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive;
                 } else {
-                    $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+                    $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
                 }
                 break;
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec:
-                if (!self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec)) {
-                    if (self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive)) {
-                        $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive;
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec:
+                if (!self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec)) {
+                    if (self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive)) {
+                        $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive;
                     } else {
-                        $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+                        $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
                     }
                 }
                 break;
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive:
-                if (!self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive)) {
-                    if (self::isBuildModeAvailable(GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec)) {
-                        $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec;
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive:
+                if (!self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive)) {
+                    if (self::isBuildModeAvailable(GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec)) {
+                        $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec;
                     } else {
-                        $archive_build_mode = GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+                        $archive_build_mode = GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
                     }
                 }
                 break;
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive:
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive:
                 break;
             default:
                 throw new Exception('Invalid engine');
@@ -771,11 +771,11 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      *
      * @param bool $save if true save update global entity only if build mode is changed
      *
-     * @return int Return enum GAMB_DUPLICA_WP_Archive_Build_Mode
+     * @return int Return enum GAMB_WP_MIGRATOR_Archive_Build_Mode
      */
     public function set_build_mode($save = false)
     {
-        $newBuildMode = apply_filters('gamb-duplica-wp_pro_default_archive_build_mode', $this->getBuildMode());
+        $newBuildMode = apply_filters('gamb-wp-migrator_pro_default_archive_build_mode', $this->getBuildMode());
         if ($newBuildMode != $this->archive_build_mode) {
             $this->archive_build_mode = $newBuildMode;
             if ($save) {
@@ -791,7 +791,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
      */
     public function getMicrosecLoadReduction()
     {
-        return GAMB_DUPLICA_WP_Server_Load_Reduction::microseconds_from_reduction($this->server_load_reduction);
+        return GAMB_WP_MIGRATOR_Server_Load_Reduction::microseconds_from_reduction($this->server_load_reduction);
     }
 
     /**
@@ -833,9 +833,9 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
             FILTER_VALIDATE_INT,
             [
                 'options' => [
-                    'default'   => GAMB_DUPLICA_WP_Constants::DEFAULT_MYSQL_DUMP_CHUNK_SIZE,
-                    'min_range' => GAMB_DUPLICA_WP_Constants::MYSQL_DUMP_CHUNK_SIZE_MIN_LIMIT,
-                    'max_range' => GAMB_DUPLICA_WP_Constants::MYSQL_DUMP_CHUNK_SIZE_MAX_LIMIT,
+                    'default'   => GAMB_WP_MIGRATOR_Constants::DEFAULT_MYSQL_DUMP_CHUNK_SIZE,
+                    'min_range' => GAMB_WP_MIGRATOR_Constants::MYSQL_DUMP_CHUNK_SIZE_MIN_LIMIT,
+                    'max_range' => GAMB_WP_MIGRATOR_Constants::MYSQL_DUMP_CHUNK_SIZE_MAX_LIMIT,
                 ],
             ]
         ) : $dbMysqlDumpQueryLimit;
@@ -848,7 +848,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
         $packageMysqldumpPath = preg_replace('/[\'"]/m', '', $packageMysqldumpPath);
         $packageMysqldumpPath = SnapIO::safePathUntrailingslashit($packageMysqldumpPath);
 
-        $mysqlDumpPath = empty($packageMysqldumpPath) ? GAMB_DUPLICA_WP_DB::getMySqlDumpPath() : $packageMysqldumpPath;
+        $mysqlDumpPath = empty($packageMysqldumpPath) ? GAMB_WP_MIGRATOR_DB::getMySqlDumpPath() : $packageMysqldumpPath;
         if ($dbMode == 'mysql' && empty($mysqlDumpPath)) {
             $dbMode = 'php';
         }
@@ -944,13 +944,13 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
             case self::CLEANUP_MODE_MAIL:
                 $schedules[self::CLEANUP_INTERVAL_NAME] = [
                     'interval' => self::CLEANUP_EMAIL_NOTICE_INTERVAL * 3600, // In seconds, every N hours
-                    'display'  => sprintf(esc_html__('Every %1$d hours', 'gamb-duplica-wp'), self::CLEANUP_EMAIL_NOTICE_INTERVAL),
+                    'display'  => sprintf(esc_html__('Every %1$d hours', 'gamb-wp-migrator'), self::CLEANUP_EMAIL_NOTICE_INTERVAL),
                 ];
                 break;
             case self::CLEANUP_MODE_AUTO:
                 $schedules[self::CLEANUP_INTERVAL_NAME] = [
                     'interval' => $global->auto_cleanup_hours * 3600, // In seconds, every N hours
-                    'display'  => sprintf(esc_html__('Every %1$d hours', 'gamb-duplica-wp'), $global->auto_cleanup_hours),
+                    'display'  => sprintf(esc_html__('Every %1$d hours', 'gamb-wp-migrator'), $global->auto_cleanup_hours),
                 ];
                 break;
             default:
@@ -989,28 +989,28 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
 
                 if (count($filesToRemove) > 0 && !empty($to)) {
                     // Send an Email Notice
-                    $subject  = __("Action required", 'gamb-duplica-wp');
-                    $message  = sprintf(__('This email is sent by your Wordpress plugin "gamb-duplica-wp Pro" from website: %1$s. ', 'gamb-duplica-wp'), $websiteUrl);
-                    $message .= __('You received this email because Cleanup mode is set to "Email Notice". ', 'gamb-duplica-wp');
-                    $message .= __('Cleanup routine discovered that some installer files (leftovers from migration) were not removed. ', 'gamb-duplica-wp');
-                    $message .= __('We strongly advise you to remove these files. ', 'gamb-duplica-wp');
-                    $message .= __('Here is the list of files found on your website that you should remove:', 'gamb-duplica-wp') . "<br/>";
+                    $subject  = __("Action required", 'gamb-wp-migrator');
+                    $message  = sprintf(__('This email is sent by your Wordpress plugin "gamb-wp-migrator Pro" from website: %1$s. ', 'gamb-wp-migrator'), $websiteUrl);
+                    $message .= __('You received this email because Cleanup mode is set to "Email Notice". ', 'gamb-wp-migrator');
+                    $message .= __('Cleanup routine discovered that some installer files (leftovers from migration) were not removed. ', 'gamb-wp-migrator');
+                    $message .= __('We strongly advise you to remove these files. ', 'gamb-wp-migrator');
+                    $message .= __('Here is the list of files found on your website that you should remove:', 'gamb-wp-migrator') . "<br/>";
                     foreach ($filesToRemove as $path) {
                         $message .= "-> $path<br/>";
                     }
                     $message .= "<br/>";
-                    $message .= __('Note: You could enable "Auto Cleanup" mode if you go to:', 'gamb-duplica-wp') . "<br/>";
-                    $message .= __('WordPress Admin > gamb-duplica-wp Pro > Settings > Backups Tab > Cleanup.', 'gamb-duplica-wp') . "<br/>";
-                    $message .= __('That mode will do cleanup of those files automatically for you.', 'gamb-duplica-wp') . "<br/>";
+                    $message .= __('Note: You could enable "Auto Cleanup" mode if you go to:', 'gamb-wp-migrator') . "<br/>";
+                    $message .= __('WordPress Admin > gamb-wp-migrator Pro > Settings > Backups Tab > Cleanup.', 'gamb-wp-migrator') . "<br/>";
+                    $message .= __('That mode will do cleanup of those files automatically for you.', 'gamb-wp-migrator') . "<br/>";
                     $message .= "<br/>";
-                    $message .= __('Best regards,', 'gamb-duplica-wp') . "<br/>";
-                    $message .= __('gamb-duplica-wp Pro', 'gamb-duplica-wp');
+                    $message .= __('Best regards,', 'gamb-wp-migrator') . "<br/>";
+                    $message .= __('gamb-wp-migrator Pro', 'gamb-wp-migrator');
 
                     if (wp_mail($to, $subject, $message, ['Content-Type: text/html; charset=UTF-8'])) {
                         // OK
-                        \GAMB_DUPLICA_WP_Log::trace('wp_mail sent email notice regarding cleanup of installer files');
+                        \GAMB_WP_MIGRATOR_Log::trace('wp_mail sent email notice regarding cleanup of installer files');
                     } else {
-                        \GAMB_DUPLICA_WP_Log::trace("Problem sending email notice regarding cleanup of installer files to {$to}");
+                        \GAMB_WP_MIGRATOR_Log::trace("Problem sending email notice regarding cleanup of installer files to {$to}");
                     }
                 }
                 break;
@@ -1038,34 +1038,34 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
                 // could not be removed for some reason (permission issues?)
                 if (!empty($to)) {
                     // Send an Email Notice about files that could not be removed during auto cleanup
-                    $subject  = __("Action required", 'gamb-duplica-wp');
-                    $message  = sprintf(__('This email is sent by your Wordpress plugin "gamb-duplica-wp Pro" from website: %1$s. ', 'gamb-duplica-wp'), $websiteUrl);
-                    $message .= __('"Auto Cleanup" mode is ON, ', 'gamb-duplica-wp');
-                    $message .= __('however cleanup routine discovered that some installer files (leftovers from migration) could not be removed. ', 'gamb-duplica-wp');
-                    $message .= __('We strongly advise you to remove those files manually. ', 'gamb-duplica-wp');
-                    $message .= __('Here is the list of files found on your website that you should remove:', 'gamb-duplica-wp') . "<br/>";
+                    $subject  = __("Action required", 'gamb-wp-migrator');
+                    $message  = sprintf(__('This email is sent by your Wordpress plugin "gamb-wp-migrator Pro" from website: %1$s. ', 'gamb-wp-migrator'), $websiteUrl);
+                    $message .= __('"Auto Cleanup" mode is ON, ', 'gamb-wp-migrator');
+                    $message .= __('however cleanup routine discovered that some installer files (leftovers from migration) could not be removed. ', 'gamb-wp-migrator');
+                    $message .= __('We strongly advise you to remove those files manually. ', 'gamb-wp-migrator');
+                    $message .= __('Here is the list of files found on your website that you should remove:', 'gamb-wp-migrator') . "<br/>";
                     foreach ($filesFailedRemoval as $path) {
                         $message .= "-> $path<br/>";
                     }
                     $message .= "<br/>";
-                    $message .= __('Those files probably could not be removed due to permission issues. ', 'gamb-duplica-wp');
+                    $message .= __('Those files probably could not be removed due to permission issues. ', 'gamb-wp-migrator');
                     $message .= sprintf(
-                        __('You can find more info in FAQ %1$son this link%2$s.', 'gamb-duplica-wp'),
-                        "<a href='" . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . "how-to-fix-file-permissions-issues' target='_blank'>",
+                        __('You can find more info in FAQ %1$son this link%2$s.', 'gamb-wp-migrator'),
+                        "<a href='" . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . "how-to-fix-file-permissions-issues' target='_blank'>",
                         "</a>"
                     ) . "<br/>";
                     $message .= "<br/>";
-                    $message .= __('Note: To edit "Cleanup" settings go to:', 'gamb-duplica-wp') . "<br/>";
-                    $message .= __('WordPress Admin > gamb-duplica-wp Pro > Settings > Backups Tab > Cleanup.', 'gamb-duplica-wp') . "<br/>";
+                    $message .= __('Note: To edit "Cleanup" settings go to:', 'gamb-wp-migrator') . "<br/>";
+                    $message .= __('WordPress Admin > gamb-wp-migrator Pro > Settings > Backups Tab > Cleanup.', 'gamb-wp-migrator') . "<br/>";
                     $message .= "<br/>";
-                    $message .= __('Best regards,', 'gamb-duplica-wp') . "<br/>";
-                    $message .= __('gamb-duplica-wp Pro', 'gamb-duplica-wp');
+                    $message .= __('Best regards,', 'gamb-wp-migrator') . "<br/>";
+                    $message .= __('gamb-wp-migrator Pro', 'gamb-wp-migrator');
 
                     if (wp_mail($to, $subject, $message, ['Content-Type: text/html; charset=UTF-8'])) {
                         // OK
-                        \GAMB_DUPLICA_WP_Log::trace('wp_mail sent email notice regarding failed auto cleanup of installer files');
+                        \GAMB_WP_MIGRATOR_Log::trace('wp_mail sent email notice regarding failed auto cleanup of installer files');
                     } else {
-                        \GAMB_DUPLICA_WP_Log::trace("Problem sending email notice regarding failed auto cleanup of installer files to {$to}");
+                        \GAMB_WP_MIGRATOR_Log::trace("Problem sending email notice regarding failed auto cleanup of installer files to {$to}");
                     }
                 }
                 break;
@@ -1093,7 +1093,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
         $ziparchiveValidation = null,
         $ziparchiveChunkSizeInMb = null
     ) {
-        $isZipAvailable = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null);
+        $isZipAvailable = (GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath() != null);
 
         $prelimBuildMode = is_null($archiveBuildMode) ? filter_input(
             INPUT_POST,
@@ -1108,7 +1108,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
         ) : $archiveBuildMode;
 
         // Something has changed which invalidates Shell exec so move it to ZA
-        $this->archive_build_mode = (!$isZipAvailable && ($prelimBuildMode == GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec)) ? GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive : $prelimBuildMode;
+        $this->archive_build_mode = (!$isZipAvailable && ($prelimBuildMode == GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec)) ? GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive : $prelimBuildMode;
         $this->ziparchive_mode    = is_null($zipArchiveMode) ? filter_input(
             INPUT_POST,
             'ziparchive_mode',
@@ -1130,7 +1130,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
             FILTER_VALIDATE_INT,
             [
                 'options' => [
-                    'default'   => GAMB_DUPLICA_WP_Constants::DEFAULT_ZIP_ARCHIVE_CHUNK,
+                    'default'   => GAMB_WP_MIGRATOR_Constants::DEFAULT_ZIP_ARCHIVE_CHUNK,
                     'min_range' => 1,
                 ],
             ]
@@ -1156,7 +1156,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
                 $this->setDbMode('mysql');
 
                 // RSR 4/29/19 not setting archive mode for now - too risky
-                // $mode = (GAMB_DUPLICA_WP_Zip_U::getShellExecZipPath() != null) ? GAMB_DUPLICA_WP_Archive_Build_Mode::Shell_Exec : GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive;
+                // $mode = (GAMB_WP_MIGRATOR_Zip_U::getShellExecZipPath() != null) ? GAMB_WP_MIGRATOR_Archive_Build_Mode::Shell_Exec : GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive;
                 // $this->setArchiveMode($mode);
             }
         }
@@ -1193,12 +1193,12 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     public function configure_dropbox_transfer_mode()
     {
         $dGlobal = DynamicGlobalEntity::getInstance();
-        if ($dGlobal->getVal('dropbox_transfer_mode') == GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::Unconfigured) {
-            $mode = GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::Disabled;
+        if ($dGlobal->getVal('dropbox_transfer_mode') == GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::Unconfigured) {
+            $mode = GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::Disabled;
             if (SnapUtil::isCurlEnabled()) {
-                $mode = GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::cURL;
-            } elseif (GAMB_DUPLICA_WP_Server::isURLFopenEnabled()) {
-                $mode = GAMB_DUPLICA_WP_Dropbox_Transfer_Mode::FOpen_URL;
+                $mode = GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::cURL;
+            } elseif (GAMB_WP_MIGRATOR_Server::isURLFopenEnabled()) {
+                $mode = GAMB_WP_MIGRATOR_Dropbox_Transfer_Mode::FOpen_URL;
             }
             $dGlobal->setVal('dropbox_transfer_mode', $mode, true);
         }
@@ -1239,18 +1239,18 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     {
         $mode = '';
         switch ($this->archive_build_mode) {
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::ZipArchive:
-                $mode = ($this->ziparchive_mode == GAMB_DUPLICA_WP_ZipArchive_Mode::Multithreaded) ?
-                    __("ZIP PHP: múltiplas etapas", 'gamb-duplica-wp') :
-                    __("ZIP PHP: etapa única", 'gamb-duplica-wp');
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::ZipArchive:
+                $mode = ($this->ziparchive_mode == GAMB_WP_MIGRATOR_ZipArchive_Mode::Multithreaded) ?
+                    __("ZIP PHP: múltiplas etapas", 'gamb-wp-migrator') :
+                    __("ZIP PHP: etapa única", 'gamb-wp-migrator');
                 break;
 
-            case GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive:
-                $mode = __('DupArchive', 'gamb-duplica-wp');
+            case GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive:
+                $mode = __('DupArchive', 'gamb-wp-migrator');
                 break;
 
             default:
-                $mode = __("Shell Zip", 'gamb-duplica-wp');
+                $mode = __("Shell Zip", 'gamb-wp-migrator');
                 break;
         }
 
@@ -1265,7 +1265,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     public function get_archive_extension_type()
     {
         $mode = 'zip';
-        if ($this->archive_build_mode == GAMB_DUPLICA_WP_Archive_Build_Mode::DupArchive) {
+        if ($this->archive_build_mode == GAMB_WP_MIGRATOR_Archive_Build_Mode::DupArchive) {
             $mode = 'daf';
         }
         return $mode;
@@ -1371,7 +1371,7 @@ class GAMB_DUPLICA_WP_Global_Entity extends AbstractEntitySingleton implements M
     public function setEmailSummaryFrequency($frequency)
     {
         if (EmailSummaryBootstrap::updateFrequency($this->email_summary_frequency, $frequency) === false) {
-            GAMB_DUPLICA_WP_Log::trace("Invalid email summary frequency: {$frequency}");
+            GAMB_WP_MIGRATOR_Log::trace("Invalid email summary frequency: {$frequency}");
             return;
         }
         $this->email_summary_frequency = $frequency;

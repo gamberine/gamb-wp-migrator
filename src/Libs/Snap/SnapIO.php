@@ -2,11 +2,11 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\Snap;
+namespace GambWPMigrator\Libs\Snap;
 
 use Error;
 use Exception;
@@ -1294,11 +1294,11 @@ INDEXPHP;
     {
         // Process download
         if (!file_exists($filepath)) {
-            throw new Exception(__("File does not exist!", 'gamb-duplica-wp'));
+            throw new Exception(__("File does not exist!", 'gamb-wp-migrator'));
         }
 
         if (!is_file($filepath)) {
-            $msg = sprintf(__("'%s' is not a file!", 'gamb-duplica-wp'), $filepath);
+            $msg = sprintf(__("'%s' is not a file!", 'gamb-wp-migrator'), $filepath);
             throw new Exception($msg);
         }
 
@@ -1381,7 +1381,7 @@ INDEXPHP;
     {
         // Process download
         if (empty($content)) {
-            throw new Exception(__("Content is empty!", 'gamb-duplica-wp'));
+            throw new Exception(__("Content is empty!", 'gamb-wp-migrator'));
         }
 
         // Clean output buffers

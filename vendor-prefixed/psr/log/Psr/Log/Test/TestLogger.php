@@ -1,8 +1,8 @@
 <?php
 
-namespace VendorGambDuplicaWP\Psr\Log\Test;
+namespace VendorGambWPMigrator\Psr\Log\Test;
 
-use VendorGambDuplicaWP\Psr\Log\AbstractLogger;
+use VendorGambWPMigrator\Psr\Log\AbstractLogger;
 /**
  * Used for testing purposes.
  *

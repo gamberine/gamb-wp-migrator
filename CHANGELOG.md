@@ -1,5 +1,10 @@
 # Registro de versões
 
+## Em desenvolvimento - 2026-12-03
+
+- Renomear a identidade para Gamb WP Migrator, incluindo namespaces, constantes, hooks, tabelas, opcoes, arquivos, traducoes, logo e enderecos do repositorio.
+- A identidade interna mudou: esta distribuicao requer homologacao isolada; nao migra automaticamente dados ou configuracoes de instalacoes anteriores.
+
 ## 5.1.0 - 2026-11-19
 
 - Adicionar mecanismo ZIP32 portátil com PclZip do WordPress, sem habilitar DLL local, alterar php.ini ou executar utilitário externo. ZipArchive permanece preferencial quando disponível.
@@ -18,7 +23,7 @@
 
 ### Identidade e compatibilidade
 
-- Recuperação de identificadores PHP inválidos, namespace `GambDuplicaWP`, dependências prefixadas, autoload, nomes de arquivos e complementos.
+- Recuperação de identificadores PHP inválidos, namespace `GambWPMigrator`, dependências prefixadas, autoload, nomes de arquivos e complementos.
 - Correção de 690 arquivos PHP que apresentavam erro de sintaxe na base recebida.
 - Tabelas com identificadores SQL válidos e armazenamento padrão independente, sem adoção automática de backups da instalação anterior.
 - Identidade visual, metadados, documentação e endereços institucionais próprios.

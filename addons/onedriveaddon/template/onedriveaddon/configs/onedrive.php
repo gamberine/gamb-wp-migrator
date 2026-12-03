@@ -1,21 +1,21 @@
 <?php
 
 /**
- * gamb-duplica-wp messages sections
+ * gamb-wp-migrator messages sections
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-use GambDuplicaWP\Addons\OneDriveAddon\Models\OneDriveStorage;
+use GambWPMigrator\Addons\OneDriveAddon\Models\OneDriveStorage;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var OneDriveStorage $storage
  */
@@ -36,12 +36,12 @@ $externalRevokeUrl = $tplData["externalRevokeUrl"];
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
 <tr>
-    <th scope="row"><label><?php esc_html_e("Authorization", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label><?php esc_html_e("Authorization", 'gamb-wp-migrator'); ?></label></th>
     <td class="onedrive-authorize">
         <?php if (!$storage->isAuthorized()) : ?>
             <div class='onedrive-msgraph-authorization-state' id="onedrive-msgraph-state-unauthorized">
                 <div id="dup-all-onedrive-allperms-wrapper" >
-                    <?php esc_html_e('Are you using a business account?', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Are you using a business account?', 'gamb-wp-migrator'); ?>
                     <label class="switch">
                     <input
                         id="onedrive_msgraph_all_folders_read_write_perm"
@@ -54,8 +54,8 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     </label>
                     <div class="auth-code-popup-note" style="margin-top:1px; margin-left: 0;">
                         <?php
-                        echo esc_html__('By default, we only request read/write permission for the "App Folder"', 'gamb-duplica-wp') . ' ' .
-                        esc_html__('If you are planning to use a business account, we need read/write permission for all folders.', 'gamb-duplica-wp'); ?>
+                        echo esc_html__('By default, we only request read/write permission for the "App Folder"', 'gamb-wp-migrator') . ' ' .
+                        esc_html__('If you are planning to use a business account, we need read/write permission for all folders.', 'gamb-wp-migrator'); ?>
                     </div>
                 </div>
 
@@ -66,9 +66,9 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     class="button secondary hollow margin-bottom-0"
                     onclick="DupPro.Storage.OneDrive.GetAuthUrl(); return false;"
                 >
-                    <i class="fa fa-plug"></i> <?php esc_html_e('Connect to OneDrive', 'gamb-duplica-wp'); ?>
+                    <i class="fa fa-plug"></i> <?php esc_html_e('Connect to OneDrive', 'gamb-wp-migrator'); ?>
                     <img
-                        src="<?php echo esc_url(GambDuplicaWP_PRO_IMG_URL . '/onedrive.svg'); ?>"
+                        src="<?php echo esc_url(GambWPMigrator_PRO_IMG_URL . '/onedrive.svg'); ?>"
                         style='vertical-align: middle; margin:-2px 0 0 3px; height:18px; width:18px'
                     >
                 </button>
@@ -77,17 +77,17 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     <!-- STEP 1 -->
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e("Step 1:", 'gamb-duplica-wp'); ?></b>&nbsp;
-                            <?php esc_html_e(' gamb-duplica-wp needs to authorize at OneDrive.', 'gamb-duplica-wp'); ?>
+                            <b><?php esc_html_e("Step 1:", 'gamb-wp-migrator'); ?></b>&nbsp;
+                            <?php esc_html_e(' gamb-wp-migrator needs to authorize at OneDrive.', 'gamb-wp-migrator'); ?>
                         </p>
                         <div class="auth-code-popup-note">
                             <?php esc_html_e(
                                 'Note: Clicking the button below will open a new tab/window. Please be sure your browser does not block popups.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ); ?>
                             <?php esc_html_e(
                                 'If a new tab/window does not open check your browsers address bar to allow popups from this URL.',
-                                'gamb-duplica-wp'
+                                'gamb-wp-migrator'
                             ); ?>
                         </div>
                         <button
@@ -96,29 +96,29 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                             class="button secondary hollow margin-bottom-0"
                             data-auth-url="<?php echo esc_attr($storage->getAuthorizationUrl()); ?>"
                         >
-                            <i class="fa fa-user"></i> <?php esc_html_e('Authorize OneDrive', 'gamb-duplica-wp'); ?>
+                            <i class="fa fa-user"></i> <?php esc_html_e('Authorize OneDrive', 'gamb-wp-migrator'); ?>
                         </button>
                     </div>
                     <!-- STEP 2 -->
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e('Step 2:', 'gamb-duplica-wp'); ?></b>
-                            <?php esc_html_e("Paste code from OneDrive authorization page.", 'gamb-duplica-wp'); ?> <br/>
+                            <b><?php esc_html_e('Step 2:', 'gamb-wp-migrator'); ?></b>
+                            <?php esc_html_e("Paste code from OneDrive authorization page.", 'gamb-wp-migrator'); ?> <br/>
                         </p>
                         <input style="width:400px" id="onedrive-msgraph-auth-code" name="onedrive-msgraph-auth-code" type="text"/>
                     </div>
                     <!-- STEP 3 -->
                     <div class="storage-auth-step">
                         <p>
-                            <b><?php esc_html_e("Step 3:", 'gamb-duplica-wp'); ?></b>&nbsp;
-                            <?php esc_html_e('Finalize OneDrive validation by clicking the "Finalize Setup" button.', 'gamb-duplica-wp'); ?>
+                            <b><?php esc_html_e("Step 3:", 'gamb-wp-migrator'); ?></b>&nbsp;
+                            <?php esc_html_e('Finalize OneDrive validation by clicking the "Finalize Setup" button.', 'gamb-wp-migrator'); ?>
                         </p>
                         <button
                             type="button"
                             id="onedrive-msgraph-finalize-setup"
                             class="button secondary margin-bottom-0"
                         >
-                            <i class="fa fa-check-square"></i> <?php esc_html_e('Finalize Setup', 'gamb-duplica-wp'); ?>
+                            <i class="fa fa-check-square"></i> <?php esc_html_e('Finalize Setup', 'gamb-wp-migrator'); ?>
                         </button>
                     </div>
                 </div>
@@ -128,9 +128,9 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
         <div class="onedrive-msgraph-authorization-state" id="onedrive-msgraph-state-authorized">
         <?php if ($storage->isAuthorized()) : ?>
                 <h3>
-                    <?php esc_html_e('OneDrive Account', 'gamb-duplica-wp'); ?><br/>
+                    <?php esc_html_e('OneDrive Account', 'gamb-wp-migrator'); ?><br/>
                     <i class="dpro-edit-info">
-                        <?php esc_html_e('gamb-duplica-wp has been authorized to access this user\'s OneDrive account', 'gamb-duplica-wp'); ?>
+                        <?php esc_html_e('gamb-wp-migrator has been authorized to access this user\'s OneDrive account', 'gamb-wp-migrator'); ?>
                     </i>
                 </h3>
 
@@ -138,7 +138,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 if ($accountInfo !== false) {
                     ?>
                     <div id="onedrive-account-info">
-                        <label><?php esc_html_e('Name', 'gamb-duplica-wp'); ?>:</label>
+                        <label><?php esc_html_e('Name', 'gamb-wp-migrator'); ?>:</label>
                         <?php echo esc_html($accountInfo->displayName); ?> <br/>
                     </div>
                 </div>
@@ -148,7 +148,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                     <div class="error-txt">
                         <?php
                         echo '<strong>';
-                        esc_html_e('Please click on the "Cancel Authorization" button and reauthorize the OneDrive storage', 'gamb-duplica-wp');
+                        esc_html_e('Please click on the "Cancel Authorization" button and reauthorize the OneDrive storage', 'gamb-wp-migrator');
                         echo '</strong>';
                         ?>
                     </div>
@@ -157,13 +157,13 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 ?>
                 <br/>
                 <button type="button" class="button secondary hollow small" onclick='DupPro.Storage.OneDrive.CancelAuthorization();'>
-                    <?php esc_html_e('Cancel Authorization', 'gamb-duplica-wp'); ?>
+                    <?php esc_html_e('Cancel Authorization', 'gamb-wp-migrator'); ?>
                 </button><br/>
                 <i class="dpro-edit-info">
                     <?php
                     esc_html_e(
                         'Disassociates storage provider with the OneDrive account. Will require re-authorization.',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     );
                     ?>
                 </i>
@@ -172,10 +172,10 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for="_onedrive_msgraph_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for="_onedrive_msgraph_storage_folder"><?php esc_html_e("Storage Folder", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
-            <b>//OneDrive/Apps/gamb-duplica-wp Pro/</b>
+            <b>//OneDrive/Apps/gamb-wp-migrator Pro/</b>
             <input
                 id="_onedrive_msgraph_storage_folder"
                 name="_onedrive_msgraph_storage_folder"
@@ -186,7 +186,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 data-parsley-pattern-message="<?php
                     echo esc_attr__(
                         'The folder path shouldn\'t include the special characters " * : < > ? / \ | or shouldn\'t end with a dot(".").',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ); ?>"
             >
         </div>
@@ -194,16 +194,16 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             <i>
                 <?php
                 esc_html_e(
-                    "Folder where backups will be stored. This should be unique for each web-site using gamb-duplica-wp.",
-                    'gamb-duplica-wp'
+                    "Folder where backups will be stored. This should be unique for each web-site using gamb-wp-migrator.",
+                    'gamb-wp-migrator'
                 ); ?>
             </i>
         </p>
-        <div id="onedrive_msgraph_storage_folder_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="onedrive_msgraph_storage_folder_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <tr>
-    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-duplica-wp'); ?></label></th>
+    <th scope="row"><label for=""><?php esc_html_e("Max Backups", 'gamb-wp-migrator'); ?></label></th>
     <td>
         <div class="horizontal-input-row">
             <input
@@ -214,18 +214,18 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
                 value="<?php echo absint($maxPackages); ?>" maxlength="4"
             >
             <label for="onedrive_msgraph_max_files">
-                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-duplica-wp'); ?>
+                <?php esc_html_e("Number of Backups to keep in folder.", 'gamb-wp-migrator'); ?>
             </label>
         </div>
         <?php $tplMng->render('admin_pages/storages/parts/max_backups_description'); ?>
-        <div id="onedrive_msgraph_max_files_error_container" class="gamb-duplica-wp-error-container"></div>
+        <div id="onedrive_msgraph_max_files_error_container" class="gamb-wp-migrator-error-container"></div>
     </td>
 </tr>
 <?php $tplMng->render('admin_pages/storages/parts/provider_foot');
 
 // Alerts for OneDrive
-$alertConnStatus          = new GAMB_DUPLICA_WP_UI_Dialog();
-$alertConnStatus->title   = __('OneDrive Connection Status', 'gamb-duplica-wp');
+$alertConnStatus          = new GAMB_WP_MIGRATOR_UI_Dialog();
+$alertConnStatus->title   = __('OneDrive Connection Status', 'gamb-wp-migrator');
 $alertConnStatus->message = ''; // javascript inserted message
 $alertConnStatus->initAlert();
 ?>
@@ -270,7 +270,7 @@ $alertConnStatus->initAlert();
             } else {
                 <?php $alertConnStatus->showAlert(); ?>
                 let alertMsg = "<i class='fas fa-exclamation-triangle'></i> " +
-                    "<?php esc_html_e('Please enter your OneDrive authorization code!', 'gamb-duplica-wp'); ?>";
+                    "<?php esc_html_e('Please enter your OneDrive authorization code!', 'gamb-wp-migrator'); ?>";
                 <?php $alertConnStatus->updateMessage("alertMsg"); ?>
             }
         }
@@ -297,7 +297,7 @@ $alertConnStatus->initAlert();
             } else {
                 <?php $alertConnStatus->showAlert(); ?>
                 let alertMsg = "<i class='fas fa-exclamation-triangle'></i> " +
-                    "<?php esc_html_e('Please enter your OneDrive authorization code!', 'gamb-duplica-wp'); ?>";
+                    "<?php esc_html_e('Please enter your OneDrive authorization code!', 'gamb-wp-migrator'); ?>";
                 <?php $alertConnStatus->updateMessage("alertMsg"); ?>
             }
 

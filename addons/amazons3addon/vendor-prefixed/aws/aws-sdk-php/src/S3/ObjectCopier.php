@@ -1,15 +1,15 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3;
+namespace VendorGambWPMigrator\Aws\S3;
 
-use VendorGambDuplicaWP\Aws\Arn\ArnParser;
-use VendorGambDuplicaWP\Aws\Arn\S3\AccessPointArn;
-use VendorGambDuplicaWP\Aws\Exception\MultipartUploadException;
-use VendorGambDuplicaWP\Aws\Result;
-use VendorGambDuplicaWP\Aws\S3\Exception\S3Exception;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\Coroutine;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromisorInterface;
+use VendorGambWPMigrator\Aws\Arn\ArnParser;
+use VendorGambWPMigrator\Aws\Arn\S3\AccessPointArn;
+use VendorGambWPMigrator\Aws\Exception\MultipartUploadException;
+use VendorGambWPMigrator\Aws\Result;
+use VendorGambWPMigrator\Aws\S3\Exception\S3Exception;
+use VendorGambWPMigrator\GuzzleHttp\Promise\Coroutine;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromisorInterface;
 use InvalidArgumentException;
 /**
  * Copies objects from one S3 location to another, utilizing a multipart copy

@@ -1,13 +1,13 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints;
+namespace VendorGambWPMigrator\Aws\Sts\RegionalEndpoints;
 
-use VendorGambDuplicaWP\Aws\AbstractConfigurationProvider;
-use VendorGambDuplicaWP\Aws\CacheInterface;
-use VendorGambDuplicaWP\Aws\ConfigurationProviderInterface;
-use VendorGambDuplicaWP\Aws\Sts\RegionalEndpoints\Exception\ConfigurationException;
-use VendorGambDuplicaWP\GuzzleHttp\Promise;
-use VendorGambDuplicaWP\GuzzleHttp\Promise\PromiseInterface;
+use VendorGambWPMigrator\Aws\AbstractConfigurationProvider;
+use VendorGambWPMigrator\Aws\CacheInterface;
+use VendorGambWPMigrator\Aws\ConfigurationProviderInterface;
+use VendorGambWPMigrator\Aws\Sts\RegionalEndpoints\Exception\ConfigurationException;
+use VendorGambWPMigrator\GuzzleHttp\Promise;
+use VendorGambWPMigrator\GuzzleHttp\Promise\PromiseInterface;
 /**
  * A configuration provider is a function that returns a promise that is
  * fulfilled with a {@see \Aws\Sts\RegionalEndpoints\ConfigurationInterface}
@@ -126,7 +126,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider implements Con
             if (!@is_readable($filename)) {
                 return self::reject("Cannot read configuration from {$filename}");
             }
-            $data = \VendorGambDuplicaWP\Aws\parse_ini_file($filename, \true);
+            $data = \VendorGambWPMigrator\Aws\parse_ini_file($filename, \true);
             if ($data === \false) {
                 return self::reject("Invalid config file: {$filename}");
             }

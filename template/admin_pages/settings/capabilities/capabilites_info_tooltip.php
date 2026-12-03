@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Core\CapMng;
+use GambWPMigrator\Core\CapMng;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 
@@ -23,5 +23,5 @@ $info = $tplData['info'];
 </p>
 <?php if (strlen($info['parent']) > 0) { ?>
     <br>
-    <?php esc_html_e('Parent', 'gamb-duplica-wp'); ?>: <b><?php echo esc_html($tplData['pLabel']); ?></b>
+    <?php esc_html_e('Parent', 'gamb-wp-migrator'); ?>: <b><?php echo esc_html($tplData['pLabel']); ?></b>
 <?php } ?>

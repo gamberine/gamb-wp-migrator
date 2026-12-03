@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Crypto;
+namespace VendorGambWPMigrator\Aws\S3\Crypto;
 
-use VendorGambDuplicaWP\Aws\Crypto\MaterialsProvider;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataEnvelope;
-use VendorGambDuplicaWP\Aws\Crypto\MetadataStrategyInterface;
+use VendorGambWPMigrator\Aws\Crypto\MaterialsProvider;
+use VendorGambWPMigrator\Aws\Crypto\MetadataEnvelope;
+use VendorGambWPMigrator\Aws\Crypto\MetadataStrategyInterface;
 trait CryptoParamsTrait
 {
     protected function getMaterialsProvider(array $args)

@@ -3,22 +3,22 @@
 /**
  * Auloader calsses
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Utils;
+namespace GambWPMigrator\Utils;
 
 /**
- * Autoloader calss, dont user gamb-duplica-wp library here
+ * Autoloader calss, dont user gamb-wp-migrator library here
  */
 abstract class AbstractAutoloader
 {
-    const ROOT_NAMESPACE                 = 'GambDuplicaWP\\';
+    const ROOT_NAMESPACE                 = 'GambWPMigrator\\';
     const ROOT_INSTALLER_NAMESPACE       = self::ROOT_NAMESPACE . 'Installer\\';
     const ROOT_ADDON_NAMESPACE           = self::ROOT_NAMESPACE . 'Addons\\';
     const ROOT_ADDON_INSTALLER_NAMESPACE = self::ROOT_INSTALLER_NAMESPACE . 'Addons\\';
-    const ROOT_VENDOR                    = 'VendorGambDuplicaWP\\';
+    const ROOT_VENDOR                    = 'VendorGambWPMigrator\\';
 
     /**
      * Register autoloader function
@@ -56,13 +56,13 @@ abstract class AbstractAutoloader
     protected static function getAddonFile($class)
     {
         $matches = null;
-        if (preg_match('/^\\\\?GambDuplicaWP(?:\\\\Installer)?\\\\Addons\\\\(.+?)\\\\(.+)$/', $class, $matches) !== 1) {
+        if (preg_match('/^\\\\?GambWPMigrator(?:\\\\Installer)?\\\\Addons\\\\(.+?)\\\\(.+)$/', $class, $matches) !== 1) {
             return false;
         }
 
         $addonName = $matches[1];
         $subClass  = $matches[2];
-        $basePath  = GambDuplicaWP____PATH . '/addons/' . strtolower($addonName) . '/';
+        $basePath  = GambWPMigrator____PATH . '/addons/' . strtolower($addonName) . '/';
 
         if (strpos($class, self::ROOT_ADDON_INSTALLER_NAMESPACE) === 0) {
             $basePath .= 'installer/' . strtolower($addonName) . '/';

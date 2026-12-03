@@ -2,14 +2,14 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\AmazonS3Addon\Models;
+namespace GambWPMigrator\Addons\AmazonS3Addon\Models;
 
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
 
 class AmazonS3CompatibleStorage extends AmazonS3Storage
 {
@@ -40,7 +40,7 @@ class AmazonS3CompatibleStorage extends AmazonS3Storage
      */
     public static function getStypeName()
     {
-        return __('Amazon S3 Compatible', 'gamb-duplica-wp');
+        return __('Amazon S3 Compatible', 'gamb-wp-migrator');
     }
 
     /**
@@ -164,7 +164,7 @@ class AmazonS3CompatibleStorage extends AmazonS3Storage
     {
         return [
             [
-                'label' => __('S3 Compatibility API', 'gamb-duplica-wp'),
+                'label' => __('S3 Compatibility API', 'gamb-wp-migrator'),
                 'url'   => 'https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html',
             ],
         ];
@@ -209,7 +209,7 @@ class AmazonS3CompatibleStorage extends AmazonS3Storage
     {
         return __(
             "This option only works if the storage provider supports the 'bucket-owner-full-control' object-level canned ACL.",
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
     }
 
@@ -242,7 +242,7 @@ class AmazonS3CompatibleStorage extends AmazonS3Storage
 
         if (self::class === static::class) {
             // only add filter for current storage and not inherited
-            add_filter('gamb-duplica-wp_pro_storage_type_class', function ($class, $type, $data) {
+            add_filter('gamb-wp-migrator_pro_storage_type_class', function ($class, $type, $data) {
                 if ($type == AmazonS3Storage::getSType()) {
                     $isLegacy = (!isset($data['legacyEntity']) || $data['legacyEntity'] === true);
                     $provider = ($data['s3_provider'] ?? '');

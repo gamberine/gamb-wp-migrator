@@ -1,10 +1,10 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Handler\GuzzleV5;
+namespace VendorGambWPMigrator\Aws\Handler\GuzzleV5;
 
-use VendorGambDuplicaWP\GuzzleHttp\Stream\StreamDecoratorTrait;
-use VendorGambDuplicaWP\GuzzleHttp\Stream\StreamInterface as GuzzleStreamInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface as Psr7StreamInterface;
+use VendorGambWPMigrator\GuzzleHttp\Stream\StreamDecoratorTrait;
+use VendorGambWPMigrator\GuzzleHttp\Stream\StreamInterface as GuzzleStreamInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface as Psr7StreamInterface;
 /**
  * Adapts a PSR-7 Stream to a Guzzle 5 Stream.
  *

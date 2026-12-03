@@ -9,11 +9,11 @@
  * @copyright 2017 Jim Wigginton
  * @license   http://www.opensource.org/licenses/mit-license.html  MIT License
  */
-namespace VendorGambDuplicaWP\phpseclib3\Math\PrimeField;
+namespace VendorGambWPMigrator\phpseclib3\Math\PrimeField;
 
-use VendorGambDuplicaWP\phpseclib3\Common\Functions\Strings;
-use VendorGambDuplicaWP\phpseclib3\Math\BigInteger;
-use VendorGambDuplicaWP\phpseclib3\Math\Common\FiniteField\Integer as Base;
+use VendorGambWPMigrator\phpseclib3\Common\Functions\Strings;
+use VendorGambWPMigrator\phpseclib3\Math\BigInteger;
+use VendorGambWPMigrator\phpseclib3\Math\Common\FiniteField\Integer as Base;
 /**
  * Prime Finite Fields
  *

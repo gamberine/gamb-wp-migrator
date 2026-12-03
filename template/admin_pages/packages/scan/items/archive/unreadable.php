@@ -2,7 +2,7 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -11,14 +11,14 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 ?>
 <div id="scan-unreadable-items" class="scan-item">
     <div class='title' onclick="DupPro.Pack.toggleScanItem(this);">
-        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Read Checks', 'gamb-duplica-wp');?></div>
+        <div class="text"><i class="fa fa-caret-right"></i> <?php esc_html_e('Read Checks', 'gamb-wp-migrator');?></div>
         <div id="data-arc-status-unreadablefiles"></div>
     </div>
     <div class="info">
@@ -28,7 +28,7 @@ defined("ABSPATH") or die("");
                 'PHP is unable to read the following items and they will <u>not</u> be included in the Backup. 
                 Please work with your host to adjust the permissions or resolve the symbolic-link(s) shown in the lists below. 
                 If these items are not needed then this notice can be ignored.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
             ['u' => []]
         );
@@ -36,7 +36,7 @@ defined("ABSPATH") or die("");
         <script id="unreadable-files" type="text/x-handlebars-template">
             <div class="container">
                 <div class="data-padded">
-                    <b><?php esc_html_e('Unreadable Items:', 'gamb-duplica-wp');?></b> <br/>
+                    <b><?php esc_html_e('Unreadable Items:', 'gamb-wp-migrator');?></b> <br/>
                     <div class="directory">
                         {{#if ARC.UnreadableItems}}
                             {{#each ARC.UnreadableItems as |uitem|}}
@@ -44,13 +44,13 @@ defined("ABSPATH") or die("");
                             {{/each}}
                         {{else}}
                             <i>
-                                <?php esc_html_e('No unreadable items found.', 'gamb-duplica-wp'); ?>
+                                <?php esc_html_e('No unreadable items found.', 'gamb-wp-migrator'); ?>
                                 <br>
                             </i>
                         {{/if}}
                     </div>
 
-                    <b><?php esc_html_e('Recursive Links:', 'gamb-duplica-wp');?></b> <br/>
+                    <b><?php esc_html_e('Recursive Links:', 'gamb-wp-migrator');?></b> <br/>
                     <div class="directory">
                         {{#if  ARC.RecursiveLinks}}
                             {{#each ARC.RecursiveLinks as |link|}}
@@ -58,7 +58,7 @@ defined("ABSPATH") or die("");
                             {{/each}}
                         {{else}}
                             <i>
-                                <?php esc_html_e('No recursive sym-links found.', 'gamb-duplica-wp'); ?>
+                                <?php esc_html_e('No recursive sym-links found.', 'gamb-wp-migrator'); ?>
                                 <br>
                             </i>
                         {{/if}}

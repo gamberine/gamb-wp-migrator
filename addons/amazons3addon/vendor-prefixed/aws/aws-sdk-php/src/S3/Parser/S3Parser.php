@@ -1,18 +1,18 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\S3\Parser;
+namespace VendorGambWPMigrator\Aws\S3\Parser;
 
-use VendorGambDuplicaWP\Aws\Api\ErrorParser\XmlErrorParser;
-use VendorGambDuplicaWP\Aws\Api\Parser\AbstractParser;
-use VendorGambDuplicaWP\Aws\Api\Parser\Exception\ParserException;
-use VendorGambDuplicaWP\Aws\Api\Service;
-use VendorGambDuplicaWP\Aws\Api\StructureShape;
-use VendorGambDuplicaWP\Aws\CommandInterface;
-use VendorGambDuplicaWP\Aws\Exception\AwsException;
-use VendorGambDuplicaWP\Aws\ResultInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\Utils;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Aws\Api\ErrorParser\XmlErrorParser;
+use VendorGambWPMigrator\Aws\Api\Parser\AbstractParser;
+use VendorGambWPMigrator\Aws\Api\Parser\Exception\ParserException;
+use VendorGambWPMigrator\Aws\Api\Service;
+use VendorGambWPMigrator\Aws\Api\StructureShape;
+use VendorGambWPMigrator\Aws\CommandInterface;
+use VendorGambWPMigrator\Aws\Exception\AwsException;
+use VendorGambWPMigrator\Aws\ResultInterface;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\Utils;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
 /**
  * Custom S3 parser on top of the S3 protocol parser
  * for handling specific S3 parsing scenarios.

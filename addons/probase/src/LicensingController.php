@@ -3,28 +3,28 @@
 /**
  * Version Pro Base functionalities
  *
- * Name: gamb-duplica-wp PRO base
+ * Name: gamb-wp-migrator PRO base
  * Version: 1
  * Author: Snap Creek
  * Author URI: http://snapcreek.com
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Addons\ProBase;
+namespace GambWPMigrator\Addons\ProBase;
 
-use GAMB_DUPLICA_WP_Log;
-use GambDuplicaWP\Core\Controllers\ControllersManager;
-use GambDuplicaWP\Addons\ProBase\License\License;
-use GambDuplicaWP\Addons\ProBase\Models\LicenseData;
-use GambDuplicaWP\Controllers\SettingsPageController;
-use GambDuplicaWP\Core\CapMng;
-use GambDuplicaWP\Core\Controllers\PageAction;
-use GambDuplicaWP\Core\Views\TplMng;
-use GambDuplicaWP\Libs\Snap\SnapUtil;
-use GambDuplicaWP\Libs\Snap\SnapWP;
-use GambDuplicaWP\Views\AdminNotices;
+use GAMB_WP_MIGRATOR_Log;
+use GambWPMigrator\Core\Controllers\ControllersManager;
+use GambWPMigrator\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\Models\LicenseData;
+use GambWPMigrator\Controllers\SettingsPageController;
+use GambWPMigrator\Core\CapMng;
+use GambWPMigrator\Core\Controllers\PageAction;
+use GambWPMigrator\Core\Views\TplMng;
+use GambWPMigrator\Libs\Snap\SnapUtil;
+use GambWPMigrator\Libs\Snap\SnapWP;
+use GambWPMigrator\Views\AdminNotices;
 use Exception;
 
 class LicensingController
@@ -36,7 +36,7 @@ class LicensingController
     const ACTION_CLEAR_KEY          = 'clear_key';
     const ACTION_FORCE_REFRESH      = 'force_refresh';
 
-    const LICENSE_KEY_OPTION_AUTO_ACTIVE = 'gamb-duplica-wp_pro_license_auto_active';
+    const LICENSE_KEY_OPTION_AUTO_ACTIVE = 'gamb-wp-migrator_pro_license_auto_active';
 
     /**
      * License controller init
@@ -47,10 +47,10 @@ class LicensingController
     {
         add_action('admin_init', [self::class, 'licenseAutoActive']);
         add_action('admin_init', [self::class, 'forceUpgradeCheckAction']);
-        //add_action('gamb-duplica-wp_render_page_content_' . ControllersManager::SETTINGS_SUBMENU_SLUG, array(__CLASS__, 'renderLicenseContent'), 10, 2);
-        add_action('gamb-duplica-wp_settings_general_before', [self::class, 'renderLicenseContent']);
-        add_filter('gamb-duplica-wp_page_actions_' . ControllersManager::SETTINGS_SUBMENU_SLUG, [self::class, 'pageActions']);
-        add_filter('gamb-duplica-wp_template_file', [self::class, 'getTemplateFile'], 10, 2);
+        //add_action('gamb-wp-migrator_render_page_content_' . ControllersManager::SETTINGS_SUBMENU_SLUG, array(__CLASS__, 'renderLicenseContent'), 10, 2);
+        add_action('gamb-wp-migrator_settings_general_before', [self::class, 'renderLicenseContent']);
+        add_filter('gamb-wp-migrator_page_actions_' . ControllersManager::SETTINGS_SUBMENU_SLUG, [self::class, 'pageActions']);
+        add_filter('gamb-wp-migrator_template_file', [self::class, 'getTemplateFile'], 10, 2);
     }
 
     /**
@@ -74,7 +74,7 @@ class LicensingController
         if (wp_safe_redirect($redirect)) {
             exit;
         } else {
-            throw new Exception(__('Error redirecting to license activation page', 'gamb-duplica-wp'));
+            throw new Exception(__('Error redirecting to license activation page', 'gamb-wp-migrator'));
         }
     }
 
@@ -173,8 +173,8 @@ class LicensingController
             'license_success' => false,
             'license_message' => '',
         ];
-        $global  = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $sglobal = \GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+        $global  = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $sglobal = \GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
 
         $oldVisibility = $global->license_key_visible;
         $newVisibility = filter_input(INPUT_POST, 'license_key_visible', FILTER_VALIDATE_INT);
@@ -187,7 +187,7 @@ class LicensingController
         switch ($newVisibility) {
             case License::VISIBILITY_ALL:
                 if ($sglobal->lkp !== $newPassword) {
-                    $result['license_message'] = __("Wrong password entered. Please enter the correct password.", 'gamb-duplica-wp');
+                    $result['license_message'] = __("Wrong password entered. Please enter the correct password.", 'gamb-wp-migrator');
                     return $result;
                 }
                 $newPassword = ''; // reset password
@@ -198,23 +198,23 @@ class LicensingController
                     $password_confirmation = SnapUtil::sanitizeInput(INPUT_POST, '_key_password_confirmation', '');
 
                     if (strlen($newPassword) === 0) {
-                        $result['license_message'] = __('Password cannot be empty.', 'gamb-duplica-wp');
+                        $result['license_message'] = __('Password cannot be empty.', 'gamb-wp-migrator');
                         return $result;
                     }
 
                     if ($newPassword !== $password_confirmation) {
-                        $result['license_message'] = __("Passwords don't match.", 'gamb-duplica-wp');
+                        $result['license_message'] = __("Passwords don't match.", 'gamb-wp-migrator');
                         return $result;
                     }
                 } else {
                     if ($sglobal->lkp !== $newPassword) {
-                        $result['license_message'] = __("Wrong password entered. Please enter the correct password.", 'gamb-duplica-wp');
+                        $result['license_message'] = __("Wrong password entered. Please enter the correct password.", 'gamb-wp-migrator');
                         return $result;
                     }
                 }
                 break;
             default:
-                throw new Exception(__('Invalid license visibility value.', 'gamb-duplica-wp'));
+                throw new Exception(__('Invalid license visibility value.', 'gamb-wp-migrator'));
         }
 
         $global->license_key_visible = $newVisibility;
@@ -223,12 +223,12 @@ class LicensingController
         if ($global->save() && $sglobal->save()) {
             return [
                 'license_success' => true,
-                'license_message' => __("License visibility changed", 'gamb-duplica-wp'),
+                'license_message' => __("License visibility changed", 'gamb-wp-migrator'),
             ];
         } else {
             return [
                 'license_success' => false,
-                'license_message' => __("Couldn't change licnse vilisiblity.", 'gamb-duplica-wp'),
+                'license_message' => __("Couldn't change licnse vilisiblity.", 'gamb-wp-migrator'),
             ];
         }
     }
@@ -254,8 +254,8 @@ class LicensingController
      */
     protected static function clearLicenseKey()
     {
-        $global  = \GAMB_DUPLICA_WP_Global_Entity::getInstance();
-        $sglobal = \GAMB_DUPLICA_WP_Secure_Global_Entity::getInstance();
+        $global  = \GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $sglobal = \GAMB_WP_MIGRATOR_Secure_Global_Entity::getInstance();
 
         LicenseData::getInstance()->setKey('');
         License::clearVersionCache();
@@ -266,12 +266,12 @@ class LicensingController
         if ($global->save() && $sglobal->save()) {
             return [
                 'license_success' => true,
-                'license_message' => __("License key cleared", 'gamb-duplica-wp'),
+                'license_message' => __("License key cleared", 'gamb-wp-migrator'),
             ];
         } else {
             return [
                 'license_success' => false,
-                'license_message' => __("Couldn't save changes", 'gamb-duplica-wp'),
+                'license_message' => __("Couldn't save changes", 'gamb-wp-migrator'),
             ];
         }
     }
@@ -294,7 +294,7 @@ class LicensingController
             if ($lData->getStatus() !== LicenseData::STATUS_VALID) {
                 return [
                     'license_success' => true,
-                    'license_message' => __('License already deactivated.', 'gamb-duplica-wp'),
+                    'license_message' => __('License already deactivated.', 'gamb-wp-migrator'),
                 ];
             }
 
@@ -306,7 +306,7 @@ class LicensingController
                         _x(
                             'License %1$s %2$sDeactivated%3$s',
                             '%1$s is the license key, %2$s and %3$s are opening and closing HTML tags',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         substr($licenseKey, 0, 5) . "***",
                         '<b class="alert-color">',
@@ -314,12 +314,12 @@ class LicensingController
                     );
                     break;
                 case LicenseData::ACTIVATION_RESPONSE_INVALID:
-                    throw new Exception(__('Invalid license key.', 'gamb-duplica-wp'));
+                    throw new Exception(__('Invalid license key.', 'gamb-wp-migrator'));
                 case LicenseData::ACTIVATION_REQUEST_ERROR:
                     $result['license_request_error'] = $lData->getLastRequestError();
                     throw new Exception(self::getRequestErrorMessage());
                 default:
-                    throw new Exception(__('Error activating license.', 'gamb-duplica-wp'));
+                    throw new Exception(__('Error activating license.', 'gamb-wp-migrator'));
             }
         } catch (Exception $e) {
             $result['license_success'] = false;
@@ -359,11 +359,11 @@ class LicensingController
 
         try {
             if (($licenseKey = SnapUtil::sanitizeDefaultInput(SnapUtil::INPUT_REQUEST, '_license_key')) === false) {
-                throw new Exception(__('Please enter a valid key. Key should be 32 characters long.', 'gamb-duplica-wp'));
+                throw new Exception(__('Please enter a valid key. Key should be 32 characters long.', 'gamb-wp-migrator'));
             }
 
             if (!preg_match('/^[a-f0-9]{32}$/i', $licenseKey)) {
-                throw new Exception(__('Please enter a valid key. Key should be 32 characters long.', 'gamb-duplica-wp'));
+                throw new Exception(__('Please enter a valid key. Key should be 32 characters long.', 'gamb-wp-migrator'));
             }
             $lData = LicenseData::getInstance();
             // make sure reset old license key if exists
@@ -376,7 +376,7 @@ class LicensingController
                         _x(
                             'License %1$s %2$sActivated%3$s',
                             '%1$s is the license key, %2$s and %3$s are opening and closing HTML tags',
-                            'gamb-duplica-wp'
+                            'gamb-wp-migrator'
                         ),
                         substr($licenseKey, 0, 5) . "***",
                         '<b class="green-color">',
@@ -384,13 +384,13 @@ class LicensingController
                     );
                     break;
                 case LicenseData::ACTIVATION_RESPONSE_INVALID:
-                    throw new Exception(__('Invalid license key.', 'gamb-duplica-wp'));
+                    throw new Exception(__('Invalid license key.', 'gamb-wp-migrator'));
                 case LicenseData::ACTIVATION_REQUEST_ERROR:
                     $result['license_request_error'] = $lData->getLastRequestError();
-                    GAMB_DUPLICA_WP_Log::traceObject('License request error', $result['license_request_error']);
+                    GAMB_WP_MIGRATOR_Log::traceObject('License request error', $result['license_request_error']);
                     throw new Exception(self::getRequestErrorMessage());
                 default:
-                    throw new Exception(__('Error activating license.', 'gamb-duplica-wp'));
+                    throw new Exception(__('Error activating license.', 'gamb-wp-migrator'));
             }
         } catch (Exception $e) {
             $result['license_success'] = false;
@@ -409,7 +409,7 @@ class LicensingController
     {
         $result = [
             'license_success' => true,
-            'license_message' => __("License data reloaded.", 'gamb-duplica-wp'),
+            'license_message' => __("License data reloaded.", 'gamb-wp-migrator'),
         ];
 
         try {
@@ -472,15 +472,15 @@ class LicensingController
      */
     private static function getRequestErrorMessage()
     {
-        $result  = '<b>' . __('License data request failed.', 'gamb-duplica-wp') . '</b>';
+        $result  = '<b>' . __('License data request failed.', 'gamb-wp-migrator') . '</b>';
         $result .= '<br>';
         return $result . sprintf(
             _x(
                 'Please see %1$sthis FAQ entry%2$s for possible causes and resolutions.',
                 '%1$s and %2$s represents the opening and closing HTML tags for an anchor or link',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             ),
-            '<a href="' . GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-resolve-license-activation-issues/" target="_blank">',
+            '<a href="' . GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-resolve-license-activation-issues/" target="_blank">',
             '</a>'
         );
     }

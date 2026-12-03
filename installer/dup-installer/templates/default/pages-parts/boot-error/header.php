@@ -5,7 +5,7 @@
  * @package templates/default
  */
 
-use GambDuplicaWP\Installer\ViewHelpers\Resources;
+use GambWPMigrator\Installer\ViewHelpers\Resources;
 
 defined('ABSPATH') || defined('DUPXABSPATH') || exit;
 
@@ -15,7 +15,7 @@ $escBaseUrl = DUPX_U::esc_url($baseUrl);
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="robots" content="noindex,nofollow">
-    <title>gamb-duplica-wp Professional - issue</title>
+    <title>gamb-wp-migrator Professional - issue</title>
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo $escBaseUrl; ?>/favicon/pro01_apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="<?php echo $escBaseUrl; ?>/favicon/pro01_favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="<?php echo $escBaseUrl; ?>/favicon/pro01_favicon-16x16.png">

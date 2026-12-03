@@ -2,23 +2,23 @@
 
 /**
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
-namespace GambDuplicaWP\Libs\DupArchive\Processors;
+namespace GambWPMigrator\Libs\DupArchive\Processors;
 
-use GambDuplicaWP\Libs\DupArchive\DupArchive;
-use GambDuplicaWP\Libs\DupArchive\DupArchiveEngine;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveFileHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveGlobHeader;
-use GambDuplicaWP\Libs\DupArchive\Headers\DupArchiveHeader;
-use GambDuplicaWP\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveCreateState;
-use GambDuplicaWP\Libs\DupArchive\States\DupArchiveExpandState;
-use GambDuplicaWP\Libs\DupArchive\Utils\DupArchiveUtil;
-use GambDuplicaWP\Libs\Snap\SnapIO;
+use GambWPMigrator\Libs\DupArchive\DupArchive;
+use GambWPMigrator\Libs\DupArchive\DupArchiveEngine;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveDirectoryHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveFileHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveGlobHeader;
+use GambWPMigrator\Libs\DupArchive\Headers\DupArchiveHeader;
+use GambWPMigrator\Libs\DupArchive\Processors\DupArchiveProcessingFailure;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveCreateState;
+use GambWPMigrator\Libs\DupArchive\States\DupArchiveExpandState;
+use GambWPMigrator\Libs\DupArchive\Utils\DupArchiveUtil;
+use GambWPMigrator\Libs\Snap\SnapIO;
 use Exception;
 
 /**

@@ -1,18 +1,18 @@
 <?php
 
 /**
- * @package gamb-duplica-wp
+ * @package gamb-wp-migrator
  */
 
-use GambDuplicaWP\Addons\ProBase\License\License;
+use GambWPMigrator\Addons\ProBase\License\License;
 
 defined("ABSPATH") or die("");
 
 /**
  * Variables
  *
- * @var gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var gamb-duplica-wp\Core\Views\TplMng $tplMng
+ * @var gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var gamb-wp-migrator\Core\Views\TplMng $tplMng
  * @var array<string, mixed> $tplData
  */
 $daysLeft = $tplData['schedule_disalbe_days_left'];
@@ -31,11 +31,11 @@ if ($daysLeft >= 0) {
                     'Scheduled Backups are going to be disabled <b><em>in %d day</em></b>.',
                     'Scheduled Backups are going to be disabled <b><em>in %d days</em></b>.',
                     $daysLeft,
-                    'gamb-duplica-wp'
+                    'gamb-wp-migrator'
                 ),
                 $daysLeft
             );
-            $message .= __(' Please renew your license to assure your backups are not interrupted.', 'gamb-duplica-wp');
+            $message .= __(' Please renew your license to assure your backups are not interrupted.', 'gamb-wp-migrator');
             echo wp_kses(
                 $message,
                 [
@@ -46,7 +46,7 @@ if ($daysLeft >= 0) {
         } else {
             esc_html_e(
                 'All automatic backups have been disabeld. Please renew your license to re-enable them.',
-                'gamb-duplica-wp'
+                'gamb-wp-migrator'
             );
         }
         ?>
@@ -55,6 +55,6 @@ if ($daysLeft >= 0) {
 } else {
     esc_html_e(
         'Scheduled Backups.',
-        'gamb-duplica-wp'
+        'gamb-wp-migrator'
     );
 }

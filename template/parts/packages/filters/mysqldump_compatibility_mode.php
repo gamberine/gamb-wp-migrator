@@ -1,9 +1,9 @@
 <?php
 
 /**
- * gamb-duplica-wp Backup row in table Backups list
+ * gamb-wp-migrator Backup row in table Backups list
  *
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -12,16 +12,16 @@ defined("ABSPATH") or die("");
 /**
  * Variables
  *
- * @var \gamb-duplica-wp\Core\Controllers\ControllersManager $ctrlMng
- * @var \gamb-duplica-wp\Core\Views\TplMng  $tplMng
+ * @var \gamb-wp-migrator\Core\Controllers\ControllersManager $ctrlMng
+ * @var \gamb-wp-migrator\Core\Views\TplMng  $tplMng
  * @var array<string, mixed> $tplData
  * @var bool $isTemplateEdit
  */
 $isTemplateEdit = $tplData['isTemplateEdit'];
-/** @var ?GAMB_DUPLICA_WP_Package_Template_Entity */
+/** @var ?GAMB_WP_MIGRATOR_Package_Template_Entity */
 $template = ($tplData['template'] ?? null);
 
-$dbbuild_mode = GAMB_DUPLICA_WP_DB::getBuildMode();
+$dbbuild_mode = GAMB_WP_MIGRATOR_DB::getBuildMode();
 
 if ($dbbuild_mode != 'MYSQLDUMP') {
     return;
@@ -29,13 +29,13 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
 ?>
 <div class="dup-form-item margin-top-1">
     <label class="lbl-larger" >
-        <?php esc_html_e("Compatibility Mode", 'gamb-duplica-wp') ?>:
+        <?php esc_html_e("Compatibility Mode", 'gamb-wp-migrator') ?>:
         <?php
         $tipCont = __(
             'This is an advanced database backwards compatibility feature that should ONLY be used if having problems installing Backups. 
             If the database server version is lower than the version where the Backup was built then these options may help generate 
             a script that is more compliant with the older database server. It is recommended to try each option separately starting with mysql40.',
-            'gamb-duplica-wp'
+            'gamb-wp-migrator'
         );
         ?>
         <i class="fa-solid fa-question-circle fa-sm dark-gray-color" 
@@ -52,9 +52,9 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
                         'This option is not available as a template setting. 
                         It can only be used when creating a new Backup. Please see the full %1$sFAQ details%2$s',
                         '1 and 2 are opening and closing anchor/link tags',
-                        'gamb-duplica-wp'
+                        'gamb-wp-migrator'
                     ),
-                    '<a href="' . esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-fix-database-write-issues') . '" target="_blank">',
+                    '<a href="' . esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-fix-database-write-issues') . '" target="_blank">',
                     '</a>'
                 );
             ?>
@@ -69,7 +69,7 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
                         class="margin-0"
                         value="mysql40"
                     >
-                    <label for="dbcompat-mysql40"><?php esc_html_e("mysql40", 'gamb-duplica-wp') ?></label> 
+                    <label for="dbcompat-mysql40"><?php esc_html_e("mysql40", 'gamb-wp-migrator') ?></label>
                 </span>
                 <span>
                     <input 
@@ -79,7 +79,7 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
                         value="no_table_options" 
                         class="margin-0"
                     >
-                    <label for="dbcompat-no_table_options"><?php esc_html_e("no_table_options", 'gamb-duplica-wp') ?></label>
+                    <label for="dbcompat-no_table_options"><?php esc_html_e("no_table_options", 'gamb-wp-migrator') ?></label>
                 </span>
                 <span>
                     <input 
@@ -89,7 +89,7 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
                         value="no_key_options" 
                         class="margin-0"
                     >
-                    <label for="dbcompat-no_key_options"><?php esc_html_e("no_key_options", 'gamb-duplica-wp') ?></label>
+                    <label for="dbcompat-no_key_options"><?php esc_html_e("no_key_options", 'gamb-wp-migrator') ?></label>
                 </span>
                 <span>
                     <input 
@@ -99,13 +99,13 @@ if ($dbbuild_mode != 'MYSQLDUMP') {
                         value="no_field_options" 
                         class="margin-0"
                     >
-                    <label for="dbcompat-no_field_options"><?php esc_html_e("no_field_options", 'gamb-duplica-wp') ?></label>
+                    <label for="dbcompat-no_field_options"><?php esc_html_e("no_field_options", 'gamb-wp-migrator') ?></label>
                 </span>
             </div>
             <div class="dup-tabs-opts-help">
-                <?php esc_html_e("Compatibility mode settings are not persistent.  They must be enabled with every new build.", 'gamb-duplica-wp'); ?>&nbsp;
-                <a href="<?php echo esc_url(GambDuplicaWP_PRO_GambDuplicaWP_DOCS_URL . 'how-to-fix-database-write-issues');?>" target="_blank">
-                    [<?php esc_html_e('full overview', 'gamb-duplica-wp'); ?>]
+                <?php esc_html_e("Compatibility mode settings are not persistent.  They must be enabled with every new build.", 'gamb-wp-migrator'); ?>&nbsp;
+                <a href="<?php echo esc_url(GambWPMigrator_PRO_GambWPMigrator_DOCS_URL . 'how-to-fix-database-write-issues');?>" target="_blank">
+                    [<?php esc_html_e('full overview', 'gamb-wp-migrator'); ?>]
                 </a>
             </div>
         <?php } ?>

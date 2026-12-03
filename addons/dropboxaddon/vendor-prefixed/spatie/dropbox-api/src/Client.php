@@ -1,19 +1,19 @@
 <?php
 
-namespace VendorGambDuplicaWP\Spatie\Dropbox;
+namespace VendorGambWPMigrator\Spatie\Dropbox;
 
 use Exception;
-use VendorGambDuplicaWP\GrahamCampbell\GuzzleFactory\GuzzleFactory;
-use VendorGambDuplicaWP\GuzzleHttp\Client as GuzzleClient;
-use VendorGambDuplicaWP\GuzzleHttp\ClientInterface;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\ClientException;
-use VendorGambDuplicaWP\GuzzleHttp\Exception\RequestException;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\PumpStream;
-use VendorGambDuplicaWP\GuzzleHttp\Psr7\StreamWrapper;
-use VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface;
-use VendorGambDuplicaWP\Psr\Http\Message\StreamInterface;
-use VendorGambDuplicaWP\Spatie\Dropbox\Exceptions\BadRequest;
+use VendorGambWPMigrator\GrahamCampbell\GuzzleFactory\GuzzleFactory;
+use VendorGambWPMigrator\GuzzleHttp\Client as GuzzleClient;
+use VendorGambWPMigrator\GuzzleHttp\ClientInterface;
+use VendorGambWPMigrator\GuzzleHttp\Exception\ClientException;
+use VendorGambWPMigrator\GuzzleHttp\Exception\RequestException;
+use VendorGambWPMigrator\GuzzleHttp\Psr7;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\PumpStream;
+use VendorGambWPMigrator\GuzzleHttp\Psr7\StreamWrapper;
+use VendorGambWPMigrator\Psr\Http\Message\ResponseInterface;
+use VendorGambWPMigrator\Psr\Http\Message\StreamInterface;
+use VendorGambWPMigrator\Spatie\Dropbox\Exceptions\BadRequest;
 class Client
 {
     const THUMBNAIL_FORMAT_JPEG = 'jpeg';
@@ -38,7 +38,7 @@ class Client
     protected $appKey;
     /** @var string */
     protected $appSecret;
-    /** @var \VendorGambDuplicaWP\GuzzleHttp\Client */
+    /** @var \VendorGambWPMigrator\GuzzleHttp\Client */
     protected $client;
     /** @var int */
     protected $maxChunkSize;
@@ -348,8 +348,8 @@ class Client
      * @param int $type
      * @param Psr7\Stream $stream
      * @param int $chunkSize
-     * @param \VendorGambDuplicaWP\Spatie\Dropbox\UploadSessionCursor|null $cursor
-     * @return \VendorGambDuplicaWP\Spatie\Dropbox\UploadSessionCursor
+     * @param \VendorGambWPMigrator\Spatie\Dropbox\UploadSessionCursor|null $cursor
+     * @return \VendorGambWPMigrator\Spatie\Dropbox\UploadSessionCursor
      * @throws Exception
      */
     protected function uploadChunk($type, &$stream, $chunkSize, $cursor = null): UploadSessionCursor
@@ -406,7 +406,7 @@ class Client
      * @param UploadSessionCursor $cursor
      * @param bool $close
      *
-     * @return \VendorGambDuplicaWP\Spatie\Dropbox\UploadSessionCursor
+     * @return \VendorGambWPMigrator\Spatie\Dropbox\UploadSessionCursor
      */
     public function uploadSessionAppend($contents, UploadSessionCursor $cursor, bool $close = \false): UploadSessionCursor
     {
@@ -423,7 +423,7 @@ class Client
      * @link https://www.dropbox.com/developers/documentation/http/documentation#files-upload_session-finish
      *
      * @param string|resource|StreamInterface $contents
-     * @param \VendorGambDuplicaWP\Spatie\Dropbox\UploadSessionCursor $cursor
+     * @param \VendorGambWPMigrator\Spatie\Dropbox\UploadSessionCursor $cursor
      * @param string $path
      * @param string|array $mode
      * @param bool $autorename
@@ -480,7 +480,7 @@ class Client
      * @param array $arguments
      * @param string|resource|StreamInterface $body
      *
-     * @return \VendorGambDuplicaWP\Psr\Http\Message\ResponseInterface
+     * @return \VendorGambWPMigrator\Psr\Http\Message\ResponseInterface
      *
      * @throws \Exception
      */
@@ -526,7 +526,7 @@ class Client
     /**
      * @param $contents
      *
-     * @return \VendorGambDuplicaWP\GuzzleHttp\Psr7\PumpStream|\GuzzleHttp\Psr7\Stream|StreamInterface
+     * @return \VendorGambWPMigrator\GuzzleHttp\Psr7\PumpStream|\GuzzleHttp\Psr7\Stream|StreamInterface
      */
     protected function getStream($contents)
     {

@@ -1,9 +1,9 @@
 <?php
 
-namespace VendorGambDuplicaWP\Aws\Endpoint\UseFipsEndpoint;
+namespace VendorGambWPMigrator\Aws\Endpoint\UseFipsEndpoint;
 
-use VendorGambDuplicaWP\Aws;
-use VendorGambDuplicaWP\Aws\Endpoint\UseFipsEndpoint\Exception\ConfigurationException;
+use VendorGambWPMigrator\Aws;
+use VendorGambWPMigrator\Aws\Endpoint\UseFipsEndpoint\Exception\ConfigurationException;
 class Configuration implements ConfigurationInterface
 {
     private $useFipsEndpoint;

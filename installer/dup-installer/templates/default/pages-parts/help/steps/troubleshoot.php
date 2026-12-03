@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package   gamb-duplica-wp
+ * @package   gamb-wp-migrator
  * @copyright (c) 2022, Snap Creek LLC
  */
 
@@ -25,8 +25,8 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
                 <ul>
                     <li>
                     Use a
-                        <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-duplica-wp/' target='_blank'>
-                            gamb-duplica-wp approved hosting provider
+                        <a href='<?php echo DUPX_Constants::FAQ_URL; ?>what-host-providers-are-recommended-for-gamb-wp-migrator/' target='_blank'>
+                            gamb-wp-migrator approved hosting provider
                         </a>
                     </li>
                     <li>Validate directory and file permissions (see below)</li>
@@ -55,7 +55,7 @@ $expandClass = $sectionId == $open_section ? 'open' : 'close';
                 If you're still experiencing issues then open the .orig file and do a compare to see what changes need to be made. <br/><br/>
                 <b>Plugin Notes:</b><br/> 
                 It's impossible to know how all 3rd party plugins function.  
-                gamb-duplica-wp attempts to fix the new install URL for settings stored in the WordPress options table.   
+                gamb-wp-migrator attempts to fix the new install URL for settings stored in the WordPress options table.
                 Please validate that all plugins retained their settings after installing.  
                 If you experience issues try to bulk deactivate all plugins then bulk reactivate them on your new duplicated site. 
                 If you run into issues where a plugin does not retain its data then try to resave the plugin's settings.
