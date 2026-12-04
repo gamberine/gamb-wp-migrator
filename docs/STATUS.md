@@ -9,5 +9,6 @@ Atualizado em 2026-12-03.
 - Tags numericas, commits e pacotes historicos preservados. Esses pacotes contem o codigo original de sua versao.
 - Validacao local: 2148 arquivos PHP e 147 scripts JavaScript sem erros de sintaxe; 59 verificacoes ZIP portatil e 65 com ZipArchive em PHP 8.3.33; git diff --check aprovado.
 - Compatibilidade: nao existe migracao automatica das tabelas, opcoes, caminhos ou configuracoes anteriores. Nenhuma instalacao WordPress ou banco foi alterado.
-- Pacote atual: dist/gamb-wp-migrator-5.1.0.zip, gerado localmente; nao substitui os downloads historicos.
-- Proximo passo: homologar instalacao, backup e recuperacao em WordPress isolado antes de disponibilizar uma nova release.
+- Release preparada: 5.2.0, com publicacao autorizada pelo usuario.
+- Pacote atual: dist/gamb-wp-migrator-5.2.0.zip, gerado localmente; nao substitui os downloads historicos.
+- Proximo passo: homologar instalacao, backup e recuperacao em WordPress isolado antes do uso operacional.
