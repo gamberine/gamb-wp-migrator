@@ -4,7 +4,7 @@
 
 Extensão para WordPress destinada à criação de cópias de segurança e à preparação de pacotes de recuperação e migração. O projeto mantém código, documentação, auditoria e distribuição em repositório independente.
 
-**Versão:** 5.1.0. **Manutenção:** [gamberine](https://github.com/gamberine). **Licença da distribuição:** GPL-3.0-or-later, com avisos das dependências preservados.
+**Versão:** 5.2.0. **Manutenção:** [gamberine](https://github.com/gamberine). **Licença da distribuição:** GPL-3.0-or-later, com avisos das dependências preservados.
 
 ## Procedência e governança
 

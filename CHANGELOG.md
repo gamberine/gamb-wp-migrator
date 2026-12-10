@@ -1,6 +1,6 @@
 # Registro de versões
 
-## Em desenvolvimento - 2026-12-03
+## 5.2.0 - 2026-12-03
 
 - Renomear a identidade para Gamb WP Migrator, incluindo namespaces, constantes, hooks, tabelas, opcoes, arquivos, traducoes, logo e enderecos do repositorio.
 - A identidade interna mudou: esta distribuicao requer homologacao isolada; nao migra automaticamente dados ou configuracoes de instalacoes anteriores.

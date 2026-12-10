@@ -4,7 +4,7 @@
  * Plugin Name: Gamb WP Migrator
  * Plugin URI: https://github.com/gamberine/gamb-wp-migrator
  * Description: Cópias de segurança e migração WordPress, com geração de arquivos, banco de dados e instalador de recuperação.
- * Version: 5.1.0
+ * Version: 5.2.0
  * Requires at least: 5.3
  * Tested up to: 7.1
  * Requires PHP: 8.1
