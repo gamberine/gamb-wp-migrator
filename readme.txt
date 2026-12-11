@@ -4,7 +4,7 @@ Tags: backup, migration, zip, database
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 5.2.0
+Stable tag: 5.3.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,6 +34,12 @@ Pacotes anteriores em backups-dup-pro não são migrados nem excluídos automati
 Downloads assinados exigem reserva de seus tokens. A telemetria está desabilitada.
 
 == Registro de versões ==
+
+= 5.3.0 =
+Correção do template `installer.tpl` (`GambWPMigrator\Installer\Bootstrap\*`),
+correção de nonces AJAX e chaves SFTP, liberação do cadastro de armazenamentos
+(Local, FTP/SFTP e Google Drive com OAuth direto) e novo conector
+`Hostinger Direto (SSH)` com fluxo de instalação/validação do plugin Hostinger.
 
 = 5.2.0 =
 Identidade Gamb WP Migrator em codigo, arquivos, logo e URLs. Os identificadores

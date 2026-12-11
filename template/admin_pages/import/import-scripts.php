@@ -211,7 +211,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                         action: 'gamb-wp-migrator_pro_import_remote_download',
                         url: uploadUrl,
                         restoreDownload : (restoreDownload == null ? '' : JSON.stringify(restoreDownload)),
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_remote_download')); ?>'
+                        nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_remote_download')); ?>'
                     },
                     function (result, data, funcData, textStatus, jqXHR) {
                         if (DupPro.ImportManager.packageRowUploading == null) {
@@ -244,7 +244,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                 GambWPMigrator.Util.ajaxWrapper(
                     {
                         action: 'gamb-wp-migrator_pro_import_set_archive_password',
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_set_archive_password')); ?>',
+                        nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_import_set_archive_password')); ?>',
                         archive: archiveFile,
                         password: password
                     },
@@ -536,7 +536,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                     {
                         action: 'gamb-wp-migrator_pro_import_package_delete',
                         path: DupPro.ImportManager.packageRowToDelete.data('path'),
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_package_delete')); ?>'
+                        nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_import_package_delete')); ?>'
                     },
                     function (result, data, funcData, textStatus, jqXHR) {
                         DupPro.ImportManager.removeRow(DupPro.ImportManager.packageRowToDelete);
@@ -583,7 +583,7 @@ $importChunkSize = ImportPageController::getChunkSize();
                 GambWPMigrator.Util.ajaxWrapper(
                     {
                         action: 'gamb-wp-migrator_pro_import_set_view_mode',
-                        nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_import_set_view_mode')); ?>',
+                        nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_import_set_view_mode')); ?>',
                         view_mode: viewMode
                     },
                     function (result, data, funcData, textStatus, jqXHR) {

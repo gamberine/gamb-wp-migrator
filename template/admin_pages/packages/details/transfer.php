@@ -255,7 +255,7 @@ $alert6->initAlert();
                     action: 'gamb-wp-migrator_pro_manual_transfer_storage',
                     package_id: <?php echo (int) $package->ID; ?>,
                     storage_ids: selected_storage_ids,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_manual_transfer_storage')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_manual_transfer_storage')); ?>'
                 }
 
                 $.ajax({
@@ -346,7 +346,7 @@ $alert6->initAlert();
                 {
                     action: 'gamb-wp-migrator_pro_packages_details_transfer_get_package_vm',
                     package_id: package_id,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_packages_details_transfer_get_package_vm')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_packages_details_transfer_get_package_vm')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     var vm = funcData.vm;

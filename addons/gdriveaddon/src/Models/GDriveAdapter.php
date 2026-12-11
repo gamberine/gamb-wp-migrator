@@ -43,6 +43,10 @@ class GDriveAdapter extends AbstractStorageAdapter
     protected $sslCert = '';
     /** @var bool */
     protected $ipv4Only = false;
+    /** @var string */
+    protected $clientId = '';
+    /** @var string */
+    protected $clientSecret = '';
     /** @var resource */
     private $destFileHandle;
     /** @var string */
@@ -64,7 +68,9 @@ class GDriveAdapter extends AbstractStorageAdapter
         $storagePathId = '',
         $sslVerify = true,
         $sslCert = '',
-        $ipv4Only = false
+        $ipv4Only = false,
+        $clientId = '',
+        $clientSecret = ''
     ) {
         $this->token         = $token;
         $this->storagePath   = $storagePath;
@@ -72,10 +78,8 @@ class GDriveAdapter extends AbstractStorageAdapter
         $this->sslVerify     = $sslVerify;
         $this->sslCert       = $sslCert;
         $this->ipv4Only      = $ipv4Only;
-
-        if ($token->isValid() && $token->isAboutToExpire()) {
-            $token->refresh(true);
-        }
+        $this->clientId      = (string) $clientId;
+        $this->clientSecret  = (string) $clientSecret;
 
         $httpOptions = [];
         if ($this->sslVerify === false) {
@@ -91,6 +95,21 @@ class GDriveAdapter extends AbstractStorageAdapter
         }
         $client = new GoogleClient();
         $client->setHttpClientOptions($httpOptions);
+        if (strlen($this->clientId) > 0 && strlen($this->clientSecret) > 0) {
+            $client->setClientId($this->clientId);
+            $client->setClientSecret($this->clientSecret);
+        }
+
+        if ($token->isValid() && $token->isAboutToExpire()) {
+            if (strlen($this->clientId) > 0 && strlen($this->clientSecret) > 0 && strlen($token->getRefreshToken()) > 0) {
+                $refreshed = $client->fetchAccessTokenWithRefreshToken($token->getRefreshToken());
+                if (is_array($refreshed) && empty($refreshed['error']) && !empty($refreshed['access_token'])) {
+                    $token->updateProperties($refreshed);
+                }
+            } else {
+                $token->refresh(true);
+            }
+        }
 
         $client->setAccessToken([
             'created'       => $token->getCreated(),

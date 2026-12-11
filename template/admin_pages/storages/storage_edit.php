@@ -186,7 +186,7 @@ $fullEditUrl = ControllersManager::getMenuLink(
                 {
                     action: 'gamb-wp-migrator_pro_revoke_storage',
                     storage_id: storageId,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_revoke_storage')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_revoke_storage')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     if (funcData.success) {
@@ -208,7 +208,7 @@ $fullEditUrl = ControllersManager::getMenuLink(
             extraData.action       = 'gamb-wp-migrator_pro_auth_storage';
             extraData.storage_id   = storageId;
             extraData.storage_type = storageType;
-            extraData.nonce = '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_auth_storage')); ?>';
+            extraData.nonce = '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_auth_storage')); ?>';
 
             GambWPMigrator.Util.ajaxWrapper(
                 extraData,

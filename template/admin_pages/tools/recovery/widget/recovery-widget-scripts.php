@@ -27,7 +27,7 @@ defined("ABSPATH") or die("");
                 action: 'gamb-wp-migrator_pro_set_recovery',
                 recovery_package: packageId,
                 fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
-                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_set_recovery'); ?>'
+                nonce: '<?php echo wp_create_nonce('gamb-wp-migrator_pro_set_recovery'); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (topHeaderMessage) {
@@ -74,7 +74,7 @@ defined("ABSPATH") or die("");
         GambWPMigrator.Util.ajaxWrapper(
             {
                 action: 'gamb-wp-migrator_pro_reset_recovery',
-                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_reset_recovery'); ?>',
+                nonce: '<?php echo wp_create_nonce('gamb-wp-migrator_pro_reset_recovery'); ?>',
                 fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
             },
             function (result, data, funcData, textStatus, jqXHR) {
@@ -105,7 +105,7 @@ defined("ABSPATH") or die("");
         GambWPMigrator.Util.ajaxWrapper(
             {
                 action: 'gamb-wp-migrator_pro_get_recovery_widget',
-                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_get_recovery_widget'); ?>',
+                nonce: '<?php echo wp_create_nonce('gamb-wp-migrator_pro_get_recovery_widget'); ?>',
                 fromPageTab: <?php echo json_encode(\GambWPMigrator\Core\Controllers\ControllersManager::getUniqueIdOfCurrentPage()); ?>,
             },
             function (result, data, funcData, textStatus, jqXHR) {
@@ -174,7 +174,7 @@ defined("ABSPATH") or die("");
         GambWPMigrator.Util.ajaxWrapper(
             {
                 action: 'gamb-wp-migrator_pro_disaster_launcher_download',
-                nonce: '<?php echo wp_create_nonce('GambWPMigrator_pro_disaster_launcher_download'); ?>'
+                nonce: '<?php echo wp_create_nonce('gamb-wp-migrator_pro_disaster_launcher_download'); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {

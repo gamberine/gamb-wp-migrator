@@ -161,7 +161,7 @@ class GAMB_WP_MIGRATOR_UI_Dialog
             "var styleData = jQuery('#TB_window').attr('style') + 'height: " . (int) $this->height . "px !important';\n" .
             "jQuery('#TB_window').attr('style', styleData);" .
             "jQuery('#TB_window').addClass(" . json_encode(self::TB_WINDOW_CLASS) . ");" .
-            "gamb-wp-migratorTooltip.reload();";
+            "GambWPMigratorTooltip.reload();";
     }
 
 

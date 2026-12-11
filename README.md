@@ -4,7 +4,7 @@
 
 Extensão para WordPress destinada à criação de cópias de segurança e à preparação de pacotes de recuperação e migração. O projeto mantém código, documentação, auditoria e distribuição em repositório independente.
 
-**Versão:** 5.2.0. **Manutenção:** [gamberine](https://github.com/gamberine). **Licença da distribuição:** GPL-3.0-or-later, com avisos das dependências preservados.
+**Versão:** 5.3.0. **Manutenção:** [gamberine](https://github.com/gamberine). **Licença da distribuição:** GPL-3.0-or-later, com avisos das dependências preservados.
 
 ## Procedência e governança
 
@@ -24,7 +24,7 @@ O fluxo de cópia percorre as etapas de seleção e varredura, exportação do b
 | Arquivo DAF | Formato próprio de recuperação; não equivale a ZIP |
 | Banco de dados | Exportação por PHP validada; seleção de tabelas deve ser conferida pelo administrador |
 | Instalador de recuperação | Incluído e conferido no pacote; assistente completo de migração entre servidores não homologado |
-| Agendamento, nuvem e multisite | Código incorporado presente; dependem de configuração, permissões e condições das integrações; não homologados nesta auditoria |
+| Agendamento, nuvem e multisite | Armazenamentos Local, FTP/SFTP, Google Drive (OAuth próprio) e Hostinger Direto (SSH) liberados no painel para homologação; agendamento, demais nuvens e multisite não homologados nesta auditoria |
 
 Os serviços comerciais e de tradução associados ao domínio não configurado da base são bloqueados. A telemetria está desabilitada. O projeto não fornece credenciais, assinatura comercial, servidor OAuth ou mecanismo de atualização comercial. Não são simuladas ativações de licença.
 

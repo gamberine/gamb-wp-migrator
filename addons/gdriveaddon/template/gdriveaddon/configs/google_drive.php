@@ -24,6 +24,12 @@ $storage = $tplData["storage"];
 $storageFolder = $tplData["storageFolder"];
 /** @var int */
 $maxPackages =  $tplData["maxPackages"];
+/** @var string */
+$clientId = $tplData["clientId"] ?? '';
+/** @var bool */
+$hasClientSecret = !empty($tplData["hasClientSecret"]);
+/** @var string */
+$redirectUri = $tplData["redirectUri"] ?? '';
 /** @var \Vendorgamb-wp-migrator\Google\Service\Drive\User $userInfo */
 $userInfo = $tplData["userInfo"];
 /** @var string */
@@ -31,6 +37,67 @@ $quotaString = $tplData["quotaString"];
 
 $tplMng->render('admin_pages/storages/parts/provider_head');
 ?>
+<tr>
+    <td class="dpro-sub-title" colspan="2"><b><?php esc_html_e("Google Cloud OAuth Credentials", 'gamb-wp-migrator'); ?></b></td>
+</tr>
+<tr>
+    <th scope="row"><label for="gdrive_client_id"><?php esc_html_e("Client ID", 'gamb-wp-migrator'); ?></label></th>
+    <td>
+        <input
+            id="gdrive_client_id"
+            name="gdrive_client_id"
+            type="text"
+            class="dup-empty-field-on-submit"
+            style="width:100%; max-width:460px"
+            autocomplete="off"
+            value="<?php echo esc_attr($clientId); ?>"
+            placeholder="000000000000-xxxxxxxx.apps.googleusercontent.com"
+        />
+    </td>
+</tr>
+<tr>
+    <th scope="row"><label for="gdrive_client_secret"><?php esc_html_e("Client Secret", 'gamb-wp-migrator'); ?></label></th>
+    <td>
+        <input
+            id="gdrive_client_secret"
+            name="gdrive_client_secret"
+            type="password"
+            class="dup-empty-field-on-submit"
+            style="width:100%; max-width:460px"
+            autocomplete="off"
+            value=""
+            placeholder="<?php echo esc_attr($hasClientSecret ? str_repeat('*', 24) : ''); ?>"
+        />
+        <p class="description">
+            <?php esc_html_e('Configured directly via your Google Cloud OAuth 2.0 Web Application credentials (no external proxy required).', 'gamb-wp-migrator'); ?>
+        </p>
+    </td>
+</tr>
+<tr>
+    <th scope="row"><label for="gdrive_redirect_uri"><?php esc_html_e("Authorized Redirect URI", 'gamb-wp-migrator'); ?></label></th>
+    <td>
+        <div class="horizontal-input-row">
+            <input
+                id="gdrive_redirect_uri"
+                type="text"
+                readonly
+                style="width:100%; max-width:460px"
+                value="<?php echo esc_attr($redirectUri); ?>"
+                onclick="this.select();"
+            />
+            <button
+                type="button"
+                class="button secondary hollow small"
+                data-dup-copy-value="<?php echo esc_attr($redirectUri); ?>"
+            >
+                <i class="far fa-copy"></i> <?php esc_html_e('Copy', 'gamb-wp-migrator'); ?>
+            </button>
+        </div>
+        <p class="description">
+            <?php esc_html_e('Add this exact Redirect URI to your OAuth 2.0 Client in Google Cloud Console.', 'gamb-wp-migrator'); ?>
+        </p>
+    </td>
+</tr>
 <tr>
     <th scope="row"><label for=""><?php esc_html_e("Authorization", 'gamb-wp-migrator'); ?></label></th>
     <td>
@@ -237,16 +304,60 @@ $alertConnStatus->initAlert();
             DupPro.Storage.RevokeAuth(<?php echo (int) $storage->getId(); ?>);
         });
 
+        DupPro.Storage.GDrive.AuthUrl = '';
+
+        window.addEventListener('message', function (event) {
+            if (event.origin !== window.location.origin) {
+                return;
+            }
+            if (event.data && event.data.type === 'gamb-gdrive-oauth-code' && event.data.code) {
+                $('#gdrive-auth-code').val(event.data.code);
+            }
+        });
+
         DupPro.Storage.GDrive.GoogleGetAuthUrl = function ()
         {
+            var clientId = $.trim($('#gdrive_client_id').val());
+            var clientSecret = $.trim($('#gdrive_client_secret').val());
+
             $('#dpro-gdrive-connect-btn-area').hide();
-            $('#dpro-gdrive-steps').show();
-            DupPro.Storage.GDrive.AuthUrl = <?php echo json_encode($storage->getAuthorizationUrl()); ?>;
+            $('#dpro-gdrive-connect-progress').show();
+
+            $.post(
+                ajaxurl,
+                {
+                    action: 'gamb-wp-migrator_pro_gdrive_auth_url',
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_gdrive_auth_url')); ?>',
+                    storage_id: <?php echo (int) $storage->getId(); ?>,
+                    client_id: clientId,
+                    client_secret: clientSecret
+                }
+            ).done(function (response) {
+                $('#dpro-gdrive-connect-progress').hide();
+                if (response && response.success && response.data && response.data.auth_url) {
+                    DupPro.Storage.GDrive.AuthUrl = response.data.auth_url;
+                    $('#dpro-gdrive-steps').show();
+                } else {
+                    $('#dpro-gdrive-connect-btn-area').show();
+                    var errMsg = (response && response.data && response.data.message)
+                        ? response.data.message
+                        : '<?php echo esc_js(__('Unable to build Google Drive authorization URL.', 'gamb-wp-migrator')); ?>';
+                    DupPro.addAdminMessage(errMsg, 'error');
+                }
+            }).fail(function () {
+                $('#dpro-gdrive-connect-progress').hide();
+                $('#dpro-gdrive-connect-btn-area').show();
+                DupPro.addAdminMessage('<?php echo esc_js(__('AJAX error requesting Google Drive OAuth URL.', 'gamb-wp-migrator')); ?>', 'error');
+            });
         }
 
         DupPro.Storage.GDrive.OpenAuthPage = function ()
         {
-            window.open(DupPro.Storage.GDrive.AuthUrl, '_blank');
+            if (!DupPro.Storage.GDrive.AuthUrl) {
+                DupPro.Storage.GDrive.GoogleGetAuthUrl();
+                return;
+            }
+            window.open(DupPro.Storage.GDrive.AuthUrl, 'gambGDriveOAuth', 'width=640,height=720');
         }
 
         $('#gdrive-finalize-setup').click(function (event) {
@@ -254,8 +365,6 @@ $alertConnStatus->initAlert();
 
             if ($('#gdrive-auth-code').val().length > 5) {
                 DupPro.Storage.PrepareForSubmit();
-
-                //$("#dup-storage-form").submit();
 
                 DupPro.Storage.Authorize(
                     <?php echo (int) $storage->getId(); ?>,
@@ -265,6 +374,8 @@ $alertConnStatus->initAlert();
                         'notes': $('#notes').val(),
                         'storage_folder': $('#_gdrive_storage_folder').val(),
                         'max_packages': $('#gdrive_max_files').val(),
+                        'client_id': $('#gdrive_client_id').val(),
+                        'client_secret': $('#gdrive_client_secret').val(),
                         'auth_code' : $('#gdrive-auth-code').val()
                     }
                 );

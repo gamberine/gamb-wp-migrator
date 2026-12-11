@@ -77,7 +77,7 @@ class StoragePageController extends AbstractMenuPageController
      */
     public function beforeRenderPage($currentLevelSlugs, $innerPage)
     {
-        TplMng::getInstance()->setGlobalValue('blur', !License::can(License::CAPABILITY_STORAGE));
+        TplMng::getInstance()->setGlobalValue('blur', false);
     }
 
     /**
@@ -156,7 +156,17 @@ class StoragePageController extends AbstractMenuPageController
         $tplMng = TplMng::getInstance();
         if ($this->getCurrentInnerPage() == 'edit' && $tplMng->hasGlobalValue('storage_id') == false) {
             $storageId = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_id', -1);
-            $storage   = ($storageId == -1 ? StoragesUtil::getDefaultNewStorage() : AbstractStorageEntity::getById($storageId));
+            if ($storageId == -1) {
+                $requestedType = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'storage_type', -1);
+                $storage       = ($requestedType !== -1)
+                    ? AbstractStorageEntity::getNewStorageByType($requestedType)
+                    : StoragesUtil::getDefaultNewStorage();
+                if ($storage instanceof UnknownStorage) {
+                    $storage = StoragesUtil::getDefaultNewStorage();
+                }
+            } else {
+                $storage = AbstractStorageEntity::getById($storageId);
+            }
             if ($storage === false) {
                 $storageId = -1;
                 $storage   = StoragesUtil::getDefaultNewStorage();

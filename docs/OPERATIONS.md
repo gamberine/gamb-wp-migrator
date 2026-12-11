@@ -32,3 +32,9 @@ O diretório padrão é `wp-content/gamb-wp-migrator-backups`. As regras do serv
 A retenção é definida no armazenamento. Esta distribuição preserva o padrão incorporado de **20 pacotes no armazenamento local padrão**, configurável pelo administrador. O limite de seis cópias do WP Static Guard pertence àquele outro plugin e não foi aplicado automaticamente aqui.
 
 Backups em `backups-dup-pro` pertencem à base anterior e permanecem separados. Não é executada migração automática de pacotes ou credenciais do fornecedor original.
+
+## Armazenamentos remotos e conectores
+
+- **Local e FTP/SFTP:** configuráveis em **Storage > Add New**, utilizando credenciais próprias e validação de escrita/leitura pelo botão **Test Storage**.
+- **Google Drive (OAuth 2.0 direto):** requer `Client ID` e `Client Secret` configurados no Google Cloud Console do administrador com a **Authorized Redirect URI** exibida no formulário (`admin-ajax.php?action=gamb-wp-migrator_pro_gdrive_oauth_callback`), sem uso de proxy OAuth externo.
+- **Hostinger Direto (SSH):** seleciona o plugin compartilhado Hostinger (`hostinger` ou `hostinger-easy-onboarding`); quando ausente ou não autenticado, exibe fluxo em modal para instalação/ativação via instalador nativo do WordPress e validação da autenticação Hostinger (ou validação opcional com API Token) antes de salvar as credenciais SSH (porta padrão `65002`).

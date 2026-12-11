@@ -74,7 +74,7 @@ $alertStorageStatusLong->initAlert();
                 {
                     action: 'gamb-wp-migrator_pro_storage_test',
                     storage_id: <?php echo (int) $storage->getId(); ?>,
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_storage_test')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_storage_test')); ?>'
                 },
                 function (result, data, funcData, textStatus, jqXHR) {
                     console.log('Func data',funcData);

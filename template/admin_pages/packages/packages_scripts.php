@@ -223,7 +223,7 @@ jQuery(document).ready(function($) {
                 action: 'gamb-wp-migrator_pro_quick_fix',
                 setup: params,
                 id: id,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_quick_fix')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_quick_fix')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {
@@ -305,7 +305,7 @@ jQuery(document).ready(function($) {
         GambWPMigrator.Util.ajaxWrapper({
                 action: 'gamb-wp-migrator_pro_restore_backup_prepare',
                 packageId: DupPro.Pack.RestorePackageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_restore_backup_prepare')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_restore_backup_prepare')); ?>'
             },
             function(result, data, funcData, textStatus, jqXHR) {
                 window.location.href = data.funcData;
@@ -342,7 +342,7 @@ jQuery(document).ready(function($) {
             {
                 action: 'gamb-wp-migrator_pro_package_delete',
                 package_ids: packageIds,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_package_delete')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_package_delete')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 //Increment back a page-set if no items are left
@@ -392,7 +392,7 @@ jQuery(document).ready(function($) {
             {
                 action: 'gamb-wp-migrator_pro_get_storage_details',
                 package_id: package_id,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_storage_details')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_get_storage_details')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (!funcData.success) {
@@ -443,7 +443,7 @@ jQuery(document).ready(function($) {
             {
                 action: 'gamb-wp-migrator_pro_backup_redirect',
                 packageId: packageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_backup_redirect')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_backup_redirect')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {
@@ -640,7 +640,7 @@ jQuery(document).ready(function($) {
             {
                 action: 'gamb-wp-migrator_pro_get_recovery_box_content',
                 packageId: packageId,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_recovery_box_content')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_get_recovery_box_content')); ?>'
             },
             function (result, data, funcData, textStatus, jqXHR) {
                 if (funcData.success) {

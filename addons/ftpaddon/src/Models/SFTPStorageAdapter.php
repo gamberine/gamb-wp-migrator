@@ -158,10 +158,6 @@ class SFTPStorageAdapter extends AbstractStorageAdapter
             if (strlen($this->password) == 0 && strlen($this->privateKey) == 0) {
                 throw new Exception('You should provide either sftp user pasword or the private key to make sftp connection');
             }
-
-            if (strlen($this->privateKey) > 0 && strlen($this->privateKeyPassword) == 0) {
-                throw new Exception('You should provide private key password');
-            }
         } catch (Exception $e) {
             $errorMsg = $e->getMessage();
             return false;

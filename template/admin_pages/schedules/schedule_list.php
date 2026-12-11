@@ -367,7 +367,7 @@ $schedule_bulk_action_nonce = wp_create_nonce('gamb-wp-migrator_pro_schedule_bul
             var data = {
                 action: 'gamb-wp-migrator_pro_run_schedule_now',
                 schedule_id: schedule_id,
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_run_schedule_now')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_run_schedule_now')); ?>'
             }
             $.ajax({
                 type: "POST",
@@ -560,7 +560,7 @@ $schedule_bulk_action_nonce = wp_create_nonce('gamb-wp-migrator_pro_schedule_bul
 
             var data = {
                 action: 'gamb-wp-migrator_pro_get_schedule_infos',
-                nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_schedule_infos')); ?>'
+                nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_get_schedule_infos')); ?>'
             };
 
             $.ajax({

@@ -26,7 +26,7 @@ if (!defined('SECONDS_IN_MICROSECONDS')) {
     define('SECONDS_IN_MICROSECONDS', 1000000);
 }
 
-define('GambWPMigrator_PRO_VERSION', '5.2.0');
+define('GambWPMigrator_PRO_VERSION', '5.3.0');
 define('GambWPMigrator_PRO_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('GambWPMigrator_PRO_SITE_URL', get_site_url());
 define('GambWPMigrator_PRO_IMG_URL', GambWPMigrator_PRO_PLUGIN_URL . 'assets/img');

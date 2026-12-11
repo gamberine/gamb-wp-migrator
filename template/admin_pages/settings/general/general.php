@@ -65,7 +65,7 @@ $resetSettingsDialog->initConfirm();
         // which: 0=installer, 1=archive, 2=sql file, 3=log
         DupPro.Pack.DownloadTraceLog = function() {
             var actionLocation = ajaxurl + '?action=gamb-wp-migrator_pro_get_trace_log&nonce='
-            + '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_get_trace_log')); ?>';
+            + '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_get_trace_log')); ?>';
             location.href = actionLocation;
         };
 

@@ -13,6 +13,7 @@ use GAMB_WP_MIGRATOR_Google_Drive_Transfer_Mode;
 use GAMB_WP_MIGRATOR_Log;
 use GAMB_WP_MIGRATOR_Package_Upload_Info;
 use GAMB_WP_MIGRATOR_Server;
+use GambWPMigrator\Addons\GDriveAddon\Utils\GoogleClient;
 use GambWPMigrator\Core\Views\TplMng;
 use GambWPMigrator\Libs\Snap\SnapUtil;
 use GambWPMigrator\Models\DynamicGlobalEntity;
@@ -54,6 +55,8 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
             [
                 'storage_folder_id'      => '',
                 'storage_folder_web_url' => '',
+                'client_id'              => '',
+                'client_secret'          => '',
                 'token_json'             => '',
                 'refresh_token'          => '',
                 'client_number'          => -1,
@@ -254,10 +257,18 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
      */
     public function authorizeFromRequest(&$message = ''): bool
     {
-        $tokenPairString = '';
         try {
-            if (($refreshToken = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'auth_code')) === '') {
+            if (($authCode = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'auth_code')) === '') {
                 throw new Exception(__('Authorization code is empty', 'gamb-wp-migrator'));
+            }
+
+            $clientId     = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'client_id', '');
+            $clientSecret = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'client_secret', '');
+            if (strlen($clientId) === 0) {
+                $clientId = (string) ($this->config['client_id'] ?? '');
+            }
+            if (strlen($clientSecret) === 0) {
+                $clientSecret = (string) ($this->config['client_secret'] ?? '');
             }
 
             $this->name                     = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'name', '');
@@ -267,10 +278,34 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
 
             $this->revokeAuthorization();
 
-            $token = (new TokenEntity(static::getSType(), ['refresh_token' => $refreshToken]));
-            if (!$token->refresh(true)) {
-                throw new Exception(__('Failed to fetch information from Google Drive. Make sure the token is valid.', 'gamb-wp-migrator'));
+            if (strlen($clientId) === 0 || strlen($clientSecret) === 0) {
+                throw new Exception(__('Google OAuth Client ID and Client Secret are required.', 'gamb-wp-migrator'));
             }
+
+            $client    = self::buildGoogleOAuthClient($clientId, $clientSecret);
+            $tokenData = $client->fetchAccessTokenWithAuthCode($authCode);
+            if (!is_array($tokenData) || !empty($tokenData['error'])) {
+                $errDesc = is_array($tokenData) ? (string) ($tokenData['error_description'] ?? $tokenData['error'] ?? '') : '';
+                throw new Exception(
+                    strlen($errDesc) > 0
+                        ? $errDesc
+                        : __('Failed to exchange authorization code with Google Drive.', 'gamb-wp-migrator')
+                );
+            }
+
+            $scopeList = [];
+            if (!empty($tokenData['scope'])) {
+                $scopeList = is_array($tokenData['scope'])
+                    ? $tokenData['scope']
+                    : preg_split('/\s+/', trim((string) $tokenData['scope']));
+            }
+            $token = new TokenEntity(static::getSType(), [
+                'created'       => (int) ($tokenData['created'] ?? time()),
+                'access_token'  => (string) ($tokenData['access_token'] ?? ''),
+                'refresh_token' => (string) ($tokenData['refresh_token'] ?? $authCode),
+                'expires_in'    => (int) ($tokenData['expires_in'] ?? 3600),
+                'scope'         => $scopeList,
+            ]);
 
             if (empty($token->getScope())) {
                 throw new Exception(__("Couldn't connect. Google Drive scopes not found.", 'gamb-wp-migrator'));
@@ -285,6 +320,8 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 );
             }
 
+            $this->config['client_id']     = $clientId;
+            $this->config['client_secret'] = $clientSecret;
             $this->config['refresh_token'] = $token->getRefreshToken();
             $this->config['token_json']    = wp_json_encode([
                 'created'       => $token->getCreated(),
@@ -298,7 +335,6 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
             $this->config['authorized'] = $token->isValid();
         } catch (Exception $e) {
             GAMB_WP_MIGRATOR_Log::traceException($e, "Problem authorizing Google Drive access token");
-            GAMB_WP_MIGRATOR_Log::traceObject('Token pair string from authorization:', $tokenPairString);
             $message = $e->getMessage();
             return false;
         }
@@ -355,13 +391,94 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
     }
 
     /**
+     * Get OAuth callback URL on current WordPress admin
+     *
+     * @return string
+     */
+    public static function getOAuthCallbackUrl(): string
+    {
+        return admin_url('admin-ajax.php?action=gamb-wp-migrator_pro_gdrive_oauth_callback');
+    }
+
+    /**
+     * Build direct Google OAuth client configured with plugin SSL/IPv4 options
+     *
+     * @param string $clientId     Google OAuth Client ID
+     * @param string $clientSecret Google OAuth Client Secret
+     *
+     * @return GoogleClient
+     */
+    public static function buildGoogleOAuthClient(string $clientId, string $clientSecret): GoogleClient
+    {
+        $global      = GAMB_WP_MIGRATOR_Global_Entity::getInstance();
+        $httpOptions = [
+            'verify' => $global->ssl_disableverify
+                ? false
+                : ($global->ssl_useservercerts ? true : GambWPMigrator_PRO_CERT_PATH),
+        ];
+        if ($global->ipv4_only) {
+            $httpOptions['force_ip_resolve'] = 'v4';
+        }
+
+        $client = new GoogleClient();
+        $client->setHttpClientOptions($httpOptions);
+        $client->setClientId($clientId);
+        $client->setClientSecret($clientSecret);
+        $client->setRedirectUri(self::getOAuthCallbackUrl());
+        $client->setAccessType('offline');
+        $client->setPrompt('consent select_account');
+        $client->setScopes(self::REQUIRED_SCOPES);
+
+        return $client;
+    }
+
+    /**
+     * Build direct Google OAuth authorization URL with CSRF state transient
+     *
+     * @param string $clientId     Google OAuth Client ID
+     * @param string $clientSecret Google OAuth Client Secret
+     *
+     * @return string
+     */
+    public static function getDirectAuthorizationUrl(string $clientId, string $clientSecret): string
+    {
+        $state = wp_generate_password(32, false, false);
+        set_transient('gamb_wp_migrator_gdrive_state_' . get_current_user_id(), $state, 15 * MINUTE_IN_SECONDS);
+
+        $client = self::buildGoogleOAuthClient($clientId, $clientSecret);
+        $client->setState($state);
+        return $client->createAuthUrl();
+    }
+
+    public function getCustomClientId(): string
+    {
+        return (string) ($this->config['client_id'] ?? '');
+    }
+
+    /**
+     * Get custom Google OAuth Client Secret
+     *
+     * @return string
+     */
+    public function getCustomClientSecret(): string
+    {
+        return (string) ($this->config['client_secret'] ?? '');
+    }
+
+    /**
      * Get authorization URL
      *
      * @return string
      */
     public function getAuthorizationUrl()
     {
-        return (new TokenService(static::getSType()))->getRedirectUri();
+        $clientId     = (string) ($this->config['client_id'] ?? '');
+        $clientSecret = (string) ($this->config['client_secret'] ?? '');
+        if (strlen($clientId) === 0 || strlen($clientSecret) === 0) {
+            return '';
+        }
+
+        return self::getDirectAuthorizationUrl($clientId, $clientSecret);
     }
 
     /**
@@ -385,7 +502,9 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 $storageFolderId,
                 !$global->ssl_disableverify,
                 ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
-                $global->ipv4_only
+                $global->ipv4_only,
+                (string) ($this->config['client_id'] ?? ''),
+                (string) ($this->config['client_secret'] ?? '')
             );
             $this->adapter->initialize();
             if ($token->isValid() && empty($this->config['storage_folder_id'])) {
@@ -409,7 +528,9 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
                 '',
                 !$global->ssl_disableverify,
                 ($global->ssl_useservercerts ? '' : GambWPMigrator_PRO_CERT_PATH),
-                $global->ipv4_only
+                $global->ipv4_only,
+                (string) ($this->config['client_id'] ?? ''),
+                (string) ($this->config['client_secret'] ?? '')
             );
             $this->adapter->initialize();
             $storageFolder                          = $this->adapter->getPathInfo('/');
@@ -477,11 +598,14 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
     protected function getDefaultConfigFieldsData()
     {
         return [
-            'storage'       => $this,
-            'storageFolder' => $this->config['storage_folder'],
-            'maxPackages'   => $this->config['max_packages'],
-            'userInfo'      => null,
-            'quotaString'   => null,
+            'storage'         => $this,
+            'storageFolder'   => $this->config['storage_folder'],
+            'maxPackages'     => $this->config['max_packages'],
+            'clientId'        => (string) ($this->config['client_id'] ?? ''),
+            'hasClientSecret' => strlen((string) ($this->config['client_secret'] ?? '')) > 0,
+            'redirectUri'     => self::getOAuthCallbackUrl(),
+            'userInfo'        => null,
+            'quotaString'     => null,
         ];
     }
 
@@ -511,17 +635,21 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         $previousStorageFolder          = $this->config['storage_folder'];
         $this->config['max_packages']   = SnapUtil::sanitizeIntInput(SnapUtil::INPUT_REQUEST, 'gdrive_max_files', 10);
         $this->config['storage_folder'] = self::getSanitizedInputFolder('_gdrive_storage_folder', 'remove');
+        $clientId                       = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'gdrive_client_id', '');
+        $clientSecret                   = SnapUtil::sanitizeTextInput(SnapUtil::INPUT_REQUEST, 'gdrive_client_secret', '');
+        if (strlen($clientId) > 0) {
+            $this->config['client_id'] = $clientId;
+        }
+        if (strlen($clientSecret) > 0) {
+            $this->config['client_secret'] = $clientSecret;
+        }
 
         if ($previousStorageFolder !== $this->config['storage_folder']) {
             $this->config['storage_folder_id']      = '';
             $this->config['storage_folder_web_url'] = '';
         }
 
-        $message = sprintf(
-            __('Google Drive Storage Updated.', 'gamb-wp-migrator'),
-            $this->config['server'],
-            $this->getStorageFolder()
-        );
+        $message = __('Google Drive Storage Updated.', 'gamb-wp-migrator');
         return true;
     }
 
@@ -535,7 +663,20 @@ class GDriveStorage extends AbstractStorageEntity implements StorageAuthInterfac
         $token = new TokenEntity(static::getSType(), $this->config['token_json']);
         if ($token->isValid() && $token->isAboutToExpire()) {
             try {
-                if (! $token->refresh(true)) {
+                $clientId     = (string) ($this->config['client_id'] ?? '');
+                $clientSecret = (string) ($this->config['client_secret'] ?? '');
+                $refreshedOk  = false;
+                if (strlen($clientId) > 0 && strlen($clientSecret) > 0 && strlen($token->getRefreshToken()) > 0) {
+                    $client    = self::buildGoogleOAuthClient($clientId, $clientSecret);
+                    $refreshed = $client->fetchAccessTokenWithRefreshToken($token->getRefreshToken());
+                    if (is_array($refreshed) && empty($refreshed['error']) && !empty($refreshed['access_token'])) {
+                        $token->updateProperties($refreshed);
+                        $refreshedOk = $token->isValid();
+                    }
+                } else {
+                    $refreshedOk = $token->refresh(true);
+                }
+                if (!$refreshedOk) {
                     $token->updateProperties(['access_token' => '']); // clear access token
                     $this->config['authorized'] = false;
                     $this->save();

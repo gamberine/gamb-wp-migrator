@@ -2,7 +2,7 @@
 /**
  * Bootstrap utility to exatract the core installer
  *
- * @package Duplicator\Installer
+ * @package gamb-wp-migrator\Installer
  *
  * Custom params
  *
@@ -26,10 +26,10 @@
 
 namespace {
 
-    use Duplicator\Installer\Bootstrap\BootstrapRunner;
-    use Duplicator\Installer\Bootstrap\BootstrapUtils;
-    use Duplicator\Installer\Bootstrap\BootstrapView;
-    use Duplicator\Installer\Bootstrap\LogHandler;
+    use GambWPMigrator\Installer\Bootstrap\BootstrapRunner;
+    use GambWPMigrator\Installer\Bootstrap\BootstrapUtils;
+    use GambWPMigrator\Installer\Bootstrap\BootstrapView;
+    use GambWPMigrator\Installer\Bootstrap\LogHandler;
 
     class InstallerBootstrapData {
         const ARCHIVE_FILENAME       = '@@ARCHIVE@@';

@@ -134,7 +134,7 @@ $tplMng->render('admin_pages/storages/parts/provider_head');
             id="sftp_private_key_file" 
             class="dup-empty-field-on-submit"
             name="sftp_private_key_file"
-            onchange="gamb-wp-migratorReadPrivateKey(this);"
+            onchange="GambWPMigratorReadPrivateKey(this);"
             type="file"  
             accept="ppk" 
             value="" 

@@ -1,5 +1,13 @@
 # Registro de versões
 
+## 5.3.0 - 2026-12-10
+
+- Corrigir o namespace residual `Duplicator\Installer\Bootstrap\*` em `installer/installer.tpl` para `GambWPMigrator\Installer\Bootstrap\*`, evitando erro fatal `BootstrapUtils not found` na geração e execução do `installer.php`.
+- Corrigir nonces AJAX em templates (`gamb-wp-migrator_pro_*`), leitura de chave privada SFTP (`GambWPMigratorReadPrivateKey`), suporte a chaves privadas sem senha no `SFTPStorageAdapter` e recarga de tooltips em diálogos (`GambWPMigratorTooltip`).
+- Liberar o cadastro e gerenciamento de armazenamentos (Local, FTP/SFTP e Google Drive) mantendo as verificações de capacidade do WordPress (`CapMng::CAP_STORAGE`), sem simular licença comercial.
+- Adicionar OAuth 2.0 direto no Google Drive com `Client ID`, `Client Secret` e callback local no `wp-admin`, eliminando a dependência do servidor proxy externo bloqueado.
+- Adicionar o conector `Hostinger Direto (SSH)` (`addons/hostingeraddon/`) com seleção do plugin Hostinger compartilhado, modal com instalador/ativação e validação de autenticação Hostinger, além de campos SSH (porta padrão `65002`) sobre `SFTPStorageAdapter`.
+
 ## 5.2.0 - 2026-12-03
 
 - Renomear a identidade para Gamb WP Migrator, incluindo namespaces, constantes, hooks, tabelas, opcoes, arquivos, traducoes, logo e enderecos do repositorio.

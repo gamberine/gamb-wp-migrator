@@ -303,7 +303,7 @@ $removeCacheConfirm->initConfirm();
                 dataType: "json",
                 data: {
                     action: 'gamb-wp-migrator_pro_reset_packages',
-                    nonce: '<?php echo esc_js(wp_create_nonce('GambWPMigrator_pro_reset_packages')); ?>'
+                    nonce: '<?php echo esc_js(wp_create_nonce('gamb-wp-migrator_pro_reset_packages')); ?>'
                 },
                 success: function(result) {
                     if (result.success) {
