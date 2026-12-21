@@ -15,6 +15,7 @@ if (!defined('ABSPATH')) {
     \GambWPMigrator\Utils\Autoloader::register();
 }
 define('GambWPMigrator_PRO_SSDIR_PATH_TMP', $dir);
+require_once $root . '/classes/entities/class.global.entity.php';
 
 // Substitute only package data. The production generator, template, and embedded boot classes are real.
 final class GAMB_WP_MIGRATOR_Package
