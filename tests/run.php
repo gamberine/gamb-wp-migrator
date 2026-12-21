@@ -55,5 +55,6 @@ if (ZipArchiveExtended::isEncryptionAvaliable()) {
     reject(static function () use ($prefix) { ZipIntegrityValidator::validate($prefix . '-encrypted.zip'); }, 'Recusar leitura sem senha.');
 }
 require __DIR__.'/portable.php';
+require __DIR__.'/installer.php';
 
 echo $checks . ' verificações concluídas; mecanismo '.(ZipArchiveExtended::isNativeAvailable() ? 'nativo' : 'portátil sem ZipArchive').".\n";

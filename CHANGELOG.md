@@ -1,5 +1,12 @@
 # Registro de versões
 
+## 5.2.1 - 2026-12-21
+
+- Corrigir os imports do gerador de `installer.php`, usando o namespace das classes incorporadas.
+- Sincronizar a versão do instalador interno com a do descritor, preservando a validação de integridade do par.
+- Testar a execução do instalador realmente gerado para ZIP e DAF e manter um teste das versões do plugin e instalador.
+- Para pacotes já gerados, exportar novamente e manter juntos o instalador e o arquivo do mesmo backup. A atualização do plugin não reescreve os pacotes antigos.
+
 ## 5.2.0 - 2026-12-03
 
 - Renomear a identidade para Gamb WP Migrator, incluindo namespaces, constantes, hooks, tabelas, opcoes, arquivos, traducoes, logo e enderecos do repositorio.

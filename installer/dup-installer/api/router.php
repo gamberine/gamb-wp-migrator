@@ -6,7 +6,8 @@ if (!defined('DUPXABSPATH')) {
 
 use GambWPMigrator\Installer\Core\Bootstrap;
 
-define('DUPX_VERSION', '4.5.21');
+// Keep the installer runtime version in sync with the archive descriptor (define.php).
+define('DUPX_VERSION', '5.2.1');
 define('DUPX_INIT', str_replace('\\', '/', dirname(__DIR__)));
 define('DUPX_ROOT', preg_match('/^[\\\\\/]?$/', dirname(DUPX_INIT)) ? '/' : dirname(DUPX_INIT));
 
