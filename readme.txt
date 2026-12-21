@@ -4,7 +4,7 @@ Tags: backup, migration, zip, database
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,6 +34,10 @@ Pacotes anteriores em backups-dup-pro não são migrados nem excluídos automati
 Downloads assinados exigem reserva de seus tokens. A telemetria está desabilitada.
 
 == Registro de versões ==
+
+= 5.2.1 =
+Corrige a inicialização do instalador gerado e alinha sua versão interna à do
+pacote. Para backups já gerados, use um novo par de instalador e arquivo.
 
 = 5.2.0 =
 Identidade Gamb WP Migrator em codigo, arquivos, logo e URLs. Os identificadores
